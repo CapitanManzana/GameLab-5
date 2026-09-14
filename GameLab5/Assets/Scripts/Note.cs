@@ -10,9 +10,9 @@ public class Note : MonoBehaviour, IInteractable
         if (player.GetHandTransform() == null || player.GetViewTransform() == null) return;
         InputManager.Instance.DisablePlayerInput();
 
-        Sequence interaccionSecuencia = DOTween.Sequence();
-        interaccionSecuencia.Append(transform.DOMove(player.GetViewTransform().position, 1.0f));
-        interaccionSecuencia.Append(transform.DOLocalRotate(new Vector3(90,90,0), 1.0f));
+        Sequence interactionSequence = DOTween.Sequence();
+        interactionSequence.Append(transform.DOMove(player.GetViewTransform().position, 1.0f));
+        interactionSequence.Append(transform.DOLocalRotate(new Vector3(90,90,0), 1.0f));
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
