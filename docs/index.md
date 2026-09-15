@@ -2,8 +2,6 @@
 
 Welcome to the official documentation portal for **GameLab 5**.
 
-This site serves as a bridge between the **engineering** team and the **game design, art, and narrative** team, making it easy to understand, configure, and extend in-game mechanics without writing code.
-
 ---
 
 ## Where to Begin
