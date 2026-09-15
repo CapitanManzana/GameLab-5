@@ -93,8 +93,7 @@ public class Note : MonoBehaviour, IInteractable
 
         // Calculate target rotation relative to the camera
         Quaternion baseLook = Quaternion.LookRotation(-player.GetCameraForward(), viewTransform.up);
-        Quaternion targetWorldRotation = baseLook * Quaternion.Euler(90f, 0f, 0f);
-        Quaternion targetLocalRotation = Quaternion.Inverse(viewTransform.rotation) * targetWorldRotation;
+        Quaternion targetLocalRotation = Quaternion.Inverse(viewTransform.rotation) * baseLook;
 
         _currentSequence = DOTween.Sequence();
         _currentSequence.Append(transform.DOLocalMove(Vector3.zero, _transitionDuration).SetEase(Ease.OutCubic));
