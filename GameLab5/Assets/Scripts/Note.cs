@@ -1,10 +1,21 @@
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class Note : MonoBehaviour, IInteractable
 {
-    public string PromptMessage => "Examine Note";
+    [Tooltip("Prompt message displayed when focusing on this interactable note.")]
+    [SerializeField] private string _promptMessage = "Examine Note";
+
+    public string PromptMessage => _promptMessage;
+
+    [Tooltip("The narrative text content written on the note.")]
+    [TextArea(3, 10)]
+    [SerializeField] private string _noteText;
+
+    [Tooltip("The TextMeshPro component used to render the note text.")]
+    [SerializeField] private TMP_Text _tmpText;
 
     public UnityEvent OnInteractionStartedEvent;
     public UnityEvent OnInteractionExitEvent;
@@ -31,6 +42,29 @@ public class Note : MonoBehaviour, IInteractable
         if (_rotator == null)
         {
             _rotator = gameObject.AddComponent<InteractableRotator>();
+        }
+    }
+
+    private void Start()
+    {
+        UpdateNoteText();
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        UpdateNoteText();
+    }
+#endif
+
+    /// <summary>
+    /// Synchronizes the serialized note text to the TextMeshPro component.
+    /// </summary>
+    public void UpdateNoteText()
+    {
+        if (_tmpText != null)
+        {
+            _tmpText.text = _noteText;
         }
     }
 

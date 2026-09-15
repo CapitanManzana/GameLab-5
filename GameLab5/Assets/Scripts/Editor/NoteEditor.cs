@@ -7,7 +7,9 @@ using UnityEditor;
 [CustomEditor(typeof(Note))]
 public class NoteEditor : GameEditorBase
 {
-    private SerializedProperty _promtMessageProp;
+    private SerializedProperty _promptMessageProp;
+    private SerializedProperty _noteTextProp;
+    private SerializedProperty _tmpTextProp;
     private SerializedProperty _onInteractionStartedEventProp;
     private SerializedProperty _onInteractionExitEventProp;
     private SerializedProperty _transitionDurationProp;
@@ -17,7 +19,9 @@ public class NoteEditor : GameEditorBase
     protected override void OnEnable()
     {
         base.OnEnable();
-        _promtMessageProp = serializedObject.FindProperty("PromptMessage");
+        _promptMessageProp = serializedObject.FindProperty("_promptMessage");
+        _noteTextProp = serializedObject.FindProperty("_noteText");
+        _tmpTextProp = serializedObject.FindProperty("_tmpText");
         _onInteractionStartedEventProp = serializedObject.FindProperty("OnInteractionStartedEvent");
         _onInteractionExitEventProp = serializedObject.FindProperty("OnInteractionExitEvent");
         _transitionDurationProp = serializedObject.FindProperty("_transitionDuration");
@@ -26,7 +30,14 @@ public class NoteEditor : GameEditorBase
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
+
         DrawHeader("Note", "Interactive Element");
+
+        BeginCard("Note Content", "Parameters for the note text and display.");
+        DrawString(_promptMessageProp, "Prompt Message", "The interaction prompt displayed when looking at this note (e.g. 'Examine Note').");
+        DrawTextBox(_noteTextProp, "Note Text", "The narrative text content written on the note.", minLines: 5);
+        DrawReferenceField(_tmpTextProp, "TMP Text Component", "Assign the TextMeshPro component where the note text is displayed.");
+        EndCard();
 
         BeginCard("Inspection Settings", "Parameters for examining and viewing the note.");
         DrawSlider(_transitionDurationProp, 0.1f, 3.0f, "Transition Duration", "Duration in seconds for the examination transition.");
@@ -40,7 +51,9 @@ public class NoteEditor : GameEditorBase
 
         EndFoldoutCard();
 
-        serializedObject.ApplyModifiedProperties();
-
+        if (serializedObject.ApplyModifiedProperties())
+        {
+            ((Note)target).UpdateNoteText();
+        }
     }
 }

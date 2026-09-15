@@ -25,6 +25,8 @@ public abstract class GameEditorBase : Editor
     private GUIStyle _tabButtonStyle;
     private GUIStyle _activeTabButtonStyle;
     private GUIStyle _cardStyle;
+    private GUIStyle _textAreaStyle;
+    private GUIStyle _charCountStyle;
 
     protected virtual void OnEnable()
     {
@@ -310,6 +312,86 @@ public abstract class GameEditorBase : Editor
     }
 
     /// <summary>
+    /// Draws a single-line text input field for simple strings with full serialization and Undo/Redo support.
+    /// </summary>
+    /// <param name="property">The SerializedProperty to bind.</param>
+    /// <param name="customLabel">Optional custom label.</param>
+    /// <param name="tooltip">Optional tooltip text.</param>
+    protected void DrawString(SerializedProperty property, string customLabel = null, string tooltip = null)
+    {
+        if (property == null) return;
+
+        GUIContent content = new GUIContent(
+            string.IsNullOrEmpty(customLabel) ? property.displayName : customLabel,
+            string.IsNullOrEmpty(tooltip) ? property.tooltip : tooltip
+        );
+
+        EditorGUI.BeginChangeCheck();
+        string currentVal = property.stringValue ?? string.Empty;
+        string newVal = EditorGUILayout.TextField(content, currentVal);
+        if (EditorGUI.EndChangeCheck())
+        {
+            property.stringValue = newVal;
+        }
+    }
+
+    /// <summary>
+    /// Alias for DrawString. Draws a single-line text input field for simple strings.
+    /// </summary>
+    protected void DrawTextField(SerializedProperty property, string customLabel = null, string tooltip = null)
+    {
+        DrawString(property, customLabel, tooltip);
+    }
+
+    /// <summary>
+    /// Draws an expansive multi-line text box for long strings, dialogue, notes, or narrative content.
+    /// Includes a label, live character count badge, word wrapping, and full serialization support.
+    /// </summary>
+    /// <param name="property">The SerializedProperty to bind.</param>
+    /// <param name="customLabel">Optional custom label.</param>
+    /// <param name="tooltip">Optional tooltip text.</param>
+    /// <param name="minLines">Minimum number of text lines for height sizing.</param>
+    protected void DrawTextBox(SerializedProperty property, string customLabel = null, string tooltip = null, int minLines = 4)
+    {
+        if (property == null) return;
+
+        InitStyles();
+
+        string labelText = string.IsNullOrEmpty(customLabel) ? property.displayName : customLabel;
+        string currentVal = property.stringValue ?? string.Empty;
+
+        // Header row with label and live character counter
+        GUIStyle charStyle = _charCountStyle ?? EditorStyles.miniLabel;
+        GUIStyle areaStyle = _textAreaStyle ?? EditorStyles.textArea;
+
+        EditorGUILayout.BeginHorizontal();
+        EditorGUILayout.LabelField(new GUIContent(labelText, tooltip ?? property.tooltip), EditorStyles.boldLabel);
+        EditorGUILayout.LabelField($"{currentVal.Length} chars", charStyle, GUILayout.Width(70));
+        EditorGUILayout.EndHorizontal();
+
+        EditorGUILayout.Space(2);
+
+        // Multiline text area
+        float targetHeight = Mathf.Max(50f, minLines * 18f);
+        EditorGUI.BeginChangeCheck();
+        string newVal = EditorGUILayout.TextArea(currentVal, areaStyle, GUILayout.MinHeight(targetHeight));
+        if (EditorGUI.EndChangeCheck())
+        {
+            property.stringValue = newVal;
+        }
+
+        EditorGUILayout.Space(4);
+    }
+
+    /// <summary>
+    /// Alias for DrawTextBox. Draws an expansive multi-line text box for long strings.
+    /// </summary>
+    protected void DrawTextArea(SerializedProperty property, string customLabel = null, string tooltip = null, int minLines = 4)
+    {
+        DrawTextBox(property, customLabel, tooltip, minLines);
+    }
+
+    /// <summary>
     /// Draws a reference field and displays an alert box if the reference is unassigned.
     /// Helps prevent teammates from forgetting required scene objects or assets.
     /// </summary>
@@ -469,6 +551,25 @@ public abstract class GameEditorBase : Editor
             {
                 padding = new RectOffset(12, 12, 10, 10),
                 margin = new RectOffset(4, 4, 4, 4)
+            };
+        }
+
+        if (_textAreaStyle == null)
+        {
+            _textAreaStyle = new GUIStyle(EditorStyles.textArea)
+            {
+                wordWrap = true,
+                padding = new RectOffset(6, 6, 6, 6),
+                fontSize = 12
+            };
+        }
+
+        if (_charCountStyle == null)
+        {
+            _charCountStyle = new GUIStyle(EditorStyles.miniLabel)
+            {
+                alignment = TextAnchor.MiddleRight,
+                normal = { textColor = new Color(0.6f, 0.6f, 0.6f) }
             };
         }
     }
