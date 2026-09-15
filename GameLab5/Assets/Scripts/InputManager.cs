@@ -27,6 +27,9 @@ public class InputManager : MonoBehaviour
     public bool InteractHeld { get; private set; }
     public bool JumpTriggered { get; private set; }
 
+    // Interact
+    public bool ExitInteractTriggered { get; private set; }
+
     public InputSystem_Actions Actions { get; private set; }
     #endregion
 
@@ -99,6 +102,9 @@ public class InputManager : MonoBehaviour
         InteractTriggered = _inputActions.Player.Interact.WasPressedThisFrame();
         InteractHeld = _inputActions.Player.Interact.IsPressed();
         JumpTriggered = _inputActions.Player.Jump.WasPressedThisFrame();
+
+        //Interact
+        ExitInteractTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
     }
 
     #region Callback Registration
@@ -173,6 +179,25 @@ public class InputManager : MonoBehaviour
     {
         _inputActions?.UI.Disable();
     }
+
+    /// <summary>
+    /// Enables UI input actions.
+    /// </summary>
+    public void EnableInteractInput()
+    {
+        _inputActions?.Interact.Enable();
+        ExitInteractTriggered = false;
+    }
+
+    /// <summary>
+    /// Disables UI input actions.
+    /// </summary>
+    public void DisableInteractInput()
+    {
+        _inputActions?.Interact.Disable();
+        ExitInteractTriggered = false;
+    }
+
     #endregion
 }
 

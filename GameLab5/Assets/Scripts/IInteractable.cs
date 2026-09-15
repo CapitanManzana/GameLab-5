@@ -13,4 +13,9 @@ public interface IInteractable
     /// Executed when the player triggers the interaction.
     /// </summary>
     void OnInteract(PlayerController player);
+
+    /// <summary>
+    /// Executed when the player exits the interaction (e.g., closes a note, stops examining an object).
+    /// </summary>
+    void OnExitInteract();
 }

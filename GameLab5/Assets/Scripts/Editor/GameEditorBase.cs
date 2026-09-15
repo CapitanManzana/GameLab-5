@@ -21,6 +21,7 @@ public abstract class GameEditorBase : Editor
     private GUIStyle _headerTitleStyle;
     private GUIStyle _headerSubtitleStyle;
     private GUIStyle _sectionHeaderStyle;
+    private GUIStyle _foldoutHeaderStyle;
     private GUIStyle _tabButtonStyle;
     private GUIStyle _activeTabButtonStyle;
     private GUIStyle _cardStyle;
@@ -36,16 +37,24 @@ public abstract class GameEditorBase : Editor
     protected void DrawElectricBlueHeader()
     {
         string defaultName = target != null ? target.GetType().Name : "SCRIPT";
-        DrawElectricBlueHeader(defaultName, null);
+        DrawHeader(defaultName, null);
     }
 
     /// <summary>
-    /// Draws the mandatory electric blue header at the top, centered,
+    /// Explicit overload of DrawElectricBlueHeader matching DrawHeader.
+    /// </summary>
+    protected void DrawElectricBlueHeader(string scriptName, string categorySubtitle = null)
+    {
+        DrawHeader(scriptName, categorySubtitle);
+    }
+
+    /// <summary>
+    /// Draws the blue header at the top, centered,
     /// with the script name in bold uppercase white lettering.
     /// </summary>
     /// <param name="scriptName">Name of the script or component.</param>
     /// <param name="categorySubtitle">Optional category or thematic subtitle.</param>
-    protected void DrawElectricBlueHeader(string scriptName, string categorySubtitle = null)
+    protected void DrawHeader(string scriptName, string categorySubtitle = null)
     {
         InitStyles();
 
@@ -145,7 +154,7 @@ public abstract class GameEditorBase : Editor
         EditorGUILayout.BeginHorizontal();
         Rect accentRect = EditorGUILayout.GetControlRect(false, 18, GUILayout.Width(4));
         EditorGUI.DrawRect(accentRect, ElectricBlue);
-        EditorGUILayout.Space(4);
+        //EditorGUILayout.Space(4);
         EditorGUILayout.LabelField(title, _sectionHeaderStyle);
         EditorGUILayout.EndHorizontal();
 
@@ -167,6 +176,108 @@ public abstract class GameEditorBase : Editor
     /// Ends the current card container.
     /// </summary>
     protected void EndCard()
+    {
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.Space(6);
+    }
+
+    /// <summary>
+    /// Begins a foldout card container with GUIContent (supporting icons and tooltips).
+    /// Displays a prominent foldout arrow indicator and accent bar.
+    /// Usage:
+    /// <code>
+    /// if (BeginFoldoutCard(ref _isExpanded, "Section Title", "Optional description"))
+    /// {
+    ///     // Draw foldout content
+    /// }
+    /// EndFoldoutCard();
+    /// </code>
+    /// </summary>
+    /// <param name="isExpanded">Reference to the boolean tracking expanded state.</param>
+    /// <param name="content">GUIContent for the header title and optional icon/tooltip.</param>
+    /// <param name="description">Optional description displayed when expanded.</param>
+    /// <returns>True if the card is expanded and its body should be rendered.</returns>
+    protected bool BeginFoldoutCard(ref bool isExpanded, GUIContent content, string description = null)
+    {
+        InitStyles();
+
+        EditorGUILayout.BeginVertical(_cardStyle);
+
+        EditorGUILayout.BeginHorizontal();
+
+        // Accent bar on the left indicating active/expanded state
+        Rect accentRect = EditorGUILayout.GetControlRect(false, 18, GUILayout.Width(4));
+        EditorGUI.DrawRect(accentRect, isExpanded ? ElectricBlue : CardBorderColor);
+        EditorGUILayout.Space(1);
+
+        // Native foldout with arrow and title
+        bool newState = EditorGUILayout.Foldout(isExpanded, content, true, _foldoutHeaderStyle);
+        if (newState != isExpanded)
+        {
+            isExpanded = newState;
+            GUI.FocusControl(null);
+        }
+
+        EditorGUILayout.EndHorizontal();
+
+        // Add link cursor over the header row to indicate interactivity
+        Rect headerRect = GUILayoutUtility.GetLastRect();
+        EditorGUIUtility.AddCursorRect(headerRect, MouseCursor.Link);
+
+        if (!isExpanded)
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrEmpty(description))
+        {
+            EditorGUILayout.Space(3);
+            GUIStyle descStyle = new GUIStyle(EditorStyles.miniLabel)
+            {
+                wordWrap = true,
+                normal = { textColor = new Color(0.75f, 0.75f, 0.78f) }
+            };
+            EditorGUILayout.LabelField(description, descStyle);
+        }
+
+        EditorGUILayout.Space(4);
+        return true;
+    }
+
+    /// <summary>
+    /// Begins a foldout card container that can be expanded or collapsed.
+    /// Displays a prominent foldout arrow indicator and accent bar.
+    /// Usage:
+    /// <code>
+    /// if (BeginFoldoutCard(ref _isExpanded, "Section Title", "Optional description"))
+    /// {
+    ///     // Draw foldout content
+    /// }
+    /// EndFoldoutCard();
+    /// </code>
+    /// </summary>
+    /// <param name="isExpanded">Reference to the boolean tracking expanded state.</param>
+    /// <param name="title">Header title.</param>
+    /// <param name="description">Optional description displayed when expanded.</param>
+    /// <returns>True if the card is expanded and its body should be rendered.</returns>
+    protected bool BeginFoldoutCard(ref bool isExpanded, string title, string description = null)
+    {
+        return BeginFoldoutCard(ref isExpanded, new GUIContent(title), description);
+    }
+
+    /// <summary>
+    /// Begins a foldout card container with an out parameter for the new expanded state.
+    /// </summary>
+    protected bool BeginFoldoutCard(bool isExpanded, out bool newExpandedState, string title, string description = null)
+    {
+        newExpandedState = isExpanded;
+        return BeginFoldoutCard(ref newExpandedState, title, description);
+    }
+
+    /// <summary>
+    /// Closes the foldout card container. Always call this after the if (BeginFoldoutCard(...)) block.
+    /// </summary>
+    protected void EndFoldoutCard()
     {
         EditorGUILayout.EndVertical();
         EditorGUILayout.Space(6);
@@ -211,7 +322,7 @@ public abstract class GameEditorBase : Editor
         if (property.objectReferenceValue == null)
         {
             EditorGUILayout.Space(2);
-            EditorGUILayout.HelpBox($"⚠️ {warningIfNull}", MessageType.Warning);
+            EditorGUILayout.HelpBox($"{warningIfNull}", MessageType.Warning);
         }
     }
 
@@ -237,6 +348,42 @@ public abstract class GameEditorBase : Editor
         };
         EditorGUILayout.LabelField(value, tagStyle);
         EditorGUILayout.EndHorizontal();
+    }
+
+    protected void DrawEventProperty(SerializedProperty eventProperty, string customLabel = null, string tooltip = null)
+    {
+        if (eventProperty == null) return;
+
+        SerializedProperty persistentCalls = eventProperty.FindPropertyRelative("m_PersistentCalls.m_Calls");
+        int listenerCount = persistentCalls != null ? persistentCalls.arraySize : 0;
+        bool hasListeners = listenerCount > 0;
+
+        EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+
+        EditorGUILayout.BeginHorizontal();
+
+        string labelText = string.IsNullOrEmpty(customLabel) ? eventProperty.displayName : customLabel;
+        GUIContent headerContent = new GUIContent($"{labelText}", tooltip ?? eventProperty.tooltip);
+        EditorGUILayout.LabelField(headerContent, EditorStyles.boldLabel);
+
+        GUIStyle tagStyle = new GUIStyle(EditorStyles.miniLabel)
+        {
+            alignment = TextAnchor.MiddleRight,
+            fontStyle = FontStyle.Bold,
+            normal = { textColor = hasListeners ? SuccessGreen : new Color(0.6f, 0.6f, 0.6f) }
+        };
+
+        string statusText = hasListeners ? $"({listenerCount} listener{(listenerCount > 1 ? "s" : "")})" : "(Empty)";
+        EditorGUILayout.LabelField(statusText, tagStyle, GUILayout.Width(90));
+
+        EditorGUILayout.EndHorizontal();
+
+        EditorGUILayout.Space(2);
+
+        EditorGUILayout.PropertyField(eventProperty, GUIContent.none);
+
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.Space(4);
     }
 
     /// <summary>
@@ -273,6 +420,23 @@ public abstract class GameEditorBase : Editor
                 fontSize = 13,
                 fontStyle = FontStyle.Bold,
                 normal = { textColor = new Color(0.95f, 0.95f, 0.98f) }
+            };
+        }
+
+        if (_foldoutHeaderStyle == null)
+        {
+            _foldoutHeaderStyle = new GUIStyle(EditorStyles.foldout)
+            {
+                fontSize = 13,
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = new Color(0.95f, 0.95f, 0.98f) },
+                onNormal = { textColor = new Color(0.95f, 0.95f, 0.98f) },
+                focused = { textColor = new Color(0.95f, 0.95f, 0.98f) },
+                onFocused = { textColor = new Color(0.95f, 0.95f, 0.98f) },
+                hover = { textColor = Color.white },
+                onHover = { textColor = Color.white },
+                active = { textColor = ElectricBlue },
+                onActive = { textColor = ElectricBlue }
             };
         }
 

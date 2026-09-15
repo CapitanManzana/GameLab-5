@@ -106,6 +106,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 _smoothedLookInput;
     private float _headBobTimer = 0f;
     private Vector3 _currentCameraBasePosition;
+    private bool _isInteracting = false;
 
     #region Public Properties
     public bool IsGrounded { get; private set; }
@@ -113,7 +114,9 @@ public class PlayerController : MonoBehaviour
     public bool IsSprinting { get; private set; }
     public bool IsCrouching { get; private set; }
     public float CurrentSpeed { get; private set; }
+    public bool IsInteracting => _isInteracting;
     public IInteractable CurrentInteractable { get; private set; }
+
     #endregion
 
     private void Awake()
@@ -167,14 +170,31 @@ public class PlayerController : MonoBehaviour
 
     #region Public Methods
 
-    public Transform GetHandTransform()
+    public Vector3 GetCameraForward()
     {
-        return _handPosition;
+        return _cameraHolder.forward;
     }
 
     public Transform GetViewTransform()
     {
         return _viewPosition;
+    }
+
+    /// <summary>
+    /// Immediately halts all player momentum, velocities, and camera bobbing (useful when entering inspection/cutscenes).
+    /// </summary>
+    public void StopMovement()
+    {
+        _horizontalVelocity = Vector3.zero;
+        _verticalVelocity = 0f;
+        _smoothedLookInput = Vector2.zero;
+        IsMoving = false;
+        IsSprinting = false;
+        CurrentSpeed = 0f;
+        if (_cameraHolder != null)
+        {
+            _cameraHolder.localPosition = _currentCameraBasePosition;
+        }
     }
 
     #endregion
@@ -199,6 +219,12 @@ public class PlayerController : MonoBehaviour
     private void HandleCameraLook()
     {
         if (_cameraHolder == null) return;
+
+        if (_isInteracting)
+        {
+            _smoothedLookInput = Vector2.zero;
+            return;
+        }
 
         Vector2 rawLook = InputManager.Instance.LookInput * _mouseSensitivity;
 
@@ -226,6 +252,14 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void HandleMovement()
     {
+        if (_isInteracting)
+        {
+            _horizontalVelocity = Vector3.zero;
+            IsMoving = false;
+            CurrentSpeed = 0f;
+            return;
+        }
+
         Vector2 input = InputManager.Instance.MoveInput;
         Vector3 moveDirection = (transform.forward * input.y + transform.right * input.x).normalized;
 
@@ -287,6 +321,13 @@ public class PlayerController : MonoBehaviour
     {
         if (_cameraHolder == null) return;
 
+        if (_isInteracting)
+        {
+            _headBobTimer = 0f;
+            _cameraHolder.localPosition = _currentCameraBasePosition;
+            return;
+        }
+
         if (!_enableHeadBob || !IsGrounded || !IsMoving)
         {
             _headBobTimer = 0f;
@@ -313,33 +354,54 @@ public class PlayerController : MonoBehaviour
     {
         if (_cameraHolder == null) return;
 
-        Ray ray = new Ray(_cameraHolder.position, _cameraHolder.forward);
-        IInteractable detectedInteractable = null;
-
-        if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers))
+        if (!_isInteracting)
         {
-            detectedInteractable = hit.collider.GetComponentInParent<IInteractable>();
-        }
+            Ray ray = new Ray(_cameraHolder.position, _cameraHolder.forward);
+            IInteractable detectedInteractable = null;
 
-        // Only trigger animations when the focused object changes
-        if (detectedInteractable != CurrentInteractable)
-        {
-            CurrentInteractable = detectedInteractable;
-
-            if (CurrentInteractable != null)
+            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers))
             {
-                ShowInteractionUI(CurrentInteractable.PromptMessage);
+                detectedInteractable = hit.collider.GetComponentInParent<IInteractable>();
             }
-            else
+
+            // Only trigger animations when the focused object changes
+            if (detectedInteractable != CurrentInteractable)
             {
+                CurrentInteractable = detectedInteractable;
+
+                if (CurrentInteractable != null)
+                {
+                    ShowInteractionUI(CurrentInteractable.PromptMessage);
+                }
+                else
+                {
+                    HideInteractionUI();
+                }
+            }
+
+            // Handle interaction trigger
+            if (CurrentInteractable != null && InputManager.Instance.InteractTriggered)
+            {
+                StopMovement();
+                _isInteracting = true;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                IInteractable interactable = CurrentInteractable;
                 HideInteractionUI();
+                interactable.OnInteract(this);
             }
         }
-
-        // Handle interaction trigger
-        if (CurrentInteractable != null && InputManager.Instance.InteractTriggered)
+        else
         {
-            CurrentInteractable.OnInteract(this);
+            if (InputManager.Instance.ExitInteractTriggered)
+            {
+                _isInteracting = false;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+                IInteractable interactable = CurrentInteractable;
+                CurrentInteractable = null;
+                interactable?.OnExitInteract();
+            }
         }
     }
 

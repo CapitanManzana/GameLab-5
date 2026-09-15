@@ -3,8 +3,6 @@ using UnityEditor;
 
 /// <summary>
 /// Custom inspector for PlayerController.
-/// Designed to be intuitive, visual, and easy to tune for designers
-/// and team members without a programming background.
 /// </summary>
 [CustomEditor(typeof(PlayerController))]
 public class PlayerControllerEditor : GameEditorBase
@@ -122,10 +120,8 @@ public class PlayerControllerEditor : GameEditorBase
     {
         serializedObject.Update();
 
-        // 1. Mandatory electric blue header (centered, uppercase white title)
-        DrawElectricBlueHeader("Player Controller", "Exploration & Narrative");
+        DrawHeader("Player Controller", "Exploration & Narrative");
 
-        // 2. Tab navigation bar
         int previousTab = _selectedTab;
         DrawTabs(ref _selectedTab, _tabNames);
         if (_selectedTab != previousTab)
@@ -287,7 +283,7 @@ public class PlayerControllerEditor : GameEditorBase
 
         // Friendly auto-detect button
         GUI.backgroundColor = ElectricBlue;
-        if (GUILayout.Button("⚡ Auto-Detect Missing References", GUILayout.Height(30)))
+        if (GUILayout.Button("Auto-Detect Missing References", GUILayout.Height(30)))
         {
             AutoDetectReferences();
         }
@@ -310,6 +306,7 @@ public class PlayerControllerEditor : GameEditorBase
 
             string interactableName = _controller.CurrentInteractable != null ? _controller.CurrentInteractable.PromptMessage : "None";
             DrawLiveStatusRow("Focused Object", interactableName, _controller.CurrentInteractable != null ? ElectricBlue : inactiveColor);
+            DrawLiveStatusRow("Is Interacting?", _controller.IsInteracting ? "YES" : "NO", _controller.IsInteracting ? activeColor : inactiveColor);
         }
         else
         {
