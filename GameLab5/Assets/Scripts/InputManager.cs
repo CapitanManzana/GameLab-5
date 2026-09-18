@@ -23,7 +23,7 @@ public class InputManager : MonoBehaviour
     public Vector2 LookInput { get; private set; }
     public bool IsSprinting { get; private set; }
     public bool IsCrouching { get; private set; }
-    public bool InteractTriggered { get; private set; }
+    [field: SerializeField] public bool InteractTriggered { get; private set; }
     public bool InteractHeld { get; private set; }
     public bool JumpTriggered { get; private set; }
 
