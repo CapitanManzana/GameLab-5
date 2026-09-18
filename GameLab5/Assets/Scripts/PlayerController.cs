@@ -282,10 +282,10 @@ public class PlayerController : MonoBehaviour
         _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, _acceleration * Time.deltaTime);
 
         // Handle Jump
-        if (InputManager.Instance.JumpTriggered && IsGrounded && !IsCrouching)
-        {
-            _verticalVelocity = Mathf.Sqrt(_jumpHeight * -2.0f * _gravity);
-        }
+        //if (InputManager.Instance.JumpTriggered && IsGrounded && !IsCrouching)
+        //{
+        //    _verticalVelocity = Mathf.Sqrt(_jumpHeight * -2.0f * _gravity);
+        //}
 
         // Apply gravity
         _verticalVelocity += _gravity * Time.deltaTime;
