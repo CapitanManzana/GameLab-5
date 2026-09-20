@@ -27,8 +27,13 @@ public class InputManager : MonoBehaviour
     public bool InteractHeld { get; private set; }
     public bool JumpTriggered { get; private set; }
 
+    [field: SerializeField] public bool BookOpened { get; private set; }
+    public bool BookHeld { get; private set; }
+
     // Interact
     public bool ExitInteractTriggered { get; private set; }
+
+    public bool ExitBookTriggered { get; private set; }
 
     public InputSystem_Actions Actions { get; private set; }
     #endregion
@@ -39,6 +44,10 @@ public class InputManager : MonoBehaviour
     public event Action OnInteractCanceled;
 
     public event Action OnJumpPerformed;
+
+    public event Action OnBookOpenedStarted;
+    public event Action OnBookOpenedPerformed;
+    public event Action OnBookOpenedCanceled;
     #endregion
 
     private void Awake()
@@ -102,9 +111,12 @@ public class InputManager : MonoBehaviour
         InteractTriggered = _inputActions.Player.Interact.WasPressedThisFrame();
         InteractHeld = _inputActions.Player.Interact.IsPressed();
         JumpTriggered = _inputActions.Player.Jump.WasPressedThisFrame();
+        BookOpened = _inputActions.Player.BookInteract.WasPressedThisFrame();
+        BookHeld = _inputActions.Player.Interact.IsPressed();
 
         //Interact
         ExitInteractTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
+        ExitBookTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
     }
 
     #region Callback Registration
@@ -119,6 +131,10 @@ public class InputManager : MonoBehaviour
 
         // Jump callback
         _inputActions.Player.Jump.performed += HandleJumpPerformed;
+
+        _inputActions.Player.BookInteract.started += HandleBookOpenedStarted;
+        _inputActions.Player.BookInteract.performed += HandleInteractPerformed;
+        _inputActions.Player.BookInteract.canceled += HandleInteractCanceled;
     }
 
     private void UnregisterCallbacks()
@@ -130,12 +146,20 @@ public class InputManager : MonoBehaviour
         _inputActions.Player.Interact.canceled -= HandleInteractCanceled;
 
         _inputActions.Player.Jump.performed -= HandleJumpPerformed;
+
+        _inputActions.Player.BookInteract.started -= HandleBookOpenedStarted;
+        _inputActions.Player.BookInteract.performed -= HandleBookOpenedPerformed;
+        _inputActions.Player.BookInteract.canceled -= HandlBeookOpenedCanceled;
     }
 
     private void HandleInteractStarted(InputAction.CallbackContext context) => OnInteractStarted?.Invoke();
     private void HandleInteractPerformed(InputAction.CallbackContext context) => OnInteractPerformed?.Invoke();
     private void HandleInteractCanceled(InputAction.CallbackContext context) => OnInteractCanceled?.Invoke();
     private void HandleJumpPerformed(InputAction.CallbackContext context) => OnJumpPerformed?.Invoke();
+
+    private void HandleBookOpenedStarted(InputAction.CallbackContext context) => OnBookOpenedStarted?.Invoke();
+    private void HandleBookOpenedPerformed(InputAction.CallbackContext context) => OnBookOpenedPerformed?.Invoke();
+    private void HandlBeookOpenedCanceled(InputAction.CallbackContext context) => OnBookOpenedCanceled?.Invoke();
     #endregion
 
     #region Action Map Management
@@ -162,6 +186,8 @@ public class InputManager : MonoBehaviour
         InteractTriggered = false;
         InteractHeld = false;
         JumpTriggered = false;
+        BookOpened = false;
+        BookHeld = false;
     }
 
     /// <summary>
@@ -187,6 +213,7 @@ public class InputManager : MonoBehaviour
     {
         _inputActions?.Interact.Enable();
         ExitInteractTriggered = false;
+        ExitBookTriggered = false;
     }
 
     /// <summary>
@@ -196,6 +223,7 @@ public class InputManager : MonoBehaviour
     {
         _inputActions?.Interact.Disable();
         ExitInteractTriggered = false;
+        ExitBookTriggered = false;
     }
 
     #endregion

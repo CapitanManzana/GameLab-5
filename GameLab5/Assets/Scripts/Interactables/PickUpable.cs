@@ -9,6 +9,7 @@ public class PickUpable : MonoBehaviour
     [SerializeField] TMP_Text pickUpText;
     GameObject player;
     [SerializeField] Transform notePlacement;
+    [SerializeField] GameObject paperUI;
 
     //public InputActionReference interactRefrance;
 
@@ -18,6 +19,7 @@ public class PickUpable : MonoBehaviour
     {
         pickUpText.gameObject.SetActive(false);
         player = FindAnyObjectByType<PlayerController>().gameObject;
+        paperUI.SetActive(false);
 
         //interactRefrance.action.Enable();
         //interactRefrance.action.performed += OnClickPerformed;
@@ -39,6 +41,11 @@ public class PickUpable : MonoBehaviour
         canPickUp = true;
     }
 
+    private void OnTriggerExit(Collider other)
+    {
+        canPickUp=false;
+    }
+
     void OnClickPerformed()
     {
         Debug.Log("click");
@@ -49,7 +56,8 @@ public class PickUpable : MonoBehaviour
     void OnPickUp()
     {
         if (!canPickUp) return;
-        transform.position = notePlacement.position;
+        paperUI.SetActive(true);
+        gameObject.SetActive(false );
 
     }
 
