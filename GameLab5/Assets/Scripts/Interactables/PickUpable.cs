@@ -57,7 +57,7 @@ public class PickUpable : MonoBehaviour
     {
         if (!canPickUp) return;
         paperUI.SetActive(true);
-        gameObject.SetActive(false );
+        Destroy(gameObject);
 
     }
 
