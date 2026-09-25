@@ -73,7 +73,7 @@ classDiagram
         -CharacterController _characterController
         -Transform _cameraHolder
         -float _walkSpeed
-        +... (30 more members)
+        +... (31 more members)
     }
 
     %% --- Subsystem: Gabriel ---
@@ -161,4 +161,4 @@ classDiagram
 
 ---
 
-*Last auto-generated on: 2026-09-25 13:35:40 UTC via `generate-uml.ps1`*
+*Last auto-generated on: 2026-09-25 14:00:38 UTC via `generate-uml.ps1`*
