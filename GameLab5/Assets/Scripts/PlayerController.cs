@@ -107,6 +107,7 @@ public class PlayerController : MonoBehaviour
     private float _headBobTimer = 0f;
     private Vector3 _currentCameraBasePosition;
     private bool _isInteracting = false;
+    private bool _isSubscribedToInput = false;
 
     #region Public Properties
     public bool IsGrounded { get; private set; }
@@ -134,6 +135,11 @@ public class PlayerController : MonoBehaviour
         _currentCameraBasePosition = _standingCameraPosition;
     }
 
+    private void OnEnable()
+    {
+        SubscribeToInputEvents();
+    }
+
     private void Start()
     {
         // Lock and hide cursor for first-person immersion
@@ -154,6 +160,13 @@ public class PlayerController : MonoBehaviour
             textColor.a = 0f;
             _promptText.color = textColor;
         }
+
+        SubscribeToInputEvents();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeFromInputEvents();
     }
 
     private void Update()
@@ -347,63 +360,106 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// Casts an inspection ray from the center of the camera to detect and trigger interactable narrative objects.
-    /// Only triggers UI animations when the focused interactable changes to avoid creating tweens every frame.
+    /// WHAT IT DOES:
+    /// - Casts a continuous forward raycast from the camera center to detect objects implementing IInteractable.
+    /// - Manages UI visual feedback: smoothly fades the interaction knob and prompt text IN or OUT when the player's crosshair enters or leaves an object.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - Called EVERY FRAME inside Update(), but ONLY while NOT actively interacting (_isInteracting == false).
+    /// - Does NOT execute interaction logic itself; it only tracks what object the player is currently aiming at.
     /// </summary>
     private void HandleInteraction()
     {
-        if (_cameraHolder == null) return;
+        if (_cameraHolder == null || _isInteracting) return;
 
-        if (!_isInteracting)
+        Ray ray = new Ray(_cameraHolder.position, _cameraHolder.forward);
+        IInteractable detectedInteractable = null;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers))
         {
-            Ray ray = new Ray(_cameraHolder.position, _cameraHolder.forward);
-            IInteractable detectedInteractable = null;
-
-            if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers))
-            {
-                detectedInteractable = hit.collider.GetComponentInParent<IInteractable>();
-            }
-
-            // Only trigger animations when the focused object changes
-            if (detectedInteractable != CurrentInteractable)
-            {
-                CurrentInteractable = detectedInteractable;
-
-                if (CurrentInteractable != null)
-                {
-                    ShowInteractionUI(CurrentInteractable.PromptMessage);
-                }
-                else
-                {
-                    HideInteractionUI();
-                }
-            }
-
-            // Handle interaction trigger
-            if (CurrentInteractable != null && InputManager.Instance.InteractTriggered)
-            {
-                StopMovement();
-                _isInteracting = true;
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-                IInteractable interactable = CurrentInteractable;
-                HideInteractionUI();
-                interactable.OnInteract(this);
-            }
+            detectedInteractable = hit.collider.GetComponentInParent<IInteractable>();
         }
-        else
+
+        // Only trigger animations when the focused object changes
+        if (detectedInteractable != CurrentInteractable)
         {
-            if (InputManager.Instance.ExitInteractTriggered)
+            CurrentInteractable = detectedInteractable;
+
+            if (CurrentInteractable != null)
             {
-                _isInteracting = false;
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
-                IInteractable interactable = CurrentInteractable;
-                CurrentInteractable = null;
-                interactable?.OnExitInteract();
+                ShowInteractionUI(CurrentInteractable.PromptMessage);
+            }
+            else
+            {
+                HideInteractionUI();
             }
         }
     }
+
+    #region Input Event Handlers
+    private void SubscribeToInputEvents()
+    {
+        if (_isSubscribedToInput || InputManager.Instance == null) return;
+
+        InputManager.Instance.OnInteractPerformed += HandleInteractTriggered;
+        InputManager.Instance.OnExitInteractPerformed += HandleExitInteractTriggered;
+        _isSubscribedToInput = true;
+    }
+
+    private void UnsubscribeFromInputEvents()
+    {
+        if (!_isSubscribedToInput || InputManager.Instance == null) return;
+
+        InputManager.Instance.OnInteractPerformed -= HandleInteractTriggered;
+        InputManager.Instance.OnExitInteractPerformed -= HandleExitInteractTriggered;
+        _isSubscribedToInput = false;
+    }
+
+    /// <summary>
+    /// WHAT IT DOES:
+    /// - Initiates the interaction/examination mode with the currently targeted object.
+    /// - Freezes player movement, unlocks the mouse cursor for UI/inspection, hides prompt UI, and invokes OnInteract(this) on the interactable.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - Triggered REACTIVELY (event-driven) the exact moment the player presses the Interact button (e.g., 'E' on keyboard, 'X' on gamepad).
+    /// - Only proceeds if the player is not already interacting (_isInteracting == false) AND is aiming at a valid object (CurrentInteractable != null).
+    /// </summary>
+    private void HandleInteractTriggered()
+    {
+        if (!_isInteracting && CurrentInteractable != null)
+        {
+            StopMovement();
+            _isInteracting = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            IInteractable interactable = CurrentInteractable;
+            HideInteractionUI();
+            interactable.OnInteract(this);
+        }
+    }
+
+    /// <summary>
+    /// WHAT IT DOES:
+    /// - Exits the current interaction/examination mode (e.g., closes a note, puts down an inspected object).
+    /// - Re-locks and hides the mouse cursor, restores first-person exploration control, and invokes OnExitInteract() on the interactable.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - Triggered REACTIVELY (event-driven) the exact moment the player presses the Exit/Cancel button (e.g., Escape, right-click, or 'B' on gamepad).
+    /// - Only proceeds if the player is currently in an active interaction state (_isInteracting == true).
+    /// </summary>
+    private void HandleExitInteractTriggered()
+    {
+        if (_isInteracting)
+        {
+            _isInteracting = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            IInteractable interactable = CurrentInteractable;
+            CurrentInteractable = null;
+            interactable?.OnExitInteract();
+        }
+    }
+    #endregion
 
     /// <summary>
     /// Smoothly fades in the interaction knob and prompt text.
@@ -444,6 +500,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnDestroy()
     {
+        UnsubscribeFromInputEvents();
         _promptText?.DOKill();
         _knob?.DOKill();
     }

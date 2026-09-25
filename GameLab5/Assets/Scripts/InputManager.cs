@@ -2,10 +2,77 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/* =========================================================================================================
+ * INPUT MANAGER DOCUMENTATION & USER GUIDE
+ * =========================================================================================================
+ * 
+ * 1. ARCHITECTURE & HOW IT WORKS:
+ * ---------------------------------------------------------------------------------------------------------
+ * - Singleton Pattern:
+ *   Globally accessible from any script via `InputManager.Instance`.
+ *   [DefaultExecutionOrder(-100)] ensures Awake() runs before other consumer scripts.
+ * 
+ * - Dual Consumption Model:
+ *   a) Continuous Polling (Public Properties):
+ *      Used for continuous inputs read every frame in Update/FixedUpdate (e.g., MoveInput, LookInput,
+ *      IsSprinting, IsCrouching). Values are read and cached once per frame in UpdateInputValues().
+ *   b) Reactive C# Events (Callbacks):
+ *      Used for discrete, one-shot triggers (e.g., OnInteractPerformed, OnExitInteractPerformed,
+ *      OnJumpPerformed). Consumer scripts subscribe in OnEnable() and unsubscribe in OnDisable().
+ *      This decouples gameplay logic and prevents checking booleans repeatedly in Update().
+ * 
+ * - Action Map Control (Narrative Adventure Pacing):
+ *   Switch action maps depending on gameplay context:
+ *   - EnablePlayerInput() / DisablePlayerInput(): Enable or disable walking and camera rotation
+ *     (ideal when examining items, reading letters, opening diaries, or during cutscenes).
+ *   - EnableUIInput() / DisableUIInput(): Controls UI navigation.
+ *   - EnableInteractInput() / DisableInteractInput(): Dedicated map for 3D inspection controls.
+ * 
+ * ---------------------------------------------------------------------------------------------------------
+ * 2. STEP-BY-STEP: HOW TO ADD A NEW INPUT ACTION:
+ * ---------------------------------------------------------------------------------------------------------
+ * STEP 1: Add the Action in the Input Actions Asset (Unity Editor)
+ *   1. Double-click `InputSystem_Actions.inputactions` in the Project window.
+ *   2. Select the target Action Map (e.g., "Player", "Interact", or "UI").
+ *   3. Click '+' on Actions to create a new action (e.g., "Flashlight", "Pause", "Zoom").
+ *   4. Set Action Type:
+ *      * "Button" -> For instantaneous press/release actions (jump, interact, toggle).
+ *      * "Value"  -> For analog axis inputs (Vector2 movement, triggers).
+ *   5. Add Bindings: assign keyboard keys, mouse buttons, or gamepad controls.
+ *   6. Click "Save Asset" in the Input Actions window so Unity regenerates the C# wrapper.
+ * 
+ * STEP 2 (For Continuous Polling): Expose a Public Property
+ *   1. In `InputManager.cs` under `#region Public Properties`, add:
+ *      `public bool FlashlightTriggered { get; private set; }`
+ *   2. In `UpdateInputValues()`, read and cache the value:
+ *      `FlashlightTriggered = _inputActions.Player.Flashlight.WasPressedThisFrame();`
+ *   3. In `DisablePlayerInput()`, reset the value to false:
+ *      `FlashlightTriggered = false;`
+ * 
+ * STEP 3 (For Reactive Events): Expose a C# Event
+ *   1. Under `#region C# Events`, declare:
+ *      `public event Action OnFlashlightPerformed;`
+ * 
+ * STEP 4: Register and Unregister Callbacks
+ *   1. In `RegisterCallbacks()`:
+ *      `_inputActions.Player.Flashlight.performed += HandleFlashlightPerformed;`
+ *   2. In `UnregisterCallbacks()`:
+ *      `_inputActions.Player.Flashlight.performed -= HandleFlashlightPerformed;`
+ *   3. Add the callback forwarder method:
+ *      `private void HandleFlashlightPerformed(InputAction.CallbackContext context) => OnFlashlightPerformed?.Invoke();`
+ * 
+ * STEP 5: How Other Scripts Consume the New Input
+ *   - Via Polling:
+ *     `if (InputManager.Instance.FlashlightTriggered) { ... }`
+ *   - Via Event (Recommended for triggers):
+ *     `private void OnEnable() => InputManager.Instance.OnFlashlightPerformed += ToggleLight;`
+ *     `private void OnDisable() => InputManager.Instance.OnFlashlightPerformed -= ToggleLight;`
+ * =========================================================================================================
+ */
+
 /// <summary>
 /// Centralized input manager using Unity's new Input System.
 /// Implements the Singleton pattern for global access from any script.
-/// Tailored for narrative adventure games (e.g., locking controls during inspection, notes, or cutscenes).
 /// </summary>
 [DefaultExecutionOrder(-100)]
 public class InputManager : MonoBehaviour
@@ -25,7 +92,6 @@ public class InputManager : MonoBehaviour
     public bool IsCrouching { get; private set; }
     [field: SerializeField] public bool InteractTriggered { get; private set; }
     public bool InteractHeld { get; private set; }
-    public bool JumpTriggered { get; private set; }
 
     [field: SerializeField] public bool BookOpened { get; private set; }
     public bool BookHeld { get; private set; }
@@ -44,6 +110,8 @@ public class InputManager : MonoBehaviour
     public event Action OnInteractCanceled;
 
     public event Action OnJumpPerformed;
+
+    public event Action OnExitInteractPerformed;
 
     public event Action OnBookOpenedStarted;
     public event Action OnBookOpenedPerformed;
@@ -110,7 +178,6 @@ public class InputManager : MonoBehaviour
         IsCrouching = _inputActions.Player.Crouch.IsPressed();
         InteractTriggered = _inputActions.Player.Interact.WasPressedThisFrame();
         InteractHeld = _inputActions.Player.Interact.IsPressed();
-        JumpTriggered = _inputActions.Player.Jump.WasPressedThisFrame();
         BookOpened = _inputActions.Player.BookInteract.WasPressedThisFrame();
         BookHeld = _inputActions.Player.Interact.IsPressed();
 
@@ -129,12 +196,13 @@ public class InputManager : MonoBehaviour
         _inputActions.Player.Interact.performed += HandleInteractPerformed;
         _inputActions.Player.Interact.canceled += HandleInteractCanceled;
 
-        // Jump callback
-        _inputActions.Player.Jump.performed += HandleJumpPerformed;
-
+        // Book callbacks
         _inputActions.Player.BookInteract.started += HandleBookOpenedStarted;
-        _inputActions.Player.BookInteract.performed += HandleInteractPerformed;
-        _inputActions.Player.BookInteract.canceled += HandleInteractCanceled;
+        _inputActions.Player.BookInteract.performed += HandleBookOpenedPerformed;
+        _inputActions.Player.BookInteract.canceled += HandleBookOpenedCanceled;
+
+        // Exit interaction callback
+        _inputActions.Interact.Exit.performed += HandleExitInteractPerformed;
     }
 
     private void UnregisterCallbacks()
@@ -145,21 +213,54 @@ public class InputManager : MonoBehaviour
         _inputActions.Player.Interact.performed -= HandleInteractPerformed;
         _inputActions.Player.Interact.canceled -= HandleInteractCanceled;
 
-        _inputActions.Player.Jump.performed -= HandleJumpPerformed;
-
         _inputActions.Player.BookInteract.started -= HandleBookOpenedStarted;
         _inputActions.Player.BookInteract.performed -= HandleBookOpenedPerformed;
-        _inputActions.Player.BookInteract.canceled -= HandlBeookOpenedCanceled;
+        _inputActions.Player.BookInteract.canceled -= HandleBookOpenedCanceled;
+
+        _inputActions.Interact.Exit.performed -= HandleExitInteractPerformed;
     }
 
+    /// <summary>
+    /// WHAT IT DOES:
+    /// - Forwards the raw Input System callback to the C# event `OnInteractStarted`.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - The exact moment the player begins pressing down the Interact key/button (first frame of contact).
+    /// </summary>
     private void HandleInteractStarted(InputAction.CallbackContext context) => OnInteractStarted?.Invoke();
+
+    /// <summary>
+    /// WHAT IT DOES:
+    /// - Forwards the raw Input System callback to the C# event `OnInteractPerformed`.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - The exact moment the Interact action is successfully performed/triggered (e.g. key fully pressed).
+    /// - This is the primary event listened to by PlayerController to inspect notes, doors, or items.
+    /// </summary>
     private void HandleInteractPerformed(InputAction.CallbackContext context) => OnInteractPerformed?.Invoke();
+
+    /// <summary>
+    /// WHAT IT DOES:
+    /// - Forwards the raw Input System callback to the C# event `OnInteractCanceled`.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - When the player releases the Interact key/button, or when the input is interrupted.
+    /// </summary>
     private void HandleInteractCanceled(InputAction.CallbackContext context) => OnInteractCanceled?.Invoke();
-    private void HandleJumpPerformed(InputAction.CallbackContext context) => OnJumpPerformed?.Invoke();
 
     private void HandleBookOpenedStarted(InputAction.CallbackContext context) => OnBookOpenedStarted?.Invoke();
     private void HandleBookOpenedPerformed(InputAction.CallbackContext context) => OnBookOpenedPerformed?.Invoke();
-    private void HandlBeookOpenedCanceled(InputAction.CallbackContext context) => OnBookOpenedCanceled?.Invoke();
+    private void HandleBookOpenedCanceled(InputAction.CallbackContext context) => OnBookOpenedCanceled?.Invoke();
+
+    /// <summary>
+    /// WHAT IT DOES:
+    /// - Forwards the raw Input System callback to the C# event `OnExitInteractPerformed`.
+    /// 
+    /// WHEN IT EXECUTES:
+    /// - The exact moment the player presses the Exit/Back button within the Interact action map (e.g., Escape/B).
+    /// - Listened to by PlayerController to close notes and exit inspection mode.
+    /// </summary>
+    private void HandleExitInteractPerformed(InputAction.CallbackContext context) => OnExitInteractPerformed?.Invoke();
     #endregion
 
     #region Action Map Management
@@ -185,7 +286,6 @@ public class InputManager : MonoBehaviour
         IsCrouching = false;
         InteractTriggered = false;
         InteractHeld = false;
-        JumpTriggered = false;
         BookOpened = false;
         BookHeld = false;
     }
@@ -227,9 +327,4 @@ public class InputManager : MonoBehaviour
     }
 
     #endregion
-}
-
-public abstract class InputMode
-{
-
 }
