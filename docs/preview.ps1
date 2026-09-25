@@ -7,6 +7,9 @@ $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $ScriptDir
 
+Write-Host "Updating UML architecture diagram..." -ForegroundColor Cyan
+& "$ScriptDir\generate-uml.ps1"
+
 Write-Host "Starting DocFX documentation preview server..." -ForegroundColor Cyan
 
 try {

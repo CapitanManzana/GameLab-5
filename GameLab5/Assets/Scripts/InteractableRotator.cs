@@ -54,6 +54,14 @@ public class InteractableRotator : MonoBehaviour
     public float SmoothSpeed { get => _smoothSpeed; set => _smoothSpeed = value; }
     #endregion
 
+    public Note Note
+    {
+        get => default;
+        set
+        {
+        }
+    }
+
     private void Awake()
     {
         _colliders = GetComponentsInChildren<Collider>(true);

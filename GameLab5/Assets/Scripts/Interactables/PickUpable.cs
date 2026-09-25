@@ -1,68 +1,52 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
-
-public class PickUpable : MonoBehaviour
+/// <summary>
+/// An interactable item that can be picked up without freezing player movement.
+/// Implements IInteractable for seamless integration with PlayerController.
+/// </summary>
+public class PickUpable : MonoBehaviour, IInteractable
 {
-    [SerializeField] TMP_Text noteText;
-    [SerializeField] TMP_Text pickUpText;
-    GameObject player;
-    [SerializeField] Transform notePlacement;
-    [SerializeField] GameObject paperUI;
+    [Header("Settings")]
+    [Tooltip("Prompt message displayed when looking at this object.")]
+    [SerializeField] private string _promptMessage = "Pick Up";
 
-    //public InputActionReference interactRefrance;
+    [Tooltip("The UI panel that displays the paper/document content on screen upon pickup.")]
+    [FormerlySerializedAs("paperUI")]
+    [SerializeField] private GameObject _paperUI;
 
-    bool canPickUp;
+    public string PromptMessage => _promptMessage;
+
+    // Pickups do NOT freeze player movement or camera
+    public bool FreezePlayer => false;
 
     private void Start()
     {
-        pickUpText.gameObject.SetActive(false);
-        player = FindAnyObjectByType<PlayerController>().gameObject;
-        paperUI.SetActive(false);
-
-        //interactRefrance.action.Enable();
-        //interactRefrance.action.performed += OnClickPerformed;
-    }
-
-    private void Update()
-    {
-        if (InputManager.Instance.InteractTriggered)
+        if (_paperUI != null)
         {
-            OnClickPerformed();
+            _paperUI.SetActive(false);
         }
     }
 
-
-    private void OnTriggerStay(Collider other)
+    /// <summary>
+    /// Triggered when the player aims at this item and presses the interact button.
+    /// </summary>
+    public void OnInteract(PlayerController player)
     {
-        pickUpText.gameObject.SetActive(true);
-        pickUpText.rectTransform.LookAt(player.transform.position);
-        canPickUp = true;
-    }
+        if (_paperUI != null)
+        {
+            _paperUI.SetActive(true);
+        }
 
-    private void OnTriggerExit(Collider other)
-    {
-        canPickUp=false;
-    }
-
-    void OnClickPerformed()
-    {
-        Debug.Log("click");
-        Debug.Log(canPickUp);
-        OnPickUp();
-    }
-
-    void OnPickUp()
-    {
-        if (!canPickUp) return;
-        paperUI.SetActive(true);
+        // Collect the item from the world
         Destroy(gameObject);
-
     }
 
-    //private void OnDisable()
-    //{
-    //    interactRefrance.action.performed -= OnClickPerformed;
-    //}
+    public void OnExitInteract()
+    {
+        if (_paperUI != null)
+        {
+            _paperUI.SetActive(false);
+        }
+    }
 }

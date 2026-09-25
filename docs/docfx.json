@@ -6,7 +6,7 @@
         {
           "src": "../GameLab5/Assets/Scripts",
           "files": [
-            "*.cs"
+            "**.cs"
           ]
         }
       ],

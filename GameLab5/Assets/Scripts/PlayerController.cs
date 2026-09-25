@@ -28,7 +28,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _crouchSpeed = 1.6f;
 
     [Tooltip("How fast the character accelerates towards target movement speed.")]
-    [SerializeField] private float _acceleration = 8.0f;
+    [SerializeField] private float _acceleration = 14.0f;
+
+    [Tooltip("How fast the character comes to a stop when releasing movement keys. Higher values eliminate sliding.")]
+    [SerializeField] private float _deceleration = 28.0f;
 
     [Header("Physics & Jumping")]
     [Tooltip("Custom gravity value for grounded narrative feel.")]
@@ -85,6 +88,9 @@ public class PlayerController : MonoBehaviour
     [Header("Interaction & Inspection")]
     [Tooltip("Maximum distance to inspect or interact with objects.")]
     [SerializeField] private float _interactionDistance = 2.4f;
+
+    [Tooltip("SphereCast radius used for forgiving volumetric detection of small interactables.")]
+    [SerializeField] private float _interactionRadius = 0.2f;
 
     [Tooltip("The image used to mark the interaction")]
     [SerializeField] private Image _knob;
@@ -292,7 +298,8 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector3 targetVelocity = moveDirection * targetSpeed;
-        _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, _acceleration * Time.deltaTime);
+        float currentRate = IsMoving ? _acceleration : _deceleration;
+        _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, currentRate * Time.deltaTime);
 
         // Handle Jump
         //if (InputManager.Instance.JumpTriggered && IsGrounded && !IsCrouching)
@@ -361,7 +368,8 @@ public class PlayerController : MonoBehaviour
 
     /// <summary>
     /// WHAT IT DOES:
-    /// - Casts a continuous forward raycast from the camera center to detect objects implementing IInteractable.
+    /// - Casts a continuous forward raycast and volumetric spherecast from the camera center to detect objects implementing IInteractable.
+    /// - Prioritizes direct center aim, falling back to a volumetric SphereCast for forgiving detection of thin or small items (e.g., notes, keys).
     /// - Manages UI visual feedback: smoothly fades the interaction knob and prompt text IN or OUT when the player's crosshair enters or leaves an object.
     /// 
     /// WHEN IT EXECUTES:
@@ -370,14 +378,73 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void HandleInteraction()
     {
-        if (_cameraHolder == null || _isInteracting) return;
+        if (_isInteracting) return;
 
-        Ray ray = new Ray(_cameraHolder.position, _cameraHolder.forward);
+        // Obtain ray originating from the exact screen center of the active camera (or fallback to camera holder)
+        Ray ray;
+        if (Camera.main != null)
+        {
+            ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        }
+        else if (_cameraHolder != null)
+        {
+            ray = new Ray(_cameraHolder.position, _cameraHolder.forward);
+        }
+        else
+        {
+            return;
+        }
+
         IInteractable detectedInteractable = null;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers))
+        // Stage 1: Direct precision raycast (bullseye check)
+        if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers, QueryTriggerInteraction.Collide))
         {
             detectedInteractable = hit.collider.GetComponentInParent<IInteractable>();
+        }
+
+        // Stage 2: Volumetric fallback (SphereCast) for forgiving detection on small/thin colliders (notes, keys)
+        if (detectedInteractable == null && _interactionRadius > 0f)
+        {
+            RaycastHit[] hits = Physics.SphereCastAll(ray, _interactionRadius, _interactionDistance, _interactionLayers, QueryTriggerInteraction.Collide);
+            if (hits.Length > 0)
+            {
+                float bestScore = float.MaxValue;
+
+                for (int i = 0; i < hits.Length; i++)
+                {
+                    RaycastHit candidateHit = hits[i];
+                    if (candidateHit.collider == null) continue;
+
+                    IInteractable candidate = candidateHit.collider.GetComponentInParent<IInteractable>();
+                    if (candidate == null) continue;
+
+                    // Ensure solid environmental geometry (walls, large obstacles) does not occlude the interactable
+                    Vector3 targetPoint = candidateHit.point != Vector3.zero ? candidateHit.point : candidateHit.collider.bounds.center;
+                    Vector3 directionToTarget = targetPoint - ray.origin;
+                    float distanceToTarget = directionToTarget.magnitude;
+
+                    if (distanceToTarget > 0.05f)
+                    {
+                        if (Physics.Raycast(ray.origin, directionToTarget.normalized, out RaycastHit occluderHit, distanceToTarget - 0.05f, ~_interactionLayers, QueryTriggerInteraction.Ignore))
+                        {
+                            // Target is completely behind an environmental wall or solid obstacle
+                            continue;
+                        }
+                    }
+
+                    // Score candidate: favor objects aligned with screen center, with slight distance weighting
+                    Vector3 dirFromOrigin = (candidateHit.collider.bounds.center - ray.origin).normalized;
+                    float angleFromCrosshair = Vector3.Angle(ray.direction, dirFromOrigin);
+                    float score = angleFromCrosshair + (candidateHit.distance * 1.5f);
+
+                    if (score < bestScore)
+                    {
+                        bestScore = score;
+                        detectedInteractable = candidate;
+                    }
+                }
+            }
         }
 
         // Only trigger animations when the focused object changes
@@ -417,22 +484,33 @@ public class PlayerController : MonoBehaviour
 
     /// <summary>
     /// WHAT IT DOES:
-    /// - Initiates the interaction/examination mode with the currently targeted object.
-    /// - Freezes player movement, unlocks the mouse cursor for UI/inspection, hides prompt UI, and invokes OnInteract(this) on the interactable.
+    /// - Checks whether the focused object requires entering an inspection state (FreezePlayer == true).
+    /// - If FreezePlayer is true (e.g. examining a note): stops movement, locks interaction mode, and unlocks cursor.
+    /// - If FreezePlayer is false (e.g. picking up an item, switches): triggers interaction immediately without freezing the player.
     /// 
     /// WHEN IT EXECUTES:
-    /// - Triggered REACTIVELY (event-driven) the exact moment the player presses the Interact button (e.g., 'E' on keyboard, 'X' on gamepad).
-    /// - Only proceeds if the player is not already interacting (_isInteracting == false) AND is aiming at a valid object (CurrentInteractable != null).
+    /// - Triggered REACTIVELY (event-driven) the exact moment the player presses the Interact button ('E').
+    /// - Only proceeds if the player is not already in an active examination state and is aiming at an interactable.
     /// </summary>
     private void HandleInteractTriggered()
     {
         if (!_isInteracting && CurrentInteractable != null)
         {
-            StopMovement();
-            _isInteracting = true;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
             IInteractable interactable = CurrentInteractable;
+
+            if (interactable.FreezePlayer)
+            {
+                StopMovement();
+                _isInteracting = true;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+            else
+            {
+                // Non-freezing interactions (pickups, switches) do not lock the player
+                CurrentInteractable = null;
+            }
+
             HideInteractionUI();
             interactable.OnInteract(this);
         }
@@ -507,10 +585,19 @@ public class PlayerController : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (_cameraHolder != null)
+        Transform originTransform = Camera.main != null ? Camera.main.transform : _cameraHolder;
+        if (originTransform != null)
         {
             Gizmos.color = Color.cyan;
-            Gizmos.DrawRay(_cameraHolder.position, _cameraHolder.forward * _interactionDistance);
+            Vector3 startPos = originTransform.position;
+            Vector3 endPos = startPos + originTransform.forward * _interactionDistance;
+            Gizmos.DrawRay(startPos, originTransform.forward * _interactionDistance);
+
+            if (_interactionRadius > 0f)
+            {
+                Gizmos.color = new Color(0f, 0.85f, 1f, 0.35f);
+                Gizmos.DrawWireSphere(endPos, _interactionRadius);
+            }
         }
 
         if (_handPosition != null)

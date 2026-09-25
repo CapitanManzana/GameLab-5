@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Comment CommentText="If you want to make a new Interactable script (e.g., Door). The new script needs to implement this Interface. The GameObject needs to be in the Interactable layer.">
+    <Position X="9.145" Y="4.193" Height="1.256" Width="1.75" />
+  </Comment>
+  <Comment CommentText="This script controlls the player movement and Interaction is handle here.">
+    <Position X="5.417" Y="10.808" Height="0.75" Width="1.7" />
+  </Comment>
+  <Comment CommentText="The rotator is atached to a GameObject to make it rotatable. For example, the notes when interacting can rotate.">
+    <Position X="4.761" Y="4.554" Height="0.991" Width="1.7" />
+  </Comment>
+  <Comment CommentText="  MANAGERS&#xD;&#xA;&#xD;&#xA;">
+    <Position X="12.077" Y="10.778" Height="0.298" Width="1.05" />
+  </Comment>
+  <Class Name="DialogueController" Collapsed="true">
+    <Position X="12.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAiAAIAAAAAAAAAAAAAAQAAAAAAEAAgAAgAA=</HashCode>
+      <FileName>Assets\Scripts\Gabriel\DialogueController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DialogueTemplate" Collapsed="true">
+    <Position X="14.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAQAAAAAAQAACAAAEAAApAAAAABQAAAEAAAAAAAA=</HashCode>
+      <FileName>Assets\Scripts\Gabriel\DialogueTemplate.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InputManager">
+    <Position X="10.25" Y="11.5" Width="2.25" />
+    <Members>
+      <Field Name="_dontDestroyOnLoad" Hidden="true" />
+      <Field Name="_inputActions" Hidden="true" />
+      <Method Name="Awake" Hidden="true" />
+      <Method Name="HandleBookOpenedCanceled" Hidden="true" />
+      <Method Name="HandleBookOpenedPerformed" Hidden="true" />
+      <Method Name="HandleBookOpenedStarted" Hidden="true" />
+      <Method Name="HandleExitInteractPerformed" Hidden="true" />
+      <Method Name="HandleInteractCanceled" Hidden="true" />
+      <Method Name="HandleInteractPerformed" Hidden="true" />
+      <Method Name="HandleInteractStarted" Hidden="true" />
+      <Method Name="OnDestroy" Hidden="true" />
+      <Method Name="OnDisable" Hidden="true" />
+      <Method Name="OnEnable" Hidden="true" />
+      <Method Name="RegisterCallbacks" Hidden="true" />
+      <Method Name="UnregisterCallbacks" Hidden="true" />
+      <Method Name="Update" Hidden="true" />
+      <Method Name="UpdateInputValues" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>BIQxAAAAZQABIABAQAAEAABgACBgAdKIQAgMgBgESGI=</HashCode>
+      <FileName>Assets\Scripts\InputManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="InteractableRotator">
+    <Position X="2.5" Y="5.25" Width="2" />
+    <Members>
+      <Field Name="_cachedCamera" Hidden="true" />
+      <Field Name="_colliders" Hidden="true" />
+      <Field Name="_hoverLayers" Hidden="true" />
+      <Field Name="_invertX" Hidden="true" />
+      <Field Name="_invertY" Hidden="true" />
+      <Field Name="_isDragging" Hidden="true" />
+      <Field Name="_isEnabled" Hidden="true" />
+      <Field Name="_isHovered" Hidden="true" />
+      <Field Name="_keepDragWhileHolding" Hidden="true" />
+      <Field Name="_requireClickToDrag" Hidden="true" />
+      <Field Name="_rotationSpeed" Hidden="true" />
+      <Field Name="_smoothSpeed" Hidden="true" />
+      <Field Name="_targetRotation" Hidden="true" />
+      <Method Name="ApplySmoothRotation" Hidden="true" />
+      <Method Name="Awake" Hidden="true" />
+      <Method Name="CheckPointerOver" Hidden="true" />
+      <Method Name="GetActiveCamera" Hidden="true" />
+      <Method Name="GetPointerDelta" Hidden="true" />
+      <Method Name="GetPointerScreenPosition" Hidden="true" />
+      <Method Name="HandleInput" Hidden="true" />
+      <Method Name="IsMouseButtonDown" Hidden="true" />
+      <Method Name="ProcessRotationDelta" Hidden="true" />
+      <Method Name="Update" Hidden="true" />
+      <Method Name="UpdateHoverState" Hidden="true" />
+    </Members>
+    <AssociationLine Name="Note" Type="Note" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="4.5" Y="6.125" />
+        <Point X="6.188" Y="6.125" />
+        <Point X="6.188" Y="7" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true" ManuallySized="true">
+        <Position X="0.616" Y="0.999" Height="0.182" Width="0.834" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AAQWAQCCNIIBAAiPACFEAAAAAAQIABAAQEAAQAGQSkE=</HashCode>
+      <FileName>Assets\Scripts\InteractableRotator.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Note" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="PickUpable" BaseTypeListCollapsed="true">
+    <Position X="9.25" Y="7" Width="1.75" />
+    <Members>
+      <Method Name="Start" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>EAAAAQAAACAAAAAAAEAAAACAAAAAAAAQAAAAAAgAAAA=</HashCode>
+      <FileName>Assets\Scripts\Interactables\PickUpable.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="LevelSwitcher" Collapsed="true">
+    <Position X="13.5" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAgA=</HashCode>
+      <FileName>Assets\Scripts\LevelSwitcher.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Note" BaseTypeListCollapsed="true">
+    <Position X="5.25" Y="7" Width="2.25" />
+    <Members>
+      <Field Name="_collider" Hidden="true" />
+      <Field Name="_currentSequence" Hidden="true" />
+      <Field Name="_initialPos" Hidden="true" />
+      <Field Name="_initialRot" Hidden="true" />
+      <Field Name="_isInspecting" Hidden="true" />
+      <Field Name="_noteText" Hidden="true" />
+      <Field Name="_originalParent" Hidden="true" />
+      <Field Name="_promptMessage" Hidden="true" />
+      <Field Name="_rotator" Hidden="true" />
+      <Field Name="_tmpText" Hidden="true" />
+      <Field Name="_transitionDuration" Hidden="true" />
+      <Method Name="Awake" Hidden="true" />
+      <Method Name="OnDestroy" Hidden="true" />
+      <Method Name="OnValidate" Hidden="true" />
+      <Method Name="Start" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>gAABAQAAQCCEBCAACUEAAACBAAEAAAAQAAAAAAgCAEA=</HashCode>
+      <FileName>Assets\Scripts\Note.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="PlayerController">
+    <Position X="5" Y="11.75" Width="2.5" />
+    <Members>
+      <Method Name="Awake" Hidden="true" />
+      <Method Name="OnDestroy" Hidden="true" />
+      <Method Name="OnDisable" Hidden="true" />
+      <Method Name="OnDrawGizmosSelected" Hidden="true" />
+      <Method Name="OnEnable" Hidden="true" />
+      <Method Name="Start" Hidden="true" />
+      <Method Name="Update" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>ExanAAAEAnJAKBQBAAJDaACAEBAgaQeMCCEEeSAAiEI=</HashCode>
+      <FileName>Assets\Scripts\PlayerController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UIManager">
+    <Position X="13" Y="11.5" Width="1.75" />
+    <Members>
+      <Field Name="bookCanvas" Hidden="true" />
+      <Field Name="isOpen" Hidden="true" />
+      <Method Name="OnQPerformed" Hidden="true" />
+      <Method Name="Start" Hidden="true" />
+      <Method Name="Update" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAEAAAAAAAAAAAAAAAAAAAAAAACCAAAAA=</HashCode>
+      <FileName>Assets\Scripts\UI\UIManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="IInteractable">
+    <Position X="7.25" Y="4" Width="1.5" />
+    <AssociationLine Name="Note" Type="Note" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="8.125" Y="5.94" />
+        <Point X="8.125" Y="6.625" />
+        <Point X="6.188" Y="6.625" />
+        <Point X="6.188" Y="7" />
+      </Path>
+    </AssociationLine>
+    <AssociationLine Name="PickUpable" Type="PickUpable" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="8.125" Y="5.94" />
+        <Point X="8.125" Y="6.625" />
+        <Point X="10.125" Y="6.625" />
+        <Point X="10.125" Y="7" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.915" Y="0.077" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAIAAAAAAAEAAAACAAAAAAAAAAAAAAAkAAAA=</HashCode>
+      <FileName>Assets\Scripts\IInteractable.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Note" />
+      <Property Name="PickUpable" />
+    </ShowAsAssociation>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

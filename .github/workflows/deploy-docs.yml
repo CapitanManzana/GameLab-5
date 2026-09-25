@@ -36,6 +36,10 @@ jobs:
       - name: Restore dotnet tools (DocFX)
         run: dotnet tool restore
 
+      - name: Generate UML Class Diagram
+        shell: pwsh
+        run: pwsh ./docs/generate-uml.ps1
+
       - name: Build Documentation with DocFX
         run: dotnet tool run docfx docs/docfx.json
 

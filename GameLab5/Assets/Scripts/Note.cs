@@ -9,6 +9,7 @@ public class Note : MonoBehaviour, IInteractable
     [SerializeField] private string _promptMessage = "Examine Note";
 
     public string PromptMessage => _promptMessage;
+    public bool FreezePlayer => true;
 
     [Tooltip("The narrative text content written on the note.")]
     [TextArea(3, 10)]

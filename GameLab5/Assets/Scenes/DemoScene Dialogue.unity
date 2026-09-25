@@ -10041,10 +10041,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  noteText: {fileID: 909405068}
-  pickUpText: {fileID: 7443344}
-  notePlacement: {fileID: 527027859}
-  paperUI: {fileID: 1543039426}
+  paperUI: {fileID: 527027859}
 --- !u!65 &233185058
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19451,10 +19448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  noteText: {fileID: 527393460}
-  pickUpText: {fileID: 1248822146}
-  notePlacement: {fileID: 527027859}
-  paperUI: {fileID: 1154115677}
+  paperUI: {fileID: 527027859}
 --- !u!65 &472004358
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41562,10 +41556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  noteText: {fileID: 1676274940}
-  pickUpText: {fileID: 1871247215}
-  notePlacement: {fileID: 527027859}
-  paperUI: {fileID: 196831047}
+  paperUI: {fileID: 527027859}
 --- !u!65 &1386933510
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -44568,10 +44559,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  noteText: {fileID: 537674060}
-  pickUpText: {fileID: 1799096299}
-  notePlacement: {fileID: 527027859}
-  paperUI: {fileID: 395393291}
+  paperUI: {fileID: 527027859}
 --- !u!1 &1892133273
 GameObject:
   m_ObjectHideFlags: 0

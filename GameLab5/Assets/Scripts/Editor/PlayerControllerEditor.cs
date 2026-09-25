@@ -18,6 +18,7 @@ public class PlayerControllerEditor : GameEditorBase
     private SerializedProperty _sprintSpeedProp;
     private SerializedProperty _crouchSpeedProp;
     private SerializedProperty _accelerationProp;
+    private SerializedProperty _decelerationProp;
 
     // Physics & Jumping
     private SerializedProperty _gravityProp;
@@ -45,6 +46,7 @@ public class PlayerControllerEditor : GameEditorBase
 
     // Interaction & UI
     private SerializedProperty _interactionDistanceProp;
+    private SerializedProperty _interactionRadiusProp;
     private SerializedProperty _knobProp;
     private SerializedProperty _promptTextProp;
     private SerializedProperty _uiFadeDurationProp;
@@ -81,6 +83,7 @@ public class PlayerControllerEditor : GameEditorBase
         _sprintSpeedProp = serializedObject.FindProperty("_sprintSpeed");
         _crouchSpeedProp = serializedObject.FindProperty("_crouchSpeed");
         _accelerationProp = serializedObject.FindProperty("_acceleration");
+        _decelerationProp = serializedObject.FindProperty("_deceleration");
 
         _gravityProp = serializedObject.FindProperty("_gravity");
         _jumpHeightProp = serializedObject.FindProperty("_jumpHeight");
@@ -103,6 +106,7 @@ public class PlayerControllerEditor : GameEditorBase
         _bobVerticalAmplitudeProp = serializedObject.FindProperty("_bobVerticalAmplitude");
 
         _interactionDistanceProp = serializedObject.FindProperty("_interactionDistance");
+        _interactionRadiusProp = serializedObject.FindProperty("_interactionRadius");
         _knobProp = serializedObject.FindProperty("_knob");
         _promptTextProp = serializedObject.FindProperty("_promptText");
         _uiFadeDurationProp = serializedObject.FindProperty("_uiFadeDuration");
@@ -168,7 +172,8 @@ public class PlayerControllerEditor : GameEditorBase
         DrawSlider(_walkSpeedProp, 0.5f, 8.0f, "Walk Speed (m/s)", "Default walking speed.");
         DrawSlider(_sprintSpeedProp, 1.0f, 12.0f, "Sprint Speed (m/s)", "Gentle brisk walk/jog speed when holding sprint.");
         DrawSlider(_crouchSpeedProp, 0.2f, 5.0f, "Crouch Speed (m/s)", "Movement speed while crouching.");
-        DrawSlider(_accelerationProp, 1.0f, 25.0f, "Acceleration", "How quickly the character reaches target speed. Higher values feel more instantaneous.");
+        DrawSlider(_accelerationProp, 1.0f, 30.0f, "Acceleration", "How quickly the character reaches target speed.");
+        DrawSlider(_decelerationProp, 5.0f, 60.0f, "Deceleration (Braking)", "How quickly the character stops when releasing movement keys. Higher values eliminate sliding.");
 
         EndCard();
 
@@ -249,6 +254,7 @@ public class PlayerControllerEditor : GameEditorBase
         BeginCard("Object Detection", "Inspection raycast configuration.");
 
         DrawSlider(_interactionDistanceProp, 0.5f, 6.0f, "Interaction Distance (m)", "Maximum distance to examine or interact with objects.");
+        DrawSlider(_interactionRadiusProp, 0.0f, 0.6f, "Interaction Radius (m)", "Volumetric detection thickness for forgiving interaction with small items (e.g., notes, keys).");
         DrawProperty(_interactionLayersProp, "Interaction Layers (LayerMask)", "Physics layer mask for interactable objects.");
 
         EndCard();
