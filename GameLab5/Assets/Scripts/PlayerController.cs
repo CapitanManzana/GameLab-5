@@ -537,6 +537,15 @@ public class PlayerController : MonoBehaviour
             interactable?.OnExitInteract();
         }
     }
+
+    /// <summary>
+    /// Forces the player to exit the current interaction state programmatically.
+    /// Useful for puzzle completion or UI exit buttons.
+    /// </summary>
+    public void ForceExitInteraction()
+    {
+        HandleExitInteractTriggered();
+    }
     #endregion
 
     /// <summary>
