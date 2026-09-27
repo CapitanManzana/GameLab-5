@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         bookCanvas.SetActive(false);
+        isOpen = false;
     }
 
     private void Update()

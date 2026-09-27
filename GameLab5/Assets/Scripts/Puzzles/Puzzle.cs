@@ -1,18 +1,20 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+/* =========================================================================================================
+ * PUZZLE (BASE ABSTRACT CLASS)
+ * =========================================================================================================
+ * Serves as the base class for all environmental and minigame puzzles in the game.
+ * Implements IInteractable so the player can interact with the puzzle station in first-person.
+ * 
+ * PURPOSE:
+ * - Provides core lifecycle methods (StartPuzzle, ExitPuzzle, CompletePuzzle).
+ * - Manages input switching between exploration and puzzle UI.
+ * - Allows derived classes (like StitchesPuzzle) to implement specific puzzle rules easily.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// PUZZLE (BASE ABSTRACT CLASS)
-/// =========================================================================================================
-/// Serves as the base class for all environmental and minigame puzzles in the game.
-/// Implements <see cref="IInteractable"/> so the player can interact with the puzzle station in first-person.
-/// 
-/// PURPOSE:
-/// - Provides core lifecycle methods (StartPuzzle, ExitPuzzle, CompletePuzzle).
-/// - Manages input switching between exploration and puzzle UI.
-/// - Allows derived classes (like StitchesPuzzle) to implement specific puzzle rules easily.
-/// =========================================================================================================
+/// Abstract foundational base class for all environmental and minigame puzzles, implementing <see cref="IInteractable"/>.
 /// </summary>
 public abstract class Puzzle : MonoBehaviour, IInteractable
 {

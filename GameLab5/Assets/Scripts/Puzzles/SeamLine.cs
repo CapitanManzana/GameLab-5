@@ -1,19 +1,23 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
+/* =========================================================================================================
+ * SEAM LINE (GUIDED STITCHING CLICK TARGET)
+ * =========================================================================================================
+ * Interactive seam/stitch point for the Stitches dress repair minigame.
+ * Automatically appears when both adjacent dress pieces are placed, and sews when clicked.
+ * 
+ * HOW IT WORKS:
+ * 1. Remains invisible until both adjacent pieces (_pieceA and _pieceB) are placed.
+ * 2. When both pieces snap into position, the dotted line/point automatically becomes visible.
+ * 3. The player clicks the line/point to sew it.
+ * 4. It turns into a sewn seam, plays audio, and notifies StitchesPuzzle.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// SEAM LINE (GUIDED STITCHING CLICK TARGET)
-/// =========================================================================================================
-/// Simple interactive seam component for the Stitches minigame.
-/// Shows a guided line that the player clicks to sew torn garment sections together.
-/// 
-/// PURPOSE:
-/// - Attached to the dotted seam line on the tabletop repair UI.
-/// - When clicked, changes its visual appearance to a sewn seam, plays a sound,
-///   and notifies <see cref="StitchesPuzzle.OnPieceSewn"/>.
-/// =========================================================================================================
+/// Clickable seam line or stitch point that appears when adjacent pieces are placed and sews when clicked.
 /// </summary>
 public class SeamLine : MonoBehaviour, IPointerClickHandler
 {
@@ -21,30 +25,107 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
     [Tooltip("The StitchesPuzzle controller managing this minigame.")]
     [SerializeField] private StitchesPuzzle _stitchesPuzzle;
 
+    [Header("Adjacent Pieces Required")]
+    [Tooltip("First piece required for this seam to appear.")]
+    [SerializeField] private UIDraggable _pieceA;
+
+    [Tooltip("Second piece required. (Leave empty if this piece connects directly to the dress body).")]
+    [SerializeField] private UIDraggable _pieceB;
+
+    [Header("Alternative: Drop Slots (Optional)")]
+    [Tooltip("Optional alternative: drop slot A instead of draggable piece.")]
+    [SerializeField] private UIDropSlot _slotA;
+
+    [Tooltip("Optional alternative: drop slot B instead of draggable piece.")]
+    [SerializeField] private UIDropSlot _slotB;
+
     [Header("Visuals")]
+    [Tooltip("Graphic component (Image) representing the dotted line or stitch point. Defaults to GetComponent<Graphic>().")]
+    [SerializeField] private Graphic _seamGraphic;
+
+    [Tooltip("Color of the dotted line/point when it appears ready to be sewn.")]
+    [SerializeField] private Color _unsewnColor = new Color(1.0f, 0.85f, 0.2f, 1f);
+
     [Tooltip("Color of the seam after being sewn.")]
     [SerializeField] private Color _sewnColor = new Color(0.2f, 0.8f, 0.4f, 1f);
 
+    [Tooltip("Optional sprite to switch to when sewn (e.g. solid thread sprite).")]
+    [SerializeField] private Sprite _sewnSprite;
+
+    [Header("Audio")]
     [Tooltip("Sound played when stitching the seam.")]
     [SerializeField] private AudioClip _stitchSound;
 
     // Runtime state
-    private Image _image;
     private bool _isSewn = false;
+    private bool _isVisible = false;
+
+    public bool IsSewn => _isSewn;
 
     private void Awake()
     {
-        _image = GetComponent<Image>();
+        if (_seamGraphic == null)
+        {
+            _seamGraphic = GetComponent<Graphic>();
+        }
 
         if (_stitchesPuzzle == null)
         {
-            _stitchesPuzzle = FindAnyObjectByType<StitchesPuzzle>();
+            _stitchesPuzzle = UnityEngine.Object.FindAnyObjectByType<StitchesPuzzle>();
         }
+
+        // Start hidden until pieces are placed
+        SetVisible(false);
+    }
+
+    private void Start()
+    {
+        // Listen to pieces snapping
+        if (_pieceA != null) _pieceA.OnSnapped.AddListener(CheckAdjacentCondition);
+        if (_pieceB != null) _pieceB.OnSnapped.AddListener(CheckAdjacentCondition);
+
+        // Listen to slots if used
+        if (_slotA != null) _slotA.OnItemDropped.AddListener((d) => CheckAdjacentCondition());
+        if (_slotB != null) _slotB.OnItemDropped.AddListener((d) => CheckAdjacentCondition());
+
+        // Check if conditions are already satisfied at start
+        CheckAdjacentCondition();
+    }
+
+    /// <summary>
+    /// Checks whether both adjacent pieces are placed and reveals the seam if ready.
+    /// </summary>
+    public void CheckAdjacentCondition()
+    {
+        if (_isSewn) return;
+
+        bool readyA = CheckPieceReady(_pieceA, _slotA);
+        bool readyB = CheckPieceReady(_pieceB, _slotB);
+
+        if (readyA && readyB)
+        {
+            SetVisible(true);
+            if (_seamGraphic != null)
+            {
+                _seamGraphic.color = _unsewnColor;
+            }
+        }
+    }
+
+    private bool CheckPieceReady(UIDraggable piece, UIDropSlot slot)
+    {
+        // If neither piece nor slot is specified, this side is considered ready (e.g. base dress)
+        if (piece == null && slot == null) return true;
+
+        if (piece != null && piece.IsSnapped) return true;
+        if (slot != null && slot.IsOccupied) return true;
+
+        return false;
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (_isSewn) return;
+        if (_isSewn || !_isVisible) return;
 
         SewSeam();
     }
@@ -54,21 +135,42 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
     /// </summary>
     public void SewSeam()
     {
+        if (_isSewn) return;
+
         _isSewn = true;
 
-        if (_image != null)
+        // Visual feedback
+        if (_seamGraphic != null)
         {
-            _image.color = _sewnColor;
+            _seamGraphic.color = _sewnColor;
+
+            if (_sewnSprite != null && _seamGraphic is Image image)
+            {
+                image.sprite = _sewnSprite;
+            }
         }
 
+        // Audio feedback
         if (_stitchSound != null)
         {
             AudioSource.PlayClipAtPoint(_stitchSound, Camera.main != null ? Camera.main.transform.position : Vector3.zero);
         }
 
+        // Notify puzzle
         if (_stitchesPuzzle != null)
         {
             _stitchesPuzzle.OnPieceSewn();
+        }
+    }
+
+    private void SetVisible(bool visible)
+    {
+        _isVisible = visible;
+
+        if (_seamGraphic != null)
+        {
+            _seamGraphic.enabled = visible;
+            _seamGraphic.raycastTarget = visible;
         }
     }
 }

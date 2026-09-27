@@ -1,17 +1,19 @@
 using UnityEngine;
 
+/* =========================================================================================================
+ * PUZZLE PICKABLE OBJECT (ABSTRACT BASE CLASS FOR PUZZLE PICKUPS)
+ * =========================================================================================================
+ * Abstract base class for physical objects scattered in the game world that belong to a puzzle.
+ * Implements IInteractable with non-freezing player movement.
+ * 
+ * PURPOSE:
+ * - Other puzzle-specific pickups (like DressPiecePickup, KeyPickup, FusePickup) inherit from this class.
+ * - When the player interacts ('E'), it automatically plays feedback, removes the item from the world,
+ *   and calls OnPickedUp so the derived script can notify its specific puzzle.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// PUZZLE PICKABLE OBJECT (ABSTRACT BASE CLASS FOR PUZZLE PICKUPS)
-/// =========================================================================================================
-/// Abstract base class for physical objects scattered in the game world that belong to a puzzle.
-/// Implements <see cref="IInteractable"/> with non-freezing player movement.
-/// 
-/// PURPOSE:
-/// - Other puzzle-specific pickups (like DressPiecePickup, KeyPickup, FusePickup) inherit from this class.
-/// - When the player interacts ('E'), it automatically plays feedback, removes the item from the world,
-///   and calls <see cref="OnPickedUp"/> so the derived script can notify its specific puzzle.
-/// =========================================================================================================
+/// Abstract base class for puzzle items in the world that can be collected to progress a puzzle.
 /// </summary>
 [RequireComponent(typeof(Collider))]
 public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable

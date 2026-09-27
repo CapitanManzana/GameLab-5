@@ -1,16 +1,18 @@
 using UnityEngine;
 
+/* =========================================================================================================
+ * DRESS PIECE PICKUP (STITCHES PUZZLE PICKABLE ITEM)
+ * =========================================================================================================
+ * Concrete pickable object representing a torn piece of the traditional Sámi dress scattered in the room.
+ * Inherits from PuzzlePickableObject and communicates directly with StitchesPuzzle.
+ * 
+ * PURPOSE:
+ * - Attached to 3D fabric meshes or placeholder cubes in the dormitory.
+ * - When collected, it notifies the bed's StitchesPuzzle and triggers Sahhka's personal memory dialogue.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// DRESS PIECE PICKUP (STITCHES PUZZLE PICKABLE ITEM)
-/// =========================================================================================================
-/// Concrete pickable object representing a torn piece of the traditional Sámi dress scattered in the room.
-/// Inherits from <see cref="PuzzlePickableObject"/> and communicates directly with <see cref="StitchesPuzzle"/>.
-/// 
-/// PURPOSE:
-/// - Attached to 3D fabric meshes or placeholder cubes in the dormitory.
-/// - When collected, it notifies the bed's StitchesPuzzle and triggers Sahhka's personal memory dialogue.
-/// =========================================================================================================
+/// Interactable dress piece pickup that notifies <see cref="StitchesPuzzle"/> upon collection.
 /// </summary>
 public class DressPiecePickup : PuzzlePickableObject
 {
@@ -52,9 +54,11 @@ public class DressPiecePickup : PuzzlePickableObject
         }
 
         // Trigger memory dialogue on the player
-        if (_pickupDialogue != null && _pickupDialogue.Length > 0 && player != null)
+        if (_pickupDialogue != null && _pickupDialogue.Length > 0)
         {
-            DialogueTemplate dialogue = player.GetComponent<DialogueTemplate>();
+            DialogueTemplate dialogue = player != null ? player.GetComponent<DialogueTemplate>() : null;
+            if (dialogue == null) dialogue = DialogueTemplate.Instance;
+
             if (dialogue != null)
             {
                 dialogue.DialogeStart(_pickupDialogue);

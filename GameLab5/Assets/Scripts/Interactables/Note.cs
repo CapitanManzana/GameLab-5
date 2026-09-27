@@ -3,6 +3,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
+/*
+ * Note.cs
+ * An interactable narrative note that the player can inspect closely in front of the camera.
+ * Smoothly transitions from the world resting place to the camera view socket and allows mouse rotation.
+ */
+
+/// <summary>
+/// Represents an interactable world note that transitions smoothly to the player's camera for close inspection.
+/// Implements IInteractable for seamless integration with player raycasts and prompt displays.
+/// </summary>
 public class Note : MonoBehaviour, IInteractable
 {
     [Tooltip("Prompt message displayed when focusing on this interactable note.")]
@@ -23,6 +33,9 @@ public class Note : MonoBehaviour, IInteractable
 
     [Tooltip("Duration in seconds for the examination transition.")]
     [SerializeField] private float _transitionDuration = 0.8f;
+
+    [Tooltip("Target local Euler rotation applied to the note relative to the camera view socket.")]
+    [SerializeField] private Vector3 _inspectionRotation = new Vector3(0f, 90f, -90f);
 
     private Vector3 _initialPos;
     private Quaternion _initialRot;
@@ -92,9 +105,8 @@ public class Note : MonoBehaviour, IInteractable
         // Parent to viewTransform so it follows the camera naturally
         transform.SetParent(viewTransform, true);
 
-        // Calculate target rotation relative to the camera
-        Quaternion baseLook = Quaternion.LookRotation(-player.GetCameraForward(), viewTransform.up);
-        Quaternion targetLocalRotation = Quaternion.Inverse(viewTransform.rotation) * baseLook;
+        // Target rotation relative to the camera socket: ensures the note is always perpendicular to view with upright text
+        Quaternion targetLocalRotation = Quaternion.Euler(_inspectionRotation);
 
         _currentSequence = DOTween.Sequence();
         _currentSequence.Append(transform.DOLocalMove(Vector3.zero, _transitionDuration).SetEase(Ease.OutCubic));

@@ -3,70 +3,169 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-public class DialogueTemplate : MonoBehaviour {
-    [SerializeField]
-    private bool isTalking = false;
-    [SerializeField]
-    private TMP_Text textBox;
-    [SerializeField]
-    private GameObject textBoxParent;
-    // holds the text
-    [SerializeField]
-    private string[] currentDialogue;
+/// <summary>
+/// Centralized dialogue system and UI controller.
+/// Handles typewriter effect, dialogue text display, and skipping using TextMeshPro.
+/// Can be accessed globally via DialogueTemplate.Instance or directly on the Player.
+/// </summary>
+public class DialogueTemplate : MonoBehaviour
+{
+    public static DialogueTemplate Instance { get; private set; }
+
+    [Header("State")]
+    [SerializeField] private bool isTalking = false;
+    public bool IsTalking => isTalking;
+
+    [Header("UI References")]
+    [Tooltip("TextMeshPro component displaying dialogue text.")]
+    [SerializeField] private TMP_Text textBox;
+
+    [Tooltip("Parent container or background panel for the dialogue UI.")]
+    [SerializeField] private GameObject textBoxParent;
+
+    [Header("Settings")]
+    [Tooltip("The base typing speed in seconds per letter.")]
+    [SerializeField] private float typingSpeed = 0.035f;
+
+    [Tooltip("Seconds to wait before automatically advancing to the next line if the player doesn't press interact.")]
+    [SerializeField] private float autoAdvanceDelay = 2.0f;
+
+    [SerializeField] private float textSize = 32f;
+    [SerializeField] private Animator m_animator;
+
+    [Header("Current Dialogue State")]
+    [SerializeField] private string[] currentDialogue;
     public int currentDialogElement = 0;
 
-    //The speed at which letters appear
-    private float typingSpeed = 0.04f;
+    private Coroutine _typingCoroutine;
 
-    [SerializeField]
-    private float textSize = 32f;
-
-    [SerializeField]
-    private Animator m_animator;
-
-    public void DialogeStart(string[] dialogText) {
-        currentDialogue = dialogText;
-        if (isTalking == false) {
-            StartCoroutine(TypeText(currentDialogue));
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
         }
     }
-    public void DialogeLeft() {
-        StopAllCoroutines();
-        new WaitForSeconds(0.5f);
+
+    private void Start()
+    {
+        // Fallback auto-discovery if references weren't assigned in Inspector
+        if (textBox == null)
+        {
+            textBox = GetComponentInChildren<TMP_Text>(true);
+        }
+
+        if (textBoxParent == null && textBox != null)
+        {
+            textBoxParent = textBox.gameObject;
+        }
+
+        if (textBoxParent != null && !isTalking)
+        {
+            textBoxParent.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Starts displaying the provided dialogue lines.
+    /// Maintained for backwards compatibility with DressPiecePickup and StitchesPuzzle.
+    /// </summary>
+    public void DialogeStart(string[] dialogText)
+    {
+        if (dialogText == null || dialogText.Length == 0) return;
+
+        if (_typingCoroutine != null)
+        {
+            StopCoroutine(_typingCoroutine);
+        }
+
+        currentDialogue = dialogText;
         currentDialogElement = 0;
-        Debug.LogWarning("Trigger Zone Left");
-        textBox.text = "";
-        textBoxParent.SetActive(false);
+        _typingCoroutine = StartCoroutine(TypeText(currentDialogue));
+    }
+
+    /// <summary>
+    /// Alias for cleaner naming.
+    /// </summary>
+    public void StartDialogue(string[] dialogText) => DialogeStart(dialogText);
+
+    /// <summary>
+    /// Cancels active dialogue and closes the dialogue box immediately.
+    /// Maintained for backwards compatibility.
+    /// </summary>
+    public void DialogeLeft()
+    {
+        if (_typingCoroutine != null)
+        {
+            StopCoroutine(_typingCoroutine);
+            _typingCoroutine = null;
+        }
+
+        currentDialogElement = 0;
+        if (textBox != null) textBox.text = "";
+        if (textBoxParent != null) textBoxParent.SetActive(false);
         isTalking = false;
     }
 
-    IEnumerator TypeText(string[] currentDialog) {
-        textBox.text = "";
+    /// <summary>
+    /// Alias for cleaner naming.
+    /// </summary>
+    public void EndDialogue() => DialogeLeft();
+
+    private IEnumerator TypeText(string[] dialogLines)
+    {
         isTalking = true;
-        textBoxParent.SetActive(true);
-        foreach (string line in currentDialog) {
+        if (textBoxParent != null) textBoxParent.SetActive(true);
 
+        for (int i = 0; i < dialogLines.Length; i++)
+        {
+            currentDialogElement = i;
+            string rawLine = dialogLines[i].Replace("+", "\n");
 
-            foreach (char c in line) {
-                if (c == '+') {
-                    textBox.text += "\n";
-                    continue;
+            if (textBox != null)
+            {
+                textBox.text = rawLine;
+                textBox.maxVisibleCharacters = 0;
+
+                int totalChars = rawLine.Length;
+                bool skippedTyping = false;
+
+                // Typewriter effect using maxVisibleCharacters (Zero GC garbage)
+                for (int charIdx = 0; charIdx <= totalChars; charIdx++)
+                {
+                    textBox.maxVisibleCharacters = charIdx;
+
+                    // Allow player to instantly reveal the full line by pressing Interact
+                    if (InputManager.Instance != null && InputManager.Instance.InteractTriggered)
+                    {
+                        textBox.maxVisibleCharacters = totalChars;
+                        skippedTyping = true;
+                        yield return null; // Wait one frame to avoid immediately skipping to next line
+                        break;
+                    }
+
+                    float randomizedDelay = typingSpeed * Random.Range(0.75f, 1.25f);
+                    yield return new WaitForSeconds(randomizedDelay);
                 }
 
-                //textBox.fontSize = textSize * Random.Range(0.4f, 1.6f);
-                textBox.text += c;
-                // Randomizes appearance
-                float randomizeSpeed = typingSpeed * Random.Range(0.6f, 1.4f);
-                yield return new WaitForSeconds(randomizeSpeed);
+                // Wait for player to press interact to advance, or auto-advance after delay
+                float timer = 0f;
+                while (timer < autoAdvanceDelay)
+                {
+                    if (!skippedTyping && InputManager.Instance != null && InputManager.Instance.InteractTriggered)
+                    {
+                        break;
+                    }
+                    skippedTyping = false;
+                    timer += Time.deltaTime;
+                    yield return null;
+                }
 
+                textBox.text = "";
             }
-            currentDialogElement++;
-            yield return new WaitForSeconds(2f);
-            textBox.text = "";
         }
-        if (currentDialogElement >= currentDialog.Length) {
-            DialogeLeft();
-        }
+
+        DialogeLeft();
     }
 }
 

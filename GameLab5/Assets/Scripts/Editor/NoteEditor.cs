@@ -13,6 +13,7 @@ public class NoteEditor : GameEditorBase
     private SerializedProperty _onInteractionStartedEventProp;
     private SerializedProperty _onInteractionExitEventProp;
     private SerializedProperty _transitionDurationProp;
+    private SerializedProperty _inspectionRotationProp;
 
     private bool _eventsFoldout = false;
 
@@ -25,6 +26,7 @@ public class NoteEditor : GameEditorBase
         _onInteractionStartedEventProp = serializedObject.FindProperty("OnInteractionStartedEvent");
         _onInteractionExitEventProp = serializedObject.FindProperty("OnInteractionExitEvent");
         _transitionDurationProp = serializedObject.FindProperty("_transitionDuration");
+        _inspectionRotationProp = serializedObject.FindProperty("_inspectionRotation");
     }
 
     public override void OnInspectorGUI()
@@ -41,6 +43,7 @@ public class NoteEditor : GameEditorBase
 
         BeginCard("Inspection Settings", "Parameters for examining and viewing the note.");
         DrawSlider(_transitionDurationProp, 0.1f, 3.0f, "Transition Duration", "Duration in seconds for the examination transition.");
+        DrawProperty(_inspectionRotationProp, "Inspection Rotation", "Local Euler angles applied to the note relative to the camera socket.");
         EndCard();
 
         if (BeginFoldoutCard(ref _eventsFoldout, "Events", "Callbacks fired when entering or exiting inspection."))

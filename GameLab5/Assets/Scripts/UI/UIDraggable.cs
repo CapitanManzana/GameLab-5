@@ -2,18 +2,20 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
+/* =========================================================================================================
+ * UI DRAGGABLE (GENERAL DRAG-AND-DROP COMPONENT)
+ * =========================================================================================================
+ * General-purpose component that allows any UI element on a Canvas to be dragged with the mouse.
+ * Can snap into a designated target slot or return to its original position if dropped elsewhere.
+ * 
+ * PURPOSE:
+ * - Reusable across any UI puzzle, minigame, or inventory screen.
+ * - Handles mouse dragging with Canvas scaling compensation.
+ * - Fires an event when successfully placed onto its target.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// UI DRAGGABLE (GENERAL DRAG-AND-DROP COMPONENT)
-/// =========================================================================================================
-/// General-purpose component that allows any UI element on a Canvas to be dragged with the mouse.
-/// Can snap into a designated target slot or return to its original position if dropped elsewhere.
-/// 
-/// PURPOSE:
-/// - Reusable across any UI puzzle, minigame, or inventory screen.
-/// - Handles mouse dragging with Canvas scaling compensation.
-/// - Fires an event when successfully placed onto its target.
-/// =========================================================================================================
+/// General-purpose component enabling Canvas UI elements to be dragged and snapped to targets.
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
 [RequireComponent(typeof(CanvasGroup))]

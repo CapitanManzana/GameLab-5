@@ -2,18 +2,20 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
+/* =========================================================================================================
+ * UI DROP SLOT (GENERAL DROP TARGET COMPONENT)
+ * =========================================================================================================
+ * General-purpose component representing a target slot where a UIDraggable can be dropped.
+ * Implements IDropHandler from Unity's EventSystems.
+ * 
+ * PURPOSE:
+ * - Attached to target slots or outlines in UI minigames.
+ * - Automatically snaps any dragged UIDraggable dropped over it.
+ * - Fires an event when an item is placed.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// UI DROP SLOT (GENERAL DROP TARGET COMPONENT)
-/// =========================================================================================================
-/// General-purpose component representing a target slot where a <see cref="UIDraggable"/> can be dropped.
-/// Implements <see cref="IDropHandler"/> from Unity's EventSystems.
-/// 
-/// PURPOSE:
-/// - Attached to target slots or outlines in UI minigames.
-/// - Automatically snaps any dragged <see cref="UIDraggable"/> dropped over it.
-/// - Fires an event when an item is placed.
-/// =========================================================================================================
+/// Target drop slot on a Canvas that receives and snaps <see cref="UIDraggable"/> elements.
 /// </summary>
 [RequireComponent(typeof(RectTransform))]
 public class UIDropSlot : MonoBehaviour, IDropHandler

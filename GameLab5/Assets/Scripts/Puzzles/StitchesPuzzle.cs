@@ -1,18 +1,23 @@
+using System.Collections;
 using UnityEngine;
 
+/* =========================================================================================================
+ * STITCHES PUZZLE (DRESS MENDING PUZZLE CONTROLLER)
+ * =========================================================================================================
+ * Concrete puzzle controlling the traditional Sámi dress repair mechanic.
+ * Inherits from Puzzle and manages the dormitory bed workstation.
+ * 
+ * TIMELINE & RULES:
+ * 1. The player finds dress pieces scattered in the dormitory.
+ * 2. When pieces are collected, they register here via AddGatheredPiece.
+ * 3. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (_tabletopUI).
+ * 4. When adjacent pieces are dragged into position, SeamLine components appear.
+ * 5. Clicking each seam sews it. When all seams are completed, the puzzle finishes,
+ *    automatically closes the sewing screen, and displays completion dialogue.
+ * =========================================================================================================
+ */
 /// <summary>
-/// =========================================================================================================
-/// STITCHES PUZZLE (DRESS MENDING PUZZLE CONTROLLER)
-/// =========================================================================================================
-/// Concrete puzzle controlling the traditional Sámi dress repair mechanic.
-/// Inherits from <see cref="Puzzle"/> and manages the dormitory bed workstation.
-/// 
-/// TIMELINE & RULES:
-/// 1. The player finds dress pieces scattered in the dormitory.
-/// 2. When pieces are collected, they register here via <see cref="AddGatheredPiece"/>.
-/// 3. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (<see cref="_tabletopUI"/>).
-/// 4. As pieces are dragged into place and sewn, <see cref="OnPieceSewn"/> is called until the dress is complete.
-/// =========================================================================================================
+/// Puzzle controller for the traditional Sámi dress repair mechanic, inheriting from <see cref="Puzzle"/>.
 /// </summary>
 public class StitchesPuzzle : Puzzle
 {
@@ -27,7 +32,22 @@ public class StitchesPuzzle : Puzzle
     [Tooltip("The Canvas or UI panel representing the close-up tabletop repair view.")]
     [SerializeField] private GameObject _tabletopUI;
 
-    [Header("Narrative Feedback")]
+    [Header("Seams Configuration")]
+    [Tooltip("All seams that must be sewn to finish the dress. If left empty, auto-detects from Tabletop UI.")]
+    [SerializeField] private SeamLine[] _seams;
+
+    [Header("Completion & Dialogue")]
+    [Tooltip("Delay in seconds after sewing the final seam before closing the UI and showing the text.")]
+    [SerializeField] private float _completionExitDelay = 0.8f;
+
+    [Tooltip("Dialogue lines spoken when the dress is completely mended.")]
+    [TextArea(2, 4)]
+    [SerializeField] private string[] _completionDialogue = new string[]
+    {
+        "The dress is finally mended.",
+        "Every thread holds a story, connecting me back to my family and traditions."
+    };
+
     [Tooltip("Dialogue lines spoken if the player interacts with the bed before finding all pieces.")]
     [TextArea(2, 4)]
     [SerializeField] private string[] _incompleteDialogue = new string[]
@@ -38,12 +58,13 @@ public class StitchesPuzzle : Puzzle
 
     // Runtime state
     private int _gatheredPieces = 0;
-    private int _sewnPieces = 0;
+    private int _sewnSeams = 0;
 
     #region Public Properties
     public int GatheredPieces => _gatheredPieces;
     public int TotalPiecesNeeded => _totalPiecesNeeded;
     public bool HasAllPieces => _gatheredPieces >= _totalPiecesNeeded;
+    public int TotalSeamsCount => (_seams != null && _seams.Length > 0) ? _seams.Length : _totalPiecesNeeded;
 
     public override string PromptMessage
     {
@@ -63,6 +84,12 @@ public class StitchesPuzzle : Puzzle
             _tabletopUI.SetActive(false);
         }
 
+        // Auto-detect seams if not assigned in Inspector
+        if ((_seams == null || _seams.Length == 0) && _tabletopUI != null)
+        {
+            _seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
+        }
+
         UpdateBedVisuals();
     }
 
@@ -76,16 +103,32 @@ public class StitchesPuzzle : Puzzle
     }
 
     /// <summary>
-    /// Called by the tabletop UI when a piece is placed and sewn.
+    /// Called by each SeamLine when it is clicked and sewn.
     /// </summary>
     public void OnPieceSewn()
     {
-        _sewnPieces++;
+        _sewnSeams++;
 
-        if (_sewnPieces >= _totalPiecesNeeded)
+        // When all seams are completed, trigger completion flow
+        if (_sewnSeams >= TotalSeamsCount)
         {
-            CompletePuzzle();
+            StartCoroutine(FinishMendingRoutine());
         }
+    }
+
+    private IEnumerator FinishMendingRoutine()
+    {
+        // Brief pause so the player sees the final stitch connect
+        yield return new WaitForSeconds(_completionExitDelay);
+
+        // Mark puzzle complete
+        CompletePuzzle();
+
+        // Exit sewing screen and restore first-person exploration control
+        ExitInteraction();
+
+        // Display completion narrative dialogue
+        TriggerCompletionDialogue();
     }
 
     protected override void StartPuzzle()
@@ -131,13 +174,25 @@ public class StitchesPuzzle : Puzzle
     {
         if (_incompleteDialogue == null || _incompleteDialogue.Length == 0) return;
 
-        if (CurrentPlayer != null)
+        DialogueTemplate dialogue = CurrentPlayer != null ? CurrentPlayer.GetComponent<DialogueTemplate>() : null;
+        if (dialogue == null) dialogue = DialogueTemplate.Instance;
+
+        if (dialogue != null)
         {
-            DialogueTemplate dialogue = CurrentPlayer.GetComponent<DialogueTemplate>();
-            if (dialogue != null)
-            {
-                dialogue.DialogeStart(_incompleteDialogue);
-            }
+            dialogue.DialogeStart(_incompleteDialogue);
+        }
+    }
+
+    private void TriggerCompletionDialogue()
+    {
+        if (_completionDialogue == null || _completionDialogue.Length == 0) return;
+
+        DialogueTemplate dialogue = CurrentPlayer != null ? CurrentPlayer.GetComponent<DialogueTemplate>() : null;
+        if (dialogue == null) dialogue = DialogueTemplate.Instance;
+
+        if (dialogue != null)
+        {
+            dialogue.DialogeStart(_completionDialogue);
         }
     }
 }
