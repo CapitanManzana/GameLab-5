@@ -180,7 +180,7 @@ public class InputManager : MonoBehaviour
         InteractTriggered = _inputActions.Player.Interact.WasPressedThisFrame();
         InteractHeld = _inputActions.Player.Interact.IsPressed();
         BookOpened = _inputActions.Player.BookInteract.WasPressedThisFrame();
-        BookHeld = _inputActions.Player.Interact.IsPressed();
+        BookHeld = _inputActions.Player.BookInteract.IsPressed();
 
         //Interact
         ExitInteractTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
@@ -325,6 +325,24 @@ public class InputManager : MonoBehaviour
         _inputActions?.Interact.Disable();
         ExitInteractTriggered = false;
         ExitBookTriggered = false;
+    }
+    /// <summary>
+    /// Enables the BookInteract action even if general Player movement input is disabled.
+    /// Used when the book/journal UI is open so pressing Q can close it.
+    /// </summary>
+    public void EnableBookInput()
+    {
+        _inputActions?.Player.BookInteract.Enable();
+    }
+
+    /// <summary>
+    /// Disables the BookInteract action specifically.
+    /// </summary>
+    public void DisableBookInput()
+    {
+        _inputActions?.Player.BookInteract.Disable();
+        BookOpened = false;
+        BookHeld = false;
     }
 
     #endregion

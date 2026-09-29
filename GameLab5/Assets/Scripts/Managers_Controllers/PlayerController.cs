@@ -124,11 +124,19 @@ public class PlayerController : MonoBehaviour
     public float CurrentSpeed { get; private set; }
     public bool IsInteracting => _isInteracting;
     public IInteractable CurrentInteractable { get; private set; }
+    public static PlayerController Instance { get; private set; }
 
     #endregion
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
         if (_characterController == null)
         {
             _characterController = GetComponent<CharacterController>();
@@ -190,9 +198,10 @@ public class PlayerController : MonoBehaviour
 
     #region Public Methods
 
-    public Vector3 GetCameraForward()
+    public void SetReferences(Image knob, TMP_Text promt)
     {
-        return _cameraHolder.forward;
+        _knob = knob;
+        _promptText = promt;
     }
 
     public Transform GetViewTransform()
@@ -592,6 +601,11 @@ public class PlayerController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+
         UnsubscribeFromInputEvents();
         _promptText?.DOKill();
         _knob?.DOKill();

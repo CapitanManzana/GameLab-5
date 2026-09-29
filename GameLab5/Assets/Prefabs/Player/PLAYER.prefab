@@ -75,6 +75,7 @@ GameObject:
   - component: {fileID: 7681335792655467665}
   - component: {fileID: 6650441651933925750}
   - component: {fileID: 4644833732889004728}
+  - component: {fileID: 5067396933051975132}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Player
@@ -140,7 +141,7 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 1.5
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
@@ -165,6 +166,7 @@ MonoBehaviour:
   _sprintSpeed: 4.5
   _crouchSpeed: 1.6
   _acceleration: 8
+  _deceleration: 28
   _gravity: -16
   _jumpHeight: 0.8
   _mouseSensitivity: 0.15
@@ -182,6 +184,7 @@ MonoBehaviour:
   _bobHorizontalAmplitude: 0.02
   _bobVerticalAmplitude: 0.035
   _interactionDistance: 2.4
+  _interactionRadius: 0.2
   _knob: {fileID: 0}
   _promptText: {fileID: 0}
   _uiFadeDuration: 0.3
@@ -190,6 +193,27 @@ MonoBehaviour:
     m_Bits: 8
   _handPosition: {fileID: 2660104025773072177}
   _viewPosition: {fileID: 9118695500189943904}
+--- !u!114 &5067396933051975132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4861124797269523610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb2835703e8d7b4e974251d3b316d05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTemplate
+  isTalking: 0
+  textBox: {fileID: 0}
+  textBoxParent: {fileID: 0}
+  typingSpeed: 0.035
+  autoAdvanceDelay: 2
+  textSize: 32
+  m_animator: {fileID: 0}
+  currentDialogue: []
+  currentDialogElement: 0
 --- !u!1 &5092491646651447276
 GameObject:
   m_ObjectHideFlags: 0
