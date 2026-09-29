@@ -42,7 +42,16 @@ public class DialogueController : MonoBehaviour, IInteractable
             _playerTransform = player.transform;
         }
 
-        player.GetComponent<DialogueTemplate>()?.SetSpeaker(_name, _sprite);
+        var dt = player.GetComponent<DialogueTemplate>();
+
+        if (dt)
+        {
+            dt.SetSpeaker(_name, _sprite);
+        }
+        else
+        {
+            Debug.LogWarning("[DialogueController] No DialogueTemplate found on player!", this);
+        }
 
         StartDialogue();
     }
