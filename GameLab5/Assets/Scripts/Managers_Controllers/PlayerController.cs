@@ -114,6 +114,7 @@ public class PlayerController : MonoBehaviour
     private Vector3 _currentCameraBasePosition;
     private bool _isInteracting = false;
     private bool _isSubscribedToInput = false;
+    private int _interactionStartFrame = -1;
 
     #region Public Properties
     public bool IsGrounded { get; private set; }
@@ -496,6 +497,7 @@ public class PlayerController : MonoBehaviour
     {
         if (!_isInteracting && CurrentInteractable != null)
         {
+            _interactionStartFrame = Time.frameCount;
             IInteractable interactable = CurrentInteractable;
 
             if (interactable.FreezePlayer)
@@ -522,13 +524,16 @@ public class PlayerController : MonoBehaviour
     /// - Re-locks and hides the mouse cursor, restores first-person exploration control, and invokes OnExitInteract() on the interactable.
     /// 
     /// WHEN IT EXECUTES:
-    /// - Triggered REACTIVELY (event-driven) the exact moment the player presses the Exit/Cancel button (e.g., Escape, right-click, or 'B' on gamepad).
+    /// - Triggered REACTIVELY (event-driven) the exact moment the player presses the Exit/Cancel button (e.g., E, Escape, right-click, or 'B' on gamepad).
     /// - Only proceeds if the player is currently in an active interaction state (_isInteracting == true).
     /// </summary>
     private void HandleExitInteractTriggered()
     {
         if (_isInteracting)
         {
+            // Prevent exiting in the exact same frame as entering the interaction
+            if (Time.frameCount == _interactionStartFrame) return;
+
             _isInteracting = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 /* =========================================================================================================
  * PUZZLE (BASE ABSTRACT CLASS)
@@ -34,6 +37,7 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
 
     // Runtime state
     private bool _isSolved = false;
+    protected int _interactionStartFrame = -1;
 
     #region Public Properties
     /// <summary>
@@ -66,6 +70,7 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
         if (_isSolved) return;
 
         CurrentPlayer = player;
+        _interactionStartFrame = Time.frameCount;
 
         // Switch input map to interact mode
         if (InputManager.Instance != null)
@@ -78,7 +83,29 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
     }
 
     /// <summary>
-    /// Called when the player presses the exit/cancel key (Escape) to leave the puzzle.
+    /// Checks for input to exit the puzzle when the player is interacting with it.
+    /// </summary>
+    protected virtual void Update()
+    {
+        if (CurrentPlayer != null && Time.frameCount != _interactionStartFrame)
+        {
+#if ENABLE_INPUT_SYSTEM
+            var kb = Keyboard.current;
+            if (kb != null && (kb.eKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame))
+            {
+                ExitInteraction();
+            }
+#else
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Escape))
+            {
+                ExitInteraction();
+            }
+#endif
+        }
+    }
+
+    /// <summary>
+    /// Called when the player presses the exit/cancel key (E or Escape) to leave the puzzle.
     /// </summary>
     public virtual void OnExitInteract()
     {

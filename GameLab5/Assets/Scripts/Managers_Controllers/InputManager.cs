@@ -143,6 +143,7 @@ public class InputManager : MonoBehaviour
     private void OnEnable()
     {
         _inputActions?.Enable();
+        _inputActions?.Interact.Disable();
     }
 
     private void OnDisable()
