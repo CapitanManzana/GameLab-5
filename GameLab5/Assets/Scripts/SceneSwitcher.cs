@@ -32,15 +32,15 @@ public class SceneSwitcher : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null)
         {
-            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) Cargar(0);
-            if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) Cargar(1);
-            if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) Cargar(2);
-            if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) Cargar(3);
-            if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame) Cargar(4);
-            if (kb.digit6Key.wasPressedThisFrame || kb.numpad6Key.wasPressedThisFrame) Cargar(5);
-            if (kb.digit7Key.wasPressedThisFrame || kb.numpad7Key.wasPressedThisFrame) Cargar(6);
-            if (kb.digit8Key.wasPressedThisFrame || kb.numpad8Key.wasPressedThisFrame) Cargar(7);
-            if (kb.digit9Key.wasPressedThisFrame || kb.numpad9Key.wasPressedThisFrame) Cargar(8);
+            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) Load(0);
+            if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) Load(1);
+            if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) Load(2);
+            if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) Load(3);
+            if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame) Load(4);
+            if (kb.digit6Key.wasPressedThisFrame || kb.numpad6Key.wasPressedThisFrame) Load(5);
+            if (kb.digit7Key.wasPressedThisFrame || kb.numpad7Key.wasPressedThisFrame) Load(6);
+            if (kb.digit8Key.wasPressedThisFrame || kb.numpad8Key.wasPressedThisFrame) Load(7);
+            if (kb.digit9Key.wasPressedThisFrame || kb.numpad9Key.wasPressedThisFrame) Load(8);
         }
 #else
         if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) Cargar(0);
@@ -55,7 +55,7 @@ public class SceneSwitcher : MonoBehaviour
 #endif
     }
 
-    private void Cargar(int index)
+    public void Load(int index)
     {
         if (scenes != null && index < scenes.Length && !string.IsNullOrEmpty(scenes[index]))
         {
