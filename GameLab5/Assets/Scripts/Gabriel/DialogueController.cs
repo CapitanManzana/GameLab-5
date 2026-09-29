@@ -7,6 +7,8 @@ using UnityEngine;
 public class DialogueController : MonoBehaviour, IInteractable
 {
     [Header("Dialogue Content")]
+    [SerializeField] private string _name;
+    [SerializeField] private Sprite _sprite;
     [Tooltip("Dialogue lines triggered when interacting with this object.")]
     public string[] DialogueText;
 
@@ -39,6 +41,8 @@ public class DialogueController : MonoBehaviour, IInteractable
         {
             _playerTransform = player.transform;
         }
+
+        player.GetComponent<DialogueTemplate>()?.SetSpeaker(_name, _sprite);
 
         StartDialogue();
     }

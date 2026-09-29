@@ -2,6 +2,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Centralized dialogue system and UI controller.
@@ -20,8 +21,15 @@ public class DialogueTemplate : MonoBehaviour
     [Tooltip("TextMeshPro component displaying dialogue text.")]
     [SerializeField] private TMP_Text textBox;
 
+    [Tooltip("TextMeshPro component displaying the speaker's name.")]
+    [SerializeField] private TMP_Text nameText;
+    [Tooltip("Image component displaying the speaker's character sprite.")]
+    [SerializeField] private Image characterSprite;
+
     [Tooltip("Parent container or background panel for the dialogue UI.")]
     [SerializeField] private GameObject textBoxParent;
+
+
 
     [Header("Settings")]
     [Tooltip("The base typing speed in seconds per letter.")]
@@ -111,6 +119,20 @@ public class DialogueTemplate : MonoBehaviour
     /// Alias for cleaner naming.
     /// </summary>
     public void EndDialogue() => DialogeLeft();
+
+    public void SetReferences(TMP_Text textBoxRef, GameObject textBoxParentRef, TMP_Text name, Image sprite)
+    {
+        textBox = textBoxRef;
+        textBoxParent = textBoxParentRef;
+        nameText = name;
+        characterSprite = sprite;
+    }
+
+    public void SetSpeaker(string speakerName, Sprite speakerSprite)
+    {
+        if (nameText != null) nameText.text = speakerName;
+        if (characterSprite != null) characterSprite.sprite = speakerSprite;
+    }
 
     private IEnumerator TypeText(string[] dialogLines)
     {

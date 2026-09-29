@@ -56,7 +56,12 @@ public class ToolsMenus
 
         Image knob = interactionUI.transform.Find("Knob").GetComponent<Image>();
         TMP_Text promt = interactionUI.transform.Find("InspectPromt").GetComponent<TMP_Text>();
+        TMP_Text dialogText = dialog.transform.Find("DialogBox").GetComponent<TMP_Text>();
+        TMP_Text name = dialog.transform.Find("Name").GetComponent<TMP_Text>();
+        Image sprite = dialog.transform.Find("CharacterSprite").GetComponent<Image>();
+
         player.GetComponent<PlayerController>().SetReferences(knob, promt);
+        player.GetComponent<DialogueTemplate>().SetReferences(dialogText, dialog, name, sprite);
 
         // ADD CINECHINE BRAIN TO MAIN CAMERA
         Camera mainCam = Camera.main;
