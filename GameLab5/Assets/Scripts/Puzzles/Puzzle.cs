@@ -69,11 +69,11 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
     {
         if (_isSolved) return;
 
-        CurrentPlayer = player;
+        CurrentPlayer = FreezePlayer ? player : null;
         _interactionStartFrame = Time.frameCount;
 
-        // Switch input map to interact mode
-        if (InputManager.Instance != null)
+        // Switch input map to interact mode only if this puzzle freezes exploration
+        if (FreezePlayer && InputManager.Instance != null)
         {
             InputManager.Instance.DisablePlayerInput();
             InputManager.Instance.EnableInteractInput();

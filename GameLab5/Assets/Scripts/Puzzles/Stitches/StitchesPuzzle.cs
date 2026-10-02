@@ -69,6 +69,12 @@ public class StitchesPuzzle : Puzzle
     public bool HasAllPieces => _gatheredPieces >= _totalPiecesNeeded;
     public int TotalSeamsCount => (_seams != null && _seams.Length > 0) ? _seams.Length : _totalPiecesNeeded;
 
+    /// <summary>
+    /// Freezes player exploration only when starting the sewing minigame (all pieces collected).
+    /// If pieces are still missing, the player remains completely free to move.
+    /// </summary>
+    public override bool FreezePlayer => HasAllPieces && base.FreezePlayer;
+
     public override string PromptMessage
     {
         get
@@ -94,6 +100,23 @@ public class StitchesPuzzle : Puzzle
         }
 
         UpdateBedVisuals();
+    }
+
+    /// <summary>
+    /// Overrides interaction: if pieces are missing, triggers thought dialogue without freezing player or opening UI.
+    /// Once all pieces are collected, enters full puzzle interaction mode.
+    /// </summary>
+    public override void OnInteract(PlayerController player)
+    {
+        if (IsSolved) return;
+
+        if (!HasAllPieces)
+        {
+            TriggerIncompleteDialogue(player);
+            return;
+        }
+
+        base.OnInteract(player);
     }
 
     /// <summary>
@@ -136,15 +159,7 @@ public class StitchesPuzzle : Puzzle
 
     protected override void StartPuzzle()
     {
-        // If not all pieces have been found, inform the player and do not open the UI
-        if (!HasAllPieces)
-        {
-            TriggerIncompleteDialogue();
-            ExitInteraction();
-            return;
-        }
-
-        // Open the tabletop minigame UI
+        // Open the tabletop minigame UI (only reached when HasAllPieces is true)
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(true);
@@ -181,11 +196,12 @@ public class StitchesPuzzle : Puzzle
         }
     }
 
-    private void TriggerIncompleteDialogue()
+    private void TriggerIncompleteDialogue(PlayerController player = null)
     {
         if (_incompleteDialogue == null || _incompleteDialogue.Length == 0) return;
 
-        DialogueTemplate dialogue = CurrentPlayer != null ? CurrentPlayer.GetComponent<DialogueTemplate>() : null;
+        DialogueTemplate dialogue = player != null ? player.GetComponent<DialogueTemplate>() : null;
+        if (dialogue == null && CurrentPlayer != null) dialogue = CurrentPlayer.GetComponent<DialogueTemplate>();
         if (dialogue == null) dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
 
         if (dialogue != null)

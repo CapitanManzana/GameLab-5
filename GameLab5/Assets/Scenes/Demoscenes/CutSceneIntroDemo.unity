@@ -206,6 +206,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fader
       objectReference: {fileID: 0}
+    - target: {fileID: 4446799252632907511, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
+      propertyPath: _fadeInOnStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6790651292495772604, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -742,7 +746,6 @@ GameObject:
   - component: {fileID: 1357653373}
   - component: {fileID: 1357653372}
   - component: {fileID: 1357653371}
-  - component: {fileID: 1357653375}
   m_Layer: 5
   m_Name: Menu
   m_TagString: Untagged
@@ -836,24 +839,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &1357653375
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357653370}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcf5ee8305c31e640945d287a8d585a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneSwitcher
-  scenes:
-  - SampleScene
-  - DemoScene
-  - DemoScene Dialogue
-  - Puzzles
-  noDestroy: 0
 --- !u!1 &1365012571
 GameObject:
   m_ObjectHideFlags: 0

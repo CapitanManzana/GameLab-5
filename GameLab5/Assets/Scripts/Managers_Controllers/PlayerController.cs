@@ -558,7 +558,15 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     public void ForceExitInteraction()
     {
-        HandleExitInteractTriggered();
+        if (_isInteracting)
+        {
+            _isInteracting = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            IInteractable interactable = CurrentInteractable;
+            CurrentInteractable = null;
+            interactable?.OnExitInteract();
+        }
     }
     #endregion
 
