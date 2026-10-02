@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Demoscenes/CutSceneIntroDemo.unity
+    guid: 53a7482d00f04284888ea3b7724cdbef
+  - enabled: 1
     path: Assets/Scenes/Dormitory/Temp Dormatorty.unity
     guid: c91d05acbe834f947b0ee08b1791d613
   - enabled: 1
