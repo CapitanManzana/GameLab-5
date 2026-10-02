@@ -20677,11 +20677,11 @@ MonoBehaviour:
   _name: "Juh\xE0n"
   _sprite: {fileID: -6742935260945194053, guid: b5ea8ebee4095a04ba8f770632b1bc28, type: 3}
   DialogueText:
-  - Hello
-  - It was a good day today.
-  - The teacher only hit me 5+times with the ruler.
-  - ...
-  - I miss mommy
+  - Hey Sahka!
+  - Want to sneak out+later tonight?
+  - It's been a while and+I miss the freedom.
+  - Maybe we can even get to+see some stars!
+  - Later!
   _promptMessage: Talk
   _conversationDistance: 7
   _triggerOnEnter: 0
