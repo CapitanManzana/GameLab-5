@@ -6,11 +6,6 @@ public class tutorialScript : MonoBehaviour {
         InputManager.Instance.OnHPressed += HideUI;
     }
 
-    private void OnDestroy()
-    {
-        InputManager.Instance.OnHPressed -= HideUI;
-    }
-
     private void HideUI() {
         gameObject.SetActive(!gameObject.activeSelf);
     }

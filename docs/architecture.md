@@ -17,20 +17,25 @@ classDiagram
     class LevelSwitcher {
         -int nextScene
     }
+    class SceneSwitcher {
+        -string[] scenes
+        -bool noDestroy
+        +Load(int index)
+    }
 
     %% --- Subsystem: Gabriel ---
     class DialogueController {
         +string[] DialogueText
         +string PromptMessage
         +bool FreezePlayer
+        -string _name
+        -Sprite _sprite
         -string _promptMessage
         -float _conversationDistance
         -bool _triggerOnEnter
         -bool _playOnce
         +OnInteract(PlayerController player)
-        +OnExitInteract()
-        +StartDialogue()
-        +... (1 more members)
+        +... (3 more members)
     }
     class DialogueTemplate {
         +DialogueTemplate Instance
@@ -38,12 +43,12 @@ classDiagram
         +int currentDialogElement
         -bool isTalking
         -TMP_Text textBox
+        -TMP_Text nameText
+        -Image characterSprite
         -GameObject textBoxParent
         -float typingSpeed
         -float autoAdvanceDelay
-        -float textSize
-        -Animator m_animator
-        +... (5 more members)
+        +... (11 more members)
     }
 
     %% --- Subsystem: Interactables ---
@@ -100,7 +105,7 @@ classDiagram
         +bool BookOpened
         +bool BookHeld
         +bool ExitInteractTriggered
-        +... (9 more members)
+        +... (11 more members)
     }
     class PlayerController {
         +bool IsGrounded
@@ -109,19 +114,14 @@ classDiagram
         +bool IsCrouching
         +float CurrentSpeed
         +IInteractable CurrentInteractable
+        +PlayerController Instance
         +bool IsInteracting
         -CharacterController _characterController
         -Transform _cameraHolder
-        -float _walkSpeed
-        +... (32 more members)
+        +... (33 more members)
     }
 
     %% --- Subsystem: Puzzles ---
-    class DressPiecePickup {
-        -StitchesPuzzle _targetPuzzle
-        -string _pieceName
-        -string[] _pickupDialogue
-    }
     class Puzzle {
         +PlayerController CurrentPlayer
         +UnityEvent OnPuzzleCompleted
@@ -135,6 +135,24 @@ classDiagram
         -string _promptMessage
         -AudioClip _pickupSound
         -bool _destroyOnPickup
+        -string[] _pickupDialogue
+        -string _thoughtSpeaker
+    }
+
+    %% --- Subsystem: Puzzles/MissingLetters ---
+    class MissingLetterPiece {
+        -MissingLettersPuzzle _target
+        -GameObject _noteUI
+    }
+    class MissingLettersPuzzle {
+        -int _totalPieces
+        +PieceTaken()
+    }
+
+    %% --- Subsystem: Puzzles/Stitches ---
+    class DressPiecePickup {
+        -StitchesPuzzle _targetPuzzle
+        -string _pieceName
     }
     class SeamLine {
         +bool IsSewn
@@ -160,10 +178,38 @@ classDiagram
         -SeamLine[] _seams
         -float _completionExitDelay
         -string[] _completionDialogue
-        +... (3 more members)
+        +... (4 more members)
+    }
+
+    %% --- Subsystem: TEMP ---
+    class CutSceneHandler {
+        -GameObject menu
+    }
+    class Teleporter {
+        +string PromptMessage
+        -int _index
+        -string _promtMessage
+        +OnInteract(PlayerController player)
+    }
+
+    %% --- Subsystem: Tutorial ---
+    class tutorialScript {
     }
 
     %% --- Subsystem: UI ---
+    class Fader {
+        +Fader Instance
+        +bool IsFading
+        +float FadeDuration
+        +float BlackScreenDuration
+        -float _fadeDuration
+        -float _blackScreenDuration
+        -bool _fadeInOnStart
+        -bool _dontDestroyOnLoad
+        +FadeAndChangeScene(int sceneIndex)
+        +FadeAndChangeScene(string sceneName)
+        +... (2 more members)
+    }
     class UIDraggable {
         +RectTransform TargetSlot
         +UnityEvent OnSnapped
@@ -184,8 +230,31 @@ classDiagram
         +OnDrop(PointerEventData eventData)
         +ClearSlot()
     }
+    class UIInformPopup {
+        +bool IsOpen
+        -CanvasGroup _canvasGroup
+        -RectTransform _panelRect
+        -Image _backdrop
+        -TMP_Text _titleText
+        -TMP_Text _messageText
+        -Button _closeButton
+        -TMP_Text _buttonText
+        -float _fadeInDuration
+        -float _fadeOutDuration
+        +... (5 more members)
+    }
     class UIManager {
+        +UIManager Instance
+        +bool IsBookOpen
+        +Fader Fader
+        +UIInformPopup InformPopup
         -GameObject bookCanvas
+        -Fader _fader
+        -UIInformPopup _informPopup
+        +ToggleBook()
+        +OpenBook()
+        +CloseBook()
+        +... (7 more members)
     }
 
     %% --- Relationships ---
@@ -200,23 +269,31 @@ classDiagram
     PickUpable ..> PlayerController : uses
     IInteractable <|.. PickUpable : implements
     PlayerController --> IInteractable : references
-    DressPiecePickup --> StitchesPuzzle : references
-    DressPiecePickup --> DialogueTemplate : references
-    PuzzlePickableObject <|-- DressPiecePickup : inherits
     Puzzle --> PlayerController : references
     IInteractable <|.. Puzzle : implements
+    PuzzlePickableObject --> DialogueTemplate : references
     IInteractable <|.. PuzzlePickableObject : implements
+    MissingLetterPiece --> MissingLettersPuzzle : references
+    PuzzlePickableObject <|-- MissingLetterPiece : inherits
+    DressPiecePickup --> StitchesPuzzle : references
+    PuzzlePickableObject <|-- DressPiecePickup : inherits
     SeamLine --> StitchesPuzzle : references
     SeamLine --> UIDraggable : references
     SeamLine --> UIDropSlot : references
     IPointerClickHandler <|.. SeamLine : implements
     StitchesPuzzle --> DialogueTemplate : references
     Puzzle <|-- StitchesPuzzle : inherits
+    Teleporter ..> PlayerController : uses
+    IInteractable <|.. Teleporter : implements
     IBeginDragHandler <|.. UIDraggable : implements
     IDragHandler <|.. UIDraggable : implements
     IEndDragHandler <|.. UIDraggable : implements
     UIDropSlot --> UIDraggable : references
     IDropHandler <|.. UIDropSlot : implements
+    UIManager --> Fader : references
+    UIManager --> UIInformPopup : references
+    UIManager ..> Fader : uses
+    UIManager ..> UIInformPopup : uses
 ```
 
 ---
@@ -225,6 +302,7 @@ classDiagram
 
 ### Subsystem: Core
 * **`LevelSwitcher`** (*class*): Game component.
+* **`SceneSwitcher`** (*class*): Game component.
 
 ### Subsystem: Gabriel
 * **`DialogueController`** (*class*): Interactable dialogue source in the game world (NPC, narrative object, or trigger zone). Implements IInteractable for seamless integration with PlayerController crosshair and prompts.
@@ -241,15 +319,30 @@ classDiagram
 * **`PlayerController`** (*class*): First-person exploration controller tailored for narrative adventure games (e.g. What Remains of Edith Finch). Emphasizes smooth, immersive movement, deliberate pacing, camera inspection, and contextual interactions.
 
 ### Subsystem: Puzzles
-* **`DressPiecePickup`** (*class*): Interactable dress piece pickup that notifies <see cref="StitchesPuzzle"/> upon collection.
 * **`Puzzle`** (*class*): Abstract foundational base class for all environmental and minigame puzzles, implementing <see cref="IInteractable"/>.
 * **`PuzzlePickableObject`** (*class*): Abstract base class for puzzle items in the world that can be collected to progress a puzzle.
+
+### Subsystem: Puzzles/MissingLetters
+* **`MissingLetterPiece`** (*class*): It is part of the <see cref="MissingLettersPuzzle"/>, representing a collectible letter piece that the player can pick up.
+* **`MissingLettersPuzzle`** (*class*): It represents the main puzzle logic for the "Missing Letters" puzzle, where players must find and collect missing letters to complete a word or phrase. This class manages the state of the puzzle, tracks collected letters, and handles interactions with the player. This is not a normal puzzle because you dont need to interact with a surface, it is more like a collection puzzle where you need to find the missing letters and stick them in the book.
+
+### Subsystem: Puzzles/Stitches
+* **`DressPiecePickup`** (*class*): Interactable dress piece pickup that notifies <see cref="StitchesPuzzle"/> upon collection.
 * **`SeamLine`** (*class*): Clickable seam line or stitch point that appears when adjacent pieces are placed and sews when clicked.
 * **`StitchesPuzzle`** (*class*): Puzzle controller for the traditional Sámi dress repair mechanic, inheriting from <see cref="Puzzle"/>.
 
+### Subsystem: TEMP
+* **`CutSceneHandler`** (*class*): Game component.
+* **`Teleporter`** (*class*): Temporary placeholder for changing scenes on interact.
+
+### Subsystem: Tutorial
+* **`tutorialScript`** (*class*): Game component.
+
 ### Subsystem: UI
+* **`Fader`** (*class*): Handles fading in and out of the screen using a UI Image component. Can fade to black, wait for a specified duration, and then either change scenes or fade back in. Supports persistence across scene loads so transitions are smooth without flickering.
 * **`UIDraggable`** (*class*): General-purpose component enabling Canvas UI elements to be dragged and snapped to targets.
 * **`UIDropSlot`** (*class*): Target drop slot on a Canvas that receives and snaps <see cref="UIDraggable"/> elements.
+* **`UIInformPopup`** (*class*): Informative popup modal with title, message text, and a confirmation button. Includes visual feedback powered by DOTween (scale, fade, punch feedback). All UI references are assigned by the user in the Inspector.
 * **`UIManager`** (*class*): Game component.
 
 
@@ -260,6 +353,7 @@ classDiagram
 | Type | Kind | Subsystem / Path | Implements / Inherits | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **`LevelSwitcher`** | `class` | `LevelSwitcher.cs` | MonoBehaviour | Game component. |
+| **`SceneSwitcher`** | `class` | `SceneSwitcher.cs` | MonoBehaviour | Game component. |
 | **`DialogueController`** | `class` | `Gabriel/DialogueController.cs` | MonoBehaviour, IInteractable | Interactable dialogue source in the game world (NPC, narrative object, or trigger zone). Implements IInteractable for seamless integration with PlayerController crosshair and prompts. |
 | **`DialogueTemplate`** | `class` | `Gabriel/DialogueTemplate.cs` | MonoBehaviour | Centralized dialogue system and UI controller. Handles typewriter effect, dialogue text display, and skipping using TextMeshPro. Can be accessed globally via DialogueTemplate.Instance or directly on the Player. |
 | **`IInteractable`** | `interface` | `Interactables/IInteractable.cs` | None | Interface for objects that can be examined or interacted with (e.g., doors, notes, photos, pickups). Follows narrative exploration mechanics. |
@@ -268,15 +362,22 @@ classDiagram
 | **`PickUpable`** | `class` | `Interactables/PickUpable.cs` | MonoBehaviour, IInteractable | An interactable item that can be picked up without freezing player movement. Implements IInteractable for seamless integration with PlayerController. |
 | **`InputManager`** | `class` | `Managers_Controllers/InputManager.cs` | MonoBehaviour | Centralized input manager using Unity's new Input System. Implements the Singleton pattern for global access from any script. |
 | **`PlayerController`** | `class` | `Managers_Controllers/PlayerController.cs` | MonoBehaviour | First-person exploration controller tailored for narrative adventure games (e.g. What Remains of Edith Finch). Emphasizes smooth, immersive movement, deliberate pacing, camera inspection, and contextual interactions. |
-| **`DressPiecePickup`** | `class` | `Puzzles/DressPiecePickup.cs` | PuzzlePickableObject | Interactable dress piece pickup that notifies <see cref="StitchesPuzzle"/> upon collection. |
 | **`Puzzle`** | `class` | `Puzzles/Puzzle.cs` | MonoBehaviour, IInteractable | Abstract foundational base class for all environmental and minigame puzzles, implementing <see cref="IInteractable"/>. |
 | **`PuzzlePickableObject`** | `class` | `Puzzles/PuzzlePickableObject.cs` | MonoBehaviour, IInteractable | Abstract base class for puzzle items in the world that can be collected to progress a puzzle. |
-| **`SeamLine`** | `class` | `Puzzles/SeamLine.cs` | MonoBehaviour, IPointerClickHandler | Clickable seam line or stitch point that appears when adjacent pieces are placed and sews when clicked. |
-| **`StitchesPuzzle`** | `class` | `Puzzles/StitchesPuzzle.cs` | Puzzle | Puzzle controller for the traditional Sámi dress repair mechanic, inheriting from <see cref="Puzzle"/>. |
+| **`MissingLetterPiece`** | `class` | `Puzzles/MissingLetters/MissingLetterPiece.cs` | PuzzlePickableObject | It is part of the <see cref="MissingLettersPuzzle"/>, representing a collectible letter piece that the player can pick up. |
+| **`MissingLettersPuzzle`** | `class` | `Puzzles/MissingLetters/MissingLettersPuzzle.cs` | MonoBehaviour | It represents the main puzzle logic for the "Missing Letters" puzzle, where players must find and collect missing letters to complete a word or phrase. This class manages the state of the puzzle, tracks collected letters, and handles interactions with the player. This is not a normal puzzle because you dont need to interact with a surface, it is more like a collection puzzle where you need to find the missing letters and stick them in the book. |
+| **`DressPiecePickup`** | `class` | `Puzzles/Stitches/DressPiecePickup.cs` | PuzzlePickableObject | Interactable dress piece pickup that notifies <see cref="StitchesPuzzle"/> upon collection. |
+| **`SeamLine`** | `class` | `Puzzles/Stitches/SeamLine.cs` | MonoBehaviour, IPointerClickHandler | Clickable seam line or stitch point that appears when adjacent pieces are placed and sews when clicked. |
+| **`StitchesPuzzle`** | `class` | `Puzzles/Stitches/StitchesPuzzle.cs` | Puzzle | Puzzle controller for the traditional Sámi dress repair mechanic, inheriting from <see cref="Puzzle"/>. |
+| **`CutSceneHandler`** | `class` | `TEMP/CutSceneHandler.cs` | MonoBehaviour | Game component. |
+| **`Teleporter`** | `class` | `TEMP/Teleporter.cs` | MonoBehaviour, IInteractable | Temporary placeholder for changing scenes on interact. |
+| **`tutorialScript`** | `class` | `Tutorial/tutorialScript.cs` | MonoBehaviour | Game component. |
+| **`Fader`** | `class` | `UI/Fader.cs` | MonoBehaviour | Handles fading in and out of the screen using a UI Image component. Can fade to black, wait for a specified duration, and then either change scenes or fade back in. Supports persistence across scene loads so transitions are smooth without flickering. |
 | **`UIDraggable`** | `class` | `UI/UIDraggable.cs` | MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler | General-purpose component enabling Canvas UI elements to be dragged and snapped to targets. |
 | **`UIDropSlot`** | `class` | `UI/UIDropSlot.cs` | MonoBehaviour, IDropHandler | Target drop slot on a Canvas that receives and snaps <see cref="UIDraggable"/> elements. |
+| **`UIInformPopup`** | `class` | `UI/UIInformPopup.cs` | MonoBehaviour | Informative popup modal with title, message text, and a confirmation button. Includes visual feedback powered by DOTween (scale, fade, punch feedback). All UI references are assigned by the user in the Inspector. |
 | **`UIManager`** | `class` | `UI/UIManager.cs` | MonoBehaviour | Game component. |
 
 ---
 
-*Last auto-generated on: 2026-09-27 18:18:19 UTC via `generate-uml.ps1`*
+*Last auto-generated on: 2026-10-02 13:53:35 UTC via `generate-uml.ps1`*
