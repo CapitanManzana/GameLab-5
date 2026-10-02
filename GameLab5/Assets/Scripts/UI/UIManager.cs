@@ -23,7 +23,7 @@ public class UIManager : MonoBehaviour
     private bool _isOpen = false;
 
     public bool IsBookOpen => _isOpen;
-    public Fader Fader => _fader;
+    public Fader Fader => _fader != null ? _fader : Fader.Instance;
 
     private void Awake()
     {
@@ -42,6 +42,11 @@ public class UIManager : MonoBehaviour
             bookCanvas.SetActive(false);
         }
         _isOpen = false;
+
+        if (_fader == null)
+        {
+            _fader = Fader.Instance;
+        }
 
         if (_fader == null)
         {
