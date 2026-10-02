@@ -12,6 +12,7 @@ public class ToolsMenus
     private const string UI_INTERACTION_PREFAB = "Assets/Prefabs/UI/InteractionUI.prefab";
     private const string UI_DIALOG_PREFAB = "Assets/Prefabs/UI/Dialog.prefab";
     private const string UI_BOOK_PREFAB = "Assets/Prefabs/UI/Book.prefab";
+    private const string UI_FADER_PREFAB = "Assets/Prefabs/UI/Fader.prefab";
 
     [MenuItem("Tools/Eclipse/SetUpScene")]
     private static void SetUpScene()
@@ -44,15 +45,30 @@ public class ToolsMenus
         GameObject interactionUI = InstantiatePrefab(UI_INTERACTION_PREFAB, "Instantiated InteractionUI prefab");
         GameObject dialog = InstantiatePrefab(UI_DIALOG_PREFAB, "Instantiated Dialog prefab");
         GameObject book = InstantiatePrefab(UI_BOOK_PREFAB, "Instantiated Book prefab");
+        GameObject fader = InstantiatePrefab(UI_FADER_PREFAB, "Instantiated Fader prefab");
 
         interactionUI.transform.parent = canvasGO.transform;
         dialog.transform.parent = canvasGO.transform;
         book.transform.parent = canvasGO.transform;
+        fader.transform.parent = canvasGO.transform;
+        fader.transform.SetAsLastSibling();
+
         uIManager.AddBook(book);
+        uIManager.AddFader(fader.GetComponent<Fader>());
 
         interactionUI.transform.localPosition = Vector3.zero;
         dialog.transform.localPosition = Vector3.zero;
         book.transform.localPosition = Vector3.zero;
+        fader.transform.localPosition = Vector3.zero;
+
+        RectTransform faderRect = fader.GetComponent<RectTransform>();
+        if (faderRect != null)
+        {
+            faderRect.anchorMin = Vector2.zero;
+            faderRect.anchorMax = Vector2.one;
+            faderRect.offsetMin = Vector2.zero;
+            faderRect.offsetMax = Vector2.zero;
+        }
 
         Image knob = interactionUI.transform.Find("Knob").GetComponent<Image>();
         TMP_Text promt = interactionUI.transform.Find("InspectPromt").GetComponent<TMP_Text>();

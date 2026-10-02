@@ -17,9 +17,13 @@ public class UIManager : MonoBehaviour
     [Tooltip("The Canvas or parent GameObject containing the book/journal UI.")]
     [SerializeField] private GameObject bookCanvas;
 
+    [Space(5)]
+    [SerializeField] private Fader _fader;
+
     private bool _isOpen = false;
 
     public bool IsBookOpen => _isOpen;
+    public Fader Fader => _fader;
 
     private void Awake()
     {
@@ -38,6 +42,11 @@ public class UIManager : MonoBehaviour
             bookCanvas.SetActive(false);
         }
         _isOpen = false;
+
+        if (_fader == null)
+        {
+            Debug.LogError("Fader component not found in the scene. Please assign it in the UIManager.");
+        }
     }
 
     private void OnDestroy()
@@ -175,9 +184,18 @@ public class UIManager : MonoBehaviour
     /// <summary>
     /// Adds a book GameObject to the book canvas, ensuring it is a child of the canvas for proper UI display.
     /// </summary>
-    /// <param name="book"></param>
+    /// <param name="book">The book to assign</param>
     public void AddBook(GameObject book)
     {
         if (bookCanvas == null) bookCanvas = book;
+    }
+
+    /// <summary>
+    /// Adds a Fader component to the UIManager for scene transitions. If a Fader is already assigned, it will not be replaced.
+    /// </summary>
+    /// <param name="fader">The fader to assign</param>
+    public void AddFader(Fader fader)
+    {
+        if (_fader == null) _fader = fader;
     }
 }
