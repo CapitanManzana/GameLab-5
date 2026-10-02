@@ -9765,7 +9765,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &585409336
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9953,7 +9953,7 @@ PrefabInstance:
       objectReference: {fileID: 573449501}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12925,7 +12925,7 @@ PrefabInstance:
       objectReference: {fileID: 1419680001}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17470,7 +17470,7 @@ PrefabInstance:
       objectReference: {fileID: 1827886775}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20209,7 +20209,7 @@ PrefabInstance:
       objectReference: {fileID: 623448897}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22913,7 +22913,7 @@ PrefabInstance:
       objectReference: {fileID: 314633395}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25444,7 +25444,7 @@ PrefabInstance:
       objectReference: {fileID: 1190412868}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26519,7 +26519,7 @@ PrefabInstance:
       objectReference: {fileID: 354521418}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28596,7 +28596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ddb030c54a3aa34cab1b99ed5ae0ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
-  _index: 1
+  _index: 2
   _promtMessage: Exit Dormitory
 --- !u!1 &1773308488
 GameObject:
@@ -34267,7 +34267,7 @@ PrefabInstance:
       objectReference: {fileID: 1118053211}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35371,7 +35371,7 @@ PrefabInstance:
       objectReference: {fileID: 1110863381}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35597,7 +35597,7 @@ PrefabInstance:
       objectReference: {fileID: 262406349}
     - target: {fileID: 8912725912440612611, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_VersionIndex
-      value: 2551
+      value: 2557
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
