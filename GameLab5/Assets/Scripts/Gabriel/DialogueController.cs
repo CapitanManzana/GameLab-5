@@ -42,17 +42,6 @@ public class DialogueController : MonoBehaviour, IInteractable
             _playerTransform = player.transform;
         }
 
-        var dt = player.GetComponent<DialogueTemplate>();
-
-        if (dt)
-        {
-            dt.SetSpeaker(_name, _sprite);
-        }
-        else
-        {
-            Debug.LogWarning("[DialogueController] No DialogueTemplate found on player!", this);
-        }
-
         StartDialogue();
     }
 
@@ -99,6 +88,7 @@ public class DialogueController : MonoBehaviour, IInteractable
         DialogueTemplate dialogue = GetDialogueSystem();
         if (dialogue != null)
         {
+            dialogue.SetSpeaker(_name, _sprite);
             _hasPlayed = true;
             _isCurrentDialogue = true;
             dialogue.DialogeStart(DialogueText);

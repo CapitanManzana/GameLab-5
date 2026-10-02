@@ -13,6 +13,7 @@ public class Teleporter : MonoBehaviour, IInteractable
 
     public void OnInteract(PlayerController player)
     {
-        UIManager.Instance.Fader.FadeAndChangeScene(_index);
+        //UIManager.Instance.Fader.FadeAndChangeScene(_index);
+        UIManager.Instance.UIInform("This is a placeholder for scene transition. The scene index is: " + _index);
     }
 }

@@ -51,6 +51,7 @@ public class ToolsMenus
         dialog.transform.parent = canvasGO.transform;
         book.transform.parent = canvasGO.transform;
         fader.transform.parent = canvasGO.transform;
+
         fader.transform.SetAsLastSibling();
 
         uIManager.AddBook(book);

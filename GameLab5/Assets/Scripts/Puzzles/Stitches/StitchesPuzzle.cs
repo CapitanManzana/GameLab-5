@@ -56,6 +56,9 @@ public class StitchesPuzzle : Puzzle
         "I need to search the room and find all the missing pieces before I can sew it."
     };
 
+    [Tooltip("Speaker name displayed for narrative thoughts (e.g. 'Sahhka').")]
+    [SerializeField] private string _thoughtSpeaker = "Sahhka";
+
     // Runtime state
     private int _gatheredPieces = 0;
     private int _sewnSeams = 0;
@@ -165,6 +168,14 @@ public class StitchesPuzzle : Puzzle
         {
             if (_bedVisualPieces[i] != null)
             {
+                // Safety guard: if an item assigned to _bedVisualPieces is actually a world pickup (has PuzzlePickableObject),
+                // do NOT deactivate it because it's a world collectible item, not a decorative bed prop.
+                if (_bedVisualPieces[i].GetComponent<PuzzlePickableObject>() != null)
+                {
+                    Debug.LogWarning($"[StitchesPuzzle] GameObject '{_bedVisualPieces[i].name}' in _bedVisualPieces has a {nameof(PuzzlePickableObject)} component! World pickups must not be assigned to _bedVisualPieces (which is only for decorative props on the bed). Skipping to prevent deactivating the collectible item.", this);
+                    continue;
+                }
+
                 _bedVisualPieces[i].SetActive(i < _gatheredPieces);
             }
         }
@@ -175,10 +186,11 @@ public class StitchesPuzzle : Puzzle
         if (_incompleteDialogue == null || _incompleteDialogue.Length == 0) return;
 
         DialogueTemplate dialogue = CurrentPlayer != null ? CurrentPlayer.GetComponent<DialogueTemplate>() : null;
-        if (dialogue == null) dialogue = DialogueTemplate.Instance;
+        if (dialogue == null) dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
 
         if (dialogue != null)
         {
+            dialogue.SetThought(_thoughtSpeaker);
             dialogue.DialogeStart(_incompleteDialogue);
         }
     }
@@ -188,10 +200,11 @@ public class StitchesPuzzle : Puzzle
         if (_completionDialogue == null || _completionDialogue.Length == 0) return;
 
         DialogueTemplate dialogue = CurrentPlayer != null ? CurrentPlayer.GetComponent<DialogueTemplate>() : null;
-        if (dialogue == null) dialogue = DialogueTemplate.Instance;
+        if (dialogue == null) dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
 
         if (dialogue != null)
         {
+            dialogue.SetThought(_thoughtSpeaker);
             dialogue.DialogeStart(_completionDialogue);
         }
     }

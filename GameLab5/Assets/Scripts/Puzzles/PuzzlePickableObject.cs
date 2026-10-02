@@ -28,6 +28,14 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
     [Tooltip("If true, destroys the GameObject upon pickup. If false, simply deactivates it.")]
     [SerializeField] private bool _destroyOnPickup = true;
 
+    [Header("Thought / Storytelling Dialogue")]
+    [Tooltip("Optional narrative dialogue lines triggered when this item is picked up (displays as an internal thought without portrait image).")]
+    [TextArea(2, 4)]
+    [SerializeField] protected string[] _pickupDialogue;
+
+    [Tooltip("Speaker name displayed for the thought dialogue (e.g. 'Sahhka', 'Pensamiento', or leave empty).")]
+    [SerializeField] protected string _thoughtSpeaker = "Sahhka";
+
     #region IInteractable Properties
     /// <summary>
     /// Interaction prompt text.
@@ -51,6 +59,9 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
             AudioSource.PlayClipAtPoint(_pickupSound, transform.position);
         }
 
+        // Trigger thought dialogue via the dialogue system (without image)
+        TriggerPickupThought(player);
+
         // Notify derived puzzle logic
         OnPickedUp(player);
 
@@ -62,6 +73,36 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
         else
         {
             gameObject.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Displays pickup dialogue as an internal character thought (without portrait image) using DialogueTemplate.
+    /// </summary>
+    /// <param name="player">The player controller collecting this item.</param>
+    protected virtual void TriggerPickupThought(PlayerController player)
+    {
+        if (_pickupDialogue == null || _pickupDialogue.Length == 0) return;
+
+        DialogueTemplate dialogue = null;
+        if (player != null)
+        {
+            dialogue = player.GetComponent<DialogueTemplate>();
+        }
+
+        if (dialogue == null)
+        {
+            dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
+        }
+
+        if (dialogue != null)
+        {
+            dialogue.SetThought(_thoughtSpeaker);
+            dialogue.DialogeStart(_pickupDialogue);
+        }
+        else
+        {
+            Debug.LogWarning($"[{GetType().Name}] No DialogueTemplate found to display pickup thought.", this);
         }
     }
 

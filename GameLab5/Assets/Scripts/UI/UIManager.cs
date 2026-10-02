@@ -20,10 +20,15 @@ public class UIManager : MonoBehaviour
     [Space(5)]
     [SerializeField] private Fader _fader;
 
+    [Header("Inform Popup Settings")]
+    [Tooltip("The popup dialog used for informative notifications/modals.")]
+    [SerializeField] private UIInformPopup _informPopup;
+
     private bool _isOpen = false;
 
     public bool IsBookOpen => _isOpen;
     public Fader Fader => _fader != null ? _fader : Fader.Instance;
+    public UIInformPopup InformPopup => _informPopup;
 
     private void Awake()
     {
@@ -51,6 +56,11 @@ public class UIManager : MonoBehaviour
         if (_fader == null)
         {
             Debug.LogError("Fader component not found in the scene. Please assign it in the UIManager.");
+        }
+
+        if (_informPopup == null)
+        {
+            _informPopup = GetComponentInChildren<UIInformPopup>(true);
         }
     }
 
@@ -202,5 +212,54 @@ public class UIManager : MonoBehaviour
     public void AddFader(Fader fader)
     {
         if (_fader == null) _fader = fader;
+    }
+
+    /// <summary>
+    /// Displays an informative popup with a message, a button to dismiss, and visual feedback via DOTween.
+    /// </summary>
+    /// <param name="message">The text message to display</param>
+    /// <param name="onClose">Optional callback invoked when the popup is closed</param>
+    public void UIInform(string message, System.Action onClose = null)
+    {
+        UIInform("Información", message, "Aceptar", onClose);
+    }
+
+    /// <summary>
+    /// Displays an informative popup with a message, custom button text, and visual feedback via DOTween.
+    /// </summary>
+    /// <param name="message">The text message to display</param>
+    /// <param name="buttonText">The text on the close button (e.g. 'Aceptar', 'Entendido', 'Cerrar')</param>
+    /// <param name="onClose">Optional callback invoked when the popup is closed</param>
+    public void UIInform(string message, string buttonText, System.Action onClose = null)
+    {
+        UIInform("Información", message, buttonText, onClose);
+    }
+
+    /// <summary>
+    /// Displays an informative popup with title, message, custom button text, and visual feedback via DOTween.
+    /// </summary>
+    /// <param name="title">The title/header of the popup</param>
+    /// <param name="message">The text message to display</param>
+    /// <param name="buttonText">The text on the close button</param>
+    /// <param name="onClose">Optional callback invoked when the popup is closed</param>
+    public void UIInform(string title, string message, string buttonText, System.Action onClose = null)
+    {
+        if (_informPopup != null)
+        {
+            _informPopup.Show(title, message, buttonText, onClose);
+        }
+        else
+        {
+            Debug.LogError("[UIManager] Could not show UIInform: No UIInformPopup assigned. Please assign it in the UIManager Inspector.");
+        }
+    }
+
+    /// <summary>
+    /// Assigns a UIInformPopup instance to this UIManager.
+    /// </summary>
+    /// <param name="popup">The popup to assign</param>
+    public void AddInformPopup(UIInformPopup popup)
+    {
+        if (_informPopup == null) _informPopup = popup;
     }
 }
