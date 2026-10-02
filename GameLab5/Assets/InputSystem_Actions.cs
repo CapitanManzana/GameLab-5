@@ -181,6 +181,16 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""HideControls"",
+                    ""type"": ""Button"",
+                    ""id"": ""4f4f9389-78da-4b56-acdc-1d5692e833b1"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -544,6 +554,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""BookInteract"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""716110b3-f1e1-455f-891c-53b69ddfe022"",
+                    ""path"": ""<Keyboard>/h"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""HideControls"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1201,6 +1222,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Next = m_Player.FindAction("Next", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_BookInteract = m_Player.FindAction("BookInteract", throwIfNotFound: true);
+        m_Player_HideControls = m_Player.FindAction("HideControls", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1307,6 +1329,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Next;
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_BookInteract;
+    private readonly InputAction m_Player_HideControls;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1354,6 +1377,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/BookInteract".
         /// </summary>
         public InputAction @BookInteract => m_Wrapper.m_Player_BookInteract;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/HideControls".
+        /// </summary>
+        public InputAction @HideControls => m_Wrapper.m_Player_HideControls;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1407,6 +1434,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @BookInteract.started += instance.OnBookInteract;
             @BookInteract.performed += instance.OnBookInteract;
             @BookInteract.canceled += instance.OnBookInteract;
+            @HideControls.started += instance.OnHideControls;
+            @HideControls.performed += instance.OnHideControls;
+            @HideControls.canceled += instance.OnHideControls;
         }
 
         /// <summary>
@@ -1445,6 +1475,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @BookInteract.started -= instance.OnBookInteract;
             @BookInteract.performed -= instance.OnBookInteract;
             @BookInteract.canceled -= instance.OnBookInteract;
+            @HideControls.started -= instance.OnHideControls;
+            @HideControls.performed -= instance.OnHideControls;
+            @HideControls.canceled -= instance.OnHideControls;
         }
 
         /// <summary>
@@ -1904,6 +1937,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBookInteract(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "HideControls" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnHideControls(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

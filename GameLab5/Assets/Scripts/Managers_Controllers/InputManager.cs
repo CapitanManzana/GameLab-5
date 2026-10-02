@@ -116,6 +116,8 @@ public class InputManager : MonoBehaviour
     public event Action OnBookOpenedStarted;
     public event Action OnBookOpenedPerformed;
     public event Action OnBookOpenedCanceled;
+
+    public event Action OnHPressed;
     #endregion
 
     private void Awake()
@@ -204,6 +206,9 @@ public class InputManager : MonoBehaviour
 
         // Exit interaction callback
         _inputActions.Interact.Exit.performed += HandleExitInteractPerformed;
+
+        // H interaction
+        _inputActions.Player.HideControls.started += HandleHPressed;
     }
 
     private void UnregisterCallbacks()
@@ -219,6 +224,8 @@ public class InputManager : MonoBehaviour
         _inputActions.Player.BookInteract.canceled -= HandleBookOpenedCanceled;
 
         _inputActions.Interact.Exit.performed -= HandleExitInteractPerformed;
+
+        _inputActions.Player.HideControls.started -= HandleHPressed;
     }
 
     /// <summary>
@@ -262,6 +269,8 @@ public class InputManager : MonoBehaviour
     /// - Listened to by PlayerController to close notes and exit inspection mode.
     /// </summary>
     private void HandleExitInteractPerformed(InputAction.CallbackContext context) => OnExitInteractPerformed?.Invoke();
+
+    private void HandleHPressed(InputAction.CallbackContext context) => OnHPressed?.Invoke();
     #endregion
 
     #region Action Map Management
