@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 /* =========================================================================================================
  * INPUT MANAGER DOCUMENTATION & USER GUIDE
@@ -140,6 +141,13 @@ public class InputManager : MonoBehaviour
         Actions = _inputActions;
 
         RegisterCallbacks();
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnablePlayerInput();
+        EnableUIInput();
     }
 
     private void OnEnable()
@@ -157,6 +165,7 @@ public class InputManager : MonoBehaviour
     {
         if (Instance == this)
         {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             UnregisterCallbacks();
             _inputActions?.Dispose();
             Instance = null;
@@ -175,12 +184,25 @@ public class InputManager : MonoBehaviour
     {
         if (_inputActions == null) return;
 
-        MoveInput = _inputActions.Player.Move.ReadValue<Vector2>();
-        LookInput = _inputActions.Player.Look.ReadValue<Vector2>();
-        IsSprinting = _inputActions.Player.Sprint.IsPressed();
-        IsCrouching = _inputActions.Player.Crouch.IsPressed();
-        InteractTriggered = _inputActions.Player.Interact.WasPressedThisFrame();
-        InteractHeld = _inputActions.Player.Interact.IsPressed();
+        if (_inputActions.Player.enabled)
+        {
+            MoveInput = _inputActions.Player.Move.ReadValue<Vector2>();
+            LookInput = _inputActions.Player.Look.ReadValue<Vector2>();
+            IsSprinting = _inputActions.Player.Sprint.IsPressed();
+            IsCrouching = _inputActions.Player.Crouch.IsPressed();
+            InteractTriggered = _inputActions.Player.Interact.WasPressedThisFrame();
+            InteractHeld = _inputActions.Player.Interact.IsPressed();
+        }
+        else
+        {
+            MoveInput = Vector2.zero;
+            LookInput = Vector2.zero;
+            IsSprinting = false;
+            IsCrouching = false;
+            InteractTriggered = false;
+            InteractHeld = false;
+        }
+
         BookOpened = _inputActions.Player.BookInteract.WasPressedThisFrame();
         BookHeld = _inputActions.Player.BookInteract.IsPressed();
 

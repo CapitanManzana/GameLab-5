@@ -1,20 +1,362 @@
 using System.Collections;
+using System.IO;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Video;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
+/// <summary>
+/// Handles playback of the intro cutscene across WebGL and Standalone builds.
+/// Uses a dedicated RenderTexture and fullscreen UI overlay to guarantee flawless
+/// visual rendering in Universal Render Pipeline (URP) without relying on 3D material overrides.
+/// </summary>
+[RequireComponent(typeof(VideoPlayer))]
 public class CutSceneHandler : MonoBehaviour
 {
-    float videoLength = 7.5f;
-    [SerializeField] GameObject menu;
+    [Header("UI References")]
+    [Tooltip("The menu GameObject to activate once the cutscene ends or is skipped.")]
+    [SerializeField] private GameObject menu;
+
+    [Header("Cutscene Settings")]
+    [Tooltip("Maximum fallback duration in seconds in case video completion fails to fire.")]
+    [SerializeField] private float _fallbackDuration = 20f;
+
+    [Tooltip("Allow the player to skip the cutscene with keyboard or mouse click.")]
+    [SerializeField] private bool _allowSkip = true;
+
+    private VideoPlayer _videoPlayer;
+    private RenderTexture _renderTexture;
+    private GameObject _canvasGo;
+    private RawImage _rawImage;
+    private AspectRatioFitter _fitter;
+    private bool _isEnded = false;
+    private Coroutine _fallbackCoroutine;
+    private float _timeSinceStart = 0f;
+    private const float SkipGracePeriod = 0.5f;
+
+    private void Awake()
+    {
+        _videoPlayer = GetComponent<VideoPlayer>();
+        _videoPlayer.playOnAwake = false;
+
+        // Create a dedicated RenderTexture for rock-solid URP presentation across WebGL and Standalone
+        _renderTexture = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32)
+        {
+            name = "CutsceneRenderTexture",
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
+        };
+        _renderTexture.Create();
+
+        // Direct VideoPlayer output to the RenderTexture
+        _videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+        _videoPlayer.targetTexture = _renderTexture;
+
+        // Build fullscreen UI overlay to guarantee the video is always visible on top of any 3D geometry
+        CreateFullscreenUI();
+
+        // Also assign the RenderTexture to the 3D mesh material as a fallback
+        Renderer meshRenderer = GetComponent<Renderer>();
+        if (meshRenderer != null)
+        {
+            meshRenderer.material.mainTexture = _renderTexture;
+            if (meshRenderer.material.HasProperty("_BaseMap"))
+            {
+                meshRenderer.material.SetTexture("_BaseMap", _renderTexture);
+            }
+        }
+
+        // Configure video source per platform
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // WebGL requires URL-based video streaming from StreamingAssets
+        string videoPath = Path.Combine(Application.streamingAssetsPath, "Cutscene.mp4").Replace('\\', '/');
+        _videoPlayer.source = VideoSource.Url;
+        _videoPlayer.url = videoPath;
+#else
+        // Standalone PC and Editor: prefer assigned native VideoClip; fallback to StreamingAssets if null
+        if (_videoPlayer.clip != null)
+        {
+            _videoPlayer.source = VideoSource.VideoClip;
+        }
+        else
+        {
+            string fullPath = Path.Combine(Application.streamingAssetsPath, "Cutscene.mp4");
+            if (File.Exists(fullPath))
+            {
+                _videoPlayer.source = VideoSource.Url;
+                _videoPlayer.url = fullPath;
+            }
+        }
+#endif
+
+        // Subscribe to VideoPlayer events
+        _videoPlayer.prepareCompleted += HandleVideoPrepared;
+        _videoPlayer.loopPointReached += HandleVideoFinished;
+        _videoPlayer.errorReceived += HandleVideoError;
+    }
+
+    private void CreateFullscreenUI()
+    {
+        _canvasGo = new GameObject("CutsceneCanvas");
+        _canvasGo.transform.SetParent(null);
+
+        Canvas canvas = _canvasGo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 999; // Display on top of all 3D geometry and other canvases
+
+        CanvasScaler scaler = _canvasGo.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+
+        // Background black panel to ensure clean pillarbox/letterbox borders
+        GameObject bgGo = new GameObject("CutsceneBackground", typeof(RectTransform), typeof(Image));
+        bgGo.transform.SetParent(_canvasGo.transform, false);
+        RectTransform bgRect = bgGo.GetComponent<RectTransform>();
+        bgRect.anchorMin = Vector2.zero;
+        bgRect.anchorMax = Vector2.one;
+        bgRect.sizeDelta = Vector2.zero;
+        Image bgImg = bgGo.GetComponent<Image>();
+        bgImg.color = Color.black;
+        bgImg.raycastTarget = false;
+
+        // RawImage for the video display with 16:9 aspect ratio fitting
+        GameObject rawImageGo = new GameObject("CutsceneDisplay", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
+        rawImageGo.transform.SetParent(_canvasGo.transform, false);
+
+        RectTransform rect = rawImageGo.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.sizeDelta = Vector2.zero;
+
+        _rawImage = rawImageGo.GetComponent<RawImage>();
+        _rawImage.texture = _renderTexture;
+        _rawImage.color = Color.white;
+        _rawImage.raycastTarget = false;
+
+        _fitter = rawImageGo.GetComponent<AspectRatioFitter>();
+        _fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        _fitter.aspectRatio = 16f / 9f;
+    }
 
     private void Start()
     {
-        StartCoroutine (ActivateMenu ());
+        // Configure audio
+        if (_videoPlayer.audioTrackCount > 0)
+        {
+            _videoPlayer.SetDirectAudioVolume(0, 1f);
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // On WebGL, mute direct audio initially to comply with browser autoplay policies.
+        // It will unmute as soon as the user clicks anywhere on the screen.
+        _videoPlayer.SetDirectAudioMute(0, true);
+#else
+        // On Standalone and Editor, ensure direct audio is unmuted from the start
+        _videoPlayer.SetDirectAudioMute(0, false);
+#endif
+
+        _videoPlayer.Prepare();
+        _fallbackCoroutine = StartCoroutine(FallbackTimerRoutine(_fallbackDuration));
     }
 
-    IEnumerator ActivateMenu()
+    private void Update()
     {
-        yield return new WaitForSeconds(videoLength);
-        menu.SetActive(true);
+        if (_isEnded) return;
+
+        _timeSinceStart += Time.unscaledDeltaTime;
+
+        bool skipRequested = false;
+
+#if ENABLE_INPUT_SYSTEM
+        var kb = Keyboard.current;
+        if (kb != null)
+        {
+            if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || 
+                kb.numpadEnterKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)
+            {
+                skipRequested = true;
+            }
+        }
+
+        var mouse = Mouse.current;
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (_videoPlayer.GetDirectAudioMute(0))
+            {
+                // Unmute audio on first user click in WebGL without skipping immediately
+                _videoPlayer.SetDirectAudioMute(0, false);
+            }
+            else if (_allowSkip && _timeSinceStart > SkipGracePeriod)
+            {
+                skipRequested = true;
+            }
+#else
+            if (_allowSkip && _timeSinceStart > SkipGracePeriod)
+            {
+                skipRequested = true;
+            }
+#endif
+        }
+#else
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || 
+            Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Escape))
+        {
+            skipRequested = true;
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (_videoPlayer.GetDirectAudioMute(0))
+            {
+                _videoPlayer.SetDirectAudioMute(0, false);
+            }
+            else if (_allowSkip && _timeSinceStart > SkipGracePeriod)
+            {
+                skipRequested = true;
+            }
+#else
+            if (_allowSkip && _timeSinceStart > SkipGracePeriod)
+            {
+                skipRequested = true;
+            }
+#endif
+        }
+#endif
+
+        if (_allowSkip && skipRequested)
+        {
+            EndCutscene();
+        }
+    }
+
+    private void HandleVideoPrepared(VideoPlayer vp)
+    {
+        if (_isEnded) return;
+
+        // Update aspect ratio if video dimensions are known
+        if (vp.width > 0 && vp.height > 0 && _fitter != null)
+        {
+            _fitter.aspectRatio = (float)vp.width / (float)vp.height;
+        }
+
+        // Adapt fallback duration to the actual video duration with extra safety margin
+        if (vp.length > 0)
+        {
+            float speed = vp.playbackSpeed > 0f ? vp.playbackSpeed : 1f;
+            float expectedDuration = (float)(vp.length / speed) + 2f;
+            if (_fallbackCoroutine != null)
+            {
+                StopCoroutine(_fallbackCoroutine);
+            }
+            _fallbackCoroutine = StartCoroutine(FallbackTimerRoutine(expectedDuration));
+        }
+
+        vp.Play();
+    }
+
+    private void HandleVideoFinished(VideoPlayer vp)
+    {
+        EndCutscene();
+    }
+
+    private void HandleVideoError(VideoPlayer vp, string message)
+    {
+        Debug.LogWarning($"[CutSceneHandler] VideoPlayer encountered an error: {message}. Source: {vp.source}");
+
+        // If VideoClip failed, try fallback to StreamingAssets URL before skipping
+        if (vp.source == VideoSource.VideoClip)
+        {
+            string fullPath = Path.Combine(Application.streamingAssetsPath, "Cutscene.mp4");
+            if (File.Exists(fullPath))
+            {
+                Debug.LogWarning("[CutSceneHandler] Retrying playback using StreamingAssets file URL fallback...");
+                vp.source = VideoSource.Url;
+                vp.url = fullPath;
+                vp.Prepare();
+                return;
+            }
+        }
+
+        EndCutscene();
+    }
+
+    private IEnumerator FallbackTimerRoutine(float duration)
+    {
+        yield return new WaitForSecondsRealtime(duration);
+        if (!_isEnded)
+        {
+            Debug.LogWarning("[CutSceneHandler] Cutscene reached fallback safety timeout. Activating menu.");
+            EndCutscene();
+        }
+    }
+
+    private void EndCutscene()
+    {
+        if (_isEnded) return;
+        _isEnded = true;
+
+        if (_fallbackCoroutine != null)
+        {
+            StopCoroutine(_fallbackCoroutine);
+            _fallbackCoroutine = null;
+        }
+
+        if (_videoPlayer != null && _videoPlayer.isPlaying)
+        {
+            _videoPlayer.Stop();
+        }
+
+        if (_canvasGo != null)
+        {
+            Destroy(_canvasGo);
+            _canvasGo = null;
+        }
+
+        if (_renderTexture != null)
+        {
+            if (_videoPlayer != null)
+            {
+                _videoPlayer.targetTexture = null;
+            }
+            _renderTexture.Release();
+            Destroy(_renderTexture);
+            _renderTexture = null;
+        }
+
+        if (menu != null)
+        {
+            menu.SetActive(true);
+        }
+
         gameObject.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (_videoPlayer != null)
+        {
+            _videoPlayer.prepareCompleted -= HandleVideoPrepared;
+            _videoPlayer.loopPointReached -= HandleVideoFinished;
+            _videoPlayer.errorReceived -= HandleVideoError;
+        }
+
+        if (_canvasGo != null)
+        {
+            Destroy(_canvasGo);
+            _canvasGo = null;
+        }
+
+        if (_renderTexture != null)
+        {
+            _renderTexture.Release();
+            Destroy(_renderTexture);
+            _renderTexture = null;
+        }
     }
 }

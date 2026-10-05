@@ -39,7 +39,15 @@ public class Fader : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
+            // Another Fader instance already exists and persists across scenes.
+            // Disable this duplicate's Image component and raycast target so it does not block clicks
+            // or duplicate the fade overlay, but keep the GameObject alive so existing Inspector UnityEvent button references do not break.
+            _fadeImage = GetComponent<Image>();
+            if (_fadeImage != null)
+            {
+                _fadeImage.raycastTarget = false;
+                _fadeImage.enabled = false;
+            }
             return;
         }
 
@@ -54,6 +62,17 @@ public class Fader : MonoBehaviour
 
     private void Start()
     {
+        if (Instance != null && Instance != this)
+        {
+            // If this is a duplicate in a scene without a PlayerController, ensure cursor is unlocked for UI interaction
+            if (PlayerController.Instance == null)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+            return;
+        }
+
         if (_fadeImage == null)
         {
             _fadeImage = GetComponent<Image>();
@@ -135,6 +154,12 @@ public class Fader : MonoBehaviour
     /// <param name="sceneIndex">The index of the scene to change</param>
     public void FadeAndChangeScene(int sceneIndex)
     {
+        if (Instance != null && Instance != this)
+        {
+            Instance.FadeAndChangeScene(sceneIndex);
+            return;
+        }
+
         if (_isFading || sceneIndex >= SceneManager.sceneCountInBuildSettings || sceneIndex < 0) return;
         StartCoroutine(FadeAndLoadRoutine(sceneIndex, null));
     }
@@ -145,6 +170,12 @@ public class Fader : MonoBehaviour
     /// <param name="sceneName">The name of the scene to change</param>
     public void FadeAndChangeScene(string sceneName)
     {
+        if (Instance != null && Instance != this)
+        {
+            Instance.FadeAndChangeScene(sceneName);
+            return;
+        }
+
         if (_isFading || string.IsNullOrEmpty(sceneName)) return;
         StartCoroutine(FadeAndLoadRoutine(-1, sceneName));
     }
@@ -183,6 +214,11 @@ public class Fader : MonoBehaviour
             yield return null;
         }
 
+        // Restore cursor state upon loading the new scene so UI buttons can be interacted with.
+        // Exploration scenes with a PlayerController will re-lock it automatically in PlayerController.Start().
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         // 4. Black screen pause in the new scene (Scene 2)
         if (_blackScreenDuration > 0f)
         {
@@ -199,6 +235,13 @@ public class Fader : MonoBehaviour
             {
                 _fadeImage.raycastTarget = false;
             }
+
+            // Ensure cursor remains free for interaction if no PlayerController exists in this scene
+            if (PlayerController.Instance == null)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
         });
 
         while (!fadeCompleted) yield return null;
@@ -212,6 +255,12 @@ public class Fader : MonoBehaviour
     /// <param name="callbackAfterPause">If you want the callback to execute after the black screen or not</param>
     public void FadeOut(UnityEvent onFadeOutComplete = null, UnityEvent onFadeInComplete = null, bool callbackAfterPause = false)
     {
+        if (Instance != null && Instance != this)
+        {
+            Instance.FadeOut(onFadeOutComplete, onFadeInComplete, callbackAfterPause);
+            return;
+        }
+
         if (_isFading) return;
         _isFading = true;
         _fadeImage.raycastTarget = true;
@@ -236,6 +285,12 @@ public class Fader : MonoBehaviour
     /// <param name="delay">Optional delay before starting the fade in</param>
     public void FadeIn(UnityEvent onFadeInComplete = null, float delay = 0f)
     {
+        if (Instance != null && Instance != this)
+        {
+            Instance.FadeIn(onFadeInComplete, delay);
+            return;
+        }
+
         _isFading = true;
         _fadeImage.raycastTarget = true;
         _fadeImage.DOKill();

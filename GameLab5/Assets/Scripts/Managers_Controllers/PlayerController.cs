@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 /// <summary>
 /// First-person exploration controller tailored for narrative adventure games (e.g. What Remains of Edith Finch).
@@ -188,12 +191,55 @@ public class PlayerController : MonoBehaviour
     {
         if (InputManager.Instance == null) return;
 
+        // If the book or modal UI is open, freeze player controller completely and skip camera/movement updates
+        if (UIManager.Instance != null && UIManager.Instance.IsBookOpen)
+        {
+            _smoothedLookInput = Vector2.zero;
+            _horizontalVelocity = Vector3.zero;
+            _verticalVelocity = 0f;
+            IsMoving = false;
+            IsSprinting = false;
+            CurrentSpeed = 0f;
+            return;
+        }
+
         UpdateGroundedState();
+        HandleCursorLockState();
         HandleCameraLook();
         HandleCrouch();
         HandleMovement();
         HandleHeadBob();
         HandleInteraction();
+    }
+
+    /// <summary>
+    /// Manages cursor locking for WebGL and desktop builds.
+    /// Re-locks the cursor upon mouse click during first-person exploration,
+    /// which satisfies browser Pointer Lock security requirements in WebGL iframes (e.g. itch.io).
+    /// </summary>
+    private void HandleCursorLockState()
+    {
+        if (_isInteracting) return;
+        if (UIManager.Instance != null && UIManager.Instance.IsBookOpen) return;
+        if (UIManager.Instance != null && UIManager.Instance.InformPopup != null && UIManager.Instance.InformPopup.IsOpen) return;
+
+        if (Cursor.lockState != CursorLockMode.Locked)
+        {
+#if ENABLE_INPUT_SYSTEM
+            var mouse = Mouse.current;
+            if (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+#else
+            if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+#endif
+        }
     }
 
     #region Public Methods
@@ -249,7 +295,8 @@ public class PlayerController : MonoBehaviour
     {
         if (_cameraHolder == null) return;
 
-        if (_isInteracting)
+        // Stop camera rotation during inspection, when book is open, or when cursor is unlocked (e.g. menus/browser focus)
+        if (_isInteracting || Cursor.lockState != CursorLockMode.Locked || (UIManager.Instance != null && UIManager.Instance.IsBookOpen))
         {
             _smoothedLookInput = Vector2.zero;
             return;
