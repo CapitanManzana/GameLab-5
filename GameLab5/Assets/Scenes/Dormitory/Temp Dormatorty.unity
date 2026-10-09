@@ -248,7 +248,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &19921287
 Transform:
@@ -8134,6 +8134,7 @@ GameObject:
   - component: {fileID: 509548565}
   - component: {fileID: 509548564}
   - component: {fileID: 509548563}
+  - component: {fileID: 509548567}
   m_Layer: 3
   m_Name: Note4
   m_TagString: Untagged
@@ -8249,6 +8250,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509548561}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &509548567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509548561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!1 &512408601
 GameObject:
   m_ObjectHideFlags: 0
@@ -8486,6 +8501,7 @@ GameObject:
   - component: {fileID: 519965901}
   - component: {fileID: 519965900}
   - component: {fileID: 519965899}
+  - component: {fileID: 519965903}
   m_Layer: 3
   m_Name: Note2
   m_TagString: Untagged
@@ -8601,6 +8617,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519965897}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &519965903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519965897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!1 &527309396
 GameObject:
   m_ObjectHideFlags: 0
@@ -10085,6 +10115,7 @@ GameObject:
   - component: {fileID: 590142655}
   - component: {fileID: 590142654}
   - component: {fileID: 590142653}
+  - component: {fileID: 590142657}
   m_Layer: 3
   m_Name: Note3
   m_TagString: Untagged
@@ -10200,6 +10231,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 590142651}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &590142657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590142651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!1 &594189629
 GameObject:
   m_ObjectHideFlags: 0
@@ -11139,7 +11184,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &657727956
 Transform:
@@ -14104,7 +14149,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &854256561
 Transform:
@@ -15071,12 +15116,13 @@ GameObject:
   - component: {fileID: 928811653}
   - component: {fileID: 928811654}
   - component: {fileID: 928811655}
+  - component: {fileID: 928811656}
   m_Layer: 3
   m_Name: Stiches Puzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &928811653
 Transform:
@@ -15153,6 +15199,20 @@ MonoBehaviour:
   - The dress is torn and incomplete.
   - I need to search the room and find all the missing pieces before I can sew it.
   _thoughtSpeaker: Sahhka
+--- !u!114 &928811656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928811652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!1 &933661976
 GameObject:
   m_ObjectHideFlags: 0
@@ -15170,7 +15230,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &933661977
 Transform:
@@ -18176,6 +18236,7 @@ GameObject:
   - component: {fileID: 1109053686}
   - component: {fileID: 1109053685}
   - component: {fileID: 1109053684}
+  - component: {fileID: 1109053688}
   m_Layer: 3
   m_Name: Note1
   m_TagString: Untagged
@@ -18291,6 +18352,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1109053682}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1109053688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109053682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!43 &1110863381
 Mesh:
   m_ObjectHideFlags: 0
@@ -20675,7 +20750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
   _name: "Juh\xE0n"
-  _sprite: {fileID: -6742935260945194053, guid: b5ea8ebee4095a04ba8f770632b1bc28, type: 3}
+  _sprite: {fileID: -1536170656980497258, guid: 035cb8ddb3676af44b97a386775f41aa, type: 3}
   DialogueText:
   - Hey Sahka!
   - Want to sneak out+later tonight?
@@ -20946,7 +21021,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &1257542320
 Transform:
@@ -22624,7 +22699,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &1383357326
 Transform:
@@ -24123,7 +24198,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &1466744460
 Transform:
@@ -24909,7 +24984,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &1504247978
 Transform:
@@ -25241,6 +25316,7 @@ GameObject:
   - component: {fileID: 1545493712}
   - component: {fileID: 1545493711}
   - component: {fileID: 1545493710}
+  - component: {fileID: 1545493715}
   m_Layer: 3
   m_Name: Piece 1
   m_TagString: Untagged
@@ -25362,6 +25438,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1545493715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545493709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!1001 &1547949943
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32343,6 +32433,7 @@ GameObject:
   - component: {fileID: 1976231084}
   - component: {fileID: 1976231083}
   - component: {fileID: 1976231082}
+  - component: {fileID: 1976231087}
   m_Layer: 3
   m_Name: Piece 2
   m_TagString: Untagged
@@ -32464,6 +32555,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1976231087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976231081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
 --- !u!1 &1981259413
 GameObject:
   m_ObjectHideFlags: 0
