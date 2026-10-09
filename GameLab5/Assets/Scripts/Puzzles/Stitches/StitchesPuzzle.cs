@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 /* =========================================================================================================
@@ -59,6 +60,11 @@ public class StitchesPuzzle : Puzzle
     [Tooltip("Speaker name displayed for narrative thoughts (e.g. 'Sahhka').")]
     [SerializeField] private string _thoughtSpeaker = "Sahhka";
 
+    [SerializeField] private CinemachineCamera _camera;
+
+    private bool _isChangingCamera = false;
+    private CinemachineBrain _cinemachineBrain;
+
     // Runtime state
     private int _gatheredPieces = 0;
     private int _sewnSeams = 0;
@@ -100,6 +106,17 @@ public class StitchesPuzzle : Puzzle
         }
 
         UpdateBedVisuals();
+
+        _cinemachineBrain = FindAnyObjectByType<CinemachineBrain>();
+        _camera.enabled = false;
+    }
+
+    private void Update()
+    {
+        if (_isChangingCamera && !_cinemachineBrain.IsBlending) {
+            _tabletopUI.SetActive(true);
+            _isChangingCamera = false;
+        }
     }
 
     /// <summary>
@@ -162,7 +179,8 @@ public class StitchesPuzzle : Puzzle
         // Open the tabletop minigame UI (only reached when HasAllPieces is true)
         if (_tabletopUI != null)
         {
-            _tabletopUI.SetActive(true);
+            _isChangingCamera = true;
+            _camera.enabled = true;
         }
     }
 
@@ -172,6 +190,8 @@ public class StitchesPuzzle : Puzzle
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(false);
+            _isChangingCamera = false;
+            _camera.enabled = false;
         }
     }
 

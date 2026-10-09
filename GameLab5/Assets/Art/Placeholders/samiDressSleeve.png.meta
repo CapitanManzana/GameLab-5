@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 69f9c31ab4697a94c9e4370c8f3fbdcc
+guid: d1d6c29c2b44df649a74a53d6c34e048
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1845959236867809864
-    second: samiDressTop_0
+      213: -5440122307322019686
+    second: samiDressSleeve_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: samiDressTop_0
+      name: samiDressSleeve_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 474
-        height: 398
+        width: 345
+        height: 578
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8bd94a8bad5d166e0800000000000000
-      internalID: -1845959236867809864
+      spriteID: a908461a59dc084b0800000000000000
+      internalID: -5440122307322019686
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      samiDressTop_0: -1845959236867809864
+      samiDressSleeve_0: -5440122307322019686
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
