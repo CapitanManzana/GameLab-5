@@ -81,7 +81,7 @@ public class StitchesPuzzle : Puzzle
         {
             if (IsSolved) return "Traditional Dress (Mended)";
             if (!HasAllPieces) return $"Torn Dress ({_gatheredPieces}/{_totalPiecesNeeded} pieces found)";
-            return "Mend Traditional Dress [E]";
+            return "Mend Traditional Dress";
         }
     }
     #endregion
