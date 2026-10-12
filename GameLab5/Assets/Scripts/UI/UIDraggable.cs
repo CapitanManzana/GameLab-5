@@ -81,7 +81,6 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         if (_isSnapped && _lockOnSnap) return;
 
         _canvasGroup.alpha = 1f;
-        _canvasGroup.blocksRaycasts = true;
 
         // Check if close enough to target slot
         if (_targetSlot != null && Vector2.Distance(_rectTransform.position, _targetSlot.position) <= _snapDistance)
@@ -90,6 +89,8 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         }
         else
         {
+            _canvasGroup.blocksRaycasts = true;
+            _canvasGroup.interactable = true;
             // Return to starting position
             _rectTransform.anchoredPosition = _startAnchoredPosition;
         }
@@ -106,6 +107,7 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         if (_lockOnSnap)
         {
             _canvasGroup.blocksRaycasts = false;
+            _canvasGroup.interactable = false;
         }
 
         if (_snapSound != null)
@@ -124,6 +126,7 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         _isSnapped = false;
         _canvasGroup.alpha = 1f;
         _canvasGroup.blocksRaycasts = true;
+        _canvasGroup.interactable = true;
         _rectTransform.anchoredPosition = _startAnchoredPosition;
     }
 }

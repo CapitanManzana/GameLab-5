@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 /* =========================================================================================================
  * SEAM LINE (GUIDED STITCHING CLICK TARGET)
@@ -11,7 +12,7 @@ using UnityEngine.EventSystems;
  * 
  * HOW IT WORKS:
  * 1. Remains invisible until both adjacent pieces (_pieceA and _pieceB) are placed.
- * 2. When both pieces snap into position, the dotted line/point automatically becomes visible.
+ * 2. When both pieces snap into position, the dotted line/point automatically becomes visible and moves to the front.
  * 3. The player clicks the line/point to sew it.
  * 4. It turns into a sewn seam, plays audio, and notifies StitchesPuzzle.
  * =========================================================================================================
@@ -59,6 +60,8 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
     // Runtime state
     private bool _isSewn = false;
     private bool _isVisible = false;
+    private CanvasGroup _canvasGroup;
+    private Button _button;
 
     public bool IsSewn => _isSewn;
 
@@ -67,6 +70,18 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
         if (_seamGraphic == null)
         {
             _seamGraphic = GetComponent<Graphic>();
+        }
+
+        _canvasGroup = GetComponent<CanvasGroup>();
+        if (_canvasGroup == null)
+        {
+            _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
+
+        _button = GetComponent<Button>();
+        if (_button != null)
+        {
+            _button.onClick.AddListener(SewSeam);
         }
 
         if (_stitchesPuzzle == null)
@@ -150,6 +165,29 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
             }
         }
 
+        // Hide "Click to sew" text if any child TMP_Text exists
+        TMP_Text tmpText = GetComponentInChildren<TMP_Text>(true);
+        if (tmpText != null)
+        {
+            tmpText.enabled = false;
+        }
+
+        // Disable button click once sewn
+        if (_button != null)
+        {
+            _button.interactable = false;
+        }
+
+        // Keep seam visually visible, but disable raycasts since it is already sewn
+        if (_canvasGroup != null)
+        {
+            _canvasGroup.blocksRaycasts = false;
+        }
+        if (_seamGraphic != null)
+        {
+            _seamGraphic.raycastTarget = false;
+        }
+
         // Audio feedback
         if (_stitchSound != null)
         {
@@ -167,10 +205,36 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
     {
         _isVisible = visible;
 
-        if (_seamGraphic != null)
+        if (_canvasGroup != null)
         {
-            _seamGraphic.enabled = visible;
-            _seamGraphic.raycastTarget = visible;
+            _canvasGroup.alpha = visible ? 1f : 0f;
+            _canvasGroup.blocksRaycasts = visible;
+            _canvasGroup.interactable = visible;
+        }
+
+        Graphic[] graphics = GetComponentsInChildren<Graphic>(true);
+        for (int i = 0; i < graphics.Length; i++)
+        {
+            if (graphics[i] != null)
+            {
+                graphics[i].enabled = visible;
+                graphics[i].raycastTarget = visible;
+            }
+        }
+
+        if (_button != null)
+        {
+            _button.interactable = visible;
+        }
+
+        if (visible)
+        {
+            transform.SetAsLastSibling();
+
+            if (_stitchesPuzzle != null)
+            {
+                _stitchesPuzzle.EnsureSeamsOnTop();
+            }
         }
     }
 }

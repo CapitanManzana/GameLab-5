@@ -64,6 +64,7 @@ public class StitchesPuzzle : Puzzle
 
     private bool _isChangingCamera = false;
     private CinemachineBrain _cinemachineBrain;
+    private Coroutine _cameraTransitionRoutine;
 
     // Runtime state
     private int _gatheredPieces = 0;
@@ -108,14 +109,19 @@ public class StitchesPuzzle : Puzzle
         UpdateBedVisuals();
 
         _cinemachineBrain = FindAnyObjectByType<CinemachineBrain>();
-        _camera.enabled = false;
+        if (_camera != null)
+        {
+            _camera.enabled = false;
+        }
     }
 
-    private void Update()
+    protected override void Update()
     {
-        if (_isChangingCamera && !_cinemachineBrain.IsBlending) {
-            _tabletopUI.SetActive(true);
-            _isChangingCamera = false;
+        base.Update();
+
+        if (_tabletopUI != null && _tabletopUI.activeInHierarchy)
+        {
+            EnsureSeamsOnTop();
         }
     }
 
@@ -176,22 +182,124 @@ public class StitchesPuzzle : Puzzle
 
     protected override void StartPuzzle()
     {
-        // Open the tabletop minigame UI (only reached when HasAllPieces is true)
+        // Quitar la UI justo al empezar el cambio de cámara
         if (_tabletopUI != null)
         {
-            _isChangingCamera = true;
-            _camera.enabled = true;
+            _tabletopUI.SetActive(false);
         }
+
+        if (_cameraTransitionRoutine != null)
+        {
+            StopCoroutine(_cameraTransitionRoutine);
+        }
+
+        _cameraTransitionRoutine = StartCoroutine(EnterPuzzleRoutine());
     }
 
     protected override void ExitPuzzle()
     {
-        // Hide the tabletop minigame UI
+        if (_cameraTransitionRoutine != null)
+        {
+            StopCoroutine(_cameraTransitionRoutine);
+            _cameraTransitionRoutine = null;
+        }
+
+        _isChangingCamera = false;
+
+        // Quitar la UI justo al empezar a salir / volver a la cámara del jugador
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(false);
-            _isChangingCamera = false;
+        }
+
+        if (_camera != null)
+        {
             _camera.enabled = false;
+        }
+    }
+
+    private IEnumerator EnterPuzzleRoutine()
+    {
+        _isChangingCamera = true;
+
+        // Aseguramos que la UI esté quitada justo al empezar la transición de cámara
+        if (_tabletopUI != null)
+        {
+            _tabletopUI.SetActive(false);
+        }
+
+        if (_camera != null)
+        {
+            _camera.enabled = true;
+        }
+
+        if (_cinemachineBrain == null)
+        {
+            _cinemachineBrain = FindAnyObjectByType<CinemachineBrain>();
+        }
+
+        if (_cinemachineBrain != null && _camera != null)
+        {
+            // Esperar al final del frame para que CinemachineBrain en LateUpdate procese el inicio de la mezcla
+            yield return new WaitForEndOfFrame();
+
+            // Esperar mientras Cinemachine esté realizando la mezcla entre cámaras
+            while (_cinemachineBrain.IsBlending)
+            {
+                yield return null;
+            }
+        }
+
+        // Activar la UI una vez ha terminado el cambio de cámara
+        if (_tabletopUI != null)
+        {
+            _tabletopUI.SetActive(true);
+            EnsureSeamsOnTop();
+        }
+
+        _isChangingCamera = false;
+        _cameraTransitionRoutine = null;
+    }
+
+    /// <summary>
+    /// Ensures all seam lines remain at the top of the hierarchy, rendered on top of the dress pieces.
+    /// </summary>
+    public void EnsureSeamsOnTop()
+    {
+        if ((_seams == null || _seams.Length == 0) && _tabletopUI != null)
+        {
+            _seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
+        }
+
+        if (_seams == null || _seams.Length == 0) return;
+
+        // Group seams by their parent transform and ensure they remain at the end of their parent's children
+        for (int i = 0; i < _seams.Length; i++)
+        {
+            if (_seams[i] == null) continue;
+
+            Transform seamTransform = _seams[i].transform;
+            Transform parent = seamTransform.parent;
+            if (parent == null) continue;
+
+            int childCount = parent.childCount;
+            int siblingIndex = seamTransform.GetSiblingIndex();
+            bool hasNonSeamAhead = false;
+
+            for (int c = siblingIndex + 1; c < childCount; c++)
+            {
+                Transform child = parent.GetChild(c);
+                if (child.GetComponent<SeamLine>() == null)
+                {
+                    hasNonSeamAhead = true;
+                    break;
+                }
+            }
+
+            if (hasNonSeamAhead)
+            {
+                seamTransform.SetAsLastSibling();
+            }
         }
     }
 
