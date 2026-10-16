@@ -1,0 +1,409 @@
+using System;
+using UnityEngine;
+
+public enum DialogTriggerMode
+{
+    Character = 0,
+    Object = 1
+}
+
+[Serializable]
+public class DialogData
+{
+    public string locID;
+    public string speaker;
+    public string nextLocID;
+    [SerializeReference] public DialogData next;
+
+    public DialogData() { }
+
+    public DialogData(string locID, string speaker, DialogData next, string nextLocID = "")
+    {
+        this.locID = locID;
+        this.speaker = speaker;
+        this.next = next;
+        this.nextLocID = nextLocID;
+    }
+}
+
+/// <summary>
+/// Interactable dialogue source in the game world.
+/// Supports two modes:
+/// - Character: Standalone NPC or trigger zone with its own HUD prompt, distance check, and trigger-on-enter.
+/// - Object: Attached to an interactable item or puzzle that already has its own IInteractable script.
+/// </summary>
+public class DialogTrigger : MonoBehaviour, IInteractable
+{
+    private static DialogTrigger _activeTrigger;
+
+    [Header("Mode")]
+    [Tooltip("Character: Standalone NPC/trigger with its own interaction prompt and distance check. Object: Triggered by another interactable or puzzle script on this object.")]
+    [SerializeField] private DialogTriggerMode _triggerMode = DialogTriggerMode.Character;
+
+    [Header("Dialogue Content")]
+    [Tooltip("Identifier matching the 'Dialog ID' column in Dialogue.csv (e.g. 'letter.dorm.3').")]
+    [SerializeField] private string _dialogID;
+
+    [Tooltip("Optional portrait sprite for the speaker.")]
+    [SerializeField] private Sprite _speakerSprite;
+
+    [SerializeReference] private DialogData _dialogData;
+
+    [Header("Interaction Settings")]
+    [Tooltip("Prompt message displayed on the HUD when aiming at this character.")]
+    [SerializeField] private string _promptMessage = "Talk";
+
+    [Tooltip("Maximum conversation distance. If the player walks further away, the dialogue automatically ends.")]
+    [SerializeField] private float _conversationDistance = 7f;
+
+    [Tooltip("If true, automatically starts dialogue when the player walks into a Trigger collider.")]
+    [SerializeField] private bool _triggerOnEnter = false;
+
+    [Tooltip("If true, dialogue can only be triggered once.")]
+    [SerializeField] private bool _playOnce = false;
+
+    public event Action OnDialogueFinished;
+
+    private bool _hasPlayed = false;
+    private bool _isCurrentDialogue = false;
+    private bool _isSubscribedToInput = false;
+    private int _dialogueStartFrame = -1;
+    private DialogData _currentNode;
+    private Transform _playerTransform;
+    private DialogController _controller;
+
+    public DialogTriggerMode TriggerMode
+    {
+        get => _triggerMode;
+        set => _triggerMode = value;
+    }
+
+    public string DialogID
+    {
+        get => _dialogID;
+        set => _dialogID = value;
+    }
+
+    public DialogData DialogData => _dialogData;
+    public bool IsCurrentDialogue => _isCurrentDialogue;
+    public bool HasDialogueData => _dialogData != null && !string.IsNullOrEmpty(_dialogData.locID);
+
+    public void SetDialogData(DialogData data)
+    {
+        _dialogData = data;
+    }
+
+    #region IInteractable Implementation
+    public string PromptMessage => _promptMessage;
+
+    // Talking doesn't freeze the character by default, but cancels if the player walks away in Character mode
+    public bool FreezePlayer => false;
+
+    public void OnInteract(PlayerController player)
+    {
+        if (_triggerMode == DialogTriggerMode.Object) return;
+
+        if (player != null)
+        {
+            _playerTransform = player.transform;
+        }
+
+        if (!_isCurrentDialogue)
+        {
+            StartDialogue();
+        }
+    }
+
+    public void OnExitInteract()
+    {
+        StopDialogue();
+    }
+    #endregion
+
+    private void Reset()
+    {
+        AutoDetectTriggerMode();
+    }
+
+    private void Awake()
+    {
+        EnsureDialogDataLoaded();
+    }
+
+    private void OnEnable()
+    {
+        SubscribeToInput();
+    }
+
+    private void Start()
+    {
+        _controller = GetDialogueSystem();
+        SubscribeToInput();
+        EnsureDialogDataLoaded();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeFromInput();
+        if (_activeTrigger == this)
+        {
+            _activeTrigger = null;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeFromInput();
+        if (_activeTrigger == this)
+        {
+            _activeTrigger = null;
+        }
+    }
+
+    public void AutoDetectTriggerMode()
+    {
+        IInteractable[] interactables = GetComponents<IInteractable>();
+        for (int i = 0; i < interactables.Length; i++)
+        {
+            if (interactables[i] != null && !ReferenceEquals(interactables[i], this))
+            {
+                _triggerMode = DialogTriggerMode.Object;
+                return;
+            }
+        }
+
+        if (GetComponent<MissingLettersPuzzle>() != null)
+        {
+            _triggerMode = DialogTriggerMode.Object;
+        }
+    }
+
+    private void EnsureDialogDataLoaded()
+    {
+        if ((_dialogData == null || string.IsNullOrEmpty(_dialogData.locID)) && !string.IsNullOrEmpty(_dialogID))
+        {
+            DialogLoader loader = FindAnyObjectByType<DialogLoader>();
+            if (loader != null && loader.TryGetDialogData(_dialogID.Trim(), out DialogData loadedData))
+            {
+                _dialogData = loadedData;
+            }
+        }
+    }
+
+    private void SubscribeToInput()
+    {
+        if (_isSubscribedToInput || InputManager.Instance == null) return;
+        InputManager.Instance.OnInteractPerformed += NextDialog;
+        _isSubscribedToInput = true;
+    }
+
+    private void UnsubscribeFromInput()
+    {
+        if (!_isSubscribedToInput || InputManager.Instance == null) return;
+        InputManager.Instance.OnInteractPerformed -= NextDialog;
+        _isSubscribedToInput = false;
+    }
+
+    private void Update()
+    {
+        if (!_isCurrentDialogue) return;
+
+        // Fallback if Player Action Map is temporarily disabled (e.g. while inspecting a 3D Note)
+        if (InputManager.Instance != null && InputManager.Instance.Actions != null && !InputManager.Instance.Actions.Player.enabled)
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                NextDialog();
+                return;
+            }
+#else
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                NextDialog();
+                return;
+            }
+#endif
+        }
+
+        // Distance cancellation only applies in Character mode
+        if (_triggerMode == DialogTriggerMode.Character && _playerTransform != null)
+        {
+            if (Vector3.Distance(_playerTransform.position, transform.position) > _conversationDistance)
+            {
+                StopDialogue();
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (_triggerMode != DialogTriggerMode.Character) return;
+
+        if (_triggerOnEnter && other.CompareTag("Player"))
+        {
+            _playerTransform = other.transform;
+            if (!_isCurrentDialogue)
+            {
+                StartDialogue();
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (_triggerMode != DialogTriggerMode.Character) return;
+
+        if (_isCurrentDialogue && other.CompareTag("Player"))
+        {
+            StopDialogue();
+        }
+    }
+
+    public void StartDialogue(PlayerController player)
+    {
+        if (player != null)
+        {
+            _playerTransform = player.transform;
+        }
+        else if (_playerTransform == null && PlayerController.Instance != null)
+        {
+            _playerTransform = PlayerController.Instance.transform;
+        }
+
+        StartDialogue();
+    }
+
+    public void StartDialogue()
+    {
+        if (_playOnce && _hasPlayed) return;
+
+        EnsureDialogDataLoaded();
+
+        if (_dialogData == null || string.IsNullOrEmpty(_dialogData.locID))
+        {
+            Debug.LogWarning($"[DialogTrigger] No DialogData assigned on '{name}' (DialogID: '{_dialogID}').", this);
+            return;
+        }
+
+        if (_playerTransform == null && PlayerController.Instance != null)
+        {
+            _playerTransform = PlayerController.Instance.transform;
+        }
+
+        // If another DialogTrigger was currently active, stop it cleanly first
+        if (_activeTrigger != null && _activeTrigger != this)
+        {
+            _activeTrigger.StopDialogueInternal(closeUI: false);
+        }
+
+        SubscribeToInput();
+
+        _activeTrigger = this;
+        _currentNode = _dialogData;
+        _hasPlayed = true;
+        _isCurrentDialogue = true;
+        _dialogueStartFrame = Time.frameCount;
+
+        DisplayCurrentNode();
+    }
+
+    private void DisplayCurrentNode()
+    {
+        if (_currentNode == null) return;
+
+        DialogController dialogue = GetDialogueSystem();
+        if (dialogue != null)
+        {
+            dialogue.SetSpeaker(_currentNode.speaker, _speakerSprite);
+            dialogue.ShowDialog(_currentNode.locID);
+        }
+        else
+        {
+            Debug.LogWarning("[DialogTrigger] No DialogController found in scene or on player!", this);
+        }
+    }
+
+    public void StopDialogue()
+    {
+        StopDialogueInternal(closeUI: true);
+    }
+
+    private void StopDialogueInternal(bool closeUI)
+    {
+        if (!_isCurrentDialogue) return;
+        _isCurrentDialogue = false;
+        _currentNode = null;
+
+        if (_activeTrigger == this)
+        {
+            _activeTrigger = null;
+        }
+
+        if (closeUI)
+        {
+            DialogController dialogue = GetDialogueSystem();
+            if (dialogue != null)
+            {
+                dialogue.DialogeLeft();
+            }
+        }
+
+        OnDialogueFinished?.Invoke();
+    }
+
+    private void NextDialog()
+    {
+        if (!_isCurrentDialogue) return;
+
+        // Prevent the same 'E' press that initiated the interaction from skipping the first line on the same frame
+        if (Time.frameCount == _dialogueStartFrame) return;
+
+        DialogController dialogue = GetDialogueSystem();
+
+        // First 'E' press while typing reveals the full current line immediately
+        if (dialogue != null && dialogue.IsTyping)
+        {
+            dialogue.CompleteTyping();
+            return;
+        }
+
+        // Second 'E' press advances to the next node or closes the dialogue
+        if (_currentNode != null && _currentNode.next != null)
+        {
+            _currentNode = _currentNode.next;
+            DisplayCurrentNode();
+        }
+        else
+        {
+            StopDialogue();
+        }
+    }
+
+    private DialogController GetDialogueSystem()
+    {
+        if (_controller != null) return _controller;
+
+        // 1. Try centralized singleton
+        if (DialogController.Instance != null)
+        {
+            _controller = DialogController.Instance;
+            return _controller;
+        }
+
+        // 2. Try on player
+        if (_playerTransform != null)
+        {
+            DialogController onPlayer = _playerTransform.GetComponent<DialogController>();
+            if (onPlayer != null)
+            {
+                _controller = onPlayer;
+                return _controller;
+            }
+        }
+
+        // 3. Fallback search in scene
+        _controller = FindAnyObjectByType<DialogController>();
+        return _controller;
+    }
+}

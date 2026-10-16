@@ -78,7 +78,7 @@ public class ToolsMenus
         Image sprite = dialog.transform.Find("CharacterSprite").GetComponent<Image>();
 
         player.GetComponent<PlayerController>().SetReferences(knob, promt);
-        player.GetComponent<DialogueTemplate>().SetReferences(dialogText, dialog, name, sprite);
+        player.GetComponent<DialogController>().SetReferences(dialogText, dialog, name, sprite);
 
         // ADD CINECHINE BRAIN TO MAIN CAMERA
         Camera mainCam = Camera.main;

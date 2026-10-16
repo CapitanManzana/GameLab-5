@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogs_es-ES
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es-ES
+  m_SharedData: {fileID: 11400000, guid: 01b364b9ea7359b46a97b7f02e8c79d1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 64436446339072
+    m_Localized: uhm que es el trash porque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436731551744
+    m_Localized: erm escribir porque ellos escriban??
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436735746048
+    m_Localized: Una tengo letter. Donde esta mucho letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436735746049
+    m_Localized: Una tengo letter. Donde esta mucho letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436739940352
+    m_Localized: El thinko, porque glue en mi diary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436739940353
+    m_Localized: El thinko, porque glue en mi diary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89714870624256
+    m_Localized: "Esta es una parte de mi vestido, pero est\xE1 rota"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979328
+    m_Localized: "Otra parte, deber\xEDa coserla en la cama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979329
+    m_Localized: "Otra m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979330
+    m_Localized: "Hola Sahka, \xBFquieres salir a escondidas esta noche?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979331
+    m_Localized: Hola Juhan, por supuesto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979332
+    m_Localized: Perfecto, te veo a las 11 p. m. en la puerta exterior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92348742541312
+    m_Localized: "Necesito m\xE1s partes del vestido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92348834816000
+    m_Localized: "Finalmente, lo cos\xED con \xE9xito"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -3,7 +3,7 @@ using UnityEngine.Serialization;
 
 /// <summary>
 /// An interactable item that can be picked up without freezing player movement.
-/// Implements IInteractable for seamless integration with PlayerController.
+/// Implements IInteractable for seamless integration with PlayerController and DialogTrigger.
 /// </summary>
 public class PickUpable : MonoBehaviour, IInteractable
 {
@@ -15,10 +15,24 @@ public class PickUpable : MonoBehaviour, IInteractable
     [FormerlySerializedAs("paperUI")]
     [SerializeField] private GameObject _paperUI;
 
+    [Header("Dialogue Trigger")]
+    [Tooltip("Optional DialogTrigger activated when this item is picked up. Auto-detects if attached to the same GameObject.")]
+    [SerializeField] private DialogTrigger _dialogTrigger;
+
+    private bool _isPickedUp = false;
+
     public string PromptMessage => _promptMessage;
 
     // Pickups do NOT freeze player movement or camera
     public bool FreezePlayer => false;
+
+    private void Awake()
+    {
+        if (_dialogTrigger == null)
+        {
+            TryGetComponent(out _dialogTrigger);
+        }
+    }
 
     private void Start()
     {
@@ -33,13 +47,63 @@ public class PickUpable : MonoBehaviour, IInteractable
     /// </summary>
     public void OnInteract(PlayerController player)
     {
+        if (_isPickedUp) return;
+        _isPickedUp = true;
+
         if (_paperUI != null)
         {
             _paperUI.SetActive(true);
         }
 
-        // Collect the item from the world
-        Destroy(gameObject);
+        if (_dialogTrigger == null)
+        {
+            TryGetComponent(out _dialogTrigger);
+        }
+
+        if (_dialogTrigger != null && _dialogTrigger.HasDialogueData)
+        {
+            _dialogTrigger.StartDialogue(player);
+        }
+
+        // If a DialogTrigger on this same GameObject is actively playing a conversation,
+        // hide visuals and colliders immediately and destroy once the dialogue ends.
+        if (_dialogTrigger != null && _dialogTrigger.IsCurrentDialogue && _dialogTrigger.gameObject == gameObject)
+        {
+            HideVisualsAndColliders();
+            _dialogTrigger.OnDialogueFinished += HandleDialogueFinished;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void HideVisualsAndColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null) colliders[i].enabled = false;
+        }
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null) renderers[i].enabled = false;
+        }
+    }
+
+    private void HandleDialogueFinished()
+    {
+        if (_dialogTrigger != null)
+        {
+            _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
+        }
+
+        if (this != null && gameObject != null)
+        {
+            Destroy(gameObject);
+        }
     }
 
     public void OnExitInteract()

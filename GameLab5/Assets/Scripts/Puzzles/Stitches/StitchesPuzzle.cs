@@ -14,7 +14,7 @@ using UnityEngine;
  * 3. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (_tabletopUI).
  * 4. When adjacent pieces are dragged into position, SeamLine components appear.
  * 5. Clicking each seam sews it. When all seams are completed, the puzzle finishes,
- *    automatically closes the sewing screen, and displays completion dialogue.
+ *    automatically closes the sewing screen, and triggers the completion DialogTrigger.
  * =========================================================================================================
  */
 /// <summary>
@@ -37,28 +37,15 @@ public class StitchesPuzzle : Puzzle
     [Tooltip("All seams that must be sewn to finish the dress. If left empty, auto-detects from Tabletop UI.")]
     [SerializeField] private SeamLine[] _seams;
 
-    [Header("Completion & Dialogue")]
-    [Tooltip("Delay in seconds after sewing the final seam before closing the UI and showing the text.")]
+    [Header("Completion & Dialogue Triggers")]
+    [Tooltip("Delay in seconds after sewing the final seam before closing the UI and showing the dialogue.")]
     [SerializeField] private float _completionExitDelay = 0.8f;
 
-    [Tooltip("Dialogue lines spoken when the dress is completely mended.")]
-    [TextArea(2, 4)]
-    [SerializeField] private string[] _completionDialogue = new string[]
-    {
-        "The dress is finally mended.",
-        "Every thread holds a story, connecting me back to my family and traditions."
-    };
+    [Tooltip("DialogTrigger activated if the player interacts with the bed before finding all pieces.")]
+    [SerializeField] private DialogTrigger _incompleteDialogTrigger;
 
-    [Tooltip("Dialogue lines spoken if the player interacts with the bed before finding all pieces.")]
-    [TextArea(2, 4)]
-    [SerializeField] private string[] _incompleteDialogue = new string[]
-    {
-        "The dress is torn and incomplete.",
-        "I need to search the room and find all the missing pieces before I can sew it."
-    };
-
-    [Tooltip("Speaker name displayed for narrative thoughts (e.g. 'Sahhka').")]
-    [SerializeField] private string _thoughtSpeaker = "Sahhka";
+    [Tooltip("DialogTrigger activated when the dress is completely mended.")]
+    [SerializeField] private DialogTrigger _completionDialogTrigger;
 
     [SerializeField] private CinemachineCamera _camera;
 
@@ -93,6 +80,14 @@ public class StitchesPuzzle : Puzzle
     }
     #endregion
 
+    private void Awake()
+    {
+        if (_incompleteDialogTrigger == null)
+        {
+            TryGetComponent(out _incompleteDialogTrigger);
+        }
+    }
+
     private void Start()
     {
         if (_tabletopUI != null)
@@ -126,7 +121,7 @@ public class StitchesPuzzle : Puzzle
     }
 
     /// <summary>
-    /// Overrides interaction: if pieces are missing, triggers thought dialogue without freezing player or opening UI.
+    /// Overrides interaction: if pieces are missing, triggers incomplete dialogue without freezing player or opening UI.
     /// Once all pieces are collected, enters full puzzle interaction mode.
     /// </summary>
     public override void OnInteract(PlayerController player)
@@ -182,7 +177,7 @@ public class StitchesPuzzle : Puzzle
 
     protected override void StartPuzzle()
     {
-        // Quitar la UI justo al empezar el cambio de cámara
+        // Hide UI right as the camera transition begins
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(false);
@@ -206,7 +201,7 @@ public class StitchesPuzzle : Puzzle
 
         _isChangingCamera = false;
 
-        // Quitar la UI justo al empezar a salir / volver a la cámara del jugador
+        // Hide UI right when exiting back to the player camera
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(false);
@@ -222,7 +217,6 @@ public class StitchesPuzzle : Puzzle
     {
         _isChangingCamera = true;
 
-        // Aseguramos que la UI esté quitada justo al empezar la transición de cámara
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(false);
@@ -240,17 +234,17 @@ public class StitchesPuzzle : Puzzle
 
         if (_cinemachineBrain != null && _camera != null)
         {
-            // Esperar al final del frame para que CinemachineBrain en LateUpdate procese el inicio de la mezcla
+            // Wait until end of frame so CinemachineBrain processes the blend start in LateUpdate
             yield return new WaitForEndOfFrame();
 
-            // Esperar mientras Cinemachine esté realizando la mezcla entre cámaras
+            // Wait while Cinemachine blends between cameras
             while (_cinemachineBrain.IsBlending)
             {
                 yield return null;
             }
         }
 
-        // Activar la UI una vez ha terminado el cambio de cámara
+        // Activate tabletop UI once camera blend completes
         if (_tabletopUI != null)
         {
             _tabletopUI.SetActive(true);
@@ -326,30 +320,17 @@ public class StitchesPuzzle : Puzzle
 
     private void TriggerIncompleteDialogue(PlayerController player = null)
     {
-        if (_incompleteDialogue == null || _incompleteDialogue.Length == 0) return;
-
-        DialogueTemplate dialogue = player != null ? player.GetComponent<DialogueTemplate>() : null;
-        if (dialogue == null && CurrentPlayer != null) dialogue = CurrentPlayer.GetComponent<DialogueTemplate>();
-        if (dialogue == null) dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
-
-        if (dialogue != null)
+        if (_incompleteDialogTrigger != null && _incompleteDialogTrigger.HasDialogueData)
         {
-            dialogue.SetThought(_thoughtSpeaker);
-            dialogue.DialogeStart(_incompleteDialogue);
+            _incompleteDialogTrigger.StartDialogue(player);
         }
     }
 
     private void TriggerCompletionDialogue()
     {
-        if (_completionDialogue == null || _completionDialogue.Length == 0) return;
-
-        DialogueTemplate dialogue = CurrentPlayer != null ? CurrentPlayer.GetComponent<DialogueTemplate>() : null;
-        if (dialogue == null) dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
-
-        if (dialogue != null)
+        if (_completionDialogTrigger != null && _completionDialogTrigger.HasDialogueData)
         {
-            dialogue.SetThought(_thoughtSpeaker);
-            dialogue.DialogeStart(_completionDialogue);
+            _completionDialogTrigger.StartDialogue(CurrentPlayer);
         }
     }
 }

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogs_nb
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: nb
+  m_SharedData: {fileID: 11400000, guid: 01b364b9ea7359b46a97b7f02e8c79d1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 64436446339072
+    m_Localized: "Hvorfor er det s\xE5 mye s\xF8ppel her?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436731551744
+    m_Localized: "Ser ut som noen har skrevet p\xE5 det.."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436735746048
+    m_Localized: "Det ser ut som et brev. Jeg lurer p\xE5 hva det st\xE5r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436735746049
+    m_Localized: Jeg burde lete etter resten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436739940352
+    m_Localized: "Jeg tror jeg har alle bitene n\xE5, kanskje jeg kan lime det sammen igjen et sted?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64436739940353
+    m_Localized: Kanskje i dagboka mi..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89714870624256
+    m_Localized: "Dette er en del av kjolen min, men den er \xF8delagt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979328
+    m_Localized: "En annen del, jeg burde sy den p\xE5 senga"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979329
+    m_Localized: Enda en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979330
+    m_Localized: Hei Sahka, vil du snike deg ut i kveld?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979331
+    m_Localized: "Hei Juhan, selvf\xF8lgelig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89715050979332
+    m_Localized: "Perfekt, vi ses klokken 23 ved ytterd\xF8ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92348742541312
+    m_Localized: Jeg trenger flere deler av kjolen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92348834816000
+    m_Localized: Endelig sydde jeg den ferdig
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

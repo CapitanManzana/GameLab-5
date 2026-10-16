@@ -7,9 +7,9 @@ using UnityEngine;
  * Implements IInteractable with non-freezing player movement.
  * 
  * PURPOSE:
- * - Other puzzle-specific pickups (like DressPiecePickup, KeyPickup, FusePickup) inherit from this class.
- * - When the player interacts ('E'), it automatically plays feedback, removes the item from the world,
- *   and calls OnPickedUp so the derived script can notify its specific puzzle.
+ * - Other puzzle-specific pickups (like DressPiecePickup, MissingLetterPiece) inherit from this class.
+ * - When the player interacts ('E'), it automatically plays feedback, triggers its DialogTrigger if assigned,
+ *   removes the item from the world, and calls OnPickedUp so the derived script can notify its specific puzzle.
  * =========================================================================================================
  */
 /// <summary>
@@ -28,13 +28,11 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
     [Tooltip("If true, destroys the GameObject upon pickup. If false, simply deactivates it.")]
     [SerializeField] private bool _destroyOnPickup = true;
 
-    [Header("Thought / Storytelling Dialogue")]
-    [Tooltip("Optional narrative dialogue lines triggered when this item is picked up (displays as an internal thought without portrait image).")]
-    [TextArea(2, 4)]
-    [SerializeField] protected string[] _pickupDialogue;
+    [Header("Dialogue Trigger")]
+    [Tooltip("Optional DialogTrigger activated when this item is picked up. Auto-detects if attached to the same GameObject.")]
+    [SerializeField] protected DialogTrigger _pickupDialogTrigger;
 
-    [Tooltip("Speaker name displayed for the thought dialogue (e.g. 'Sahhka', 'Pensamiento', or leave empty).")]
-    [SerializeField] protected string _thoughtSpeaker = "Sahhka";
+    private bool _isPickedUp = false;
 
     #region IInteractable Properties
     /// <summary>
@@ -48,24 +46,93 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
     public virtual bool FreezePlayer => false;
     #endregion
 
+    protected virtual void Awake()
+    {
+        if (_pickupDialogTrigger == null)
+        {
+            TryGetComponent(out _pickupDialogTrigger);
+        }
+    }
+
     /// <summary>
     /// Triggered when the player aims at this item and presses the interact key ('E').
     /// </summary>
     public virtual void OnInteract(PlayerController player)
     {
+        if (_isPickedUp) return;
+        _isPickedUp = true;
+
         // Play pickup audio if assigned
         if (_pickupSound != null)
         {
             AudioSource.PlayClipAtPoint(_pickupSound, transform.position);
         }
 
-        // Trigger thought dialogue via the dialogue system (without image)
-        TriggerPickupThought(player);
-
         // Notify derived puzzle logic
         OnPickedUp(player);
 
-        // Remove from the world
+        // Trigger dialogue via DialogTrigger
+        TriggerPickupThought(player);
+
+        // If a DialogTrigger on this same GameObject is actively playing a conversation,
+        // hide visuals and colliders immediately and wait until the dialogue ends before destroying/deactivating.
+        if (_pickupDialogTrigger != null && _pickupDialogTrigger.IsCurrentDialogue && _pickupDialogTrigger.gameObject == gameObject)
+        {
+            HideVisualsAndColliders();
+            _pickupDialogTrigger.OnDialogueFinished += HandleDialogueFinished;
+        }
+        else
+        {
+            RemoveFromWorld();
+        }
+    }
+
+    /// <summary>
+    /// Triggers the assigned or attached DialogTrigger when this item is collected.
+    /// </summary>
+    /// <param name="player">The player controller collecting this item.</param>
+    protected virtual void TriggerPickupThought(PlayerController player)
+    {
+        if (_pickupDialogTrigger == null)
+        {
+            TryGetComponent(out _pickupDialogTrigger);
+        }
+
+        if (_pickupDialogTrigger != null && _pickupDialogTrigger.HasDialogueData)
+        {
+            _pickupDialogTrigger.StartDialogue(player);
+        }
+    }
+
+    private void HideVisualsAndColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null) colliders[i].enabled = false;
+        }
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null) renderers[i].enabled = false;
+        }
+    }
+
+    private void HandleDialogueFinished()
+    {
+        if (_pickupDialogTrigger != null)
+        {
+            _pickupDialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
+        }
+
+        RemoveFromWorld();
+    }
+
+    private void RemoveFromWorld()
+    {
+        if (this == null || gameObject == null) return;
+
         if (_destroyOnPickup)
         {
             Destroy(gameObject);
@@ -73,36 +140,6 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
         else
         {
             gameObject.SetActive(false);
-        }
-    }
-
-    /// <summary>
-    /// Displays pickup dialogue as an internal character thought (without portrait image) using DialogueTemplate.
-    /// </summary>
-    /// <param name="player">The player controller collecting this item.</param>
-    protected virtual void TriggerPickupThought(PlayerController player)
-    {
-        if (_pickupDialogue == null || _pickupDialogue.Length == 0) return;
-
-        DialogueTemplate dialogue = null;
-        if (player != null)
-        {
-            dialogue = player.GetComponent<DialogueTemplate>();
-        }
-
-        if (dialogue == null)
-        {
-            dialogue = DialogueTemplate.Instance != null ? DialogueTemplate.Instance : FindAnyObjectByType<DialogueTemplate>();
-        }
-
-        if (dialogue != null)
-        {
-            dialogue.SetThought(_thoughtSpeaker);
-            dialogue.DialogeStart(_pickupDialogue);
-        }
-        else
-        {
-            Debug.LogWarning($"[{GetType().Name}] No DialogueTemplate found to display pickup thought.", this);
         }
     }
 

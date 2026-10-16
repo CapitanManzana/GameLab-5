@@ -1969,6 +1969,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PLAYER
       objectReference: {fileID: 0}
+    - target: {fileID: 5067396933051975132, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: langNumber
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6650441651933925750, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_Radius
       value: 0.25
@@ -2341,7 +2345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 613859004451153085, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6790651292495772604, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_Pivot.x
@@ -3046,6 +3050,7 @@ GameObject:
   - component: {fileID: 509548564}
   - component: {fileID: 509548563}
   - component: {fileID: 509548567}
+  - component: {fileID: 509548568}
   m_Layer: 3
   m_Name: Note4
   m_TagString: Untagged
@@ -3083,6 +3088,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _promptMessage: Pick Up
   _paperUI: {fileID: 1251986992}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &509548564
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3175,6 +3181,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &509548568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509548561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: letter.dorm.4
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028632
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028632
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.4.1
+        speaker: Sahka
+        nextLocID: letter.dorm.4.2
+        next:
+          rid: 3242464563492028633
+    - rid: 3242464563492028633
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.4.2
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1 &519965897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3189,6 +3237,7 @@ GameObject:
   - component: {fileID: 519965900}
   - component: {fileID: 519965899}
   - component: {fileID: 519965903}
+  - component: {fileID: 519965904}
   m_Layer: 3
   m_Name: Note2
   m_TagString: Untagged
@@ -3226,6 +3275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _promptMessage: Pick Up
   _paperUI: {fileID: 1251986994}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &519965900
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3318,6 +3368,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &519965904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519965897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: letter.dorm.2
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028639
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028639
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.2
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1 &531919598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3638,6 +3722,7 @@ GameObject:
   - component: {fileID: 590142654}
   - component: {fileID: 590142653}
   - component: {fileID: 590142657}
+  - component: {fileID: 590142658}
   m_Layer: 3
   m_Name: Note3
   m_TagString: Untagged
@@ -3675,6 +3760,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _promptMessage: Pick Up
   _paperUI: {fileID: 1251986993}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &590142654
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3767,6 +3853,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &590142658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590142651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: letter.dorm.3
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028640
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028640
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.3.1
+        speaker: Sahka
+        nextLocID: letter.dorm.3.2
+        next:
+          rid: 3242464563492028641
+    - rid: 3242464563492028641
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.3.2
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1 &609260882
 GameObject:
   m_ObjectHideFlags: 0
@@ -5998,6 +6126,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 850203663}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &856425483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 856425484}
+  - component: {fileID: 856425486}
+  - component: {fileID: 856425485}
+  m_Layer: 5
+  m_Name: Exit Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &856425484
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856425483}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1582832034}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 148.6, y: -5.29}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &856425485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856425483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Continue
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &856425486
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856425483}
+  m_CullTransparentMesh: 1
 --- !u!1 &865193907
 GameObject:
   m_ObjectHideFlags: 0
@@ -6703,6 +6968,7 @@ GameObject:
   - component: {fileID: 934665126}
   - component: {fileID: 934665125}
   - component: {fileID: 934665130}
+  - component: {fileID: 934665131}
   m_Layer: 3
   m_Name: Piece 3
   m_TagString: Untagged
@@ -6725,9 +6991,7 @@ MonoBehaviour:
   _promptMessage: Pick Up
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
-  _pickupDialogue:
-  - I found the sleeve
-  _thoughtSpeaker: Sahhka
+  _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 1615134071}
   _pieceName: Sleeve
 --- !u!65 &934665126
@@ -6837,6 +7101,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &934665131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934665124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: kofte.dorm.3
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028631
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028631
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: kofte.dorm.3
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1001 &944852729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6927,13 +7225,89 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4838670339627590150, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 205.127
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838670339627590150, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -4.826
+      objectReference: {fileID: 0}
     - target: {fileID: 5466668234546570236, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
       propertyPath: m_text
+      value: I think I have all the pieces now, maybe I can glue it back together somewhere?
+      objectReference: {fileID: 0}
+    - target: {fileID: 5466668234546570236, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_fontSize
+      value: 4.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 5466668234546570236, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 4.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 5466668234546570236, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 5466668234546570236, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5985185631846307434, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_Sprite
       value: 
+      objectReference: {fileID: -2659621241620568513, guid: b343a68ecc7796849855844376c429df, type: 3}
+    - target: {fileID: 5985185631846307434, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_Color.a
+      value: 0.8862745
+      objectReference: {fileID: 0}
+    - target: {fileID: 6224863949325605019, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6377485685600545054, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1145.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 6377485685600545054, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.000030518
+      objectReference: {fileID: 0}
+    - target: {fileID: 6377485685600545054, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -204
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115654481730120479, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 22.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115654481730120479, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.000043726
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115654481730120479, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -350
+      objectReference: {fileID: 0}
+    - target: {fileID: 8027559565631002895, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_fontSize
+      value: 66.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8027559565631002895, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 66.8
       objectReference: {fileID: 0}
     - target: {fileID: 8027559565631002895, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4279591177
+      objectReference: {fileID: 0}
+    - target: {fileID: 8027559565631002895, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 8027559565631002895, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8218679353540672751, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
       propertyPath: m_Pivot.x
@@ -7017,7 +7391,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8218679353540672751, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1582832034}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9542d2b5f738ee14e8093a5626bdd8f5, type: 3}
 --- !u!224 &972897366 stripped
@@ -8037,6 +8414,7 @@ GameObject:
   - component: {fileID: 1109053685}
   - component: {fileID: 1109053684}
   - component: {fileID: 1109053688}
+  - component: {fileID: 1109053689}
   m_Layer: 3
   m_Name: Note1
   m_TagString: Untagged
@@ -8074,6 +8452,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _promptMessage: Pick Up
   _paperUI: {fileID: 1251986995}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &1109053685
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8166,6 +8545,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &1109053689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109053682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: letter.dorm.1
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028642
+  _promptMessage: Pick Up
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028642
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.1
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1 &1111943557
 GameObject:
   m_ObjectHideFlags: 0
@@ -8841,7 +9254,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1241999299
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9148,18 +9561,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  _name: "Juh\xE0n"
-  _sprite: {fileID: -1536170656980497258, guid: 035cb8ddb3676af44b97a386775f41aa, type: 3}
-  DialogueText:
-  - Hey Sahka!
-  - Want to sneak out+later tonight?
-  - It's been a while and+I miss the freedom.
-  - Maybe we can even get to+see some stars!
-  - Later!
+  _triggerMode: 0
+  _dialogID: juhan.conversation.1
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028635
   _promptMessage: Talk
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028635
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: juhan.conversation.1.1
+        speaker: Juhan
+        nextLocID: juhan.conversation.1.2
+        next:
+          rid: 3242464563492028636
+    - rid: 3242464563492028636
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: juhan.conversation.1.2
+        speaker: Sahka
+        nextLocID: juhan.conversation.1.3
+        next:
+          rid: 3242464563492028637
+    - rid: 3242464563492028637
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: juhan.conversation.1.3
+        speaker: Juhan
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1183024399 &1250753729
 LookAtConstraint:
   m_ObjectHideFlags: 0
@@ -10188,7 +10627,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1375213947
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10987,6 +11426,7 @@ GameObject:
   - component: {fileID: 1545493711}
   - component: {fileID: 1545493710}
   - component: {fileID: 1545493715}
+  - component: {fileID: 1545493716}
   m_Layer: 3
   m_Name: Piece 1
   m_TagString: Untagged
@@ -11009,10 +11449,7 @@ MonoBehaviour:
   _promptMessage: Pick Up
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
-  _pickupDialogue:
-  - This is broken...
-  - I need to search a place to fix it
-  _thoughtSpeaker: Sahhka
+  _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 1615134071}
   _pieceName: Collar
 --- !u!65 &1545493711
@@ -11122,6 +11559,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &1545493716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545493709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: kofte.dorm.1
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028634
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028634
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: kofte.dorm.1
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1001 &1550210876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11308,6 +11779,82 @@ Transform:
   - {fileID: 1873251487}
   m_Father: {fileID: 462439245}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1582832033
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1582832034}
+  - component: {fileID: 1582832036}
+  - component: {fileID: 1582832035}
+  m_Layer: 5
+  m_Name: Letter E
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1582832034
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582832033}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 856425484}
+  m_Father: {fileID: 972897366}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -88.9, y: -470}
+  m_SizeDelta: {x: 64.056, y: 64.056}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1582832035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582832033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -825819253203832750, guid: c6828bf41262a2745b8dbc16a479f4e1, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1582832036
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582832033}
+  m_CullTransparentMesh: 1
 --- !u!43 &1588845904
 Mesh:
   m_ObjectHideFlags: 0
@@ -11512,13 +12059,8 @@ MonoBehaviour:
   - {fileID: 1926438320}
   - {fileID: 701123035}
   _completionExitDelay: 0.8
-  _completionDialogue:
-  - The dress is finally mended.
-  - Every thread holds a story, connecting me back to my family and traditions.
-  _incompleteDialogue:
-  - The dress is torn and incomplete.
-  - I need to search the room and find all the missing pieces before I can sew it.
-  _thoughtSpeaker: Sahhka
+  _incompleteDialogTrigger: {fileID: 8858488905873527002}
+  _completionDialogTrigger: {fileID: 8858488905873527003}
   _camera: {fileID: 185089582}
 --- !u!1 &1615975893
 GameObject:
@@ -14484,6 +15026,7 @@ GameObject:
   - component: {fileID: 1976231083}
   - component: {fileID: 1976231082}
   - component: {fileID: 1976231087}
+  - component: {fileID: 1976231088}
   m_Layer: 3
   m_Name: Piece 2
   m_TagString: Untagged
@@ -14506,10 +15049,7 @@ MonoBehaviour:
   _promptMessage: Pick Up
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
-  _pickupDialogue:
-  - I remember when mom gave me this fabric...
-  - I should take better care of it.
-  _thoughtSpeaker: Sahhka
+  _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 1615134071}
   _pieceName: Dress
 --- !u!65 &1976231083
@@ -14619,6 +15159,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &1976231088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976231081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: kofte.dorm.2
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028643
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028643
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: kofte.dorm.2
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!1 &2000236765
 GameObject:
   m_ObjectHideFlags: 0
@@ -15885,6 +16459,8 @@ GameObject:
   - component: {fileID: 3950561897563499687}
   - component: {fileID: 1615134071}
   - component: {fileID: 8858488905873527001}
+  - component: {fileID: 8858488905873527002}
+  - component: {fileID: 8858488905873527003}
   m_Layer: 3
   m_Name: PuzzleBed
   m_TagString: Untagged
@@ -16107,6 +16683,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &8858488905873527002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7083182569186308058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: kofte.puzzle.incomplete
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028630
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028630
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: kofte.puzzle.incomplete
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
+--- !u!114 &8858488905873527003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7083182569186308058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: kofte.puzzle.complete
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464563492028638
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464563492028638
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: kofte.puzzle.complete
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
 --- !u!23 &8872816663815898637
 MeshRenderer:
   m_ObjectHideFlags: 0

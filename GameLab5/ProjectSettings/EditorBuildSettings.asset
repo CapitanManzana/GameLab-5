@@ -18,4 +18,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Classroom/Temp Classroom.unity
     guid: d9ff6bac39a87124a8a7df010a37d93c
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 5fcac2ead5ea0394d854f90f99b65f8c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 6db8a5cef1318b2479517a3a5a3e2ab1, type: 2}

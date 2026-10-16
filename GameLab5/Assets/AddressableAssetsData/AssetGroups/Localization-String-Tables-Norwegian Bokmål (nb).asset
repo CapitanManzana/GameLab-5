@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: "Localization-String-Tables-Norwegian Bokm\xE5l (nb)"
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: "Localization-String-Tables-Norwegian Bokm\xE5l (nb)"
+  m_GUID: ee62b9caa1a7a2042b9d86aa2f5b7b7e
+  m_SerializeEntries:
+  - m_GUID: 39bf89b58340e9a45a7e45da4a4096e7
+    m_Address: Dialogs_nb
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nb
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 732d640780d47524ebb1cf5754ebb940, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: de531954dc399404c83db03af6d54e38, type: 2}
+    - {fileID: 11400000, guid: 107e74d239b9bea498d5c7c65e63a7bf, type: 2}
+    - {fileID: 11400000, guid: 3428ab2a47677ae48bd45123786afb3d, type: 2}

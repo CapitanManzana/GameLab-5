@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8218679353540672751}
+  - component: {fileID: 4737323288603019355}
   m_Layer: 5
   m_Name: Dialog
   m_TagString: Untagged
@@ -39,6 +40,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4737323288603019355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2946944170436312365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac9af3060fee824ab785a50c741568c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogLoader
+  dialogCSV: {fileID: 4900000, guid: c0b82719820e0114e9642b5127203236, type: 3}
+  stringTableCollection: {fileID: 11400000, guid: c4aea61930cd4b6488df614fca0d87ce, type: 2}
 --- !u!1 &5246338401927223395
 GameObject:
   m_ObjectHideFlags: 0
@@ -50,6 +65,7 @@ GameObject:
   - component: {fileID: 7115654481730120479}
   - component: {fileID: 4784214199036257944}
   - component: {fileID: 5466668234546570236}
+  - component: {fileID: 5946396174108364099}
   m_Layer: 5
   m_Name: DialogBox
   m_TagString: Untagged
@@ -176,6 +192,34 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5946396174108364099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5246338401927223395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:01b364b9ea7359b46a97b7f02e8c79d1
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6090507047285388429
 GameObject:
   m_ObjectHideFlags: 0

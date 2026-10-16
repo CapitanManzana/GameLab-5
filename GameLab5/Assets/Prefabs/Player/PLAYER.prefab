@@ -207,16 +207,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTemplate
   isTalking: 0
+  dialogCSV: {fileID: 4900000, guid: c0b82719820e0114e9642b5127203236, type: 3}
+  langNumber: 0
   textBox: {fileID: 0}
+  locString:
+    m_Localized:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    m_PropertyPath: 
   nameText: {fileID: 0}
   characterSprite: {fileID: 0}
   textBoxParent: {fileID: 0}
   typingSpeed: 0.035
   autoAdvanceDelay: 2
   textSize: 32
-  m_animator: {fileID: 0}
-  currentDialogue: []
+  currentDialogue: 
   currentDialogElement: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &2820058570046630336
 MonoBehaviour:
   m_ObjectHideFlags: 0

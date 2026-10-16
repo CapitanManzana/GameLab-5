@@ -191,8 +191,9 @@ public class PlayerController : MonoBehaviour
     {
         if (InputManager.Instance == null) return;
 
-        // If the book or modal UI is open, freeze player controller completely and skip camera/movement updates
-        if (UIManager.Instance != null && UIManager.Instance.IsBookOpen)
+        // If the book, modal UI, or a dialogue is active, freeze player movement and camera look completely
+        if ((UIManager.Instance != null && UIManager.Instance.IsBookOpen) ||
+            (DialogController.Instance != null && DialogController.Instance.IsTalking))
         {
             _smoothedLookInput = Vector2.zero;
             _horizontalVelocity = Vector3.zero;
@@ -200,6 +201,12 @@ public class PlayerController : MonoBehaviour
             IsMoving = false;
             IsSprinting = false;
             CurrentSpeed = 0f;
+
+            if (CurrentInteractable != null)
+            {
+                CurrentInteractable = null;
+                HideInteractionUI();
+            }
             return;
         }
 
@@ -457,7 +464,7 @@ public class PlayerController : MonoBehaviour
         // Stage 1: Direct precision raycast (bullseye check)
         if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers, QueryTriggerInteraction.Collide))
         {
-            detectedInteractable = hit.collider.GetComponentInParent<IInteractable>();
+            detectedInteractable = ResolveInteractable(hit.collider);
         }
 
         // Stage 2: Volumetric fallback (SphereCast) for forgiving detection on small/thin colliders (notes, keys)
@@ -473,7 +480,7 @@ public class PlayerController : MonoBehaviour
                     RaycastHit candidateHit = hits[i];
                     if (candidateHit.collider == null) continue;
 
-                    IInteractable candidate = candidateHit.collider.GetComponentInParent<IInteractable>();
+                    IInteractable candidate = ResolveInteractable(candidateHit.collider);
                     if (candidate == null) continue;
 
                     // Ensure solid environmental geometry (walls, large obstacles) does not occlude the interactable
@@ -520,6 +527,34 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private static IInteractable ResolveInteractable(Collider collider)
+    {
+        if (collider == null) return null;
+
+        IInteractable[] interactables = collider.GetComponentsInParent<IInteractable>();
+        if (interactables == null || interactables.Length == 0) return null;
+
+        // 1. Prefer any non-DialogTrigger interactable (Puzzle, PuzzlePickableObject, Note, PickUpable)
+        for (int i = 0; i < interactables.Length; i++)
+        {
+            if (interactables[i] != null && !(interactables[i] is DialogTrigger))
+            {
+                return interactables[i];
+            }
+        }
+
+        // 2. Otherwise, only return a DialogTrigger if it is in Character mode
+        for (int i = 0; i < interactables.Length; i++)
+        {
+            if (interactables[i] is DialogTrigger dialogTrigger && dialogTrigger.TriggerMode == DialogTriggerMode.Character)
+            {
+                return dialogTrigger;
+            }
+        }
+
+        return null;
+    }
+
     #region Input Event Handlers
     private void SubscribeToInputEvents()
     {
@@ -551,6 +586,8 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void HandleInteractTriggered()
     {
+        if (DialogController.Instance != null && DialogController.Instance.IsTalking) return;
+
         if (!_isInteracting && CurrentInteractable != null)
         {
             _interactionStartFrame = Time.frameCount;
@@ -585,6 +622,8 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void HandleExitInteractTriggered()
     {
+        if (DialogController.Instance != null && DialogController.Instance.IsTalking) return;
+
         if (_isInteracting)
         {
             // Prevent exiting in the exact same frame as entering the interaction

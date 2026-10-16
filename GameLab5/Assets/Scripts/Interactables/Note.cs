@@ -11,7 +11,7 @@ using UnityEngine.Events;
 
 /// <summary>
 /// Represents an interactable world note that transitions smoothly to the player's camera for close inspection.
-/// Implements IInteractable for seamless integration with player raycasts and prompt displays.
+/// Implements IInteractable for seamless integration with player raycasts, prompt displays, and DialogTrigger.
 /// </summary>
 public class Note : MonoBehaviour, IInteractable
 {
@@ -27,6 +27,10 @@ public class Note : MonoBehaviour, IInteractable
 
     [Tooltip("The TextMeshPro component used to render the note text.")]
     [SerializeField] private TMP_Text _tmpText;
+
+    [Header("Dialogue Trigger")]
+    [Tooltip("Optional DialogTrigger activated when inspecting this note. Auto-detects if attached to the same GameObject.")]
+    [SerializeField] private DialogTrigger _dialogTrigger;
 
     public UnityEvent OnInteractionStartedEvent;
     public UnityEvent OnInteractionExitEvent;
@@ -56,6 +60,11 @@ public class Note : MonoBehaviour, IInteractable
         if (_rotator == null)
         {
             _rotator = gameObject.AddComponent<InteractableRotator>();
+        }
+
+        if (_dialogTrigger == null)
+        {
+            TryGetComponent(out _dialogTrigger);
         }
     }
 
@@ -118,6 +127,16 @@ public class Note : MonoBehaviour, IInteractable
                 _rotator.EnableRotation();
             }
         });
+
+        if (_dialogTrigger == null)
+        {
+            TryGetComponent(out _dialogTrigger);
+        }
+
+        if (_dialogTrigger != null && _dialogTrigger.HasDialogueData)
+        {
+            _dialogTrigger.StartDialogue(player);
+        }
 
         OnInteractionStartedEvent?.Invoke();
     }

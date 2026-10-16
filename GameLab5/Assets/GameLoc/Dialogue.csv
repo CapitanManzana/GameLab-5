@@ -1,0 +1,15 @@
+Dependencies,Dialog ID,Next Dialog (loc ID),Loc ID (object/place/nº),Narrator,Line English,Line Norwegian Bokmål,Line Spanish??,Line Romanian
+None,letter.dorm.1,NONE,letter.dorm.1,Sahka,Why is all this trash laying around?,Hvorfor er det så mye søppel her?,uhm que es el trash porque,uhm no no trash no
+,letter.dorm.2,NONE,letter.dorm.2,Sahka,Looks like someone has written something on it..,Ser ut som noen har skrevet på det..,erm escribir porque ellos escriban??,scrie mi gunoi
+,letter.dorm.3,letter.dorm.3.2,letter.dorm.3.1,Sahka,It looks like a letter. I wonder what it says,Det ser ut som et brev. Jeg lurer på hva det står,Una tengo letter. Donde esta mucho letters,un letterie | Yo findar rest
+,letter.dorm.3,NONE,letter.dorm.3.2,Sahka,I should find the rest,Jeg burde lete etter resten,Una tengo letter. Donde esta mucho letters,un letterie | Yo findar rest
+,letter.dorm.4,letter.dorm.4.2,letter.dorm.4.1,Sahka,"I think I have all the pieces now, maybe I can glue it back together somewhere?","Jeg tror jeg har alle bitene nå, kanskje jeg kan lime det sammen igjen et sted?","El thinko, porque glue en mi diary",El thinko yo diary picos.
+,letter.dorm.4,NONE,letter.dorm.4.2,Sahka,Maybe in my diary..,Kanskje i dagboka mi..,"El thinko, porque glue en mi diary",El thinko yo diary picos.
+,kofte.dorm.1,NONE,kofte.dorm.1,Sahka,"This is a part of my dress, but is broken","Dette er en del av kjolen min, men den er ødelagt","Esta es una parte de mi vestido, pero está rota","Aceasta este o parte din rochia mea, dar este ruptă"
+,kofte.dorm.2,NONE,kofte.dorm.2,Sahka,"Another part, I should sew it on the bed","En annen del, jeg burde sy den på senga","Otra parte, debería coserla en la cama","Altă parte, ar trebui să o cos pe pat"
+,kofte.dorm.3,NONE,kofte.dorm.3,Sahka,Annother one,Enda en,Otra más,Încă una
+,juhan.conversation.1,juhan.conversation.1.2,juhan.conversation.1.1,Juhan,"Hello Sahka, do you want to sneak out tonight?","Hei Sahka, vil du snike deg ut i kveld?","Hola Sahka, ¿quieres salir a escondidas esta noche?","Bună Sahka, vrei să ne furișăm afară diseară?"
+,juhan.conversation.1,juhan.conversation.1.3,juhan.conversation.1.2,Sahka,"Hey Juhan, of course.","Hei Juhan, selvfølgelig.","Hola Juhan, por supuesto.","Bună Juhan, desigur."
+,juhan.conversation.1,NONE,juhan.conversation.1.3,Juhan,"Perfect, I will see you at 11 pm at the outside door","Perfekt, vi ses klokken 23 ved ytterdøren","Perfecto, te veo a las 11 p. m. en la puerta exterior","Perfect, ne vedem la ora 23:00 la ușa de afară"
+,kofte.puzzle.incomplete,NONE,kofte.puzzle.incomplete,Sahka,I need more pieces of the dress,Jeg trenger flere deler av kjolen,Necesito más partes del vestido,Am nevoie de mai multe părți din rochie
+,kofte.puzzle.complete,NONE,kofte.puzzle.complete,Sahka,"Finally, I sewed it successfully",Endelig sydde jeg den ferdig,"Finalmente, lo cosí con éxito","În sfârșit, am cusut-o cu succes"
