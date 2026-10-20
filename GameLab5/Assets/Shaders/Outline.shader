@@ -7,7 +7,13 @@ Shader "Custom/Outline"
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry+2" }
+        Tags
+        {
+            "RenderType"="Opaque"
+            "RenderPipeline"="UniversalPipeline"
+            "Queue"="Geometry+2"
+            "DisableBatching"="True"
+        }
 
         Pass
         {
@@ -15,13 +21,21 @@ Shader "Custom/Outline"
             Tags { "LightMode"="SRPDefaultUnlit" }
 
             Cull Off
-            ZWrite On
+            ZWrite Off
             ZTest LEqual
-            Stencil { Ref 1 ReadMask 1 WriteMask 1 Comp NotEqual Pass Keep }  // solo fuera de la nota
+            Stencil
+            {
+                Ref 1
+                ReadMask 1
+                WriteMask 1
+                Comp NotEqual
+                Pass Keep
+            }
 
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -29,25 +43,45 @@ Shader "Custom/Outline"
                 float _OutlineWidth;
             CBUFFER_END
 
-            struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings   { float4 positionCS : SV_POSITION; };
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
 
             Varyings vert (Attributes v)
             {
                 Varyings o;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+
                 float3 posWS    = TransformObjectToWorld(v.positionOS.xyz);
                 float3 centerWS = TransformObjectToWorld(float3(0, 0, 0));
-                float3 dir      = posWS - centerWS;
 
-                // Empuja cada vértice hacia fuera desde el centro (funciona en planos)
-                if (dot(dir, dir) > 1e-8)
-                    posWS += normalize(dir) * _OutlineWidth;
+                // Expandimos en View Space (plano XY perpendicular a la camara)
+                // para evitar que el borde se acerque a la camara (tapando el objeto)
+                // o se hunda en la pared/mesa detras de las notas.
+                float3 posVS    = TransformWorldToView(posWS);
+                float3 centerVS = TransformWorldToView(centerWS);
+                float2 dirVS    = posVS.xy - centerVS.xy;
 
-                o.positionCS = TransformWorldToHClip(posWS);
+                if (dot(dirVS, dirVS) > 1e-8)
+                    posVS.xy += normalize(dirVS) * _OutlineWidth;
+
+                o.positionCS = TransformWViewToHClip(posVS);
                 return o;
             }
 
-            half4 frag (Varyings i) : SV_Target { return _OutlineColor; }
+            half4 frag (Varyings i) : SV_Target
+            {
+                return _OutlineColor;
+            }
             ENDHLSL
         }
     }

@@ -33,7 +33,7 @@ public class InteractableHighlighter : MonoBehaviour
 
     public void SetHighlight(bool active)
     {
-        if (active == _isHighlighted) return;   // ya tiene (o no tiene) el outline
+        if (active == _isHighlighted) return;   // already has (or doesn't have) the outline
         _isHighlighted = active;
 
         for (int i = 0; i < _renderers.Length; i++)

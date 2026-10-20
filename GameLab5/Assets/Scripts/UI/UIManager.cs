@@ -17,6 +17,10 @@ public class UIManager : MonoBehaviour
     [Tooltip("The Canvas or parent GameObject containing the book/journal UI.")]
     [SerializeField] private GameObject bookCanvas;
 
+    [Header("Escape / Pause Menu Settings")]
+    [Tooltip("The parent GameObject containing the Escape / Pause menu UI.")]
+    [SerializeField] private GameObject escapeMenuCanvas;
+
     [Space(5)]
     [SerializeField] private Fader _fader;
 
@@ -25,8 +29,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private UIInformPopup _informPopup;
 
     private bool _isOpen = false;
+    private bool _isEscapeMenuOpen = false;
 
     public bool IsBookOpen => _isOpen;
+    public bool IsEscapeMenuOpen => _isEscapeMenuOpen;
     public Fader Fader => _fader != null ? _fader : Fader.Instance;
     public UIInformPopup InformPopup => _informPopup;
 
@@ -47,6 +53,22 @@ public class UIManager : MonoBehaviour
             bookCanvas.SetActive(false);
         }
         _isOpen = false;
+
+        if (escapeMenuCanvas == null)
+        {
+            Transform foundEscape = transform.Find("EscapeMenu");
+            if (foundEscape != null) escapeMenuCanvas = foundEscape.gameObject;
+        }
+
+        if (escapeMenuCanvas != null)
+        {
+            if (!escapeMenuCanvas.TryGetComponent<EscapeMenuController>(out _))
+            {
+                escapeMenuCanvas.AddComponent<EscapeMenuController>();
+            }
+            escapeMenuCanvas.SetActive(false);
+        }
+        _isEscapeMenuOpen = false;
 
         if (_fader == null)
         {
@@ -82,16 +104,43 @@ public class UIManager : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null)
         {
-            if (kb.qKey.wasPressedThisFrame)
+            if (kb.qKey.wasPressedThisFrame && !_isEscapeMenuOpen)
             {
                 toggleRequested = true;
             }
 
-            // Allow closing the book with Escape if it is currently open
-            if (_isOpen && kb.escapeKey.wasPressedThisFrame)
+            if (kb.escapeKey.wasPressedThisFrame)
             {
-                CloseBook();
-                return;
+                // 1. If InformPopup is open, let it handle Escape
+                if (_informPopup != null && _informPopup.IsOpen)
+                {
+                    return;
+                }
+
+                // 2. If Book is open, close the Book
+                if (_isOpen)
+                {
+                    CloseBook();
+                    return;
+                }
+
+                // 3. If Escape Menu is open, close it
+                if (_isEscapeMenuOpen)
+                {
+                    CloseEscapeMenu();
+                    return;
+                }
+
+                // 4. Otherwise, if not inspecting an object/puzzle and not in dialogue, open Escape Menu
+                bool isInspecting = PlayerController.Instance != null &&
+                                    (PlayerController.Instance.IsInteracting || PlayerController.Instance.WasInteractionExitedThisFrame);
+                bool isTalking = DialogController.Instance != null && DialogController.Instance.IsTalking;
+
+                if (!isInspecting && !isTalking && escapeMenuCanvas != null)
+                {
+                    OpenEscapeMenu();
+                    return;
+                }
             }
         }
 #endif
@@ -103,9 +152,87 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        if (toggleRequested)
+        if (toggleRequested && !_isEscapeMenuOpen)
         {
             ToggleBook();
+        }
+    }
+
+    /// <summary>
+    /// Toggles the Escape / Pause menu open or closed.
+    /// </summary>
+    public void ToggleEscapeMenu()
+    {
+        if (_isEscapeMenuOpen)
+        {
+            CloseEscapeMenu();
+        }
+        else
+        {
+            OpenEscapeMenu();
+        }
+    }
+
+    /// <summary>
+    /// Opens the Escape / Pause menu UI, freezes player movement, and reveals the cursor.
+    /// </summary>
+    public void OpenEscapeMenu()
+    {
+        if (escapeMenuCanvas == null) return;
+        if (PlayerController.Instance != null && PlayerController.Instance.IsInteracting) return;
+
+        if (_isOpen)
+        {
+            CloseBook();
+        }
+
+        _isEscapeMenuOpen = true;
+        escapeMenuCanvas.SetActive(true);
+
+        PlayerController.Instance?.StopMovement();
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.DisablePlayerInput();
+            InputManager.Instance.EnableUIInput();
+        }
+    }
+
+    /// <summary>
+    /// Closes the Escape / Pause menu UI, locks the cursor, and restores player movement.
+    /// </summary>
+    public void CloseEscapeMenu()
+    {
+        _isEscapeMenuOpen = false;
+
+        if (escapeMenuCanvas != null)
+        {
+            escapeMenuCanvas.SetActive(false);
+        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.EnablePlayerInput();
+            InputManager.Instance.DisableUIInput();
+            InputManager.Instance.DisableInteractInput();
+        }
+    }
+
+    /// <summary>
+    /// Assigns the Escape Menu GameObject reference.
+    /// </summary>
+    public void AddEscapeMenu(GameObject escapeMenu)
+    {
+        if (escapeMenuCanvas == null) escapeMenuCanvas = escapeMenu;
+        if (escapeMenuCanvas != null && !escapeMenuCanvas.TryGetComponent<EscapeMenuController>(out _))
+        {
+            escapeMenuCanvas.AddComponent<EscapeMenuController>();
         }
     }
 
@@ -129,8 +256,8 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void OpenBook()
     {
-        // Prevent opening the book while actively inspecting a 3D note or interactive puzzle
-        if (PlayerController.Instance != null && PlayerController.Instance.IsInteracting)
+        // Prevent opening the book while actively inspecting a 3D note, puzzle, or escape menu
+        if ((PlayerController.Instance != null && PlayerController.Instance.IsInteracting) || _isEscapeMenuOpen)
         {
             return;
         }
@@ -221,18 +348,18 @@ public class UIManager : MonoBehaviour
     /// <param name="onClose">Optional callback invoked when the popup is closed</param>
     public void UIInform(string message, System.Action onClose = null)
     {
-        UIInform("Información", message, "Aceptar", onClose);
+        UIInform("Information", message, "OK", onClose);
     }
 
     /// <summary>
     /// Displays an informative popup with a message, custom button text, and visual feedback via DOTween.
     /// </summary>
     /// <param name="message">The text message to display</param>
-    /// <param name="buttonText">The text on the close button (e.g. 'Aceptar', 'Entendido', 'Cerrar')</param>
+    /// <param name="buttonText">The text on the close button (e.g. 'OK', 'Got it', 'Close')</param>
     /// <param name="onClose">Optional callback invoked when the popup is closed</param>
     public void UIInform(string message, string buttonText, System.Action onClose = null)
     {
-        UIInform("Información", message, buttonText, onClose);
+        UIInform("Information", message, buttonText, onClose);
     }
 
     /// <summary>

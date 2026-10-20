@@ -3,9 +3,15 @@ using UnityEngine;
 /// <summary>
 /// Represents the main puzzle logic for the "Missing Letters" puzzle, where players must find and collect missing letters.
 /// Tracks collected letters and triggers a completion DialogTrigger once all pieces are gathered.
+/// Implements ISaveable to preserve collected count across save games.
 /// </summary>
-public class MissingLettersPuzzle : MonoBehaviour
+public class MissingLettersPuzzle : MonoBehaviour, ISaveable
 {
+    [Header("Save System")]
+    [Tooltip("Unique ID for this puzzle.")]
+    [SerializeField] private string _puzzleId = "MissingLettersPuzzle";
+
+    [Header("Puzzle Settings")]
     [Tooltip("Total number of letter pieces that need to be collected to complete the puzzle.")]
     [SerializeField] private int _totalPieces = 5;
 
@@ -14,6 +20,8 @@ public class MissingLettersPuzzle : MonoBehaviour
     [SerializeField] private DialogTrigger _completionDialogTrigger;
 
     private int _collectedPieces = 0;
+
+    public string PuzzleId => string.IsNullOrEmpty(_puzzleId) ? gameObject.name : _puzzleId;
 
     private void Awake()
     {
@@ -32,6 +40,35 @@ public class MissingLettersPuzzle : MonoBehaviour
         if (_collectedPieces >= _totalPieces && _completionDialogTrigger != null && _completionDialogTrigger.HasDialogueData)
         {
             _completionDialogTrigger.StartDialogue();
+        }
+    }
+
+    #endregion
+
+    #region ISaveable Implementation
+
+    public void SaveData(GameSaveData data)
+    {
+        string id = PuzzleId;
+        var pData = data.puzzles.Find(p => p.puzzleId == id);
+        if (pData == null)
+        {
+            pData = new PuzzleSaveData { puzzleId = id };
+            data.puzzles.Add(pData);
+        }
+
+        pData.isSolved = (_collectedPieces >= _totalPieces);
+        pData.collectedPieces = _collectedPieces;
+        pData.totalPieces = _totalPieces;
+    }
+
+    public void LoadData(GameSaveData data)
+    {
+        string id = PuzzleId;
+        var pData = data.puzzles.Find(p => p.puzzleId == id);
+        if (pData != null)
+        {
+            _collectedPieces = pData.collectedPieces;
         }
     }
 
