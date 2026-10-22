@@ -224,6 +224,12 @@ public class EscapeMenuController : MonoBehaviour
             UIManager.Instance.CloseEscapeMenu();
         }
 
+        // Reset runtime collected items so restarted level is completely fresh
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.ClearRuntimeSession();
+        }
+
         Scene current = SceneManager.GetActiveScene();
         if (Fader.Instance != null)
         {

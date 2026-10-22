@@ -38,6 +38,8 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
 
     private bool _isPickedUp = false;
 
+    public bool IsPickedUp => _isPickedUp;
+
     public string UniqueId
     {
         get
@@ -84,11 +86,8 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
 
     protected virtual void Start()
     {
-        if (SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(UniqueId))
-        {
-            _isPickedUp = true;
-            RemoveFromWorld();
-        }
+        // Object removal is strictly driven by LoadData(data) during save restoration,
+        // or by OnInteract(player) when collected by the player.
     }
 
     /// <summary>
@@ -117,10 +116,11 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
         TriggerPickupThought(player);
 
         // If a DialogTrigger on this same GameObject is actively playing a conversation,
-        // hide visuals and colliders immediately and wait until the dialogue ends before destroying/deactivating.
+        // hide visuals and colliders immediately and wait until the dialogue ends before deactivating.
         if (_pickupDialogTrigger != null && _pickupDialogTrigger.IsCurrentDialogue && _pickupDialogTrigger.gameObject == gameObject)
         {
             HideVisualsAndColliders();
+            _pickupDialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
             _pickupDialogTrigger.OnDialogueFinished += HandleDialogueFinished;
         }
         else
@@ -161,6 +161,21 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
         }
     }
 
+    private void ShowVisualsAndColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null) colliders[i].enabled = true;
+        }
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null) renderers[i].enabled = true;
+        }
+    }
+
     private void HandleDialogueFinished()
     {
         if (_pickupDialogTrigger != null)
@@ -168,21 +183,18 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
             _pickupDialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
         }
 
-        RemoveFromWorld();
+        if (_isPickedUp)
+        {
+            RemoveFromWorld();
+        }
     }
 
-    private void RemoveFromWorld()
+    public void RemoveFromWorld()
     {
         if (this == null || gameObject == null) return;
 
-        if (_destroyOnPickup)
-        {
-            Destroy(gameObject);
-        }
-        else
-        {
-            gameObject.SetActive(false);
-        }
+        // Deactivate instead of destroying so the pickup remains discoverable for save slot reconciliation
+        gameObject.SetActive(false);
     }
 
     public virtual void OnExitInteract()
@@ -200,18 +212,39 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
     #region ISaveable Implementation
     public virtual void SaveData(GameSaveData data)
     {
-        if (_isPickedUp && !data.collectedObjectIds.Contains(UniqueId))
+        if (_isPickedUp)
         {
-            data.collectedObjectIds.Add(UniqueId);
+            if (!data.collectedObjectIds.Contains(UniqueId))
+            {
+                data.collectedObjectIds.Add(UniqueId);
+            }
+        }
+        else
+        {
+            data.collectedObjectIds.Remove(UniqueId);
         }
     }
 
     public virtual void LoadData(GameSaveData data)
     {
-        if (data.collectedObjectIds != null && data.collectedObjectIds.Contains(UniqueId))
+        if (_pickupDialogTrigger != null)
+        {
+            _pickupDialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
+        }
+
+        if (data != null && data.collectedObjectIds != null && data.collectedObjectIds.Contains(UniqueId))
         {
             _isPickedUp = true;
             RemoveFromWorld();
+        }
+        else
+        {
+            _isPickedUp = false;
+            ShowVisualsAndColliders();
+            if (gameObject != null && !gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
         }
     }
     #endregion

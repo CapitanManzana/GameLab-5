@@ -21,6 +21,16 @@ public class MissingLetterPiece : PuzzlePickableObject
         }
     }
 
+    protected override void Start()
+    {
+        base.Start();
+
+        if (!IsPickedUp && _noteUI != null)
+        {
+            _noteUI.SetActive(false);
+        }
+    }
+
     protected override void OnPickedUp(PlayerController player)
     {
         if (_target != null)
@@ -31,6 +41,16 @@ public class MissingLetterPiece : PuzzlePickableObject
         if (_noteUI != null)
         {
             _noteUI.SetActive(true);
+        }
+    }
+
+    public override void LoadData(GameSaveData data)
+    {
+        base.LoadData(data);
+
+        if (_noteUI != null)
+        {
+            _noteUI.SetActive(IsPickedUp);
         }
     }
 }

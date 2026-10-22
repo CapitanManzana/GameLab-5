@@ -44,16 +44,27 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     private Canvas _canvas;
     private Vector2 _startAnchoredPosition;
     private bool _isSnapped = false;
+    private bool _initialized = false;
 
     public bool IsSnapped => _isSnapped;
     public RectTransform TargetSlot { get => _targetSlot; set => _targetSlot = value; }
 
     private void Awake()
     {
+        EnsureInitialized();
+    }
+
+    private void EnsureInitialized()
+    {
+        if (_initialized) return;
         _rectTransform = GetComponent<RectTransform>();
         _canvasGroup = GetComponent<CanvasGroup>();
-        _canvas = GetComponentInParent<Canvas>();
-        _startAnchoredPosition = _rectTransform.anchoredPosition;
+        _canvas = GetComponentInParent<Canvas>(true);
+        if (_rectTransform != null)
+        {
+            _startAnchoredPosition = _rectTransform.anchoredPosition;
+        }
+        _initialized = true;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -101,10 +112,14 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     /// </summary>
     public void SnapToTarget()
     {
-        _rectTransform.position = _targetSlot.position;
+        EnsureInitialized();
+        if (_targetSlot != null && _rectTransform != null)
+        {
+            _rectTransform.position = _targetSlot.position;
+        }
         _isSnapped = true;
 
-        if (_lockOnSnap)
+        if (_lockOnSnap && _canvasGroup != null)
         {
             _canvasGroup.blocksRaycasts = false;
             _canvasGroup.interactable = false;
@@ -119,14 +134,43 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     }
 
     /// <summary>
+    /// Restores or resets the snapped state without playing audio effects (used by the save system).
+    /// </summary>
+    public void SetSnappedState(bool snapped)
+    {
+        EnsureInitialized();
+        if (snapped && _targetSlot != null && _rectTransform != null)
+        {
+            _rectTransform.position = _targetSlot.position;
+            _isSnapped = true;
+            if (_lockOnSnap && _canvasGroup != null)
+            {
+                _canvasGroup.blocksRaycasts = false;
+                _canvasGroup.interactable = false;
+            }
+        }
+        else
+        {
+            ResetPosition();
+        }
+    }
+
+    /// <summary>
     /// Resets the draggable back to its initial position.
     /// </summary>
     public void ResetPosition()
     {
+        EnsureInitialized();
         _isSnapped = false;
-        _canvasGroup.alpha = 1f;
-        _canvasGroup.blocksRaycasts = true;
-        _canvasGroup.interactable = true;
-        _rectTransform.anchoredPosition = _startAnchoredPosition;
+        if (_canvasGroup != null)
+        {
+            _canvasGroup.alpha = 1f;
+            _canvasGroup.blocksRaycasts = true;
+            _canvasGroup.interactable = true;
+        }
+        if (_rectTransform != null)
+        {
+            _rectTransform.anchoredPosition = _startAnchoredPosition;
+        }
     }
 }

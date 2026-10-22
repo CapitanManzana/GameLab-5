@@ -142,7 +142,8 @@ public class StitchesPuzzle : Puzzle
     /// </summary>
     public void AddGatheredPiece()
     {
-        _gatheredPieces++;
+        _gatheredPieces = Mathf.Min(_gatheredPieces + 1, _totalPiecesNeeded);
+        Debug.Log($"[StitchesPuzzle] Piece gathered! Current progress: {_gatheredPieces}/{_totalPiecesNeeded}");
         UpdateBedVisuals();
     }
 
@@ -335,6 +336,52 @@ public class StitchesPuzzle : Puzzle
     }
 
     #region Save Hooks
+    public override void LoadData(GameSaveData data)
+    {
+        base.LoadData(data);
+
+        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include);
+
+        if (IsSolved)
+        {
+            _gatheredPieces = _totalPiecesNeeded;
+            if (allPieces != null)
+            {
+                foreach (var piece in allPieces)
+                {
+                    if (piece != null)
+                    {
+                        piece.RemoveFromWorld();
+                    }
+                }
+            }
+            UpdateBedVisuals();
+            return;
+        }
+
+        if (allPieces != null && allPieces.Length > 0)
+        {
+            int matchedCount = 0;
+            foreach (var piece in allPieces)
+            {
+                if (piece == null) continue;
+                bool isCollected = piece.IsPickedUp || (data != null && data.collectedObjectIds != null && data.collectedObjectIds.Contains(piece.UniqueId));
+                if (isCollected)
+                {
+                    matchedCount++;
+                }
+            }
+
+            if (_gatheredPieces != matchedCount)
+            {
+                Debug.Log($"[StitchesPuzzle] Synchronized gathered pieces from {_gatheredPieces} to {matchedCount} based on collected dress piece IDs.");
+                _gatheredPieces = matchedCount;
+            }
+        }
+
+        UpdateBedVisuals();
+    }
+
     protected override void OnSavePuzzleData(PuzzleSaveData data)
     {
         data.collectedPieces = _gatheredPieces;
@@ -343,7 +390,7 @@ public class StitchesPuzzle : Puzzle
 
     protected override void OnLoadPuzzleData(PuzzleSaveData data)
     {
-        _gatheredPieces = data.collectedPieces;
+        _gatheredPieces = data != null ? data.collectedPieces : 0;
         UpdateBedVisuals();
     }
 

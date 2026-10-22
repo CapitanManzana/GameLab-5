@@ -17,6 +17,10 @@ public class SceneSwitcher : MonoBehaviour
     {
         if (index >= 0 && index < SceneManager.sceneCountInBuildSettings)
         {
+            if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
+            {
+                SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
+            }
             SceneManager.LoadScene(index);
         }
     }

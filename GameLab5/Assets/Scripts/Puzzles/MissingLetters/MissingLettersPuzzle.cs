@@ -65,10 +65,24 @@ public class MissingLettersPuzzle : MonoBehaviour, ISaveable
     public void LoadData(GameSaveData data)
     {
         string id = PuzzleId;
-        var pData = data.puzzles.Find(p => p.puzzleId == id);
-        if (pData != null)
+        var pData = data != null && data.puzzles != null ? data.puzzles.Find(p => p.puzzleId == id) : null;
+        _collectedPieces = pData != null ? pData.collectedPieces : 0;
+
+        MissingLetterPiece[] allPieces = FindObjectsByType<MissingLetterPiece>(FindObjectsInactive.Include);
+        if (allPieces != null && allPieces.Length > 0)
         {
-            _collectedPieces = pData.collectedPieces;
+            int matchedCount = 0;
+            foreach (var piece in allPieces)
+            {
+                if (piece == null) continue;
+                bool isCollected = piece.IsPickedUp || (data != null && data.collectedObjectIds != null && data.collectedObjectIds.Contains(piece.UniqueId));
+                if (isCollected)
+                {
+                    matchedCount++;
+                }
+            }
+
+            _collectedPieces = matchedCount;
         }
     }
 

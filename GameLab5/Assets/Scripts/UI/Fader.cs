@@ -29,9 +29,11 @@ public class Fader : MonoBehaviour
     [SerializeField] private bool _dontDestroyOnLoad = true;
 
     private bool _isFading = false;
+    private bool _isChangingScene = false;
     private Image _fadeImage;
 
     public bool IsFading => _isFading;
+    public bool IsChangingScene => _isChangingScene;
     public float FadeDuration => _fadeDuration;
     public float BlackScreenDuration => _blackScreenDuration;
 
@@ -160,7 +162,10 @@ public class Fader : MonoBehaviour
             return;
         }
 
-        if (_isFading || sceneIndex >= SceneManager.sceneCountInBuildSettings || sceneIndex < 0) return;
+        if (_isChangingScene || sceneIndex >= SceneManager.sceneCountInBuildSettings || sceneIndex < 0) return;
+
+        StopAllCoroutines();
+        if (_fadeImage != null) _fadeImage.DOKill();
         StartCoroutine(FadeAndLoadRoutine(sceneIndex, null));
     }
 
@@ -176,15 +181,25 @@ public class Fader : MonoBehaviour
             return;
         }
 
-        if (_isFading || string.IsNullOrEmpty(sceneName)) return;
+        if (_isChangingScene || string.IsNullOrEmpty(sceneName)) return;
+
+        StopAllCoroutines();
+        if (_fadeImage != null) _fadeImage.DOKill();
         StartCoroutine(FadeAndLoadRoutine(-1, sceneName));
     }
 
     private IEnumerator FadeAndLoadRoutine(int sceneIndex, string sceneName)
     {
         _isFading = true;
+        _isChangingScene = true;
         _fadeImage.raycastTarget = true;
         _fadeImage.DOKill();
+
+        // If this is a normal scene transition (not a save slot load), capture the outgoing scene's state into the session
+        if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
+        {
+            SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
+        }
 
 #if UNITY_EDITOR
         if (UnityEditor.Selection.activeGameObject == gameObject || UnityEditor.Selection.activeObject == _fadeImage)
@@ -213,6 +228,8 @@ public class Fader : MonoBehaviour
         {
             yield return null;
         }
+
+        _isChangingScene = false;
 
         // Restore cursor state upon loading the new scene so UI buttons can be interacted with.
         // Exploration scenes with a PlayerController will re-lock it automatically in PlayerController.Start().

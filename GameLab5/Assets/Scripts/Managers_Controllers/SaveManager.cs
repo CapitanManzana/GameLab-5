@@ -68,11 +68,16 @@ public class SaveManager : MonoBehaviour
     public UnityEvent<int, GameSaveData> OnSlotSaved;
     public UnityEvent<int, GameSaveData> OnSlotLoaded;
 
-    // Runtime tracking of collected objects across the current session
+    // Runtime tracking of collected objects, puzzles, and custom objects across the current session
     private readonly HashSet<string> _collectedObjectIds = new HashSet<string>();
+    private readonly Dictionary<string, PuzzleSaveData> _sessionPuzzles = new Dictionary<string, PuzzleSaveData>();
+    private readonly Dictionary<string, CustomObjectSaveData> _sessionCustomObjects = new Dictionary<string, CustomObjectSaveData>();
+
     private GameSaveData _pendingLoadData = null;
     private int _pendingLoadSlot = DEFAULT_SLOT;
-    private bool _isApplyingData = false;
+    private Coroutine _applyDataCoroutine = null;
+
+    public bool HasPendingSlotLoad => _pendingLoadData != null;
 
     public int CurrentActiveSlot
     {
@@ -98,17 +103,18 @@ public class SaveManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
 
-        // Preload collected objects list from active slot if existing
-        if (HasSaveData(_currentActiveSlot))
+        ClearRuntimeSession();
+
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (_instance == this)
         {
-            GameSaveData data = GetSaveDataForSlot(_currentActiveSlot);
-            if (data != null && data.collectedObjectIds != null)
-            {
-                foreach (string id in data.collectedObjectIds)
-                {
-                    if (!string.IsNullOrEmpty(id)) _collectedObjectIds.Add(id);
-                }
-            }
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            _instance = null;
         }
     }
 
@@ -210,40 +216,133 @@ public class SaveManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Captures all non-player ISaveable states from the currently loaded scene into the active runtime session,
+    /// so transitioning between scenes or saving preserves progress across all scenes.
+    /// </summary>
+    public void CaptureCurrentSceneStateIntoSession()
+    {
+        GameSaveData temp = BuildSessionSaveData();
+
+        var saveables = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include).OfType<ISaveable>();
+        foreach (var saveable in saveables)
+        {
+            if (saveable is PlayerController) continue;
+
+            try
+            {
+                saveable.SaveData(temp);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[SaveManager] Error capturing session state from {saveable.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+            }
+        }
+
+        SyncSessionFromSaveData(temp);
+    }
+
+    private GameSaveData BuildSessionSaveData()
+    {
+        GameSaveData data = new GameSaveData
+        {
+            collectedObjectIds = new List<string>(_collectedObjectIds),
+            puzzles = _sessionPuzzles.Values.Select(ClonePuzzleData).ToList(),
+            customObjects = _sessionCustomObjects.Values.Select(CloneCustomObjectData).ToList()
+        };
+        return data;
+    }
+
+    private void SyncSessionFromSaveData(GameSaveData data)
+    {
+        _collectedObjectIds.Clear();
+        _sessionPuzzles.Clear();
+        _sessionCustomObjects.Clear();
+
+        if (data == null) return;
+
+        if (data.collectedObjectIds != null)
+        {
+            foreach (var id in data.collectedObjectIds)
+            {
+                if (!string.IsNullOrEmpty(id))
+                {
+                    _collectedObjectIds.Add(id);
+                }
+            }
+        }
+
+        if (data.puzzles != null)
+        {
+            foreach (var p in data.puzzles)
+            {
+                if (p != null && !string.IsNullOrEmpty(p.puzzleId))
+                {
+                    _sessionPuzzles[p.puzzleId] = ClonePuzzleData(p);
+                }
+            }
+        }
+
+        if (data.customObjects != null)
+        {
+            foreach (var c in data.customObjects)
+            {
+                if (c != null && !string.IsNullOrEmpty(c.objectId))
+                {
+                    _sessionCustomObjects[c.objectId] = CloneCustomObjectData(c);
+                }
+            }
+        }
+    }
+
+    private static PuzzleSaveData ClonePuzzleData(PuzzleSaveData src)
+    {
+        if (src == null) return null;
+        return new PuzzleSaveData
+        {
+            puzzleId = src.puzzleId,
+            isSolved = src.isSolved,
+            collectedPieces = src.collectedPieces,
+            totalPieces = src.totalPieces
+        };
+    }
+
+    private static CustomObjectSaveData CloneCustomObjectData(CustomObjectSaveData src)
+    {
+        if (src == null) return null;
+        return new CustomObjectSaveData
+        {
+            objectId = src.objectId,
+            isActive = src.isActive,
+            extraState = src.extraState
+        };
+    }
+
+    /// <summary>
     /// Collects state from all ISaveable components in the scene and writes them to the specified slot.
     /// </summary>
     public void SaveGame(int slot = DEFAULT_SLOT)
     {
         _currentActiveSlot = slot;
-        GameSaveData data = new GameSaveData();
 
-        // 1. Scene info
+        // 1. Update runtime session with current scene state
+        CaptureCurrentSceneStateIntoSession();
+
+        // 2. Build complete save data from session + current scene info + player transform
+        GameSaveData data = BuildSessionSaveData();
         Scene currentScene = SceneManager.GetActiveScene();
         data.sceneBuildIndex = currentScene.buildIndex;
         data.sceneName = currentScene.name;
         data.saveTimestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
-        // 2. Add all items collected so far in this session
-        data.collectedObjectIds = new List<string>(_collectedObjectIds);
-
-        // 3. Collect data from all active and inactive ISaveable MonoBehaviours in current scene
-        var saveables = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include).OfType<ISaveable>();
-        foreach (var saveable in saveables)
+        if (PlayerController.Instance != null)
         {
-            try
-            {
-                saveable.SaveData(data);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"[SaveManager] Error saving state from {saveable.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
-            }
+            PlayerController.Instance.SaveData(data);
         }
 
-        // 4. Serialize to JSON
+        // 3. Serialize to JSON
         string json = JsonUtility.ToJson(data, prettyPrint: true);
 
-        // 5. Store in PlayerPrefs (safe and synchronous in WebGL / IndexedDB)
+        // 4. Store in PlayerPrefs (safe and synchronous in WebGL / IndexedDB)
         string slotKey = GetSlotKey(slot);
         PlayerPrefs.SetString(slotKey, json);
         if (slot == DEFAULT_SLOT)
@@ -257,7 +356,27 @@ public class SaveManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Reads JSON storage for the specified slot, switches scenes if necessary, and restores game state.
+    /// Resets all in-memory tracking of collected items, puzzles, and custom objects.
+    /// Call when starting a new game or restarting without saving.
+    /// </summary>
+    public void ClearRuntimeSession()
+    {
+        _collectedObjectIds.Clear();
+        _sessionPuzzles.Clear();
+        _sessionCustomObjects.Clear();
+        _pendingLoadData = null;
+
+        if (_applyDataCoroutine != null)
+        {
+            StopCoroutine(_applyDataCoroutine);
+            _applyDataCoroutine = null;
+        }
+
+        Debug.Log("[SaveManager] Runtime session cleared.");
+    }
+
+    /// <summary>
+    /// Reads JSON storage for the specified slot, reloads the scene cleanly, and restores game state.
     /// </summary>
     public void LoadGame(int slot = DEFAULT_SLOT)
     {
@@ -276,39 +395,44 @@ public class SaveManager : MonoBehaviour
             return;
         }
 
-        // Restore runtime collected set
-        _collectedObjectIds.Clear();
-        if (data.collectedObjectIds != null)
+        if (_applyDataCoroutine != null)
         {
-            foreach (var id in data.collectedObjectIds)
-            {
-                if (!string.IsNullOrEmpty(id)) _collectedObjectIds.Add(id);
-            }
+            StopCoroutine(_applyDataCoroutine);
+            _applyDataCoroutine = null;
         }
 
-        Scene currentScene = SceneManager.GetActiveScene();
-        bool isDifferentScene = (data.sceneBuildIndex >= 0 && data.sceneBuildIndex < SceneManager.sceneCountInBuildSettings && currentScene.buildIndex != data.sceneBuildIndex);
+        // Replace runtime session strictly with the loaded save slot data
+        SyncSessionFromSaveData(data);
 
-        if (isDifferentScene)
+        Debug.Log($"[SaveManager] Loading saved game (Slot {slot}, scene '{data.sceneName}' index {data.sceneBuildIndex})...");
+        _pendingLoadData = data;
+        _pendingLoadSlot = slot;
+
+        bool hasValidIndex = data.sceneBuildIndex >= 0 && data.sceneBuildIndex < SceneManager.sceneCountInBuildSettings;
+
+        // Always reload the scene so that all objects and UI start from a deterministic baseline before ApplySaveDataRoutine runs
+        if (Fader.Instance != null && !Fader.Instance.IsChangingScene && hasValidIndex)
         {
-            Debug.Log($"[SaveManager] Loading target scene '{data.sceneName}' (index {data.sceneBuildIndex}) for Slot {slot}...");
-            _pendingLoadData = data;
-            _pendingLoadSlot = slot;
-            SceneManager.sceneLoaded += HandleSceneLoadedAfterLoad;
-
-            if (Fader.Instance != null)
+            Fader.Instance.FadeAndChangeScene(data.sceneBuildIndex);
+        }
+        else if (hasValidIndex)
+        {
+            SceneManager.LoadScene(data.sceneBuildIndex);
+        }
+        else if (!string.IsNullOrEmpty(data.sceneName))
+        {
+            if (Fader.Instance != null && !Fader.Instance.IsChangingScene)
             {
-                Fader.Instance.FadeAndChangeScene(data.sceneBuildIndex);
+                Fader.Instance.FadeAndChangeScene(data.sceneName);
             }
             else
             {
-                SceneManager.LoadScene(data.sceneBuildIndex);
+                SceneManager.LoadScene(data.sceneName);
             }
         }
         else
         {
-            // Already in correct scene, apply immediately
-            StartCoroutine(ApplySaveDataRoutine(data, slot));
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 
@@ -327,7 +451,7 @@ public class SaveManager : MonoBehaviour
 
         if (slot == _currentActiveSlot)
         {
-            _collectedObjectIds.Clear();
+            ClearRuntimeSession();
         }
 
         Debug.Log($"[SaveManager] Slot {slot} data deleted.");
@@ -370,30 +494,44 @@ public class SaveManager : MonoBehaviour
 
     #region Scene Transition & Application Handlers
 
-    private void HandleSceneLoadedAfterLoad(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        SceneManager.sceneLoaded -= HandleSceneLoadedAfterLoad;
+        if (_applyDataCoroutine != null)
+        {
+            StopCoroutine(_applyDataCoroutine);
+            _applyDataCoroutine = null;
+        }
 
         if (_pendingLoadData != null)
         {
-            StartCoroutine(ApplySaveDataRoutine(_pendingLoadData, _pendingLoadSlot));
+            GameSaveData loadData = _pendingLoadData;
+            int loadSlot = _pendingLoadSlot;
             _pendingLoadData = null;
+            _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(loadData, loadSlot, restorePlayerTransform: true));
+        }
+        else if (_collectedObjectIds.Count > 0 || _sessionPuzzles.Count > 0 || _sessionCustomObjects.Count > 0)
+        {
+            // Normal scene transition during an active session (e.g. walking through a door/teleporter between Classroom and Dormitory).
+            // Restore collected items, Book UI pieces, and puzzle progress for this scene without overriding the player's door spawn position.
+            GameSaveData sessionData = BuildSessionSaveData();
+            _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(sessionData, _currentActiveSlot, restorePlayerTransform: false));
         }
     }
 
-    private IEnumerator ApplySaveDataRoutine(GameSaveData data, int slot)
+    private IEnumerator ApplySaveDataRoutine(GameSaveData data, int slot, bool restorePlayerTransform)
     {
-        if (_isApplyingData) yield break;
-        _isApplyingData = true;
-
         // Wait 1 frame so Awake and Start have completed on all objects in the scene
         yield return null;
 
-        Debug.Log($"[SaveManager] Applying saved data (Slot {slot}) to scene '{SceneManager.GetActiveScene().name}'...");
+        Debug.Log($"[SaveManager] Applying {(restorePlayerTransform ? $"saved data (Slot {slot})" : "active session state")} to scene '{SceneManager.GetActiveScene().name}'...");
 
-        var saveables = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include).OfType<ISaveable>();
+        var saveables = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include).OfType<ISaveable>().ToList();
+
+        // Pass 1: Restore all pickups and generic world objects FIRST (so Book UI pieces and pickup flags are settled before puzzles check them)
         foreach (var saveable in saveables)
         {
+            if (saveable is Puzzle || saveable is MissingLettersPuzzle || saveable is PlayerController) continue;
+
             try
             {
                 saveable.LoadData(data);
@@ -404,9 +542,49 @@ public class SaveManager : MonoBehaviour
             }
         }
 
-        _isApplyingData = false;
-        Debug.Log($"[SaveManager] Slot {slot} game state restored successfully!");
-        OnSlotLoaded?.Invoke(slot, data);
+        // Pass 2: Restore all puzzles SECOND (so StitchesPuzzle / MissingLettersPuzzle can accurately reconcile piece counts)
+        foreach (var saveable in saveables)
+        {
+            if (!(saveable is Puzzle) && !(saveable is MissingLettersPuzzle)) continue;
+
+            try
+            {
+                saveable.LoadData(data);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[SaveManager] Error loading puzzle state into {saveable.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+            }
+        }
+
+        // Pass 3: Restore PlayerController position & rotation ONLY when explicitly loading a saved slot
+        if (restorePlayerTransform)
+        {
+            foreach (var saveable in saveables)
+            {
+                if (!(saveable is PlayerController)) continue;
+
+                try
+                {
+                    saveable.LoadData(data);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"[SaveManager] Error loading player state: {ex.Message}\n{ex.StackTrace}");
+                }
+            }
+        }
+
+        // Capture reconciled puzzle states back into the runtime session
+        CaptureCurrentSceneStateIntoSession();
+
+        _applyDataCoroutine = null;
+
+        if (restorePlayerTransform)
+        {
+            Debug.Log($"[SaveManager] Slot {slot} game state restored successfully!");
+            OnSlotLoaded?.Invoke(slot, data);
+        }
     }
 
     #endregion

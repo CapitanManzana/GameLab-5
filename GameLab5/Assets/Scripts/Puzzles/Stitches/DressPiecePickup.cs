@@ -32,7 +32,7 @@ public class DressPiecePickup : PuzzlePickableObject
         // Auto-find if not assigned in Inspector
         if (_targetPuzzle == null)
         {
-            _targetPuzzle = FindAnyObjectByType<StitchesPuzzle>();
+            _targetPuzzle = FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
         }
     }
 
@@ -41,9 +41,18 @@ public class DressPiecePickup : PuzzlePickableObject
     /// </summary>
     protected override void OnPickedUp(PlayerController player)
     {
+        if (_targetPuzzle == null)
+        {
+            _targetPuzzle = FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
+        }
+
         if (_targetPuzzle != null)
         {
             _targetPuzzle.AddGatheredPiece();
+        }
+        else
+        {
+            Debug.LogError($"[DressPiecePickup] Cannot find StitchesPuzzle in scene to register '{_pieceName}'!", this);
         }
     }
 }

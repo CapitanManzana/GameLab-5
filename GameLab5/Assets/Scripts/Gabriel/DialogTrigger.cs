@@ -297,6 +297,13 @@ public class DialogTrigger : MonoBehaviour, IInteractable
             _activeTrigger.StopDialogueInternal(closeUI: false);
         }
 
+        DialogController dialogue = GetDialogueSystem();
+        if (dialogue == null)
+        {
+            Debug.LogWarning("[DialogTrigger] No DialogController found in scene or on player!", this);
+            return;
+        }
+
         SubscribeToInput();
 
         _activeTrigger = this;
@@ -402,8 +409,8 @@ public class DialogTrigger : MonoBehaviour, IInteractable
             }
         }
 
-        // 3. Fallback search in scene
-        _controller = FindAnyObjectByType<DialogController>();
+        // 3. Fallback search in scene (including inactive UI GameObjects)
+        _controller = FindAnyObjectByType<DialogController>(FindObjectsInactive.Include);
         return _controller;
     }
 }

@@ -203,7 +203,7 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
     public virtual void LoadData(GameSaveData data)
     {
         string id = PuzzleId;
-        var pData = data.puzzles.Find(p => p.puzzleId == id);
+        var pData = data != null && data.puzzles != null ? data.puzzles.Find(p => p.puzzleId == id) : null;
         if (pData != null)
         {
             _isSolved = pData.isSolved;
@@ -212,6 +212,11 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
             {
                 OnPuzzleLoadedAsSolved();
             }
+        }
+        else
+        {
+            _isSolved = false;
+            OnLoadPuzzleData(new PuzzleSaveData { puzzleId = id, isSolved = false, collectedPieces = 0 });
         }
     }
 

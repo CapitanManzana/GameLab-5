@@ -361,6 +361,11 @@ public class DialogController : MonoBehaviour
     /// </summary>
     public void ShowDialog(string loc)
     {
+        if (!gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
+
         AutoDiscoverReferences();
         RegisterLocalizationListener();
 

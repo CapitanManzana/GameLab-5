@@ -65,14 +65,7 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
 
     private void Start()
     {
-        if (SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(UniqueId))
-        {
-            _isPickedUp = true;
-            Destroy(gameObject);
-            return;
-        }
-
-        if (_paperUI != null)
+        if (!_isPickedUp && _paperUI != null)
         {
             _paperUI.SetActive(false);
         }
@@ -107,15 +100,16 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
         }
 
         // If a DialogTrigger on this same GameObject is actively playing a conversation,
-        // hide visuals and colliders immediately and destroy once the dialogue ends.
+        // hide visuals and colliders immediately and deactivate once the dialogue ends.
         if (_dialogTrigger != null && _dialogTrigger.IsCurrentDialogue && _dialogTrigger.gameObject == gameObject)
         {
             HideVisualsAndColliders();
+            _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
             _dialogTrigger.OnDialogueFinished += HandleDialogueFinished;
         }
         else
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 
@@ -134,6 +128,21 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
         }
     }
 
+    private void ShowVisualsAndColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null) colliders[i].enabled = true;
+        }
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null) renderers[i].enabled = true;
+        }
+    }
+
     private void HandleDialogueFinished()
     {
         if (_dialogTrigger != null)
@@ -141,37 +150,92 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
             _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
         }
 
-        if (this != null && gameObject != null)
+        if (_isPickedUp && this != null && gameObject != null)
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 
     public void OnExitInteract()
     {
-        if (_paperUI != null)
-        {
-            _paperUI.SetActive(false);
-        }
+        // Instant pickup: do not deactivate _paperUI here because _paperUI is the permanent piece inside the Book UI.
     }
 
     #region ISaveable Implementation
     public void SaveData(GameSaveData data)
     {
-        if (_isPickedUp && !data.collectedObjectIds.Contains(UniqueId))
+        if (_isPickedUp)
         {
-            data.collectedObjectIds.Add(UniqueId);
+            if (!data.collectedObjectIds.Contains(UniqueId))
+            {
+                data.collectedObjectIds.Add(UniqueId);
+            }
+        }
+        else
+        {
+            data.collectedObjectIds.Remove(UniqueId);
+        }
+
+        // Also save whether the corresponding Book UI piece was snapped into its slot
+        if (_paperUI != null && _paperUI.TryGetComponent<UIDraggable>(out var draggable))
+        {
+            string snapId = UniqueId + "_BookSnapped";
+            var snapEntry = data.customObjects.Find(o => o.objectId == snapId);
+            if (snapEntry == null)
+            {
+                snapEntry = new CustomObjectSaveData { objectId = snapId };
+                data.customObjects.Add(snapEntry);
+            }
+            snapEntry.isActive = _isPickedUp && draggable.IsSnapped;
         }
     }
 
     public void LoadData(GameSaveData data)
     {
-        if (data.collectedObjectIds != null && data.collectedObjectIds.Contains(UniqueId))
+        if (_dialogTrigger != null)
+        {
+            _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
+        }
+
+        bool isCollected = data != null && data.collectedObjectIds != null && data.collectedObjectIds.Contains(UniqueId);
+        if (isCollected)
         {
             _isPickedUp = true;
+
+            if (_paperUI != null)
+            {
+                _paperUI.SetActive(true);
+                if (_paperUI.TryGetComponent<UIDraggable>(out var draggable))
+                {
+                    string snapId = UniqueId + "_BookSnapped";
+                    var snapEntry = data.customObjects != null ? data.customObjects.Find(o => o.objectId == snapId) : null;
+                    draggable.SetSnappedState(snapEntry != null && snapEntry.isActive);
+                }
+            }
+
             if (gameObject != null)
             {
-                Destroy(gameObject);
+                gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            _isPickedUp = false;
+
+            if (_paperUI != null)
+            {
+                if (_paperUI.TryGetComponent<UIDraggable>(out var draggable))
+                {
+                    draggable.SetSnappedState(false);
+                }
+                _paperUI.SetActive(false);
+            }
+
+            ShowVisualsAndColliders();
+
+            if (gameObject != null && !gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
             }
         }
     }
