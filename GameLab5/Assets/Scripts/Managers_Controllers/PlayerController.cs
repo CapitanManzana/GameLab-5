@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 /// Emphasizes smooth, immersive movement, deliberate pacing, camera inspection, and contextual interactions.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, ISaveable
 {
     [Header("References")]
     [Tooltip("Reference to the character controller component.")]
@@ -118,6 +118,7 @@ public class PlayerController : MonoBehaviour
     private bool _isInteracting = false;
     private bool _isSubscribedToInput = false;
     private int _interactionStartFrame = -1;
+    private int _interactionExitFrame = -1;
 
     #region Public Properties
     public bool IsGrounded { get; private set; }
@@ -126,6 +127,7 @@ public class PlayerController : MonoBehaviour
     public bool IsCrouching { get; private set; }
     public float CurrentSpeed { get; private set; }
     public bool IsInteracting => _isInteracting;
+    public bool WasInteractionExitedThisFrame => Time.frameCount == _interactionExitFrame;
     public IInteractable CurrentInteractable { get; private set; }
     public static PlayerController Instance { get; private set; }
 
@@ -191,8 +193,8 @@ public class PlayerController : MonoBehaviour
     {
         if (InputManager.Instance == null) return;
 
-        // If the book, modal UI, or a dialogue is active, freeze player movement and camera look completely
-        if ((UIManager.Instance != null && UIManager.Instance.IsBookOpen) ||
+        // If the book, escape menu, modal UI, or a dialogue is active, freeze player movement and camera look completely
+        if ((UIManager.Instance != null && (UIManager.Instance.IsBookOpen || UIManager.Instance.IsEscapeMenuOpen)) ||
             (DialogController.Instance != null && DialogController.Instance.IsTalking))
         {
             _smoothedLookInput = Vector2.zero;
@@ -227,7 +229,7 @@ public class PlayerController : MonoBehaviour
     private void HandleCursorLockState()
     {
         if (_isInteracting) return;
-        if (UIManager.Instance != null && UIManager.Instance.IsBookOpen) return;
+        if (UIManager.Instance != null && (UIManager.Instance.IsBookOpen || UIManager.Instance.IsEscapeMenuOpen)) return;
         if (UIManager.Instance != null && UIManager.Instance.InformPopup != null && UIManager.Instance.InformPopup.IsOpen) return;
 
         if (Cursor.lockState != CursorLockMode.Locked)
@@ -629,6 +631,7 @@ public class PlayerController : MonoBehaviour
             // Prevent exiting in the exact same frame as entering the interaction
             if (Time.frameCount == _interactionStartFrame) return;
 
+            _interactionExitFrame = Time.frameCount;
             _isInteracting = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -646,6 +649,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_isInteracting)
         {
+            _interactionExitFrame = Time.frameCount;
             _isInteracting = false;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -734,4 +738,42 @@ public class PlayerController : MonoBehaviour
             Gizmos.DrawWireSphere(_viewPosition.position, 0.2f);
         }
     }
+
+    #region ISaveable Implementation
+    public void SaveData(GameSaveData data)
+    {
+        if (data.player == null) data.player = new PlayerSaveData();
+        data.player.position = new Vector3Data(transform.position);
+        data.player.rotationEuler = new Vector3Data(transform.eulerAngles);
+        data.player.cameraPitch = _cameraPitch;
+    }
+
+    public void LoadData(GameSaveData data)
+    {
+        if (data.player == null || data.player.position == null) return;
+
+        // Briefly disable CharacterController so direct position assignment is not overridden by physics
+        if (_characterController != null)
+        {
+            _characterController.enabled = false;
+        }
+
+        transform.position = data.player.position.ToVector3();
+        transform.rotation = Quaternion.Euler(0f, data.player.rotationEuler.y, 0f);
+        _cameraPitch = data.player.cameraPitch;
+
+        if (_cameraHolder != null)
+        {
+            _cameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
+        }
+
+        if (_characterController != null)
+        {
+            _characterController.enabled = true;
+        }
+
+        StopMovement();
+    }
+    #endregion
 }
+

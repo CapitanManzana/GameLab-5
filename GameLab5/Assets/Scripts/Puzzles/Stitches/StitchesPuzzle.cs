@@ -333,4 +333,24 @@ public class StitchesPuzzle : Puzzle
             _completionDialogTrigger.StartDialogue(CurrentPlayer);
         }
     }
+
+    #region Save Hooks
+    protected override void OnSavePuzzleData(PuzzleSaveData data)
+    {
+        data.collectedPieces = _gatheredPieces;
+        data.totalPieces = _totalPiecesNeeded;
+    }
+
+    protected override void OnLoadPuzzleData(PuzzleSaveData data)
+    {
+        _gatheredPieces = data.collectedPieces;
+        UpdateBedVisuals();
+    }
+
+    protected override void OnPuzzleLoadedAsSolved()
+    {
+        _gatheredPieces = _totalPiecesNeeded;
+        UpdateBedVisuals();
+    }
+    #endregion
 }

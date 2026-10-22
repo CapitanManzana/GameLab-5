@@ -3,10 +3,15 @@ using UnityEngine.Serialization;
 
 /// <summary>
 /// An interactable item that can be picked up without freezing player movement.
-/// Implements IInteractable for seamless integration with PlayerController and DialogTrigger.
+/// Implements IInteractable for seamless integration with PlayerController and DialogTrigger,
+/// and ISaveable to track its picked-up state across save files.
 /// </summary>
-public class PickUpable : MonoBehaviour, IInteractable
+public class PickUpable : MonoBehaviour, IInteractable, ISaveable
 {
+    [Header("Save System")]
+    [Tooltip("Unique ID for this pickable item to track whether it has been collected. If empty, auto-generates.")]
+    [SerializeField] private string _uniqueId;
+
     [Header("Settings")]
     [Tooltip("Prompt message displayed when looking at this object.")]
     [SerializeField] private string _promptMessage = "Pick Up";
@@ -20,6 +25,30 @@ public class PickUpable : MonoBehaviour, IInteractable
     [SerializeField] private DialogTrigger _dialogTrigger;
 
     private bool _isPickedUp = false;
+
+    public string UniqueId
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_uniqueId))
+            {
+                string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+                _uniqueId = $"{sceneName}_{gameObject.name}_{Mathf.RoundToInt(transform.position.x * 10)}_{Mathf.RoundToInt(transform.position.y * 10)}_{Mathf.RoundToInt(transform.position.z * 10)}";
+            }
+            return _uniqueId;
+        }
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (string.IsNullOrEmpty(_uniqueId) && !Application.isPlaying)
+        {
+            _uniqueId = System.Guid.NewGuid().ToString().Substring(0, 8) + "_" + gameObject.name;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+    }
+#endif
 
     public string PromptMessage => _promptMessage;
 
@@ -36,6 +65,13 @@ public class PickUpable : MonoBehaviour, IInteractable
 
     private void Start()
     {
+        if (SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(UniqueId))
+        {
+            _isPickedUp = true;
+            Destroy(gameObject);
+            return;
+        }
+
         if (_paperUI != null)
         {
             _paperUI.SetActive(false);
@@ -49,6 +85,11 @@ public class PickUpable : MonoBehaviour, IInteractable
     {
         if (_isPickedUp) return;
         _isPickedUp = true;
+
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.RegisterCollectedObject(UniqueId);
+        }
 
         if (_paperUI != null)
         {
@@ -113,4 +154,26 @@ public class PickUpable : MonoBehaviour, IInteractable
             _paperUI.SetActive(false);
         }
     }
+
+    #region ISaveable Implementation
+    public void SaveData(GameSaveData data)
+    {
+        if (_isPickedUp && !data.collectedObjectIds.Contains(UniqueId))
+        {
+            data.collectedObjectIds.Add(UniqueId);
+        }
+    }
+
+    public void LoadData(GameSaveData data)
+    {
+        if (data.collectedObjectIds != null && data.collectedObjectIds.Contains(UniqueId))
+        {
+            _isPickedUp = true;
+            if (gameObject != null)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+    #endregion
 }

@@ -12,6 +12,7 @@ public class ToolsMenus
     private const string UI_INTERACTION_PREFAB = "Assets/Prefabs/UI/InteractionUI.prefab";
     private const string UI_DIALOG_PREFAB = "Assets/Prefabs/UI/Dialog.prefab";
     private const string UI_BOOK_PREFAB = "Assets/Prefabs/UI/Book.prefab";
+    private const string UI_ESCAPE_MENU_PREFAB = "Assets/Prefabs/UI/EscapeMenu.prefab";
     private const string UI_FADER_PREFAB = "Assets/Prefabs/UI/Fader.prefab";
 
     [MenuItem("Tools/Eclipse/SetUpScene")]
@@ -45,16 +46,23 @@ public class ToolsMenus
         GameObject interactionUI = InstantiatePrefab(UI_INTERACTION_PREFAB, "Instantiated InteractionUI prefab");
         GameObject dialog = InstantiatePrefab(UI_DIALOG_PREFAB, "Instantiated Dialog prefab");
         GameObject book = InstantiatePrefab(UI_BOOK_PREFAB, "Instantiated Book prefab");
+        GameObject escapeMenu = InstantiatePrefab(UI_ESCAPE_MENU_PREFAB, "Instantiated EscapeMenu prefab");
         GameObject fader = InstantiatePrefab(UI_FADER_PREFAB, "Instantiated Fader prefab");
 
-        interactionUI.transform.parent = canvasGO.transform;
-        dialog.transform.parent = canvasGO.transform;
-        book.transform.parent = canvasGO.transform;
-        fader.transform.parent = canvasGO.transform;
+        interactionUI.transform.SetParent(canvasGO.transform, false);
+        dialog.transform.SetParent(canvasGO.transform, false);
+        book.transform.SetParent(canvasGO.transform, false);
+        if (escapeMenu != null)
+        {
+            escapeMenu.transform.SetParent(canvasGO.transform, false);
+            escapeMenu.SetActive(false);
+        }
+        fader.transform.SetParent(canvasGO.transform, false);
 
         fader.transform.SetAsLastSibling();
 
         uIManager.AddBook(book);
+        if (escapeMenu != null) uIManager.AddEscapeMenu(escapeMenu);
         uIManager.AddFader(fader.GetComponent<Fader>());
 
         interactionUI.transform.localPosition = Vector3.zero;

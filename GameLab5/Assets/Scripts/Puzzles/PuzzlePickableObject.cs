@@ -16,8 +16,12 @@ using UnityEngine;
 /// Abstract base class for puzzle items in the world that can be collected to progress a puzzle.
 /// </summary>
 [RequireComponent(typeof(Collider))]
-public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
+public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISaveable
 {
+    [Header("Save System")]
+    [Tooltip("Unique ID for this collectible item to track whether it has been picked up. If left empty, one will be generated automatically.")]
+    [SerializeField] private string _uniqueId;
+
     [Header("Pickable Settings")]
     [Tooltip("Prompt displayed in the HUD when looking at this object.")]
     [SerializeField] private string _promptMessage = "Pick Up";
@@ -33,6 +37,30 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
     [SerializeField] protected DialogTrigger _pickupDialogTrigger;
 
     private bool _isPickedUp = false;
+
+    public string UniqueId
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_uniqueId))
+            {
+                string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+                _uniqueId = $"{sceneName}_{gameObject.name}_{Mathf.RoundToInt(transform.position.x * 10)}_{Mathf.RoundToInt(transform.position.y * 10)}_{Mathf.RoundToInt(transform.position.z * 10)}";
+            }
+            return _uniqueId;
+        }
+    }
+
+#if UNITY_EDITOR
+    protected virtual void OnValidate()
+    {
+        if (string.IsNullOrEmpty(_uniqueId) && !Application.isPlaying)
+        {
+            _uniqueId = System.Guid.NewGuid().ToString().Substring(0, 8) + "_" + gameObject.name;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+    }
+#endif
 
     #region IInteractable Properties
     /// <summary>
@@ -54,6 +82,15 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
         }
     }
 
+    protected virtual void Start()
+    {
+        if (SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(UniqueId))
+        {
+            _isPickedUp = true;
+            RemoveFromWorld();
+        }
+    }
+
     /// <summary>
     /// Triggered when the player aims at this item and presses the interact key ('E').
     /// </summary>
@@ -61,6 +98,11 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
     {
         if (_isPickedUp) return;
         _isPickedUp = true;
+
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.RegisterCollectedObject(UniqueId);
+        }
 
         // Play pickup audio if assigned
         if (_pickupSound != null)
@@ -154,4 +196,23 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable
     /// </summary>
     /// <param name="player">The PlayerController that collected the item.</param>
     protected abstract void OnPickedUp(PlayerController player);
+
+    #region ISaveable Implementation
+    public virtual void SaveData(GameSaveData data)
+    {
+        if (_isPickedUp && !data.collectedObjectIds.Contains(UniqueId))
+        {
+            data.collectedObjectIds.Add(UniqueId);
+        }
+    }
+
+    public virtual void LoadData(GameSaveData data)
+    {
+        if (data.collectedObjectIds != null && data.collectedObjectIds.Contains(UniqueId))
+        {
+            _isPickedUp = true;
+            RemoveFromWorld();
+        }
+    }
+    #endregion
 }

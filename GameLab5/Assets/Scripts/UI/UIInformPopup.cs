@@ -85,7 +85,7 @@ public class UIInformPopup : MonoBehaviour
     /// <param name="message">Informative message content</param>
     /// <param name="buttonText">Label for the confirmation button</param>
     /// <param name="onClose">Callback executed after the popup closes</param>
-    public void Show(string title, string message, string buttonText = "Aceptar", Action onClose = null)
+    public void Show(string title, string message, string buttonText = "OK", Action onClose = null)
     {
         if (_isOpen) return;
         _isOpen = true;
@@ -93,9 +93,9 @@ public class UIInformPopup : MonoBehaviour
 
         gameObject.SetActive(true);
 
-        if (_titleText != null) _titleText.text = string.IsNullOrEmpty(title) ? "Información" : title;
+        if (_titleText != null) _titleText.text = string.IsNullOrEmpty(title) ? "Information" : title;
         if (_messageText != null) _messageText.text = message;
-        if (_buttonText != null) _buttonText.text = string.IsNullOrEmpty(buttonText) ? "Aceptar" : buttonText;
+        if (_buttonText != null) _buttonText.text = string.IsNullOrEmpty(buttonText) ? "OK" : buttonText;
 
         // Stop player momentum and unlock cursor for user interaction
         PlayerController.Instance?.StopMovement();
@@ -196,8 +196,8 @@ public class UIInformPopup : MonoBehaviour
     {
         gameObject.SetActive(false);
 
-        // Restore player exploration input unless the Book is actively open
-        if (UIManager.Instance == null || !UIManager.Instance.IsBookOpen)
+        // Restore player exploration input unless the Book or Escape Menu is actively open
+        if (UIManager.Instance == null || (!UIManager.Instance.IsBookOpen && !UIManager.Instance.IsEscapeMenuOpen))
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;

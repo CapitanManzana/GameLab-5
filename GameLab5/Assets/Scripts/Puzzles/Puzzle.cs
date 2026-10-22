@@ -17,10 +17,14 @@ using UnityEngine.InputSystem;
  * =========================================================================================================
  */
 /// <summary>
-/// Abstract foundational base class for all environmental and minigame puzzles, implementing <see cref="IInteractable"/>.
+/// Abstract foundational base class for all environmental and minigame puzzles, implementing <see cref="IInteractable"/> and <see cref="ISaveable"/>.
 /// </summary>
-public abstract class Puzzle : MonoBehaviour, IInteractable
+public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
 {
+    [Header("Save System")]
+    [Tooltip("Unique ID for this puzzle. If left empty, one will be generated automatically based on scene and name.")]
+    [SerializeField] private string _puzzleId;
+
     [Header("Puzzle Settings")]
     [Tooltip("Prompt displayed when aiming at this puzzle before it is solved.")]
     [SerializeField] private string _promptMessage = "Interact with Puzzle";
@@ -156,4 +160,76 @@ public abstract class Puzzle : MonoBehaviour, IInteractable
         }
     }
     #endregion
+
+    #region ISaveable Implementation
+    public string PuzzleId
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_puzzleId))
+            {
+                string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+                _puzzleId = $"{sceneName}_{gameObject.name}";
+            }
+            return _puzzleId;
+        }
+    }
+
+#if UNITY_EDITOR
+    protected virtual void OnValidate()
+    {
+        if (string.IsNullOrEmpty(_puzzleId) && !Application.isPlaying)
+        {
+            _puzzleId = gameObject.name;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+    }
+#endif
+
+    public virtual void SaveData(GameSaveData data)
+    {
+        string id = PuzzleId;
+        var pData = data.puzzles.Find(p => p.puzzleId == id);
+        if (pData == null)
+        {
+            pData = new PuzzleSaveData { puzzleId = id };
+            data.puzzles.Add(pData);
+        }
+
+        pData.isSolved = _isSolved;
+        OnSavePuzzleData(pData);
+    }
+
+    public virtual void LoadData(GameSaveData data)
+    {
+        string id = PuzzleId;
+        var pData = data.puzzles.Find(p => p.puzzleId == id);
+        if (pData != null)
+        {
+            _isSolved = pData.isSolved;
+            OnLoadPuzzleData(pData);
+            if (_isSolved)
+            {
+                OnPuzzleLoadedAsSolved();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Derived puzzles can override this to store additional puzzle-specific save fields.
+    /// </summary>
+    protected virtual void OnSavePuzzleData(PuzzleSaveData data) { }
+
+    /// <summary>
+    /// Derived puzzles can override this to restore additional puzzle-specific save fields.
+    /// </summary>
+    protected virtual void OnLoadPuzzleData(PuzzleSaveData data) { }
+
+    /// <summary>
+    /// Called when the puzzle was already solved in the loaded save data.
+    /// Derived classes can override this to update visual props or prevent re-triggering.
+    /// </summary>
+    protected virtual void OnPuzzleLoadedAsSolved() { }
+    #endregion
 }
+
