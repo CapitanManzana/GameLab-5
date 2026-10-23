@@ -1,3 +1,5 @@
+using UnityEngine.Localization;
+
 /// <summary>
 /// Interface for objects that can be examined or interacted with (e.g., doors, notes, photos, pickups).
 /// Follows narrative exploration mechanics.
@@ -8,6 +10,12 @@ public interface IInteractable
     /// Text prompt displayed when the player focuses on this interactable (e.g., "Examine note", "Pick up").
     /// </summary>
     string PromptMessage { get; }
+
+    /// <summary>
+    /// Optional LocalizedString reference from Unity Localization.
+    /// If null or empty, the system falls back to resolving PromptMessage against the "UI" table.
+    /// </summary>
+    LocalizedString LocalizedPrompt => null;
 
     /// <summary>
     /// If true, interacting with this object enters an examination state that halts player movement and unlocks the cursor (e.g., examining a 3D note).

@@ -99,6 +99,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     [SerializeField] private Image _knob;
     [Tooltip("The text used for showing the promt text.")]
     [SerializeField] private TMP_Text _promptText;
+    [SerializeField] private UnityEngine.Localization.Components.LocalizeStringEvent _promptLocalizeEvent;
 
     [Tooltip("Fade duration for interaction UI animations.")]
     [SerializeField] private float _uiFadeDuration = 0.3f;
@@ -158,6 +159,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     private void OnEnable()
     {
         SubscribeToInputEvents();
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
     }
 
     private void Start()
@@ -187,6 +189,38 @@ public class PlayerController : MonoBehaviour, ISaveable
     private void OnDisable()
     {
         UnsubscribeFromInputEvents();
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+    }
+
+    private void OnSelectedLocaleChanged(UnityEngine.Localization.Locale locale)
+    {
+        if (_promptLocalizeEvent != null && (_promptText != null && _promptText.color.a > 0.05f || CurrentInteractable != null))
+        {
+            RefreshPromptStringImmediate();
+        }
+    }
+
+    private void RefreshPromptStringImmediate()
+    {
+        if (_promptLocalizeEvent == null) return;
+        _promptLocalizeEvent.RefreshString();
+
+        try
+        {
+            var handle = _promptLocalizeEvent.StringReference.GetLocalizedStringAsync();
+            if (handle.IsValid() && !handle.IsDone)
+            {
+                handle.WaitForCompletion();
+            }
+            if (handle.IsValid() && handle.IsDone && _promptText != null)
+            {
+                _promptText.text = handle.Result;
+            }
+        }
+        catch
+        {
+            // Fallback gracefully if async handle cannot be resolved immediately
+        }
     }
 
     private void Update()
@@ -257,6 +291,37 @@ public class PlayerController : MonoBehaviour, ISaveable
     {
         _knob = knob;
         _promptText = promt;
+        EnsurePromptLocalizeEvent();
+    }
+
+    private bool _hasSubscribedPromptLse = false;
+
+    private void EnsurePromptLocalizeEvent()
+    {
+        if (_promptText == null) return;
+
+        if (_promptLocalizeEvent == null)
+        {
+            _promptLocalizeEvent = _promptText.GetComponent<UnityEngine.Localization.Components.LocalizeStringEvent>();
+            if (_promptLocalizeEvent == null)
+            {
+                _promptLocalizeEvent = _promptText.gameObject.AddComponent<UnityEngine.Localization.Components.LocalizeStringEvent>();
+            }
+        }
+
+        if (!_hasSubscribedPromptLse && _promptLocalizeEvent != null)
+        {
+            _promptLocalizeEvent.OnUpdateString.AddListener(OnPromptStringUpdated);
+            _hasSubscribedPromptLse = true;
+        }
+    }
+
+    private void OnPromptStringUpdated(string localizedText)
+    {
+        if (_promptText != null && !string.IsNullOrEmpty(localizedText))
+        {
+            _promptText.text = localizedText;
+        }
     }
 
     public Transform GetViewTransform()
@@ -520,7 +585,7 @@ public class PlayerController : MonoBehaviour, ISaveable
 
             if (CurrentInteractable != null)
             {
-                ShowInteractionUI(CurrentInteractable.PromptMessage);
+                ShowInteractionUI(CurrentInteractable);
             }
             else
             {
@@ -661,13 +726,52 @@ public class PlayerController : MonoBehaviour, ISaveable
     #endregion
 
     /// <summary>
-    /// Smoothly fades in the interaction knob and prompt text.
+    /// Smoothly fades in the interaction knob and prompt text, localizing via LocalizeStringEvent.
     /// </summary>
-    private void ShowInteractionUI(string promptMessage)
+    private void ShowInteractionUI(IInteractable interactable)
     {
+        if (interactable == null) return;
+
+        EnsurePromptLocalizeEvent();
+
+        // 1. Check if the interactable's GameObject has a LocalizeStringEvent component attached directly
+        UnityEngine.Localization.Components.LocalizeStringEvent targetLse = null;
+        if (interactable is MonoBehaviour mb && mb != null)
+        {
+            targetLse = mb.GetComponent<UnityEngine.Localization.Components.LocalizeStringEvent>();
+        }
+
+        if (interactable.LocalizedPrompt != null && !interactable.LocalizedPrompt.IsEmpty && _promptLocalizeEvent != null)
+        {
+            _promptLocalizeEvent.StringReference = interactable.LocalizedPrompt;
+            RefreshPromptStringImmediate();
+        }
+        else if (targetLse != null && !targetLse.StringReference.IsEmpty && _promptLocalizeEvent != null)
+        {
+            _promptLocalizeEvent.StringReference = targetLse.StringReference;
+            RefreshPromptStringImmediate();
+        }
+        else
+        {
+            string key = ResolvePromptKey(interactable.PromptMessage);
+            if (!string.IsNullOrEmpty(key) && _promptLocalizeEvent != null)
+            {
+                _promptLocalizeEvent.StringReference.SetReference("UI", key);
+                RefreshPromptStringImmediate();
+            }
+            else if (_promptText != null)
+            {
+                if (_promptLocalizeEvent != null)
+                {
+                    _promptLocalizeEvent.StringReference.TableReference = "";
+                    _promptLocalizeEvent.StringReference.TableEntryReference = "";
+                }
+                _promptText.text = interactable.PromptMessage;
+            }
+        }
+
         if (_promptText != null)
         {
-            _promptText.text = promptMessage;
             _promptText.DOKill();
             _promptText.DOFade(1f, _uiFadeDuration).SetEase(Ease.OutSine);
         }
@@ -677,6 +781,60 @@ public class PlayerController : MonoBehaviour, ISaveable
             _knob.DOKill();
             _knob.DOFade(1f, _uiFadeDuration).SetEase(Ease.OutSine);
         }
+    }
+
+    private void ShowInteractionUI(string promptMessage)
+    {
+        EnsurePromptLocalizeEvent();
+
+        string key = ResolvePromptKey(promptMessage);
+        if (!string.IsNullOrEmpty(key) && _promptLocalizeEvent != null)
+        {
+            _promptLocalizeEvent.StringReference.SetReference("UI", key);
+            RefreshPromptStringImmediate();
+        }
+        else if (_promptText != null)
+        {
+            if (_promptLocalizeEvent != null)
+            {
+                _promptLocalizeEvent.StringReference.TableReference = "";
+                _promptLocalizeEvent.StringReference.TableEntryReference = "";
+            }
+            _promptText.text = promptMessage;
+        }
+
+        if (_promptText != null)
+        {
+            _promptText.DOKill();
+            _promptText.DOFade(1f, _uiFadeDuration).SetEase(Ease.OutSine);
+        }
+
+        if (_knob != null)
+        {
+            _knob.DOKill();
+            _knob.DOFade(1f, _uiFadeDuration).SetEase(Ease.OutSine);
+        }
+    }
+
+    private static string ResolvePromptKey(string message)
+    {
+        if (string.IsNullOrEmpty(message)) return null;
+        string lower = message.Trim().ToLowerInvariant();
+
+        if (lower == "talk" || lower == "hablar" || lower == "snakk") return "prompt.talk";
+        if (lower == "pick up" || lower == "recoger" || lower == "plukk opp") return "prompt.pickup";
+        if (lower == "examine note" || lower == "examinar nota" || lower == "undersøk notat") return "prompt.examine_note";
+        if (lower == "interact with puzzle" || lower == "examinar puzle" || lower == "undersøk gåte") return "prompt.puzzle_interact";
+        if (lower == "puzzle solved" || lower == "puzle resuelto" || lower == "gåte løst") return "prompt.puzzle_solved";
+        if (lower == "go to" || lower == "ir a" || lower == "gå til") return "prompt.goto";
+        if (lower == "exit dormitory" || lower == "salir del dormitorio" || lower == "forlat sovesalen") return "prompt.exit_dormitory";
+        if (lower == "go to dormitory" || lower == "ir al dormitorio" || lower == "gå til sovesalen") return "prompt.goto_dormitory";
+        if (lower == "pick up collar" || lower == "recoger cuello" || lower == "plukk opp krage") return "prompt.pickup_collar";
+        if (lower == "pick up dress" || lower == "recoger vestido" || lower == "plukk opp kjole") return "prompt.pickup_dress";
+        if (lower == "pick up sleeve" || lower == "recoger manga" || lower == "plukk opp erme") return "prompt.pickup_sleeve";
+        if (lower == "interact" || lower == "interactuar" || lower == "samhandle") return "prompt.interact";
+
+        return null;
     }
 
     /// <summary>
@@ -705,6 +863,11 @@ public class PlayerController : MonoBehaviour, ISaveable
         }
 
         UnsubscribeFromInputEvents();
+        if (_hasSubscribedPromptLse && _promptLocalizeEvent != null)
+        {
+            _promptLocalizeEvent.OnUpdateString.RemoveListener(OnPromptStringUpdated);
+            _hasSubscribedPromptLse = false;
+        }
         _promptText?.DOKill();
         _knob?.DOKill();
     }

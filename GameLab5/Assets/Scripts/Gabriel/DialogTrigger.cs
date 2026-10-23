@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization;
 
 public enum DialogTriggerMode
 {
@@ -53,6 +54,9 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     [Tooltip("Prompt message displayed on the HUD when aiming at this character.")]
     [SerializeField] private string _promptMessage = "Talk";
 
+    [Tooltip("Optional localized string reference for the prompt.")]
+    [SerializeField] private LocalizedString _localizedPrompt = new LocalizedString("UI", "prompt.talk");
+
     [Tooltip("Maximum conversation distance. If the player walks further away, the dialogue automatically ends.")]
     [SerializeField] private float _conversationDistance = 7f;
 
@@ -95,6 +99,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable
 
     #region IInteractable Implementation
     public string PromptMessage => _promptMessage;
+    public LocalizedString LocalizedPrompt => (_localizedPrompt != null && !_localizedPrompt.IsEmpty) ? _localizedPrompt : new LocalizedString("UI", "prompt.talk");
 
     // Talking doesn't freeze the character by default, but cancels if the player walks away in Character mode
     public bool FreezePlayer => false;

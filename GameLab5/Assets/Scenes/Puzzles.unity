@@ -958,8 +958,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
+  _uniqueId: bbbe9e41_Note1
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 12100821}
+  _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &435266557
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1179,18 +1193,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  _name: 
-  _sprite: {fileID: 0}
-  DialogueText:
-  - Hello
-  - It was a good day today.
-  - The teacher only hit me 5+times with the ruler.
-  - ...
-  - I miss mommy
+  _triggerMode: 0
+  _dialogID: 
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: -2
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1183024399 &473463339
 LookAtConstraint:
   m_ObjectHideFlags: 0
@@ -1340,6 +1365,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   bookCanvas: {fileID: 2108560943}
+  escapeMenuCanvas: {fileID: 0}
+  _fader: {fileID: 0}
+  _informPopup: {fileID: 0}
 --- !u!114 &489728746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1628,14 +1656,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeba46f072f46144da66ade08a7815e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
+  _uniqueId: 84d1b8b8_Piece 2
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
+  _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 594520725}
   _pieceName: Dress
-  _pickupDialogue:
-  - I remember when mom gave me this fabric...
-  - I should take better care of it.
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &514029892
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2098,12 +2137,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1322105da982e2f408077a0d640acdca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StitchesPuzzle
+  _puzzleId: Puzzle
   _promptMessage: Interact with Puzzle
   _solvedPromptMessage: Puzzle Solved
   _freezePlayer: 1
   OnPuzzleCompleted:
     m_PersistentCalls:
       m_Calls: []
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _localizedSolvedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _totalPiecesNeeded: 2
   _bedVisualPieces:
   - {fileID: 405619077}
@@ -2112,12 +2170,12 @@ MonoBehaviour:
   _seams:
   - {fileID: 1285769109}
   _completionExitDelay: 0.8
-  _completionDialogue:
-  - The dress is finally mended.
-  - Every thread holds a story, connecting me back to my family and traditions.
-  _incompleteDialogue:
-  - The dress is torn and incomplete.
-  - I need to search the room and find all the missing pieces before I can sew it.
+  _incompleteDialogTrigger: {fileID: 0}
+  _completionDialogTrigger: {fileID: 0}
+  _camera: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &644677401 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7224177277198549085, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
@@ -2176,8 +2234,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
+  _uniqueId: 451e4d08_Note3
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1200607198}
+  _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &664348185
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2307,6 +2379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 405619079}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -2396,8 +2469,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
+  _uniqueId: 450f6bd5_Note4
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 644677401}
+  _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &814742057
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2509,17 +2596,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  _name: Dead Horse
-  _sprite: {fileID: -2396220349033376844, guid: 095f832c0e50db6478c5432a00837fd2, type: 3}
-  DialogueText:
-  - Hei Hei
-  - I am dead, can you help me???
-  - Yeah, you cant...
-  - I am dead
+  _triggerMode: 0
+  _dialogID: 
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: -2
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1183024399 &866144826
 LookAtConstraint:
   m_ObjectHideFlags: 0
@@ -2867,6 +2966,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 450526650}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -4112,14 +4212,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeba46f072f46144da66ade08a7815e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
+  _uniqueId: 152af598_Piece 1
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
+  _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 594520725}
   _pieceName: Collar
-  _pickupDialogue:
-  - This is broken...
-  - I need to sear a place to fix it
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1447212985 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7313701843349738171, guid: b28a4f6e08af5c946ae2814d57c6e1e3, type: 3}
@@ -4137,10 +4248,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcf5ee8305c31e640945d287a8d585a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneSwitcher
-  scenes:
-  - Puzzles
-  - DemoScene
-  noDestroy: 1
 --- !u!43 &1449333199
 Mesh:
   m_ObjectHideFlags: 0
@@ -4628,12 +4735,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1322105da982e2f408077a0d640acdca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StitchesPuzzle
+  _puzzleId: Puzzle Missing Letters
   _promptMessage: Interact with Puzzle
   _solvedPromptMessage: Puzzle Solved
   _freezePlayer: 1
   OnPuzzleCompleted:
     m_PersistentCalls:
       m_Calls: []
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _localizedSolvedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _totalPiecesNeeded: 2
   _bedVisualPieces:
   - {fileID: 405619077}
@@ -4642,12 +4768,12 @@ MonoBehaviour:
   _seams:
   - {fileID: 1285769109}
   _completionExitDelay: 0.8
-  _completionDialogue:
-  - The dress is finally mended.
-  - Every thread holds a story, connecting me back to my family and traditions.
-  _incompleteDialogue:
-  - The dress is torn and incomplete.
-  - I need to search the room and find all the missing pieces before I can sew it.
+  _incompleteDialogTrigger: {fileID: 0}
+  _completionDialogTrigger: {fileID: 0}
+  _camera: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!64 &1583703220
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5491,8 +5617,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
+  _uniqueId: b29ca733_Note2
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 649044859}
+  _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1896183603
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5935,16 +6075,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  _name: Adult Cat
-  _sprite: {fileID: 1876796332421472075, guid: 43e6fdea2999d0a44bb1056baf5baab8, type: 3}
-  DialogueText:
-  - Miau, miauuu miau...
-  - Miau!!!!
-  - ... Miauuuu
+  _triggerMode: 0
+  _dialogID: 
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: -2
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1183024399 &2127018987
 LookAtConstraint:
   m_ObjectHideFlags: 0

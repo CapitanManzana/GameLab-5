@@ -1,41 +1,64 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using DG.Tweening;
+using UnityEngine.SceneManagement;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
 /* =========================================================================================================
- * ESCAPE MENU CONTROLLER
+ * ESCAPE / PAUSE MENU CONTROLLER
  * =========================================================================================================
- * Controls the pause / escape menu with slot-based saving and loading, and in-game runtime language switching.
- * Automatically discovers UI elements, buttons, and texts if not explicitly wired in the Inspector.
+ * Manages the in-game pause screen:
+ * - Resume gameplay.
+ * - Save Game (direct save to active slot).
+ * - Load Game (direct load from active slot).
+ * - Return to Main Menu.
+ * - Real-time language selector (cycles through project locales using "UI" localization table).
+ * - Backwards-compatible multi-slot support.
  * =========================================================================================================
  */
 public class EscapeMenuController : MonoBehaviour
 {
-    public const string PREF_KEY_LOCALE = "SelectedLanguageCode";
+    private const string PREF_KEY_LOCALE = "SelectedLocale_Code";
 
-    [Serializable]
+    [System.Serializable]
     public class SaveSlotEntry
     {
-        public int slotIndex = 1;
+        public int slotIndex;
         public TMP_Text titleText;
         public TMP_Text statusText;
         public Button saveButton;
         public Button loadButton;
     }
 
-    [Header("Action Buttons")]
+    [Header("Primary Pause Actions")]
     [Tooltip("Button to resume gameplay and close pause menu.")]
     [SerializeField] private Button _resumeButton;
+    [SerializeField] private TMP_Text _resumeButtonText;
 
-    [Tooltip("Button to restart the level from the beginning without saving.")]
+    [Tooltip("Button to save progress directly to the current active slot.")]
+    [SerializeField] private Button _saveButton;
+    [SerializeField] private TMP_Text _saveButtonText;
+
+    [Tooltip("Button to load progress directly from the current active slot.")]
+    [SerializeField] private Button _loadButton;
+    [SerializeField] private TMP_Text _loadButtonText;
+
+    [Tooltip("Button to return to the Main Menu scene.")]
+    [SerializeField] private Button _mainMenuButton;
+    [SerializeField] private TMP_Text _mainMenuButtonText;
+
+    [Tooltip("Optional button to restart the level from the beginning without saving.")]
     [SerializeField] private Button _restartButton;
+    [SerializeField] private TMP_Text _restartButtonText;
+
+    [Header("Status & Feedback Displays")]
+    [SerializeField] private TMP_Text _menuTitleText;
+    [SerializeField] private TMP_Text _activeSlotInfoText;
+    [SerializeField] private TMP_Text _saveFeedbackText;
 
     [Header("Language Selector UI")]
     [Tooltip("Header label for the language section (e.g. 'LANGUAGE' / 'IDIOMA').")]
@@ -56,19 +79,20 @@ public class EscapeMenuController : MonoBehaviour
     [Tooltip("Optional dropdown to pick a language directly.")]
     [SerializeField] private TMP_Dropdown _languageDropdown;
 
-    [Header("Localized Menu Labels (Auto-updates on locale change)")]
-    [SerializeField] private TMP_Text _menuTitleText;
-    [SerializeField] private TMP_Text _resumeButtonText;
-    [SerializeField] private TMP_Text _restartButtonText;
+    [Header("Scene Navigation")]
+    [Tooltip("Build index or name of the Main Menu scene.")]
+    [SerializeField] private int _mainMenuBuildIndex = 0;
+    [SerializeField] private string _mainMenuSceneName = "MainMenu";
 
     [Header("Localization Table Settings")]
     [Tooltip("The Table Collection name in Unity Localization used for UI texts.")]
     [SerializeField] private string _uiTableName = "UI";
 
-    [Header("Save Slots Configuration")]
+    [Header("Save Slots Configuration (Optional / Backwards Compatible)")]
     [SerializeField] private SaveSlotEntry[] _slots = new SaveSlotEntry[3];
 
     private bool _isChangingLocale = false;
+    private Coroutine _feedbackCoroutine = null;
 
     /// <summary>
     /// Retrieves a localized string from the UI Localization Table asynchronously (with immediate fallback).
@@ -94,8 +118,10 @@ public class EscapeMenuController : MonoBehaviour
 
     private void OnEnable()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
         LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
         StartCoroutine(InitializeLanguageRoutine());
+        RefreshPauseMenu();
         RefreshAllSlots();
     }
 
@@ -113,35 +139,90 @@ public class EscapeMenuController : MonoBehaviour
 
     private void AutoFindReferences()
     {
-        // 1. Action buttons & texts
-        if (_resumeButton == null)
-        {
-            Transform t = transform.Find("Container/LeftColumn_Actions/Btn_Resume");
-            if (t != null) _resumeButton = t.GetComponent<Button>();
-        }
-        if (_resumeButtonText == null && _resumeButton != null)
-        {
-            _resumeButtonText = _resumeButton.GetComponentInChildren<TMP_Text>();
-        }
-
-        if (_restartButton == null)
-        {
-            Transform t = transform.Find("Container/LeftColumn_Actions/Btn_RestartNoSave");
-            if (t != null) _restartButton = t.GetComponent<Button>();
-        }
-        if (_restartButtonText == null && _restartButton != null)
-        {
-            _restartButtonText = _restartButton.GetComponentInChildren<TMP_Text>();
-        }
-
+        // 1. Title
         if (_menuTitleText == null)
         {
             Transform t = transform.Find("Container/Txt_Title");
             if (t != null) _menuTitleText = t.GetComponent<TMP_Text>();
         }
 
-        // 2. Language selector references
-        Transform langRoot = transform.Find("Container/LeftColumn_Actions/LanguageSelector");
+        if (_activeSlotInfoText == null)
+        {
+            Transform t = transform.Find("Container/Txt_ActiveSlotInfo");
+            if (t != null) _activeSlotInfoText = t.GetComponent<TMP_Text>();
+        }
+
+        if (_saveFeedbackText == null)
+        {
+            Transform t = transform.Find("Container/Txt_SaveFeedback");
+            if (t != null)
+            {
+                _saveFeedbackText = t.GetComponent<TMP_Text>();
+                _saveFeedbackText.gameObject.SetActive(false);
+            }
+        }
+
+        // 2. Action buttons
+        Transform actionsRoot = transform.Find("Container/Actions");
+        if (actionsRoot == null) actionsRoot = transform.Find("Container/LeftColumn_Actions");
+
+        if (actionsRoot != null)
+        {
+            if (_resumeButton == null)
+            {
+                Transform t = actionsRoot.Find("Btn_Resume");
+                if (t != null) _resumeButton = t.GetComponent<Button>();
+            }
+            if (_resumeButtonText == null && _resumeButton != null)
+            {
+                _resumeButtonText = _resumeButton.GetComponentInChildren<TMP_Text>();
+            }
+
+            if (_saveButton == null)
+            {
+                Transform t = actionsRoot.Find("Btn_SaveGame");
+                if (t != null) _saveButton = t.GetComponent<Button>();
+            }
+            if (_saveButtonText == null && _saveButton != null)
+            {
+                _saveButtonText = _saveButton.GetComponentInChildren<TMP_Text>();
+            }
+
+            if (_loadButton == null)
+            {
+                Transform t = actionsRoot.Find("Btn_LoadGame");
+                if (t != null) _loadButton = t.GetComponent<Button>();
+            }
+            if (_loadButtonText == null && _loadButton != null)
+            {
+                _loadButtonText = _loadButton.GetComponentInChildren<TMP_Text>();
+            }
+
+            if (_mainMenuButton == null)
+            {
+                Transform t = actionsRoot.Find("Btn_MainMenu");
+                if (t != null) _mainMenuButton = t.GetComponent<Button>();
+            }
+            if (_mainMenuButtonText == null && _mainMenuButton != null)
+            {
+                _mainMenuButtonText = _mainMenuButton.GetComponentInChildren<TMP_Text>();
+            }
+
+            if (_restartButton == null)
+            {
+                Transform t = actionsRoot.Find("Btn_RestartNoSave");
+                if (t != null) _restartButton = t.GetComponent<Button>();
+            }
+            if (_restartButtonText == null && _restartButton != null)
+            {
+                _restartButtonText = _restartButton.GetComponentInChildren<TMP_Text>();
+            }
+        }
+
+        // 3. Language selector references
+        Transform langRoot = transform.Find("Container/LanguageSelector");
+        if (langRoot == null && actionsRoot != null) langRoot = actionsRoot.Find("LanguageSelector");
+
         if (langRoot != null)
         {
             if (_languageHeaderLabel == null)
@@ -188,43 +269,47 @@ public class EscapeMenuController : MonoBehaviour
             }
         }
 
-        // 3. Save Slots
-        if (_slots == null || _slots.Length != 3)
+        // 4. Save Slots (optional/backwards-compatible)
+        Transform slotsRoot = transform.Find("Container/RightColumn_Slots");
+        if (slotsRoot != null)
         {
-            _slots = new SaveSlotEntry[3];
-        }
-
-        for (int i = 0; i < 3; i++)
-        {
-            int slotNum = i + 1;
-            if (_slots[i] == null) _slots[i] = new SaveSlotEntry { slotIndex = slotNum };
-            _slots[i].slotIndex = slotNum;
-
-            Transform slotTrans = transform.Find($"Container/RightColumn_Slots/Slot_{slotNum}");
-            if (slotTrans != null)
+            if (_slots == null || _slots.Length != 3)
             {
-                if (_slots[i].titleText == null)
-                {
-                    Transform t = slotTrans.Find($"Txt_Slot{slotNum}_Title");
-                    if (t != null) _slots[i].titleText = t.GetComponent<TMP_Text>();
-                }
+                _slots = new SaveSlotEntry[3];
+            }
 
-                if (_slots[i].statusText == null)
-                {
-                    Transform t = slotTrans.Find($"Txt_Slot{slotNum}_Status");
-                    if (t != null) _slots[i].statusText = t.GetComponent<TMP_Text>();
-                }
+            for (int i = 0; i < 3; i++)
+            {
+                int slotNum = i + 1;
+                if (_slots[i] == null) _slots[i] = new SaveSlotEntry { slotIndex = slotNum };
+                _slots[i].slotIndex = slotNum;
 
-                if (_slots[i].saveButton == null)
+                Transform slotTrans = slotsRoot.Find($"Slot_{slotNum}");
+                if (slotTrans != null)
                 {
-                    Transform t = slotTrans.Find($"Btn_Save_Slot{slotNum}");
-                    if (t != null) _slots[i].saveButton = t.GetComponent<Button>();
-                }
+                    if (_slots[i].titleText == null)
+                    {
+                        Transform t = slotTrans.Find($"Txt_Slot{slotNum}_Title");
+                        if (t != null) _slots[i].titleText = t.GetComponent<TMP_Text>();
+                    }
 
-                if (_slots[i].loadButton == null)
-                {
-                    Transform t = slotTrans.Find($"Btn_Load_Slot{slotNum}");
-                    if (t != null) _slots[i].loadButton = t.GetComponent<Button>();
+                    if (_slots[i].statusText == null)
+                    {
+                        Transform t = slotTrans.Find($"Txt_Slot{slotNum}_Status");
+                        if (t != null) _slots[i].statusText = t.GetComponent<TMP_Text>();
+                    }
+
+                    if (_slots[i].saveButton == null)
+                    {
+                        Transform t = slotTrans.Find($"Btn_Save_Slot{slotNum}");
+                        if (t != null) _slots[i].saveButton = t.GetComponent<Button>();
+                    }
+
+                    if (_slots[i].loadButton == null)
+                    {
+                        Transform t = slotTrans.Find($"Btn_Load_Slot{slotNum}");
+                        if (t != null) _slots[i].loadButton = t.GetComponent<Button>();
+                    }
                 }
             }
         }
@@ -236,6 +321,24 @@ public class EscapeMenuController : MonoBehaviour
         {
             _resumeButton.onClick.RemoveAllListeners();
             _resumeButton.onClick.AddListener(OnResumeClicked);
+        }
+
+        if (_saveButton != null)
+        {
+            _saveButton.onClick.RemoveAllListeners();
+            _saveButton.onClick.AddListener(OnSaveCurrentGameClicked);
+        }
+
+        if (_loadButton != null)
+        {
+            _loadButton.onClick.RemoveAllListeners();
+            _loadButton.onClick.AddListener(OnLoadCurrentGameClicked);
+        }
+
+        if (_mainMenuButton != null)
+        {
+            _mainMenuButton.onClick.RemoveAllListeners();
+            _mainMenuButton.onClick.AddListener(OnMainMenuClicked);
         }
 
         if (_restartButton != null)
@@ -272,6 +375,7 @@ public class EscapeMenuController : MonoBehaviour
         {
             for (int i = 0; i < _slots.Length; i++)
             {
+                if (_slots[i] == null) continue;
                 int slotIndex = _slots[i].slotIndex;
                 Button saveBtn = _slots[i].saveButton;
                 Button loadBtn = _slots[i].loadButton;
@@ -302,7 +406,6 @@ public class EscapeMenuController : MonoBehaviour
             yield return LocalizationSettings.InitializationOperation;
         }
 
-        // Apply saved language preference if present
         if (PlayerPrefs.HasKey(PREF_KEY_LOCALE))
         {
             string savedCode = PlayerPrefs.GetString(PREF_KEY_LOCALE);
@@ -319,6 +422,7 @@ public class EscapeMenuController : MonoBehaviour
         PopulateDropdownIfPresent();
         UpdateLanguageDisplay(LocalizationSettings.SelectedLocale);
         UpdateMenuTextsForLocale(LocalizationSettings.SelectedLocale);
+        RefreshPauseMenu();
         RefreshAllSlots();
     }
 
@@ -326,6 +430,7 @@ public class EscapeMenuController : MonoBehaviour
     {
         UpdateLanguageDisplay(newLocale);
         UpdateMenuTextsForLocale(newLocale);
+        RefreshPauseMenu();
         RefreshAllSlots();
     }
 
@@ -354,7 +459,6 @@ public class EscapeMenuController : MonoBehaviour
 
         SetLanguage(locales[newIndex]);
 
-        // Subtle punch animation on the language button for tactile feedback
         if (_cycleLanguageButton != null)
         {
             _cycleLanguageButton.transform.DOKill();
@@ -366,7 +470,6 @@ public class EscapeMenuController : MonoBehaviour
     public void SetLanguage(Locale locale)
     {
         if (locale == null || _isChangingLocale) return;
-
         StartCoroutine(SetLanguageRoutine(locale));
     }
 
@@ -385,6 +488,7 @@ public class EscapeMenuController : MonoBehaviour
 
         UpdateLanguageDisplay(locale);
         UpdateMenuTextsForLocale(locale);
+        RefreshPauseMenu();
         RefreshAllSlots();
 
         _isChangingLocale = false;
@@ -462,30 +566,8 @@ public class EscapeMenuController : MonoBehaviour
     {
         if (locale == null) return;
 
-        // Pause Menu Title
-        if (_menuTitleText != null)
-        {
-            _menuTitleText.text = GetUIText("ui.pause.title", "PAUSE");
-        }
-
-        // Action Buttons
-        if (_resumeButtonText != null)
-        {
-            _resumeButtonText.text = GetUIText("ui.pause.resume", "RESUME");
-        }
-
-        if (_restartButtonText != null)
-        {
-            _restartButtonText.text = GetUIText("ui.pause.restart", "RESTART LEVEL");
-        }
-
-        // Language Section Header
-        if (_languageHeaderLabel != null)
-        {
-            _languageHeaderLabel.text = GetUIText("ui.pause.language", "LANGUAGE");
-        }
-
-        // Slot Buttons & Headers
+        // Static labels (Title, Resume, Save Game, Load Game, Main Menu, Language Header)
+        // are handled automatically and natively by the LocalizeStringEvent component on their GameObjects.
         string slotPrefix = GetUIText("ui.pause.slot", "SLOT");
         string saveLabel = GetUIText("ui.pause.save", "SAVE");
         string loadLabel = GetUIText("ui.pause.load", "LOAD");
@@ -505,19 +587,13 @@ public class EscapeMenuController : MonoBehaviour
                 if (slot.saveButton != null)
                 {
                     TMP_Text txt = slot.saveButton.GetComponentInChildren<TMP_Text>();
-                    if (txt != null)
-                    {
-                        txt.text = saveLabel;
-                    }
+                    if (txt != null) txt.text = saveLabel;
                 }
 
                 if (slot.loadButton != null)
                 {
                     TMP_Text txt = slot.loadButton.GetComponentInChildren<TMP_Text>();
-                    if (txt != null)
-                    {
-                        txt.text = loadLabel;
-                    }
+                    if (txt != null) txt.text = loadLabel;
                 }
             }
         }
@@ -527,9 +603,25 @@ public class EscapeMenuController : MonoBehaviour
 
     #region UI Refresh
 
-    /// <summary>
-    /// Updates the display labels and button interactability for all save slots.
-    /// </summary>
+    public void RefreshPauseMenu()
+    {
+        int activeSlot = SaveManager.Instance != null ? SaveManager.Instance.CurrentActiveSlot : 1;
+        bool hasData = SaveManager.Instance != null && SaveManager.Instance.HasSaveData(activeSlot);
+
+        if (_loadButton != null)
+        {
+            _loadButton.interactable = hasData;
+        }
+
+        if (_activeSlotInfoText != null)
+        {
+            string slotPattern = GetUIText("ui.pause.active_slot", "Active Slot: {0}");
+            string formattedSlot = string.Format(slotPattern, activeSlot);
+            Scene cur = SceneManager.GetActiveScene();
+            _activeSlotInfoText.text = $"{formattedSlot}  |  {cur.name}";
+        }
+    }
+
     public void RefreshAllSlots()
     {
         if (_slots == null) return;
@@ -604,6 +696,102 @@ public class EscapeMenuController : MonoBehaviour
         }
     }
 
+    public void OnSaveCurrentGameClicked()
+    {
+        if (SaveManager.Instance == null) return;
+
+        int activeSlot = SaveManager.Instance.CurrentActiveSlot;
+        SaveManager.Instance.SaveGame(activeSlot);
+
+        if (_saveButton != null)
+        {
+            _saveButton.transform.DOKill();
+            _saveButton.transform.localScale = Vector3.one;
+            _saveButton.transform.DOPunchScale(new Vector3(0.12f, 0.12f, 0f), 0.25f, 10, 1f);
+        }
+
+        ShowSaveFeedback();
+        RefreshPauseMenu();
+        RefreshAllSlots();
+    }
+
+    private void ShowSaveFeedback()
+    {
+        if (_saveFeedbackText == null) return;
+
+        if (_feedbackCoroutine != null)
+        {
+            StopCoroutine(_feedbackCoroutine);
+        }
+
+        _feedbackCoroutine = StartCoroutine(SaveFeedbackRoutine());
+    }
+
+    private IEnumerator SaveFeedbackRoutine()
+    {
+        string msg = GetUIText("ui.pause.saved_feedback", "Game Saved!");
+        _saveFeedbackText.text = msg;
+        _saveFeedbackText.gameObject.SetActive(true);
+        _saveFeedbackText.alpha = 1f;
+
+        yield return new WaitForSecondsRealtime(2f);
+
+        _saveFeedbackText.DOFade(0f, 0.5f).SetUpdate(true);
+        yield return new WaitForSecondsRealtime(0.5f);
+        _saveFeedbackText.gameObject.SetActive(false);
+        _feedbackCoroutine = null;
+    }
+
+    public void OnLoadCurrentGameClicked()
+    {
+        if (SaveManager.Instance == null) return;
+
+        int activeSlot = SaveManager.Instance.CurrentActiveSlot;
+        if (!SaveManager.Instance.HasSaveData(activeSlot)) return;
+
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.CloseEscapeMenu();
+        }
+
+        SaveManager.Instance.LoadGame(activeSlot);
+    }
+
+    public void OnMainMenuClicked()
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.CloseEscapeMenu();
+        }
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        // Return to main menu scene
+        if (Fader.Instance != null && !Fader.Instance.IsChangingScene)
+        {
+            if (_mainMenuBuildIndex >= 0 && _mainMenuBuildIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                Fader.Instance.FadeAndChangeScene(_mainMenuBuildIndex);
+            }
+            else
+            {
+                Fader.Instance.FadeAndChangeScene(_mainMenuSceneName);
+            }
+        }
+        else
+        {
+            if (_mainMenuBuildIndex >= 0 && _mainMenuBuildIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                SceneManager.LoadScene(_mainMenuBuildIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene(_mainMenuSceneName);
+            }
+        }
+    }
+
     private void OnRestartClicked()
     {
         if (UIManager.Instance != null)
@@ -611,7 +799,6 @@ public class EscapeMenuController : MonoBehaviour
             UIManager.Instance.CloseEscapeMenu();
         }
 
-        // Reset runtime session data so restarted level is completely fresh
         if (SaveManager.Instance != null)
         {
             SaveManager.Instance.ClearRuntimeSession();
@@ -634,13 +821,13 @@ public class EscapeMenuController : MonoBehaviour
 
         SaveManager.Instance.SaveGame(slotIndex);
 
-        // Visual feedback
-        SaveSlotEntry slot = System.Array.Find(_slots, s => s.slotIndex == slotIndex);
+        SaveSlotEntry slot = System.Array.Find(_slots, s => s != null && s.slotIndex == slotIndex);
         if (slot != null && slot.saveButton != null)
         {
             slot.saveButton.transform.DOPunchScale(new Vector3(0.12f, 0.12f, 0f), 0.25f, 10, 1f);
         }
 
+        RefreshPauseMenu();
         RefreshAllSlots();
     }
 

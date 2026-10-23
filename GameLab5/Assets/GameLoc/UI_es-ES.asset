@@ -62,6 +62,114 @@ MonoBehaviour:
     m_Localized: Objetos
     m_Metadata:
       m_Items: []
+  - m_Id: 26161648148480
+    m_Localized: MY SAMI STORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532032
+    m_Localized: EMPEZAR PARTIDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532033
+    m_Localized: CARGAR PARTIDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532034
+    m_Localized: RANURAS DE GUARDADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532035
+    m_Localized: "Ranura Vac\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532036
+    m_Localized: BORRAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532037
+    m_Localized: SALIR DEL JUEGO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532038
+    m_Localized: GUARDAR PARTIDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532039
+    m_Localized: CARGAR PARTIDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532040
+    m_Localized: "MEN\xDA PRINCIPAL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532041
+    m_Localized: "\xA1Partida Guardada!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532042
+    m_Localized: 'Ranura Activa: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981072756736
+    m_Localized: Hablar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249152
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249153
+    m_Localized: Examinar Nota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249154
+    m_Localized: Examinar Puzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249155
+    m_Localized: Puzle Resuelto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249156
+    m_Localized: Ir a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249157
+    m_Localized: Salir del Dormitorio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249158
+    m_Localized: Ir al Dormitorio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249159
+    m_Localized: Vestido Roto ({0}/{1} piezas encontradas)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249160
+    m_Localized: Arreglar Vestido Tradicional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249161
+    m_Localized: Vestido Tradicional (Arreglado)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249162
+    m_Localized: Recoger Cuello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249163
+    m_Localized: Recoger Vestido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249164
+    m_Localized: Recoger Manga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249165
+    m_Localized: Interactuar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

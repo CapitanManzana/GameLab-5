@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using DG.Tweening;
 
 /* =========================================================================================================
  * UI DRAGGABLE (GENERAL DRAG-AND-DROP COMPONENT)
@@ -11,6 +12,7 @@ using UnityEngine.Events;
  * PURPOSE:
  * - Reusable across any UI puzzle, minigame, or inventory screen.
  * - Handles mouse dragging with Canvas scaling compensation.
+ * - Computes resolution-independent snap distance in Canvas units.
  * - Fires an event when successfully placed onto its target.
  * =========================================================================================================
  */
@@ -25,8 +27,8 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     [Tooltip("Target RectTransform where this piece should snap.")]
     [SerializeField] private RectTransform _targetSlot;
 
-    [Tooltip("Maximum distance in pixels to trigger snapping.")]
-    [SerializeField] private float _snapDistance = 70f;
+    [Tooltip("Maximum distance in canvas units to trigger snapping.")]
+    [SerializeField] private float _snapDistance = 140f;
 
     [Tooltip("If true, locks the piece in place once snapped.")]
     [SerializeField] private bool _lockOnSnap = true;
@@ -71,40 +73,98 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     {
         if (_isSnapped && _lockOnSnap) return;
 
+        EnsureInitialized();
+
+        _rectTransform.DOKill();
+
         // Bring to front
         _rectTransform.SetAsLastSibling();
 
         // Reduce transparency and let raycasts pass through during drag
-        _canvasGroup.alpha = 0.8f;
-        _canvasGroup.blocksRaycasts = false;
+        if (_canvasGroup != null)
+        {
+            _canvasGroup.alpha = 0.8f;
+            _canvasGroup.blocksRaycasts = false;
+        }
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         if (_isSnapped && _lockOnSnap) return;
 
-        float scaleFactor = _canvas != null ? _canvas.scaleFactor : 1f;
+        if (_canvas == null) _canvas = GetComponentInParent<Canvas>(true);
+        float scaleFactor = (_canvas != null && _canvas.scaleFactor > 0f) ? _canvas.scaleFactor : 1f;
         _rectTransform.anchoredPosition += eventData.delta / scaleFactor;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (_isSnapped && _lockOnSnap) return;
+        if (_isSnapped && _lockOnSnap)
+        {
+            if (_canvasGroup != null) _canvasGroup.alpha = 1f;
+            return;
+        }
 
-        _canvasGroup.alpha = 1f;
+        if (_canvasGroup != null)
+        {
+            _canvasGroup.alpha = 1f;
+        }
 
-        // Check if close enough to target slot
-        if (_targetSlot != null && Vector2.Distance(_rectTransform.position, _targetSlot.position) <= _snapDistance)
+        // Check if close enough to target slot (in canvas units)
+        if (_targetSlot != null && IsNearTargetSlot())
         {
             SnapToTarget();
         }
         else
         {
-            _canvasGroup.blocksRaycasts = true;
-            _canvasGroup.interactable = true;
-            // Return to starting position
-            _rectTransform.anchoredPosition = _startAnchoredPosition;
+            if (_canvasGroup != null)
+            {
+                _canvasGroup.blocksRaycasts = true;
+                _canvasGroup.interactable = true;
+            }
+
+            // Smoothly glide back to starting position
+            _rectTransform.DOKill();
+            _rectTransform.DOAnchorPos(_startAnchoredPosition, 0.25f).SetEase(Ease.OutQuad);
         }
+    }
+
+    /// <summary>
+    /// Calculates the distance in canvas units between this rect and the target slot.
+    /// </summary>
+    public float GetDistanceToTarget()
+    {
+        if (_targetSlot == null || _rectTransform == null) return float.MaxValue;
+        if (_canvas == null) _canvas = GetComponentInParent<Canvas>(true);
+
+        // If siblings, anchoredPosition distance is exact Canvas units
+        if (_rectTransform.parent == _targetSlot.parent)
+        {
+            return Vector2.Distance(_rectTransform.anchoredPosition, _targetSlot.anchoredPosition);
+        }
+
+        // Otherwise convert through canvas space
+        if (_canvas != null)
+        {
+            Vector3 localA = _canvas.transform.InverseTransformPoint(_rectTransform.position);
+            Vector3 localB = _canvas.transform.InverseTransformPoint(_targetSlot.position);
+            return Vector2.Distance(localA, localB);
+        }
+
+        float scaleFactor = (_canvas != null && _canvas.scaleFactor > 0f) ? _canvas.scaleFactor : 1f;
+        return Vector2.Distance(_rectTransform.position, _targetSlot.position) / scaleFactor;
+    }
+
+    /// <summary>
+    /// Checks whether the draggable is close enough to its designated target slot.
+    /// </summary>
+    public bool IsNearTargetSlot()
+    {
+        if (_targetSlot == null) return false;
+
+        float dist = GetDistanceToTarget();
+        float threshold = Mathf.Max(_snapDistance, 140f);
+        return dist <= threshold;
     }
 
     /// <summary>
@@ -113,16 +173,49 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     public void SnapToTarget()
     {
         EnsureInitialized();
-        if (_targetSlot != null && _rectTransform != null)
-        {
-            _rectTransform.position = _targetSlot.position;
-        }
+
         _isSnapped = true;
 
-        if (_lockOnSnap && _canvasGroup != null)
+        if (_targetSlot != null && _rectTransform != null)
         {
-            _canvasGroup.blocksRaycasts = false;
-            _canvasGroup.interactable = false;
+            _rectTransform.DOKill();
+
+            if (_rectTransform.parent == _targetSlot.parent)
+            {
+                _rectTransform.anchoredPosition = _targetSlot.anchoredPosition;
+            }
+            else
+            {
+                _rectTransform.position = _targetSlot.position;
+            }
+
+            _rectTransform.localRotation = _targetSlot.localRotation;
+            _rectTransform.localScale = _targetSlot.localScale;
+
+            // Subtle tactile feedback punch
+            _rectTransform.DOPunchScale(new Vector3(0.06f, 0.06f, 0f), 0.2f, 8, 1f);
+
+            // Synchronize with target slot's UIDropSlot if present
+            UIDropSlot dropSlot = _targetSlot.GetComponent<UIDropSlot>();
+            if (dropSlot != null && (!dropSlot.IsOccupied || dropSlot.CurrentOccupant != this))
+            {
+                dropSlot.NotifyOccupied(this);
+            }
+        }
+
+        if (_canvasGroup != null)
+        {
+            _canvasGroup.alpha = 1f;
+            if (_lockOnSnap)
+            {
+                _canvasGroup.blocksRaycasts = false;
+                _canvasGroup.interactable = false;
+            }
+            else
+            {
+                _canvasGroup.blocksRaycasts = true;
+                _canvasGroup.interactable = true;
+            }
         }
 
         if (_snapSound != null)
@@ -141,12 +234,34 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         EnsureInitialized();
         if (snapped && _targetSlot != null && _rectTransform != null)
         {
-            _rectTransform.position = _targetSlot.position;
             _isSnapped = true;
-            if (_lockOnSnap && _canvasGroup != null)
+
+            if (_rectTransform.parent == _targetSlot.parent)
             {
-                _canvasGroup.blocksRaycasts = false;
-                _canvasGroup.interactable = false;
+                _rectTransform.anchoredPosition = _targetSlot.anchoredPosition;
+            }
+            else
+            {
+                _rectTransform.position = _targetSlot.position;
+            }
+
+            _rectTransform.localRotation = _targetSlot.localRotation;
+            _rectTransform.localScale = _targetSlot.localScale;
+
+            UIDropSlot dropSlot = _targetSlot.GetComponent<UIDropSlot>();
+            if (dropSlot != null && !dropSlot.IsOccupied)
+            {
+                dropSlot.NotifyOccupied(this);
+            }
+
+            if (_canvasGroup != null)
+            {
+                _canvasGroup.alpha = 1f;
+                if (_lockOnSnap)
+                {
+                    _canvasGroup.blocksRaycasts = false;
+                    _canvasGroup.interactable = false;
+                }
             }
         }
         else
@@ -162,6 +277,16 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     {
         EnsureInitialized();
         _isSnapped = false;
+
+        if (_targetSlot != null)
+        {
+            UIDropSlot dropSlot = _targetSlot.GetComponent<UIDropSlot>();
+            if (dropSlot != null && dropSlot.CurrentOccupant == this)
+            {
+                dropSlot.ClearSlot();
+            }
+        }
+
         if (_canvasGroup != null)
         {
             _canvasGroup.alpha = 1f;
@@ -170,6 +295,7 @@ public class UIDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         }
         if (_rectTransform != null)
         {
+            _rectTransform.DOKill();
             _rectTransform.anchoredPosition = _startAnchoredPosition;
         }
     }

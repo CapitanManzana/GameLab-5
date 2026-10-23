@@ -62,6 +62,114 @@ MonoBehaviour:
     m_Localized: Items
     m_Metadata:
       m_Items: []
+  - m_Id: 26161648148480
+    m_Localized: MY SAMI STORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532032
+    m_Localized: START GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532033
+    m_Localized: LOAD GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532034
+    m_Localized: SAVE SLOTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532035
+    m_Localized: Empty Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532036
+    m_Localized: DELETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532037
+    m_Localized: QUIT GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532038
+    m_Localized: SAVE GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532039
+    m_Localized: LOAD GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532040
+    m_Localized: MAIN MENU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532041
+    m_Localized: Game Saved!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532042
+    m_Localized: 'Active Slot: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981072756736
+    m_Localized: Talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249152
+    m_Localized: Pick Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249153
+    m_Localized: Examine Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249154
+    m_Localized: Interact with Puzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249155
+    m_Localized: Puzzle Solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249156
+    m_Localized: Go to
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249157
+    m_Localized: Exit Dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249158
+    m_Localized: Go to Dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249159
+    m_Localized: Torn Dress ({0}/{1} pieces found)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249160
+    m_Localized: Mend Traditional Dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249161
+    m_Localized: Traditional Dress (Mended)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249162
+    m_Localized: Pick up Collar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249163
+    m_Localized: Pick up Dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249164
+    m_Localized: Pick up Sleeve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249165
+    m_Localized: Interact
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

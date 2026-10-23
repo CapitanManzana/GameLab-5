@@ -39,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300190441476
-    m_Localized: LAGRE
+    m_Localized: 'LAGRING '
     m_Metadata:
       m_Items: []
   - m_Id: 300190441477
@@ -60,6 +60,114 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 300190441481
     m_Localized: Gjenstander
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161648148480
+    m_Localized: MY SAMI STORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532032
+    m_Localized: START SPILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532033
+    m_Localized: LAST SPILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532034
+    m_Localized: LAGRINGSPLASSER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532035
+    m_Localized: Tom Plass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532036
+    m_Localized: SLETT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532037
+    m_Localized: AVSLUTT SPILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532038
+    m_Localized: LAGRE SPILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532039
+    m_Localized: LAST SPILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532040
+    m_Localized: HOVEDMENY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532041
+    m_Localized: Spill Lagret!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532042
+    m_Localized: 'Aktivt Spor: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981072756736
+    m_Localized: Snakk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249152
+    m_Localized: Plukk opp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249153
+    m_Localized: "Unders\xF8k Notat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249154
+    m_Localized: "Unders\xF8k G\xE5te"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249155
+    m_Localized: "G\xE5te L\xF8st"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249156
+    m_Localized: "G\xE5 til"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249157
+    m_Localized: Forlat Sovesalen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249158
+    m_Localized: "G\xE5 til Sovesalen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249159
+    m_Localized: Revet Kjole ({0}/{1} deler funnet)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249160
+    m_Localized: Reparer Tradisjonell Kjole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249161
+    m_Localized: Tradisjonell Kjole (Reparert)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249162
+    m_Localized: Plukk opp Krage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249163
+    m_Localized: Plukk opp Kjole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249164
+    m_Localized: Plukk opp Erme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249165
+    m_Localized: Samhandle
     m_Metadata:
       m_Items: []
   references:

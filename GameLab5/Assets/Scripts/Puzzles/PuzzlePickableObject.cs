@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 /* =========================================================================================================
  * PUZZLE PICKABLE OBJECT (ABSTRACT BASE CLASS FOR PUZZLE PICKUPS)
@@ -25,6 +26,9 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
     [Header("Pickable Settings")]
     [Tooltip("Prompt displayed in the HUD when looking at this object.")]
     [SerializeField] private string _promptMessage = "Pick Up";
+
+    [Tooltip("Optional localized string reference for the prompt.")]
+    [SerializeField] private LocalizedString _localizedPrompt = new LocalizedString("UI", "prompt.pickup");
 
     [Tooltip("Optional sound effect played when the object is picked up.")]
     [SerializeField] private AudioClip _pickupSound;
@@ -69,6 +73,7 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
     /// Interaction prompt text.
     /// </summary>
     public virtual string PromptMessage => _promptMessage;
+    public virtual LocalizedString LocalizedPrompt => (_localizedPrompt != null && !_localizedPrompt.IsEmpty) ? _localizedPrompt : new LocalizedString("UI", "prompt.pickup");
 
     /// <summary>
     /// Picking up an item does not freeze player movement or camera.

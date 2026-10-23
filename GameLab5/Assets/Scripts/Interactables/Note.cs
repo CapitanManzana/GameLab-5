@@ -2,6 +2,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 /*
  * Note.cs
@@ -18,7 +19,11 @@ public class Note : MonoBehaviour, IInteractable
     [Tooltip("Prompt message displayed when focusing on this interactable note.")]
     [SerializeField] private string _promptMessage = "Examine Note";
 
+    [Tooltip("Optional localized string reference for the prompt.")]
+    [SerializeField] private LocalizedString _localizedPrompt = new LocalizedString("UI", "prompt.examine_note");
+
     public string PromptMessage => _promptMessage;
+    public LocalizedString LocalizedPrompt => (_localizedPrompt != null && !_localizedPrompt.IsEmpty) ? _localizedPrompt : new LocalizedString("UI", "prompt.examine_note");
     public bool FreezePlayer => true;
 
     [Tooltip("The narrative text content written on the note.")]

@@ -408,16 +408,37 @@ public class SaveManager : MonoBehaviour
         _pendingLoadData = data;
         _pendingLoadSlot = slot;
 
-        bool hasValidIndex = data.sceneBuildIndex >= 0 && data.sceneBuildIndex < SceneManager.sceneCountInBuildSettings;
-
-        // Always reload the scene so that all objects and UI start from a deterministic baseline before ApplySaveDataRoutine runs
-        if (Fader.Instance != null && !Fader.Instance.IsChangingScene && hasValidIndex)
+        // Prefer scene name to resolve current build index in case build settings were reordered
+        int targetIndex = -1;
+        if (!string.IsNullOrEmpty(data.sceneName))
         {
-            Fader.Instance.FadeAndChangeScene(data.sceneBuildIndex);
+            for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+            {
+                string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+                string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+                if (string.Equals(sceneName, data.sceneName, StringComparison.OrdinalIgnoreCase))
+                {
+                    targetIndex = i;
+                    break;
+                }
+            }
         }
-        else if (hasValidIndex)
+
+        if (targetIndex < 0 && data.sceneBuildIndex >= 0 && data.sceneBuildIndex < SceneManager.sceneCountInBuildSettings)
         {
-            SceneManager.LoadScene(data.sceneBuildIndex);
+            targetIndex = data.sceneBuildIndex;
+        }
+
+        if (targetIndex >= 0)
+        {
+            if (Fader.Instance != null && !Fader.Instance.IsChangingScene)
+            {
+                Fader.Instance.FadeAndChangeScene(targetIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene(targetIndex);
+            }
         }
         else if (!string.IsNullOrEmpty(data.sceneName))
         {

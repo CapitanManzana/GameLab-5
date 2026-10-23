@@ -1258,6 +1258,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &176943559 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2941759151683856250, guid: 6e27bf7e446b8ea46989375a35ae53a5, type: 3}
+  m_PrefabInstance: {fileID: 176943555}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
 --- !u!1 &181448672
 GameObject:
   m_ObjectHideFlags: 0
@@ -1957,6 +1968,10 @@ PrefabInstance:
       propertyPath: _crouchingHeight
       value: 0.8
       objectReference: {fileID: 0}
+    - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: _promptLocalizeEvent
+      value: 
+      objectReference: {fileID: 176943559}
     - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: _standingCameraPosition.y
       value: 1.2
@@ -3051,6 +3066,7 @@ GameObject:
   - component: {fileID: 509548563}
   - component: {fileID: 509548567}
   - component: {fileID: 509548568}
+  - component: {fileID: 509548569}
   m_Layer: 3
   m_Name: Note4
   m_TagString: Untagged
@@ -3088,8 +3104,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: bee58bf1_Note4
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986992}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &509548564
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3200,6 +3228,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028632
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -3224,6 +3261,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &509548569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509548561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &519965897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3239,6 +3304,7 @@ GameObject:
   - component: {fileID: 519965899}
   - component: {fileID: 519965903}
   - component: {fileID: 519965904}
+  - component: {fileID: 519965905}
   m_Layer: 3
   m_Name: Note2
   m_TagString: Untagged
@@ -3276,8 +3342,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: d2b67884_Note2
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986994}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &519965900
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3388,6 +3466,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028639
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -3404,6 +3491,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &519965905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519965897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &531919598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3727,6 +3842,7 @@ GameObject:
   - component: {fileID: 590142653}
   - component: {fileID: 590142657}
   - component: {fileID: 590142658}
+  - component: {fileID: 590142659}
   m_Layer: 3
   m_Name: Note3
   m_TagString: Untagged
@@ -3764,8 +3880,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: 2f45abf1_Note3
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986993}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &590142654
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3876,6 +4004,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028640
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -3900,6 +4037,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &590142659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590142651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &609260882
 GameObject:
   m_ObjectHideFlags: 0
@@ -5105,6 +5270,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 1302753274}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -6319,6 +6485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 1497739130}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -6974,6 +7141,7 @@ GameObject:
   - component: {fileID: 934665125}
   - component: {fileID: 934665130}
   - component: {fileID: 934665131}
+  - component: {fileID: 934665132}
   m_Layer: 3
   m_Name: Piece 3
   m_TagString: Untagged
@@ -6995,11 +7163,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
   _uniqueId: 9f65e11b_Piece 3
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
   _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 1615134071}
   _pieceName: Sleeve
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &934665126
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7125,6 +7305,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028631
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -7141,6 +7330,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &934665132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934665124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &944852729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8423,6 +8640,7 @@ GameObject:
   - component: {fileID: 1109053684}
   - component: {fileID: 1109053688}
   - component: {fileID: 1109053689}
+  - component: {fileID: 1109053690}
   m_Layer: 3
   m_Name: Note1
   m_TagString: Untagged
@@ -8460,8 +8678,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: 0fedf125_Note1
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986995}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1109053685
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8572,6 +8802,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028642
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -8588,6 +8827,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &1109053690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109053682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1111943557
 GameObject:
   m_ObjectHideFlags: 0
@@ -9551,6 +9818,7 @@ GameObject:
   - component: {fileID: 1250753729}
   - component: {fileID: 1250753728}
   - component: {fileID: 1250753734}
+  - component: {fileID: 1250753735}
   m_Layer: 3
   m_Name: Juhan
   m_TagString: Untagged
@@ -9576,6 +9844,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028635
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -9738,6 +10015,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &1250753735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250753727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &1251986989
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11503,6 +11808,7 @@ GameObject:
   - component: {fileID: 1545493710}
   - component: {fileID: 1545493715}
   - component: {fileID: 1545493716}
+  - component: {fileID: 1545493717}
   m_Layer: 3
   m_Name: Piece 1
   m_TagString: Untagged
@@ -11524,11 +11830,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
   _uniqueId: 9a613c77_Piece 1
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
   _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 1615134071}
   _pieceName: Collar
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1545493711
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11654,6 +11972,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028634
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -11670,6 +11997,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &1545493717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545493709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup_collar
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &1550210876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12130,6 +12485,24 @@ MonoBehaviour:
   OnPuzzleCompleted:
     m_PersistentCalls:
       m_Calls: []
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _localizedSolvedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _totalPiecesNeeded: 3
   _bedVisualPieces: []
   _tabletopUI: {fileID: 1375213946}
@@ -12140,6 +12513,9 @@ MonoBehaviour:
   _incompleteDialogTrigger: {fileID: 8858488905873527002}
   _completionDialogTrigger: {fileID: 8858488905873527003}
   _camera: {fileID: 185089582}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1615975893
 GameObject:
   m_ObjectHideFlags: 0
@@ -12191,6 +12567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 345764014}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -12431,6 +12808,7 @@ GameObject:
   - component: {fileID: 1652636754}
   - component: {fileID: 1652636753}
   - component: {fileID: 1652636756}
+  - component: {fileID: 1652636757}
   m_Layer: 3
   m_Name: PunishmentDoor
   m_TagString: Untagged
@@ -12545,6 +12923,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   _index: 1
   _promtMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &1652636757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652636751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.goto
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!43 &1658002684
 Mesh:
   m_ObjectHideFlags: 0
@@ -13392,6 +13810,7 @@ GameObject:
   - component: {fileID: 1767422469}
   - component: {fileID: 1767422472}
   - component: {fileID: 1767422473}
+  - component: {fileID: 1767422474}
   m_Layer: 3
   m_Name: Dormroom door
   m_TagString: Untagged
@@ -13507,6 +13926,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   _index: 2
   _promtMessage: Exit Dormitory
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &1767422473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13521,6 +13952,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+--- !u!114 &1767422474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767422467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.exit_dormitory
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1773308488
 GameObject:
   m_ObjectHideFlags: 0
@@ -15105,6 +15564,7 @@ GameObject:
   - component: {fileID: 1976231082}
   - component: {fileID: 1976231087}
   - component: {fileID: 1976231088}
+  - component: {fileID: 1976231089}
   m_Layer: 3
   m_Name: Piece 2
   m_TagString: Untagged
@@ -15126,11 +15586,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
   _uniqueId: 28384879_Piece 2
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
   _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 1615134071}
   _pieceName: Dress
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1976231083
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15256,6 +15728,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028643
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -15272,6 +15753,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &1976231089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976231081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup_dress
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2000236765
 GameObject:
   m_ObjectHideFlags: 0
@@ -16655,6 +17164,7 @@ GameObject:
   - component: {fileID: 8858488905873527001}
   - component: {fileID: 8858488905873527002}
   - component: {fileID: 8858488905873527003}
+  - component: {fileID: 8858488905873527004}
   m_Layer: 3
   m_Name: PuzzleBed
   m_TagString: Untagged
@@ -16895,6 +17405,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028630
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -16929,6 +17448,15 @@ MonoBehaviour:
   _dialogData:
     rid: 3242464563492028638
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -16945,6 +17473,34 @@ MonoBehaviour:
         nextLocID: 
         next:
           rid: -2
+--- !u!114 &8858488905873527004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7083182569186308058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!23 &8872816663815898637
 MeshRenderer:
   m_ObjectHideFlags: 0

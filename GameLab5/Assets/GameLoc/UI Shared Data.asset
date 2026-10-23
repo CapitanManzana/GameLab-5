@@ -59,6 +59,114 @@ MonoBehaviour:
     m_Key: ui.pause.items
     m_Metadata:
       m_Items: []
+  - m_Id: 26161648148480
+    m_Key: ui.menu.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532032
+    m_Key: ui.menu.new_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532033
+    m_Key: ui.menu.load_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532034
+    m_Key: ui.menu.slots_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532035
+    m_Key: ui.menu.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532036
+    m_Key: ui.menu.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532037
+    m_Key: ui.menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532038
+    m_Key: ui.pause.save_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532039
+    m_Key: ui.pause.load_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532040
+    m_Key: ui.pause.main_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532041
+    m_Key: ui.pause.saved_feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532042
+    m_Key: ui.pause.active_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981072756736
+    m_Key: prompt.talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249152
+    m_Key: prompt.pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249153
+    m_Key: prompt.examine_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249154
+    m_Key: prompt.puzzle_interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249155
+    m_Key: prompt.puzzle_solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249156
+    m_Key: prompt.goto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249157
+    m_Key: prompt.exit_dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249158
+    m_Key: prompt.goto_dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249159
+    m_Key: prompt.torn_dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249160
+    m_Key: prompt.mend_dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249161
+    m_Key: prompt.dress_mended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249162
+    m_Key: prompt.pickup_collar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249163
+    m_Key: prompt.pickup_dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249164
+    m_Key: prompt.pickup_sleeve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249165
+    m_Key: prompt.interact
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

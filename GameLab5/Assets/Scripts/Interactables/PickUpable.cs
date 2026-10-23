@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 
 /// <summary>
@@ -15,6 +16,9 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
     [Header("Settings")]
     [Tooltip("Prompt message displayed when looking at this object.")]
     [SerializeField] private string _promptMessage = "Pick Up";
+
+    [Tooltip("Optional localized string reference for the prompt.")]
+    [SerializeField] private LocalizedString _localizedPrompt = new LocalizedString("UI", "prompt.pickup");
 
     [Tooltip("The UI panel that displays the paper/document content on screen upon pickup.")]
     [FormerlySerializedAs("paperUI")]
@@ -51,6 +55,7 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
 #endif
 
     public string PromptMessage => _promptMessage;
+    public LocalizedString LocalizedPrompt => (_localizedPrompt != null && !_localizedPrompt.IsEmpty) ? _localizedPrompt : new LocalizedString("UI", "prompt.pickup");
 
     // Pickups do NOT freeze player movement or camera
     public bool FreezePlayer => false;

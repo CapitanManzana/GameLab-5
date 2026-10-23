@@ -93,17 +93,31 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
         SetVisible(false);
     }
 
-    private void Start()
+    private void OnEnable()
     {
         // Listen to pieces snapping
         if (_pieceA != null) _pieceA.OnSnapped.AddListener(CheckAdjacentCondition);
         if (_pieceB != null) _pieceB.OnSnapped.AddListener(CheckAdjacentCondition);
 
         // Listen to slots if used
-        if (_slotA != null) _slotA.OnItemDropped.AddListener((d) => CheckAdjacentCondition());
-        if (_slotB != null) _slotB.OnItemDropped.AddListener((d) => CheckAdjacentCondition());
+        if (_slotA != null) _slotA.OnItemDropped.AddListener(OnSlotItemDropped);
+        if (_slotB != null) _slotB.OnItemDropped.AddListener(OnSlotItemDropped);
 
-        // Check if conditions are already satisfied at start
+        // Check if conditions are already satisfied
+        CheckAdjacentCondition();
+    }
+
+    private void OnDisable()
+    {
+        if (_pieceA != null) _pieceA.OnSnapped.RemoveListener(CheckAdjacentCondition);
+        if (_pieceB != null) _pieceB.OnSnapped.RemoveListener(CheckAdjacentCondition);
+
+        if (_slotA != null) _slotA.OnItemDropped.RemoveListener(OnSlotItemDropped);
+        if (_slotB != null) _slotB.OnItemDropped.RemoveListener(OnSlotItemDropped);
+    }
+
+    private void OnSlotItemDropped(UIDraggable d)
+    {
         CheckAdjacentCondition();
     }
 

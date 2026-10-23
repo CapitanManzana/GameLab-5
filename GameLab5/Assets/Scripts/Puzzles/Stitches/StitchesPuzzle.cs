@@ -78,6 +78,24 @@ public class StitchesPuzzle : Puzzle
             return "Mend Traditional Dress";
         }
     }
+
+    public override UnityEngine.Localization.LocalizedString LocalizedPrompt
+    {
+        get
+        {
+            if (IsSolved)
+            {
+                return new UnityEngine.Localization.LocalizedString("UI", "prompt.dress_mended");
+            }
+            if (!HasAllPieces)
+            {
+                var loc = new UnityEngine.Localization.LocalizedString("UI", "prompt.torn_dress");
+                loc.Arguments = new object[] { _gatheredPieces, _totalPiecesNeeded };
+                return loc;
+            }
+            return new UnityEngine.Localization.LocalizedString("UI", "prompt.mend_dress");
+        }
+    }
     #endregion
 
     private void Awake()

@@ -59,6 +59,26 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
     /// </summary>
     public virtual string PromptMessage => _isSolved ? _solvedPromptMessage : _promptMessage;
 
+    [Header("Localization Settings")]
+    [SerializeField] private UnityEngine.Localization.LocalizedString _localizedPrompt;
+    [SerializeField] private UnityEngine.Localization.LocalizedString _localizedSolvedPrompt;
+
+    public virtual UnityEngine.Localization.LocalizedString LocalizedPrompt
+    {
+        get
+        {
+            if (_isSolved)
+            {
+                return (_localizedSolvedPrompt != null && !_localizedSolvedPrompt.IsEmpty)
+                    ? _localizedSolvedPrompt
+                    : new UnityEngine.Localization.LocalizedString("UI", "prompt.puzzle_solved");
+            }
+            return (_localizedPrompt != null && !_localizedPrompt.IsEmpty)
+                ? _localizedPrompt
+                : new UnityEngine.Localization.LocalizedString("UI", "prompt.puzzle_interact");
+        }
+    }
+
     /// <summary>
     /// Halts player movement and frees the cursor when interacting.
     /// </summary>

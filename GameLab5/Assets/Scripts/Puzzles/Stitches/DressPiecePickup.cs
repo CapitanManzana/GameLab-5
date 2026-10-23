@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 /* =========================================================================================================
  * DRESS PIECE PICKUP (STITCHES PUZZLE PICKABLE ITEM)
@@ -24,6 +25,24 @@ public class DressPiecePickup : PuzzlePickableObject
     [SerializeField] private string _pieceName = "Dress Piece";
 
     public override string PromptMessage => $"Pick up {_pieceName}";
+
+    public override LocalizedString LocalizedPrompt
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(_pieceName))
+            {
+                string lower = _pieceName.ToLowerInvariant();
+                if (lower.Contains("collar") || lower.Contains("cuello") || lower.Contains("krage"))
+                    return new LocalizedString("UI", "prompt.pickup_collar");
+                if (lower.Contains("sleeve") || lower.Contains("manga") || lower.Contains("erme"))
+                    return new LocalizedString("UI", "prompt.pickup_sleeve");
+                if (lower.Contains("dress") || lower.Contains("vestido") || lower.Contains("kjole"))
+                    return new LocalizedString("UI", "prompt.pickup_dress");
+            }
+            return base.LocalizedPrompt;
+        }
+    }
 
     protected override void Awake()
     {

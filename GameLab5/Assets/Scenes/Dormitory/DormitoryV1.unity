@@ -3708,6 +3708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 1760423325}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -8171,8 +8172,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: 7657a660_Note4
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986992}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &509548564
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8525,8 +8538,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: b41e8b3f_Note2
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986994}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &519965900
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10127,8 +10152,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: 83401096_Note3
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986993}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &590142654
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12248,6 +12285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIDropSlot
   _singleItemOnly: 1
+  _acceptedDraggable: {fileID: 966963164}
   OnItemDropped:
     m_PersistentCalls:
       m_Calls: []
@@ -15148,6 +15186,24 @@ MonoBehaviour:
   OnPuzzleCompleted:
     m_PersistentCalls:
       m_Calls: []
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _localizedSolvedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _totalPiecesNeeded: 2
   _bedVisualPieces: []
   _tabletopUI: {fileID: 31821114}
@@ -15157,6 +15213,9 @@ MonoBehaviour:
   _incompleteDialogTrigger: {fileID: 0}
   _completionDialogTrigger: {fileID: 0}
   _camera: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &933661976
 GameObject:
   m_ObjectHideFlags: 0
@@ -18217,8 +18276,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
   _uniqueId: fdcc6735_Note1
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _paperUI: {fileID: 1251986995}
   _dialogTrigger: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1109053685
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20686,6 +20757,15 @@ MonoBehaviour:
   _dialogData:
     rid: -2
   _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _conversationDistance: 7
   _triggerOnEnter: 0
   _playOnce: 0
@@ -25270,11 +25350,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
   _uniqueId: 6a1ad6fe_Piece 1
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
   _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 928811655}
   _pieceName: Collar
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1545493711
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26771,6 +26863,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   _index: 1
   _promtMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1658029347
 GameObject:
   m_ObjectHideFlags: 0
@@ -28604,6 +28708,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   _index: 2
   _promtMessage: Exit Dormitory
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1773308488
 GameObject:
   m_ObjectHideFlags: 0
@@ -32370,11 +32486,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
   _uniqueId: 9a87c1c8_Piece 2
   _promptMessage: Pick Up
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.pickup
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _pickupSound: {fileID: 0}
   _destroyOnPickup: 1
   _pickupDialogTrigger: {fileID: 0}
   _targetPuzzle: {fileID: 928811655}
   _pieceName: Dress
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1976231083
 BoxCollider:
   m_ObjectHideFlags: 0

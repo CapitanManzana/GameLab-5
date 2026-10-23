@@ -9565,6 +9565,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &452016955 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2941759151683856250, guid: 6e27bf7e446b8ea46989375a35ae53a5, type: 3}
+  m_PrefabInstance: {fileID: 452016951}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
 --- !u!1 &452189087
 GameObject:
   m_ObjectHideFlags: 0
@@ -27044,6 +27055,7 @@ GameObject:
   - component: {fileID: 1362737138}
   - component: {fileID: 1362737137}
   - component: {fileID: 1362737140}
+  - component: {fileID: 1362737141}
   m_Layer: 3
   m_Name: Classroom Door (3)
   m_TagString: Untagged
@@ -27158,6 +27170,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   _index: 1
   _promtMessage: Go to Dormitory
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &1362737141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362737135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.goto_dormitory
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1366706875
 GameObject:
   m_ObjectHideFlags: 0
@@ -37121,6 +37173,10 @@ PrefabInstance:
       propertyPath: _promptText
       value: 
       objectReference: {fileID: 452016953}
+    - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: _promptLocalizeEvent
+      value: 
+      objectReference: {fileID: 452016955}
     - target: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_Name
       value: PLAYER
