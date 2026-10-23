@@ -10041,7 +10041,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  paperUI: {fileID: 527027859}
+  _uniqueId: fab89bb4_Note3
+  _promptMessage: Pick Up
+  _paperUI: {fileID: 527027859}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &233185058
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19410,12 +19413,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  DialogueText:
-  - Hello
-  - It was a good day today.
-  - The teacher only hit me 5+times with the ruler.
-  - ...
-  - I miss mommy
+  _triggerMode: 0
+  _dialogID: 
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: -2
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &472004356
 GameObject:
   m_ObjectHideFlags: 0
@@ -19448,7 +19459,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  paperUI: {fileID: 527027859}
+  _uniqueId: f5993330_Note4
+  _promptMessage: Pick Up
+  _paperUI: {fileID: 527027859}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &472004358
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41556,7 +41570,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  paperUI: {fileID: 527027859}
+  _uniqueId: 0d42b45d_Note2
+  _promptMessage: Pick Up
+  _paperUI: {fileID: 527027859}
+  _dialogTrigger: {fileID: 0}
 --- !u!65 &1386933510
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -43824,6 +43841,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   bookCanvas: {fileID: 1514680689}
+  escapeMenuCanvas: {fileID: 0}
+  _fader: {fileID: 0}
+  _informPopup: {fileID: 0}
 --- !u!1 &1759621070 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
@@ -43856,25 +43876,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &1759621075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1759621070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1eb2835703e8d7b4e974251d3b316d05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTemplate
-  isTalking: 0
-  textBox: {fileID: 2071090998}
-  textBoxParent: {fileID: 1594656631}
-  currentDialogue: []
-  currentDialogElement: 0
-  textSize: 32
-  m_animator: {fileID: 0}
 --- !u!1 &1795700737
 GameObject:
   m_ObjectHideFlags: 0
@@ -44559,7 +44560,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0141e57cb63f938479e4843ae3ca4a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpable
-  paperUI: {fileID: 527027859}
+  _uniqueId: ddb4d513_Note1
+  _promptMessage: Pick Up
+  _paperUI: {fileID: 527027859}
+  _dialogTrigger: {fileID: 0}
 --- !u!1 &1892133273
 GameObject:
   m_ObjectHideFlags: 0
@@ -44863,9 +44867,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1759621075}
     - targetCorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1759621074}

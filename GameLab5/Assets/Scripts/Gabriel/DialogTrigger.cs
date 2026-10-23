@@ -182,7 +182,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     {
         if ((_dialogData == null || string.IsNullOrEmpty(_dialogData.locID)) && !string.IsNullOrEmpty(_dialogID))
         {
-            DialogLoader loader = FindAnyObjectByType<DialogLoader>();
+            DialogLoader loader = DialogLoader.GetLoader();
             if (loader != null && loader.TryGetDialogData(_dialogID.Trim(), out DialogData loadedData))
             {
                 _dialogData = loadedData;
@@ -409,8 +409,22 @@ public class DialogTrigger : MonoBehaviour, IInteractable
             }
         }
 
+        if (PlayerController.Instance != null)
+        {
+            DialogController onPlayer = PlayerController.Instance.GetComponent<DialogController>();
+            if (onPlayer != null)
+            {
+                _controller = onPlayer;
+                return _controller;
+            }
+        }
+
         // 3. Fallback search in scene (including inactive UI GameObjects)
         _controller = FindAnyObjectByType<DialogController>(FindObjectsInactive.Include);
+        if (_controller != null) return _controller;
+
+        // 4. Fallback create if missing
+        _controller = DialogController.GetOrCreateInstance();
         return _controller;
     }
 }

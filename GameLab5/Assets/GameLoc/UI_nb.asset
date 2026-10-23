@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_nb
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: nb
+  m_SharedData: {fileID: 11400000, guid: 6d12f338780266a49bb0616c9b1eb6e0, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 300064612352
+    m_Localized: PAUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441472
+    m_Localized: FORTSETT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441473
+    m_Localized: "START P\xC5 NYTT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441474
+    m_Localized: "SPR\xC5K"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441475
+    m_Localized: SPOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441476
+    m_Localized: LAGRE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441477
+    m_Localized: LAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441478
+    m_Localized: Tom Plass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441479
+    m_Localized: Lagret Spill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441480
+    m_Localized: "G\xE5ter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441481
+    m_Localized: Gjenstander
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

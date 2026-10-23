@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: "Localization-String-Tables-Norwegian Bokm\xE5l (nb)"
   m_GUID: ee62b9caa1a7a2042b9d86aa2f5b7b7e
   m_SerializeEntries:
+  - m_GUID: 02de2368c62a9fa4097e19157ecf22c8
+    m_Address: UI_nb
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nb
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 39bf89b58340e9a45a7e45da4a4096e7
     m_Address: Dialogs_nb
     m_ReadOnly: 1

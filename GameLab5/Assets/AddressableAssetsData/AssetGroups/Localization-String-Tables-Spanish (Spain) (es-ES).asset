@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Spanish (Spain) (es-ES)
   m_GUID: f59fe370b2667d64d966d7b073c068c2
   m_SerializeEntries:
+  - m_GUID: 4c07a96ec6c416443b488395f0b2ce7d
+    m_Address: UI_es-ES
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-ES
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8ae1e8ce03b0514cacec813cd7e9414
     m_Address: Dialogs_es-ES
     m_ReadOnly: 1

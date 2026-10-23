@@ -353,35 +353,10 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      insertIndex: 3
-      addedObject: {fileID: 571813470}
     - targetCorrespondingSourceObject: {fileID: 5092491646651447276, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       insertIndex: -1
       addedObject: {fileID: 571813472}
   m_SourcePrefab: {fileID: 100100000, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
---- !u!1 &571813469 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-  m_PrefabInstance: {fileID: 571813468}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &571813470
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 571813469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1eb2835703e8d7b4e974251d3b316d05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTemplate
-  isTalking: 0
-  currentDialogue: []
-  currentDialogElement: 0
-  textSize: 0.05
-  m_animator: {fileID: 0}
 --- !u!1 &571813471 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5092491646651447276, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
@@ -1008,10 +983,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  DialogueText:
-  - Hello I need assistance.
-  - I am In dire need of help.
-  - I am a cube.
+  _triggerMode: 0
+  _dialogID: 
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: -2
+  _promptMessage: Talk
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!135 &1558038872
 SphereCollider:
   m_ObjectHideFlags: 0

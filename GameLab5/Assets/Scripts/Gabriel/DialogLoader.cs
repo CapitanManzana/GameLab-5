@@ -7,6 +7,8 @@ using UnityEngine.Localization.Tables;
 
 public class DialogLoader : MonoBehaviour
 {
+    public static DialogLoader Instance { get; private set; }
+
     public CSVParser DialogueParser { get; private set; }
 
     [Header("Dialogue Data")]
@@ -20,8 +22,27 @@ public class DialogLoader : MonoBehaviour
 
     public TextAsset DialogCSV => dialogCSV;
 
+    public static DialogLoader GetLoader()
+    {
+        if (Instance != null)
+        {
+            Instance.EnsureParsed();
+            return Instance;
+        }
+
+        Instance = FindAnyObjectByType<DialogLoader>(FindObjectsInactive.Include);
+        if (Instance != null)
+        {
+            Instance.EnsureParsed();
+            return Instance;
+        }
+
+        return null;
+    }
+
     private void Awake()
     {
+        if (Instance == null) Instance = this;
         EnsureParsed();
         AssignDialoguesToSceneTriggers(markDirtyInEditor: false);
     }

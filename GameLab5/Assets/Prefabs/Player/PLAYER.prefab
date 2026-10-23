@@ -75,8 +75,8 @@ GameObject:
   - component: {fileID: 7681335792655467665}
   - component: {fileID: 6650441651933925750}
   - component: {fileID: 4644833732889004728}
-  - component: {fileID: 5067396933051975132}
   - component: {fileID: 2820058570046630336}
+  - component: {fileID: 2921517136171814632}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Player
@@ -194,44 +194,6 @@ MonoBehaviour:
     m_Bits: 8
   _handPosition: {fileID: 2660104025773072177}
   _viewPosition: {fileID: 9118695500189943904}
---- !u!114 &5067396933051975132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4861124797269523610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1eb2835703e8d7b4e974251d3b316d05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTemplate
-  isTalking: 0
-  dialogCSV: {fileID: 4900000, guid: c0b82719820e0114e9642b5127203236, type: 3}
-  langNumber: 0
-  textBox: {fileID: 0}
-  locString:
-    m_Localized:
-      m_TableReference:
-        m_TableCollectionName: 
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    m_PropertyPath: 
-  nameText: {fileID: 0}
-  characterSprite: {fileID: 0}
-  textBoxParent: {fileID: 0}
-  typingSpeed: 0.035
-  autoAdvanceDelay: 2
-  textSize: 32
-  currentDialogue: 
-  currentDialogElement: 0
-  references:
-    version: 2
-    RefIds: []
 --- !u!114 &2820058570046630336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,6 +211,33 @@ MonoBehaviour:
   _interactableLayers:
     serializedVersion: 2
     m_Bits: 8
+--- !u!114 &2921517136171814632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4861124797269523610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e86e2c2288b2145af555d1ccb71e50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogController
+  isTalking: 0
+  isTyping: 0
+  textBox: {fileID: 0}
+  locString: {fileID: 0}
+  nameText: {fileID: 0}
+  characterSprite: {fileID: 0}
+  textBoxParent: {fileID: 0}
+  defaultLocaleCode: en
+  defaultTableName: Dialogs
+  typingSpeed: 0.035
+  speakerNameSpacing: 12
+  autoAdvanceDelay: 2
+  textSize: 32
+  currentDialogue: 
+  currentDialogElement: 0
 --- !u!1 &5092491646651447276
 GameObject:
   m_ObjectHideFlags: 0

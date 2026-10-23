@@ -15,7 +15,50 @@ using UnityEngine.UI;
 /// </summary>
 public class DialogController : MonoBehaviour
 {
-    public static DialogController Instance { get; private set; }
+    private static DialogController _instance;
+    public static DialogController Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<DialogController>(FindObjectsInactive.Include);
+            }
+            return _instance;
+        }
+        private set => _instance = value;
+    }
+
+    public static DialogController GetOrCreateInstance()
+    {
+        if (Instance != null) return Instance;
+
+        if (PlayerController.Instance != null)
+        {
+            _instance = PlayerController.Instance.gameObject.AddComponent<DialogController>();
+            return _instance;
+        }
+
+        GameObject dialogGO = GameObject.Find("Dialog");
+        if (dialogGO == null)
+        {
+            var all = FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < all.Length; i++)
+            {
+                if (all[i].name == "Dialog") { dialogGO = all[i]; break; }
+            }
+        }
+
+        if (dialogGO != null)
+        {
+            _instance = dialogGO.AddComponent<DialogController>();
+            return _instance;
+        }
+
+        GameObject go = new GameObject("DialogController", typeof(DialogController));
+        _instance = go.GetComponent<DialogController>();
+        return _instance;
+    }
 
     [Header("State")]
     [SerializeField] private bool isTalking = false;
@@ -65,13 +108,18 @@ public class DialogController : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
+        if (_instance == null)
         {
-            Instance = this;
+            _instance = this;
         }
 
         AutoDiscoverReferences();
         RegisterLocalizationListener();
+
+        if (textBoxParent != null && !isTalking)
+        {
+            textBoxParent.SetActive(false);
+        }
     }
 
     private void Start()
@@ -94,15 +142,25 @@ public class DialogController : MonoBehaviour
 
     private IEnumerator InitializeDefaultLocaleRoutine()
     {
-        if (_defaultLocaleInitialized || string.IsNullOrEmpty(defaultLocaleCode)) yield break;
+        if (_defaultLocaleInitialized) yield break;
 
         yield return LocalizationSettings.InitializationOperation;
 
-        Locale englishLocale = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(defaultLocaleCode));
-        if (englishLocale != null)
+        string targetCode = defaultLocaleCode;
+        if (PlayerPrefs.HasKey("SelectedLanguageCode"))
         {
-            LocalizationSettings.SelectedLocale = englishLocale;
-            _defaultLocaleInitialized = true;
+            string saved = PlayerPrefs.GetString("SelectedLanguageCode");
+            if (!string.IsNullOrEmpty(saved)) targetCode = saved;
+        }
+
+        if (!string.IsNullOrEmpty(targetCode))
+        {
+            Locale targetLocale = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(targetCode));
+            if (targetLocale != null)
+            {
+                LocalizationSettings.SelectedLocale = targetLocale;
+                _defaultLocaleInitialized = true;
+            }
         }
     }
 
@@ -295,6 +353,20 @@ public class DialogController : MonoBehaviour
             else
             {
                 textBoxParent = textBox.gameObject;
+            }
+        }
+
+        // Direct search fallback for GameObject named 'Dialog'
+        if (textBoxParent == null)
+        {
+            GameObject[] allGOs = FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < allGOs.Length; i++)
+            {
+                if (allGOs[i] != null && allGOs[i].name.Equals("Dialog", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    textBoxParent = allGOs[i];
+                    break;
+                }
             }
         }
 

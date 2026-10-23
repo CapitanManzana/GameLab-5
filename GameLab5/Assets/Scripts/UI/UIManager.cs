@@ -54,6 +54,12 @@ public class UIManager : MonoBehaviour
         }
         _isOpen = false;
 
+        Transform foundDialog = transform.Find("Dialog");
+        if (foundDialog != null)
+        {
+            foundDialog.gameObject.SetActive(false);
+        }
+
         if (escapeMenuCanvas == null)
         {
             Transform foundEscape = transform.Find("EscapeMenu");
