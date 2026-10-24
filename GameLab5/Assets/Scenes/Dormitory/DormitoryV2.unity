@@ -2348,7 +2348,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 613859004451153085, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6790651292495772604, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_Pivot.x
@@ -3764,7 +3764,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &585409336
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10270,6 +10270,14 @@ PrefabInstance:
     - target: {fileID: 792997476610001550, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
       propertyPath: m_Name
       value: Book
+      objectReference: {fileID: 0}
+    - target: {fileID: 6935730348360165516, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6935730348360165516, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -19
       objectReference: {fileID: 0}
     - target: {fileID: 8634251875898119811, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
       propertyPath: m_Pivot.x
