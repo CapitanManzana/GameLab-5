@@ -14091,7 +14091,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ddb030c54a3aa34cab1b99ed5ae0ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
-  _index: 2
+  _index: 3
   _promtMessage: Exit Dormitory
   _localizedPrompt:
     m_TableReference:

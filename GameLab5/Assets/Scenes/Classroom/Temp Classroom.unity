@@ -4553,11 +4553,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577321146431587780, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -151.67874
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2577321146431587780, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -299.2346
+      value: 0.000061035156
       objectReference: {fileID: 0}
     - target: {fileID: 2577321146431587780, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -25070,6 +25070,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Book
       objectReference: {fileID: 0}
+    - target: {fileID: 792997476610001550, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8634251875898119811, guid: 59cacc9aad58c674d8b7097ee1737dd9, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -27168,7 +27172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ddb030c54a3aa34cab1b99ed5ae0ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
-  _index: 1
+  _index: 2
   _promtMessage: Go to Dormitory
   _localizedPrompt:
     m_TableReference:
@@ -41249,6 +41253,10 @@ PrefabInstance:
     - target: {fileID: 613859004451153085, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_Name
       value: Fader
+      objectReference: {fileID: 0}
+    - target: {fileID: 613859004451153085, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6790651292495772604, guid: df07f1f96030cdc4ba5db4a49d390b85, type: 3}
       propertyPath: m_Pivot.x
