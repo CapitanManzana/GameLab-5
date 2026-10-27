@@ -76,6 +76,9 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     private Transform _playerTransform;
     private DialogController _controller;
 
+    private NoteManager _noteManager;
+    private bool _isNoteIdSet = false;
+
     public DialogTriggerMode TriggerMode
     {
         get => _triggerMode;
@@ -142,6 +145,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable
 
     private void Start()
     {
+        this._noteManager = GetComponentInParent<NoteManager>(); // TODO FIX
         _controller = GetDialogueSystem();
         SubscribeToInput();
         EnsureDialogDataLoaded();
@@ -193,6 +197,26 @@ public class DialogTrigger : MonoBehaviour, IInteractable
                 _dialogData = loadedData;
             }
         }
+    }
+
+    [ContextMenu("Update Dialog ID to 'letter.dorm.2'")]
+    public void UpdateDialogId()
+    {
+        this._dialogData.locID = "letter.dorm.2";
+        this._dialogID = "letter.dorm.2";
+        EnsureDialogDataLoaded();
+    }
+
+    public void SetNoteId()
+    {
+        if (this._isNoteIdSet || this._noteManager == null) return;
+
+        this._isNoteIdSet = true;
+        string id = this._noteManager.GetNextNoteId();
+
+        this._dialogData.locID = id;
+        this._dialogID = id;
+        EnsureDialogDataLoaded();
     }
 
     private void SubscribeToInput()
@@ -323,6 +347,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     private void DisplayCurrentNode()
     {
         if (_currentNode == null) return;
+        SetNoteId();
 
         DialogController dialogue = GetDialogueSystem();
         if (dialogue != null)
@@ -367,7 +392,6 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     private void NextDialog()
     {
         if (!_isCurrentDialogue) return;
-
         // Prevent the same 'E' press that initiated the interaction from skipping the first line on the same frame
         if (Time.frameCount == _dialogueStartFrame) return;
 

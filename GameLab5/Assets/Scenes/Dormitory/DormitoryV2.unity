@@ -5125,6 +5125,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 712588208}
+  - component: {fileID: 712588209}
   m_Layer: 0
   m_Name: Interactables
   m_TagString: Untagged
@@ -5151,6 +5152,24 @@ Transform:
   - {fileID: 509548562}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &712588209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712588207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c4ad798c82aef04b9924e6c5737ade9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  notes:
+  - letter.dorm.1
+  - letter.dorm.2
+  - letter.dorm.3
+  - letter.dorm.4
+  <CurrentNoteIndex>k__BackingField: 0
 --- !u!1 &714871734
 GameObject:
   m_ObjectHideFlags: 0
@@ -8774,11 +8793,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
-  _triggerMode: 1
+  _triggerMode: 0
   _dialogID: letter.dorm.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028642
+    rid: 1467292294159007754
   _promptMessage: Pick Up
   _localizedPrompt:
     m_TableReference:
@@ -8797,7 +8816,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028642
+    - rid: 1467292294159007754
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.1
