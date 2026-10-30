@@ -101,8 +101,28 @@ public class EscapeMenuController : MonoBehaviour
     {
         try
         {
+            if (!LocalizationSettings.InitializationOperation.IsDone)
+            {
+                return fallback;
+            }
+
+            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName);
+            if (tableOp.IsValid() && tableOp.IsDone && tableOp.Result != null)
+            {
+                var entry = tableOp.Result.GetEntry(key);
+                if (entry != null && !string.IsNullOrEmpty(entry.GetLocalizedString()))
+                {
+                    return entry.GetLocalizedString();
+                }
+            }
+
             var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync(_uiTableName, key);
-            return op.IsDone ? op.Result : op.WaitForCompletion();
+            if (op.IsValid() && op.IsDone && !string.IsNullOrEmpty(op.Result))
+            {
+                return op.Result;
+            }
+
+            return fallback;
         }
         catch
         {
@@ -319,31 +339,33 @@ public class EscapeMenuController : MonoBehaviour
     {
         if (_resumeButton != null)
         {
-            _resumeButton.onClick.RemoveAllListeners();
+            // Clear any persistent Inspector listeners (e.g. broken prefab reference in Temp Classroom)
+            // so our runtime listener is the sole, guaranteed handler.
+            _resumeButton.onClick = new Button.ButtonClickedEvent();
             _resumeButton.onClick.AddListener(OnResumeClicked);
         }
 
         if (_saveButton != null)
         {
-            _saveButton.onClick.RemoveAllListeners();
+            _saveButton.onClick = new Button.ButtonClickedEvent();
             _saveButton.onClick.AddListener(OnSaveCurrentGameClicked);
         }
 
         if (_loadButton != null)
         {
-            _loadButton.onClick.RemoveAllListeners();
+            _loadButton.onClick = new Button.ButtonClickedEvent();
             _loadButton.onClick.AddListener(OnLoadCurrentGameClicked);
         }
 
         if (_mainMenuButton != null)
         {
-            _mainMenuButton.onClick.RemoveAllListeners();
+            _mainMenuButton.onClick = new Button.ButtonClickedEvent();
             _mainMenuButton.onClick.AddListener(OnMainMenuClicked);
         }
 
         if (_restartButton != null)
         {
-            _restartButton.onClick.RemoveAllListeners();
+            _restartButton.onClick = new Button.ButtonClickedEvent();
             _restartButton.onClick.AddListener(OnRestartClicked);
         }
 
@@ -395,6 +417,16 @@ public class EscapeMenuController : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (!Application.isPlaying)
+        {
+            AutoFindReferences();
+        }
+    }
+#endif
+
     #endregion
 
     #region Language Switching Logic
@@ -411,12 +443,18 @@ public class EscapeMenuController : MonoBehaviour
             string savedCode = PlayerPrefs.GetString(PREF_KEY_LOCALE);
             if (!string.IsNullOrEmpty(savedCode))
             {
-                Locale savedLocale = LocalizationSettings.AvailableLocales?.GetLocale(new LocaleIdentifier(savedCode));
+                Locale savedLocale = DialogController.ResolveMatchingLocale(savedCode);
                 if (savedLocale != null && LocalizationSettings.SelectedLocale != savedLocale)
                 {
                     LocalizationSettings.SelectedLocale = savedLocale;
                 }
             }
+        }
+
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName);
+        if (tableOp.IsValid() && !tableOp.IsDone)
+        {
+            yield return tableOp;
         }
 
         PopulateDropdownIfPresent();
@@ -428,6 +466,18 @@ public class EscapeMenuController : MonoBehaviour
 
     private void OnSelectedLocaleChanged(Locale newLocale)
     {
+        if (!isActiveAndEnabled) return;
+        StartCoroutine(RefreshAfterLocaleChangeRoutine(newLocale));
+    }
+
+    private IEnumerator RefreshAfterLocaleChangeRoutine(Locale newLocale)
+    {
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName, newLocale);
+        if (tableOp.IsValid() && !tableOp.IsDone)
+        {
+            yield return tableOp;
+        }
+
         UpdateLanguageDisplay(newLocale);
         UpdateMenuTextsForLocale(newLocale);
         RefreshPauseMenu();
@@ -485,6 +535,18 @@ public class EscapeMenuController : MonoBehaviour
         LocalizationSettings.SelectedLocale = locale;
         PlayerPrefs.SetString(PREF_KEY_LOCALE, locale.Identifier.Code);
         PlayerPrefs.Save();
+
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName, locale);
+        if (tableOp.IsValid() && !tableOp.IsDone)
+        {
+            yield return tableOp;
+        }
+
+        var dialogsOp = LocalizationSettings.StringDatabase.GetTableAsync("Dialogs", locale);
+        if (dialogsOp.IsValid() && !dialogsOp.IsDone)
+        {
+            yield return dialogsOp;
+        }
 
         UpdateLanguageDisplay(locale);
         UpdateMenuTextsForLocale(locale);
@@ -764,8 +826,7 @@ public class EscapeMenuController : MonoBehaviour
             UIManager.Instance.CloseEscapeMenu();
         }
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        CursorHelper.UnlockCursor();
 
         // Return to main menu scene
         if (Fader.Instance != null && !Fader.Instance.IsChangingScene)

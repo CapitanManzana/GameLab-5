@@ -99,8 +99,7 @@ public class UIInformPopup : MonoBehaviour
 
         // Stop player momentum and unlock cursor for user interaction
         PlayerController.Instance?.StopMovement();
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        CursorHelper.UnlockCursor();
 
         if (InputManager.Instance != null)
         {
@@ -199,8 +198,7 @@ public class UIInformPopup : MonoBehaviour
         // Restore player exploration input unless the Book or Escape Menu is actively open
         if (UIManager.Instance == null || (!UIManager.Instance.IsBookOpen && !UIManager.Instance.IsEscapeMenuOpen))
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            CursorHelper.LockCursor(fromUserGesture: true);
 
             if (InputManager.Instance != null)
             {

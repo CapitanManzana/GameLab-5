@@ -277,7 +277,7 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
             data.puzzles.Add(pData);
         }
 
-        pData.isSolved = _isCompleted;
+        pData.isSolved = _isCompleted || pData.isSolved;
         pData.totalPieces = _pieces != null ? _pieces.Count : 4;
 
         int snappedCount = 0;
@@ -288,18 +288,57 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
                 if (p != null && p.IsSnapped) snappedCount++;
             }
         }
-        pData.collectedPieces = snappedCount;
+        pData.collectedPieces = pData.isSolved ? pData.totalPieces : Mathf.Max(snappedCount, pData.collectedPieces);
     }
 
     public void LoadData(GameSaveData data)
     {
         if (data == null || data.puzzles == null) return;
 
+        AutoFindReferences();
+
         var pData = data.puzzles.Find(p => p.puzzleId == _puzzleId);
         if (pData != null && pData.isSolved)
         {
             _isCompleted = true;
             ShowFullLetterInstant();
+        }
+        else
+        {
+            _isCompleted = false;
+            if (_fullLetterDisplay != null)
+            {
+                _fullLetterDisplay.DOKill();
+                _fullLetterDisplay.alpha = 0f;
+                _fullLetterDisplay.gameObject.SetActive(false);
+            }
+            if (_slots != null)
+            {
+                foreach (var slot in _slots)
+                {
+                    if (slot != null)
+                    {
+                        slot.ClearSlot();
+                        slot.gameObject.SetActive(true);
+                    }
+                }
+            }
+            if (_pieces != null && data.collectedObjectIds != null)
+            {
+                for (int i = 0; i < _pieces.Count; i++)
+                {
+                    if (_pieces[i] == null) continue;
+                    string noteSuffix = $"_Note{i + 1}";
+                    bool collected = data.collectedObjectIds.Exists(id =>
+                        !string.IsNullOrEmpty(id) &&
+                        (id.EndsWith(noteSuffix, System.StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(id, $"Note{i + 1}", System.StringComparison.OrdinalIgnoreCase)));
+                    if (collected)
+                    {
+                        _pieces[i].gameObject.SetActive(true);
+                    }
+                }
+            }
         }
     }
 

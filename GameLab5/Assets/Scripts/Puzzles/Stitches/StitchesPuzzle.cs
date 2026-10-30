@@ -140,11 +140,16 @@ public class StitchesPuzzle : Puzzle
 
     /// <summary>
     /// Overrides interaction: if pieces are missing, triggers incomplete dialogue without freezing player or opening UI.
-    /// Once all pieces are collected, enters full puzzle interaction mode.
+    /// If already solved, triggers completion dialogue without freezing player.
+    /// Once all pieces are collected and unsolved, enters full puzzle interaction mode.
     /// </summary>
     public override void OnInteract(PlayerController player)
     {
-        if (IsSolved) return;
+        if (IsSolved)
+        {
+            TriggerCompletionDialogue(player);
+            return;
+        }
 
         if (!HasAllPieces)
         {
@@ -188,10 +193,11 @@ public class StitchesPuzzle : Puzzle
         CompletePuzzle();
 
         // Exit sewing screen and restore first-person exploration control
+        PlayerController interactingPlayer = CurrentPlayer;
         ExitInteraction();
 
         // Display completion narrative dialogue
-        TriggerCompletionDialogue();
+        TriggerCompletionDialogue(interactingPlayer);
     }
 
     protected override void StartPuzzle()
@@ -345,11 +351,50 @@ public class StitchesPuzzle : Puzzle
         }
     }
 
-    private void TriggerCompletionDialogue()
+    private void TriggerCompletionDialogue(PlayerController player = null)
     {
         if (_completionDialogTrigger != null && _completionDialogTrigger.HasDialogueData)
         {
-            _completionDialogTrigger.StartDialogue(CurrentPlayer);
+            _completionDialogTrigger.StartDialogue(player != null ? player : CurrentPlayer);
+        }
+    }
+
+    /// <summary>
+    /// Resets the tabletop minigame UI elements (draggable pieces and seams) back to their initial unsolved state.
+    /// </summary>
+    public void ResetMinigameUI()
+    {
+        _sewnSeams = 0;
+
+        if (_tabletopUI != null)
+        {
+            UIDraggable[] draggables = _tabletopUI.GetComponentsInChildren<UIDraggable>(true);
+            if (draggables != null)
+            {
+                for (int i = 0; i < draggables.Length; i++)
+                {
+                    if (draggables[i] != null)
+                    {
+                        draggables[i].ResetPosition();
+                    }
+                }
+            }
+
+            if (_seams == null || _seams.Length == 0)
+            {
+                _seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
+            }
+        }
+
+        if (_seams != null)
+        {
+            for (int i = 0; i < _seams.Length; i++)
+            {
+                if (_seams[i] != null)
+                {
+                    _seams[i].ResetSeam();
+                }
+            }
         }
     }
 
@@ -397,6 +442,7 @@ public class StitchesPuzzle : Puzzle
             }
         }
 
+        ResetMinigameUI();
         UpdateBedVisuals();
     }
 

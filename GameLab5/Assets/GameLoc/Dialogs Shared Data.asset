@@ -71,6 +71,50 @@ MonoBehaviour:
     m_Key: kofte.puzzle.complete
     m_Metadata:
       m_Items: []
+  - m_Id: 4214612161372160
+    m_Key: letter.dorm.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864576
+    m_Key: letter.dorm.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864577
+    m_Key: juhan.conversation.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864578
+    m_Key: letter.piece.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864579
+    m_Key: letter.piece.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864580
+    m_Key: letter.piece.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864581
+    m_Key: letter.piece.3.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864582
+    m_Key: letter.piece.3.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864583
+    m_Key: letter.piece.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864584
+    m_Key: letter.piece.4.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864585
+    m_Key: letter.piece.4.2
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

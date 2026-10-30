@@ -72,18 +72,33 @@ public class MainMenuController : MonoBehaviour
     private void Awake()
     {
         AutoFindReferences();
+        DisableNonInteractiveRaycasts();
         SetupListeners();
         RefreshAllSlots();
+    }
+
+    private void DisableNonInteractiveRaycasts()
+    {
+        TMP_Text[] allTexts = GetComponentsInChildren<TMP_Text>(true);
+        if (allTexts != null)
+        {
+            for (int i = 0; i < allTexts.Length; i++)
+            {
+                if (allTexts[i] != null && allTexts[i].GetComponent<Button>() == null)
+                {
+                    allTexts[i].raycastTarget = false;
+                }
+            }
+        }
     }
 
     private void Start()
     {
         // Ensure cursor is always visible and unlocked in the main menu
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        CursorHelper.UnlockCursor();
 
         // Reset session state when at main menu so starting fresh is completely clean
-        if (SaveManager.Instance != null)
+        if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
         {
             SaveManager.Instance.ClearRuntimeSession();
             SaveManager.Instance.CurrentActiveSlot = SaveManager.DEFAULT_SLOT;
@@ -117,12 +132,18 @@ public class MainMenuController : MonoBehaviour
             string savedCode = PlayerPrefs.GetString(PREF_KEY_LOCALE);
             if (!string.IsNullOrEmpty(savedCode))
             {
-                Locale savedLocale = LocalizationSettings.AvailableLocales?.GetLocale(new LocaleIdentifier(savedCode));
+                Locale savedLocale = DialogController.ResolveMatchingLocale(savedCode);
                 if (savedLocale != null && LocalizationSettings.SelectedLocale != savedLocale)
                 {
                     LocalizationSettings.SelectedLocale = savedLocale;
                 }
             }
+        }
+
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName);
+        if (tableOp.IsValid() && !tableOp.IsDone)
+        {
+            yield return tableOp;
         }
 
         UpdateLanguageDisplay(LocalizationSettings.SelectedLocale);
@@ -248,6 +269,16 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (!Application.isPlaying)
+        {
+            AutoFindReferences();
+        }
+    }
+#endif
+
     private void SetupListeners()
     {
         if (_quickStartButton != null)
@@ -288,26 +319,27 @@ public class MainMenuController : MonoBehaviour
         {
             for (int i = 0; i < _slots.Length; i++)
             {
-                int slotIndex = _slots[i].slotIndex;
+                int slotIndex = _slots[i].slotIndex > 0 ? _slots[i].slotIndex : (i + 1);
+                _slots[i].slotIndex = slotIndex;
                 Button loadBtn = _slots[i].loadButton;
                 Button newBtn = _slots[i].newGameButton;
                 Button delBtn = _slots[i].deleteButton;
 
                 if (loadBtn != null)
                 {
-                    loadBtn.onClick.RemoveAllListeners();
+                    loadBtn.onClick = new Button.ButtonClickedEvent();
                     loadBtn.onClick.AddListener(() => OnLoadSlotClicked(slotIndex));
                 }
 
                 if (newBtn != null)
                 {
-                    newBtn.onClick.RemoveAllListeners();
+                    newBtn.onClick = new Button.ButtonClickedEvent();
                     newBtn.onClick.AddListener(() => StartNewGame(slotIndex));
                 }
 
                 if (delBtn != null)
                 {
-                    delBtn.onClick.RemoveAllListeners();
+                    delBtn.onClick = new Button.ButtonClickedEvent();
                     delBtn.onClick.AddListener(() => OnDeleteSlotClicked(slotIndex));
                 }
             }
@@ -322,8 +354,28 @@ public class MainMenuController : MonoBehaviour
     {
         try
         {
+            if (!LocalizationSettings.InitializationOperation.IsDone)
+            {
+                return fallback;
+            }
+
+            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName);
+            if (tableOp.IsValid() && tableOp.IsDone && tableOp.Result != null)
+            {
+                var entry = tableOp.Result.GetEntry(key);
+                if (entry != null && !string.IsNullOrEmpty(entry.GetLocalizedString()))
+                {
+                    return entry.GetLocalizedString();
+                }
+            }
+
             var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync(_uiTableName, key);
-            return op.IsDone ? op.Result : op.WaitForCompletion();
+            if (op.IsValid() && op.IsDone && !string.IsNullOrEmpty(op.Result))
+            {
+                return op.Result;
+            }
+
+            return fallback;
         }
         catch
         {
@@ -333,6 +385,18 @@ public class MainMenuController : MonoBehaviour
 
     private void OnSelectedLocaleChanged(Locale newLocale)
     {
+        if (!isActiveAndEnabled) return;
+        StartCoroutine(RefreshAfterLocaleChangeRoutine(newLocale));
+    }
+
+    private IEnumerator RefreshAfterLocaleChangeRoutine(Locale newLocale)
+    {
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName, newLocale);
+        if (tableOp.IsValid() && !tableOp.IsDone)
+        {
+            yield return tableOp;
+        }
+
         UpdateLanguageDisplay(newLocale);
         UpdateMenuTextsForLocale(newLocale);
         RefreshAllSlots();
@@ -373,6 +437,18 @@ public class MainMenuController : MonoBehaviour
         LocalizationSettings.SelectedLocale = locale;
         PlayerPrefs.SetString(PREF_KEY_LOCALE, locale.Identifier.Code);
         PlayerPrefs.Save();
+
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(_uiTableName, locale);
+        if (tableOp.IsValid() && !tableOp.IsDone)
+        {
+            yield return tableOp;
+        }
+
+        var dialogsOp = LocalizationSettings.StringDatabase.GetTableAsync("Dialogs", locale);
+        if (dialogsOp.IsValid() && !dialogsOp.IsDone)
+        {
+            yield return dialogsOp;
+        }
 
         UpdateLanguageDisplay(locale);
         UpdateMenuTextsForLocale(locale);
@@ -464,13 +540,21 @@ public class MainMenuController : MonoBehaviour
             }
         }
 
+        if (slot.newGameButton != null)
+        {
+            slot.newGameButton.gameObject.SetActive(!hasData);
+            slot.newGameButton.interactable = !hasData;
+        }
+
         if (slot.loadButton != null)
         {
+            slot.loadButton.gameObject.SetActive(hasData);
             slot.loadButton.interactable = hasData;
         }
 
         if (slot.deleteButton != null)
         {
+            slot.deleteButton.gameObject.SetActive(hasData);
             slot.deleteButton.interactable = hasData;
         }
     }
@@ -485,6 +569,25 @@ public class MainMenuController : MonoBehaviour
     /// </summary>
     public void StartGame()
     {
+        if (SaveManager.Instance != null)
+        {
+            int activeSlot = SaveManager.Instance.CurrentActiveSlot;
+            if (SaveManager.Instance.HasSaveData(activeSlot))
+            {
+                OnLoadSlotClicked(activeSlot);
+                return;
+            }
+
+            for (int i = 1; i <= SaveManager.MAX_SLOTS; i++)
+            {
+                if (SaveManager.Instance.HasSaveData(i))
+                {
+                    OnLoadSlotClicked(i);
+                    return;
+                }
+            }
+        }
+
         StartNewGame(SaveManager.DEFAULT_SLOT);
     }
 
@@ -504,6 +607,13 @@ public class MainMenuController : MonoBehaviour
     public void StartNewGame(int slotIndex = 1)
     {
         if (_isStartingGame) return;
+
+        if (SaveManager.Instance != null && SaveManager.Instance.HasSaveData(slotIndex))
+        {
+            OnLoadSlotClicked(slotIndex);
+            return;
+        }
+
         _isStartingGame = true;
 
         if (SaveManager.Instance != null)
@@ -513,7 +623,7 @@ public class MainMenuController : MonoBehaviour
         }
 
         // Transition to first playable scene using Fader prefab
-        Fader faderToUse = _fader != null ? _fader : Fader.Instance;
+        Fader faderToUse = Fader.Instance != null ? Fader.Instance : _fader;
         if (faderToUse == null) faderToUse = FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
 
         if (faderToUse != null && !faderToUse.IsChangingScene)
@@ -539,6 +649,18 @@ public class MainMenuController : MonoBehaviour
             }
         }
     }
+
+    public void LoadSlot1() => OnLoadSlotClicked(1);
+    public void LoadSlot2() => OnLoadSlotClicked(2);
+    public void LoadSlot3() => OnLoadSlotClicked(3);
+
+    public void StartNewGameSlot1() => StartNewGame(1);
+    public void StartNewGameSlot2() => StartNewGame(2);
+    public void StartNewGameSlot3() => StartNewGame(3);
+
+    public void DeleteSlot1() => OnDeleteSlotClicked(1);
+    public void DeleteSlot2() => OnDeleteSlotClicked(2);
+    public void DeleteSlot3() => OnDeleteSlotClicked(3);
 
     public void OnLoadSlotClicked(int slotIndex)
     {

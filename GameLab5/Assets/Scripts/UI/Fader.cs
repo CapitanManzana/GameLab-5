@@ -31,11 +31,33 @@ public class Fader : MonoBehaviour
     private bool _isFading = false;
     private bool _isChangingScene = false;
     private Image _fadeImage;
+    private Tween _activeFadeTween;
+    private Tween _delayedCallTween;
 
     public bool IsFading => _isFading;
     public bool IsChangingScene => _isChangingScene;
     public float FadeDuration => _fadeDuration;
     public float BlackScreenDuration => _blackScreenDuration;
+
+    private void KillActiveTweens()
+    {
+        if (_delayedCallTween != null)
+        {
+            _delayedCallTween.Kill();
+            _delayedCallTween = null;
+        }
+
+        if (_activeFadeTween != null)
+        {
+            _activeFadeTween.Kill();
+            _activeFadeTween = null;
+        }
+
+        if (_fadeImage != null)
+        {
+            _fadeImage.DOKill();
+        }
+    }
 
     private void Awake()
     {
@@ -69,8 +91,7 @@ public class Fader : MonoBehaviour
             // If this is a duplicate in a scene without a PlayerController, ensure cursor is unlocked for UI interaction
             if (PlayerController.Instance == null)
             {
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
+                CursorHelper.UnlockCursor();
             }
             return;
         }
@@ -110,10 +131,7 @@ public class Fader : MonoBehaviour
             Instance = null;
         }
 
-        if (_fadeImage != null)
-        {
-            _fadeImage.DOKill();
-        }
+        KillActiveTweens();
     }
 
     /// <summary>
@@ -164,8 +182,11 @@ public class Fader : MonoBehaviour
 
         if (_isChangingScene || sceneIndex >= SceneManager.sceneCountInBuildSettings || sceneIndex < 0) return;
 
+        // Ensure this Fader GameObject is active so StartCoroutine can run even if the Fader object started inactive in the scene
+        EnsureActiveForCoroutine();
+
         StopAllCoroutines();
-        if (_fadeImage != null) _fadeImage.DOKill();
+        KillActiveTweens();
         StartCoroutine(FadeAndLoadRoutine(sceneIndex, null));
     }
 
@@ -183,17 +204,48 @@ public class Fader : MonoBehaviour
 
         if (_isChangingScene || string.IsNullOrEmpty(sceneName)) return;
 
+        // Ensure this Fader GameObject is active so StartCoroutine can run even if the Fader object started inactive in the scene
+        EnsureActiveForCoroutine();
+
         StopAllCoroutines();
-        if (_fadeImage != null) _fadeImage.DOKill();
+        KillActiveTweens();
         StartCoroutine(FadeAndLoadRoutine(-1, sceneName));
+    }
+
+    private void EnsureActiveForCoroutine()
+    {
+        if (!gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
+
+        if (_fadeImage == null)
+        {
+            _fadeImage = GetComponent<Image>();
+        }
+
+        if (_fadeImage != null && !_fadeImage.enabled)
+        {
+            _fadeImage.enabled = true;
+        }
+
+        if (!gameObject.activeInHierarchy && _dontDestroyOnLoad)
+        {
+            SetupPersistentCanvas();
+        }
     }
 
     private IEnumerator FadeAndLoadRoutine(int sceneIndex, string sceneName)
     {
         _isFading = true;
         _isChangingScene = true;
-        _fadeImage.raycastTarget = true;
-        _fadeImage.DOKill();
+        if (_fadeImage == null) _fadeImage = GetComponent<Image>();
+        if (_fadeImage != null)
+        {
+            _fadeImage.enabled = true;
+            _fadeImage.raycastTarget = true;
+        }
+        KillActiveTweens();
 
         // If this is a normal scene transition (not a save slot load), capture the outgoing scene's state into the session
         if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
@@ -210,8 +262,18 @@ public class Fader : MonoBehaviour
 
         // 1. Fade to black in current scene
         bool fadeCompleted = false;
-        _fadeImage.DOFade(1f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() => fadeCompleted = true);
-        while (!fadeCompleted) yield return null;
+        if (_fadeImage != null)
+        {
+            _activeFadeTween = _fadeImage.DOFade(1f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() => fadeCompleted = true);
+            float elapsed = 0f;
+            float maxWait = Mathf.Max(0.1f, _fadeDuration) + 0.5f;
+            while (!fadeCompleted && elapsed < maxWait)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            _fadeImage.color = new Color(_fadeImage.color.r, _fadeImage.color.g, _fadeImage.color.b, 1f);
+        }
 
         // 2. Black screen pause in current scene (Scene 1)
         if (_blackScreenDuration > 0f)
@@ -224,17 +286,33 @@ public class Fader : MonoBehaviour
             ? SceneManager.LoadSceneAsync(sceneIndex) 
             : SceneManager.LoadSceneAsync(sceneName);
 
-        while (asyncLoad != null && !asyncLoad.isDone)
+        if (asyncLoad == null)
         {
-            yield return null;
+            if (sceneIndex >= 0)
+            {
+                SceneManager.LoadScene(sceneIndex);
+            }
+            else if (!string.IsNullOrEmpty(sceneName))
+            {
+                SceneManager.LoadScene(sceneName);
+            }
+        }
+        else
+        {
+            while (!asyncLoad.isDone)
+            {
+                yield return null;
+            }
         }
 
         _isChangingScene = false;
 
-        // Restore cursor state upon loading the new scene so UI buttons can be interacted with.
-        // Exploration scenes with a PlayerController will re-lock it automatically in PlayerController.Start().
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        // Only unlock cursor upon loading the new scene if no PlayerController is present (e.g., MainMenu, CutScene).
+        // Exploration scenes with a PlayerController manage cursor locking directly without redundant lock/unlock toggles.
+        if (PlayerController.Instance == null)
+        {
+            CursorHelper.UnlockCursor();
+        }
 
         // 4. Black screen pause in the new scene (Scene 2)
         if (_blackScreenDuration > 0f)
@@ -244,24 +322,32 @@ public class Fader : MonoBehaviour
 
         // 5. Fade from black to transparent in the new scene
         fadeCompleted = false;
-        _fadeImage.DOFade(0f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
+        if (_fadeImage != null)
         {
-            fadeCompleted = true;
-            _isFading = false;
-            if (_fadeImage != null)
+            _activeFadeTween = _fadeImage.DOFade(0f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
             {
-                _fadeImage.raycastTarget = false;
+                fadeCompleted = true;
+            });
+
+            float elapsed = 0f;
+            float maxWait = Mathf.Max(0.1f, _fadeDuration) + 0.5f;
+            while (!fadeCompleted && elapsed < maxWait)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
             }
 
-            // Ensure cursor remains free for interaction if no PlayerController exists in this scene
-            if (PlayerController.Instance == null)
-            {
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-            }
-        });
+            _fadeImage.color = new Color(_fadeImage.color.r, _fadeImage.color.g, _fadeImage.color.b, 0f);
+            _fadeImage.raycastTarget = false;
+        }
 
-        while (!fadeCompleted) yield return null;
+        _isFading = false;
+
+        // Ensure cursor remains free for interaction if no PlayerController exists in this scene
+        if (PlayerController.Instance == null)
+        {
+            CursorHelper.UnlockCursor();
+        }
     }
 
     /// <summary>
@@ -281,13 +367,13 @@ public class Fader : MonoBehaviour
         if (_isFading) return;
         _isFading = true;
         _fadeImage.raycastTarget = true;
-        _fadeImage.DOKill();
+        KillActiveTweens();
 
-        _fadeImage.DOFade(1f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
+        _activeFadeTween = _fadeImage.DOFade(1f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
         {
             if (!callbackAfterPause) onFadeOutComplete?.Invoke();
 
-            DOVirtual.DelayedCall(_blackScreenDuration, () =>
+            _delayedCallTween = DOVirtual.DelayedCall(_blackScreenDuration, () =>
             {
                 if (callbackAfterPause) onFadeOutComplete?.Invoke();
                 FadeIn(onFadeInComplete, _blackScreenDuration);
@@ -310,13 +396,13 @@ public class Fader : MonoBehaviour
 
         _isFading = true;
         _fadeImage.raycastTarget = true;
-        _fadeImage.DOKill();
+        KillActiveTweens();
 
         System.Action performFade = () =>
         {
-            if (_fadeImage == null) return;
+            if (_fadeImage == null || _isChangingScene) return;
 
-            _fadeImage.DOFade(0f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
+            _activeFadeTween = _fadeImage.DOFade(0f, _fadeDuration).SetUpdate(true).SetLink(gameObject).OnComplete(() =>
             {
                 _isFading = false;
                 if (_fadeImage != null)
@@ -329,7 +415,7 @@ public class Fader : MonoBehaviour
 
         if (delay > 0f)
         {
-            DOVirtual.DelayedCall(delay, () => performFade()).SetUpdate(true).SetLink(gameObject);
+            _delayedCallTween = DOVirtual.DelayedCall(delay, () => performFade()).SetUpdate(true).SetLink(gameObject);
         }
         else
         {

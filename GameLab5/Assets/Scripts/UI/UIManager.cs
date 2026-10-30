@@ -33,7 +33,7 @@ public class UIManager : MonoBehaviour
 
     public bool IsBookOpen => _isOpen;
     public bool IsEscapeMenuOpen => _isEscapeMenuOpen;
-    public Fader Fader => _fader != null ? _fader : Fader.Instance;
+    public Fader Fader => Fader.Instance != null ? Fader.Instance : _fader;
     public UIInformPopup InformPopup => _informPopup;
 
     private void Awake()
@@ -44,6 +44,22 @@ public class UIManager : MonoBehaviour
             return;
         }
         Instance = this;
+
+        if (escapeMenuCanvas == null)
+        {
+            Transform foundEscape = transform.Find("EscapeMenu");
+            if (foundEscape != null) escapeMenuCanvas = foundEscape.gameObject;
+        }
+
+        if (escapeMenuCanvas != null && escapeMenuCanvas.activeSelf)
+        {
+            escapeMenuCanvas.SetActive(false);
+        }
+
+        if (Fader.Instance == null && _fader != null && !_fader.gameObject.activeSelf)
+        {
+            _fader.gameObject.SetActive(true);
+        }
     }
 
     private void Start()
@@ -197,8 +213,7 @@ public class UIManager : MonoBehaviour
 
         PlayerController.Instance?.StopMovement();
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        CursorHelper.UnlockCursor();
 
         if (InputManager.Instance != null)
         {
@@ -219,8 +234,7 @@ public class UIManager : MonoBehaviour
             escapeMenuCanvas.SetActive(false);
         }
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        CursorHelper.LockCursor(fromUserGesture: true);
 
         if (InputManager.Instance != null)
         {
@@ -279,8 +293,7 @@ public class UIManager : MonoBehaviour
         PlayerController.Instance?.StopMovement();
 
         // Unlock and display the cursor for UI interaction
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        CursorHelper.UnlockCursor();
 
         if (InputManager.Instance != null)
         {
@@ -309,8 +322,7 @@ public class UIManager : MonoBehaviour
         }
 
         // Lock and hide the cursor for first-person exploration
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        CursorHelper.LockCursor(fromUserGesture: true);
 
         if (InputManager.Instance != null)
         {

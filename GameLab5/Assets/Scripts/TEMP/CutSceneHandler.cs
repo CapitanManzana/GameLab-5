@@ -1,6 +1,7 @@
 using System.Collections;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
 #if ENABLE_INPUT_SYSTEM
@@ -16,8 +17,31 @@ using UnityEngine.InputSystem;
 public class CutSceneHandler : MonoBehaviour
 {
     [Header("UI References")]
-    [Tooltip("The menu GameObject to activate once the cutscene ends or is skipped.")]
+    [Tooltip("Optional legacy menu GameObject. Kept hidden when transitioning directly to the first gameplay level.")]
     [SerializeField] private GameObject menu;
+
+    [Header("Scene Transition")]
+    [Tooltip("Name of the default gameplay scene to load if no menu is used.")]
+    [SerializeField] private string _nextSceneName = "DormitoryV2";
+
+    [Tooltip("Fallback build index of the default gameplay scene to load (2 = DormitoryV2).")]
+    [SerializeField] private int _nextSceneBuildIndex = 2;
+
+    [Tooltip("If true, automatically transitions to the gameplay scene when the cutscene ends. If false, activates the level selector menu so the player can choose where to go.")]
+    [SerializeField] private bool _loadNextSceneOnEnd = false;
+
+    [Header("Level Selector Destination Scenes")]
+    [Tooltip("Name of the dormitory gameplay scene (default: DormitoryV2).")]
+    [SerializeField] private string _dormitorySceneName = "DormitoryV2";
+    [SerializeField] private int _dormitoryBuildIndex = 2;
+
+    [Tooltip("Name of the classroom gameplay scene (default: Temp Classroom).")]
+    [SerializeField] private string _classroomSceneName = "Temp Classroom";
+    [SerializeField] private int _classroomBuildIndex = 4;
+
+    [Tooltip("Name of the courtyard gameplay scene (default: Temp Classroom).")]
+    [SerializeField] private string _courtyardSceneName = "Temp Classroom";
+    [SerializeField] private int _courtyardBuildIndex = 4;
 
     [Header("Cutscene Settings")]
     [Tooltip("Maximum fallback duration in seconds in case video completion fails to fire.")]
@@ -329,12 +353,153 @@ public class CutSceneHandler : MonoBehaviour
             _renderTexture = null;
         }
 
-        if (menu != null)
+        // Always ensure the mouse cursor is unlocked and visible for the level selector UI
+        CursorHelper.UnlockCursor();
+
+        if (menu != null && !_loadNextSceneOnEnd)
         {
+            SetupLevelSelectorButtons();
             menu.SetActive(true);
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            if (menu != null)
+            {
+                menu.SetActive(false);
+            }
+
+            LoadNextGameplayScene();
+        }
+    }
+
+    private void SetupLevelSelectorButtons()
+    {
+        if (menu == null) return;
+
+        Canvas canvas = menu.GetComponent<Canvas>();
+        if (canvas != null && canvas.worldCamera == null)
+        {
+            canvas.worldCamera = Camera.main;
         }
 
-        gameObject.SetActive(false);
+        Button[] buttons = menu.GetComponentsInChildren<Button>(true);
+        Button dormBtn = null;
+        Button classBtn = null;
+        Button courtBtn = null;
+
+        foreach (Button b in buttons)
+        {
+            string bName = b.name.ToLowerInvariant();
+            if (bName.Contains("class") || bName.Contains("clase"))
+            {
+                classBtn = b;
+            }
+            else if (bName.Contains("court") || bName.Contains("campo") || bName.Contains("patio"))
+            {
+                courtBtn = b;
+            }
+            else if (bName.Contains("dorm") || dormBtn == null)
+            {
+                dormBtn = b;
+            }
+        }
+
+        if (dormBtn != null)
+        {
+            dormBtn.name = "Btn_Dormitory";
+            dormBtn.onClick.RemoveAllListeners();
+            dormBtn.onClick.AddListener(LoadDormitory);
+        }
+
+        if (classBtn == null && dormBtn != null)
+        {
+            GameObject classGo = Instantiate(dormBtn.gameObject, menu.transform);
+            classGo.name = "Btn_Classroom";
+            RectTransform rt = classGo.GetComponent<RectTransform>();
+            rt.anchoredPosition = new Vector2(196f, -38f);
+            rt.sizeDelta = new Vector2(288f, 54f);
+            classBtn = classGo.GetComponent<Button>();
+        }
+        if (classBtn != null)
+        {
+            classBtn.onClick.RemoveAllListeners();
+            classBtn.onClick.AddListener(LoadClassroom);
+        }
+
+        if (courtBtn == null && dormBtn != null)
+        {
+            GameObject courtGo = Instantiate(dormBtn.gameObject, menu.transform);
+            courtGo.name = "Btn_Courtyard";
+            RectTransform rt = courtGo.GetComponent<RectTransform>();
+            rt.anchoredPosition = new Vector2(196f, -193f);
+            rt.sizeDelta = new Vector2(288f, 54f);
+            courtBtn = courtGo.GetComponent<Button>();
+        }
+        if (courtBtn != null)
+        {
+            courtBtn.onClick.RemoveAllListeners();
+            courtBtn.onClick.AddListener(LoadCourtyard);
+        }
+    }
+
+    public void LoadDormitory() => TransitionToTargetScene(_dormitorySceneName, _dormitoryBuildIndex);
+    public void LoadClassroom() => TransitionToTargetScene(_classroomSceneName, _classroomBuildIndex);
+    public void LoadCourtyard() => TransitionToTargetScene(_courtyardSceneName, _courtyardBuildIndex);
+
+    public void TransitionToTargetScene(string sceneName, int fallbackIndex)
+    {
+        CursorHelper.UnlockCursor();
+        Fader fader = Fader.Instance != null ? Fader.Instance : FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
+        if (fader != null && !fader.IsChangingScene)
+        {
+            if (!string.IsNullOrEmpty(sceneName))
+            {
+                fader.FadeAndChangeScene(sceneName);
+            }
+            else
+            {
+                fader.FadeAndChangeScene(fallbackIndex);
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrEmpty(sceneName))
+            {
+                SceneManager.LoadScene(sceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(fallbackIndex);
+            }
+        }
+    }
+
+    private void LoadNextGameplayScene()
+    {
+        Fader fader = Fader.Instance != null ? Fader.Instance : FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
+        if (fader != null && !fader.IsChangingScene)
+        {
+            if (!string.IsNullOrEmpty(_nextSceneName))
+            {
+                fader.FadeAndChangeScene(_nextSceneName);
+            }
+            else
+            {
+                fader.FadeAndChangeScene(_nextSceneBuildIndex);
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrEmpty(_nextSceneName))
+            {
+                SceneManager.LoadScene(_nextSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(_nextSceneBuildIndex);
+            }
+        }
     }
 
     private void OnDestroy()

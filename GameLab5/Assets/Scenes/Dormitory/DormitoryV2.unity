@@ -3214,7 +3214,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.4
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028632
+    rid: 3242464821481570385
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -3233,15 +3233,15 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028632
+    - rid: 3242464821481570385
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.4.1
         speaker: Sahka
         nextLocID: letter.dorm.4.2
         next:
-          rid: 3242464563492028633
-    - rid: 3242464563492028633
+          rid: 3242464821481570386
+    - rid: 3242464821481570386
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.4.2
@@ -3452,7 +3452,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.2
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028639
+    rid: 3242464821481570389
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -3471,7 +3471,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028639
+    - rid: 3242464821481570389
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.2
@@ -4047,7 +4047,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028640
+    rid: 3242464821481570387
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -4066,15 +4066,15 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028640
+    - rid: 3242464821481570387
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.3.1
         speaker: Sahka
         nextLocID: letter.dorm.3.2
         next:
-          rid: 3242464563492028641
-    - rid: 3242464563492028641
+          rid: 3242464821481570388
+    - rid: 3242464821481570388
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.3.2
@@ -7300,7 +7300,7 @@ MonoBehaviour:
   _dialogID: kofte.dorm.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028631
+    rid: 3242464821481570391
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -7319,7 +7319,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028631
+    - rid: 3242464821481570391
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.dorm.3
@@ -8797,7 +8797,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 1467292294159007754
+    rid: 3242464563492028642
   _promptMessage: Pick Up
   _localizedPrompt:
     m_TableReference:
@@ -8816,7 +8816,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 1467292294159007754
+    - rid: 3242464563492028642
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.1
@@ -9895,7 +9895,7 @@ MonoBehaviour:
   _dialogID: juhan.conversation.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028635
+    rid: 3242464821481570382
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -9914,23 +9914,23 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028635
+    - rid: 3242464821481570382
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.1
         speaker: Juhan
         nextLocID: juhan.conversation.1.2
         next:
-          rid: 3242464563492028636
-    - rid: 3242464563492028636
+          rid: 3242464821481570383
+    - rid: 3242464821481570383
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.2
         speaker: Sahka
         nextLocID: juhan.conversation.1.3
         next:
-          rid: 3242464563492028637
-    - rid: 3242464563492028637
+          rid: 3242464821481570384
+    - rid: 3242464821481570384
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.3
@@ -10349,81 +10349,14 @@ GameObject:
   - component: {fileID: 1286835299}
   - component: {fileID: 1286835298}
   - component: {fileID: 1286835297}
-  - component: {fileID: 1286835296}
-  - component: {fileID: 1286835295}
-  m_Layer: 7
+  - component: {fileID: 1286835301}
+  m_Layer: 3
   m_Name: Shakka Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!59 &1286835295
-HingeJoint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1286835294}
-  serializedVersion: 3
-  m_ConnectedBody: {fileID: 0}
-  m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: -0.5, y: 0, z: 0}
-  m_Axis: {x: 0, y: 1, z: 0}
-  m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  m_UseSpring: 1
-  m_Spring:
-    spring: 5
-    damper: 12
-    targetPosition: 0
-  m_UseMotor: 0
-  m_Motor:
-    targetVelocity: 0
-    force: 0
-    freeSpin: 0
-  m_UseLimits: 1
-  m_ExtendedLimits: 0
-  m_UseAcceleration: 0
-  m_Limits:
-    min: -108.59781
-    max: 109.74811
-    bounciness: 0
-    bounceMinVelocity: 0.2
-    contactDistance: 0
-  m_BreakForce: Infinity
-  m_BreakTorque: Infinity
-  m_EnableCollision: 0
-  m_EnablePreprocessing: 1
-  m_MassScale: 1
-  m_ConnectedMassScale: 1
---- !u!54 &1286835296
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1286835294}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!65 &1286835297
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10517,6 +10450,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 158309016}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1286835301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286835294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
+  _promptMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.goto
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _passThroughOffset: 1.35
+  _useFadeTransition: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1302753272
 GameObject:
   m_ObjectHideFlags: 0
@@ -12030,7 +11990,7 @@ MonoBehaviour:
   _dialogID: kofte.dorm.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028634
+    rid: 3242464821481570395
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -12049,7 +12009,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028634
+    - rid: 3242464821481570395
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.dorm.1
@@ -12981,7 +12941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ddb030c54a3aa34cab1b99ed5ae0ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
-  _index: 1
+  _index: 3
   _promtMessage: Go to
   _localizedPrompt:
     m_TableReference:
@@ -14110,7 +14070,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ddb030c54a3aa34cab1b99ed5ae0ca8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
-  _index: 3
+  _index: 4
   _promtMessage: Exit Dormitory
   _localizedPrompt:
     m_TableReference:
@@ -15912,7 +15872,7 @@ MonoBehaviour:
   _dialogID: kofte.dorm.2
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028643
+    rid: 3242464821481570394
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -15931,7 +15891,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028643
+    - rid: 3242464821481570394
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.dorm.2
@@ -19409,7 +19369,7 @@ MonoBehaviour:
   _dialogID: kofte.puzzle.incomplete
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028630
+    rid: 3242464821481570393
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -19428,7 +19388,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028630
+    - rid: 3242464821481570393
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.puzzle.incomplete
@@ -19452,7 +19412,7 @@ MonoBehaviour:
   _dialogID: kofte.puzzle.complete
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 3242464563492028638
+    rid: 3242464821481570392
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -19471,7 +19431,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3242464563492028638
+    - rid: 3242464821481570392
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.puzzle.complete

@@ -140,28 +140,75 @@ public class DialogController : MonoBehaviour
         }
     }
 
+    private const string PREF_KEY_LOCALE = "SelectedLocale_Code";
+    private const string LEGACY_PREF_KEY_LOCALE = "SelectedLanguageCode";
+
     private IEnumerator InitializeDefaultLocaleRoutine()
     {
-        if (_defaultLocaleInitialized) yield break;
-
         yield return LocalizationSettings.InitializationOperation;
 
-        string targetCode = defaultLocaleCode;
-        if (PlayerPrefs.HasKey("SelectedLanguageCode"))
+        // Preload Dialogs and UI StringTables asynchronously so WebGL never misses or delays translations
+        var dialogsTableOp = LocalizationSettings.StringDatabase.GetTableAsync(defaultTableName);
+        if (dialogsTableOp.IsValid() && !dialogsTableOp.IsDone)
         {
-            string saved = PlayerPrefs.GetString("SelectedLanguageCode");
-            if (!string.IsNullOrEmpty(saved)) targetCode = saved;
+            yield return dialogsTableOp;
+        }
+
+        var uiTableOp = LocalizationSettings.StringDatabase.GetTableAsync("UI");
+        if (uiTableOp.IsValid() && !uiTableOp.IsDone)
+        {
+            yield return uiTableOp;
+        }
+
+        string targetCode = null;
+        if (PlayerPrefs.HasKey(PREF_KEY_LOCALE))
+        {
+            targetCode = PlayerPrefs.GetString(PREF_KEY_LOCALE);
+        }
+        else if (PlayerPrefs.HasKey(LEGACY_PREF_KEY_LOCALE))
+        {
+            targetCode = PlayerPrefs.GetString(LEGACY_PREF_KEY_LOCALE);
+        }
+        else if (!_defaultLocaleInitialized)
+        {
+            targetCode = defaultLocaleCode;
         }
 
         if (!string.IsNullOrEmpty(targetCode))
         {
-            Locale targetLocale = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(targetCode));
+            Locale targetLocale = ResolveMatchingLocale(targetCode);
             if (targetLocale != null)
             {
-                LocalizationSettings.SelectedLocale = targetLocale;
+                if (LocalizationSettings.SelectedLocale != targetLocale)
+                {
+                    LocalizationSettings.SelectedLocale = targetLocale;
+                }
                 _defaultLocaleInitialized = true;
             }
         }
+    }
+
+    public static Locale ResolveMatchingLocale(string code)
+    {
+        if (string.IsNullOrEmpty(code) || LocalizationSettings.AvailableLocales == null) return null;
+
+        Locale exact = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(code));
+        if (exact != null) return exact;
+
+        string prefix = code.Split('-')[0].ToLowerInvariant();
+        var locales = LocalizationSettings.AvailableLocales.Locales;
+        if (locales != null)
+        {
+            for (int i = 0; i < locales.Count; i++)
+            {
+                if (locales[i] != null && locales[i].Identifier.Code.ToLowerInvariant().StartsWith(prefix))
+                {
+                    return locales[i];
+                }
+            }
+        }
+
+        return null;
     }
 
     private void OnDestroy()
@@ -464,6 +511,27 @@ public class DialogController : MonoBehaviour
 
             locString.StringReference.TableEntryReference = loc;
             locString.RefreshString();
+
+            // Also query StringDatabase directly as a WebGL safety net in case LocalizeStringEvent
+            // does not fire synchronously while table preloading is completing.
+            var asyncOp = LocalizationSettings.StringDatabase.GetLocalizedStringAsync(defaultTableName, loc);
+            if (asyncOp.IsValid())
+            {
+                if (asyncOp.IsDone && !string.IsNullOrEmpty(asyncOp.Result) && currentDialogue != asyncOp.Result)
+                {
+                    OnLocalizedTextUpdated(asyncOp.Result);
+                }
+                else if (!asyncOp.IsDone)
+                {
+                    asyncOp.Completed += handle =>
+                    {
+                        if (isTalking && handle.IsValid() && !string.IsNullOrEmpty(handle.Result))
+                        {
+                            OnLocalizedTextUpdated(handle.Result);
+                        }
+                    };
+                }
+            }
         }
         else
         {

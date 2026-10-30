@@ -2278,7 +2278,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2577321146431587780
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2326,17 +2326,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscapeMenuController
   _resumeButton: {fileID: 8790947812493708766}
   _resumeButtonText: {fileID: 7970647511793134211}
-  _saveButton: {fileID: 0}
+  _saveButton: {fileID: 5237544413560108409}
   _saveButtonText: {fileID: 0}
-  _loadButton: {fileID: 0}
+  _loadButton: {fileID: 3061011647281571290}
   _loadButtonText: {fileID: 0}
-  _mainMenuButton: {fileID: 0}
+  _mainMenuButton: {fileID: 7726465779076946989}
   _mainMenuButtonText: {fileID: 0}
   _restartButton: {fileID: 2288119522717887401}
   _restartButtonText: {fileID: 9058492732220813774}
   _menuTitleText: {fileID: 3264808712482570276}
-  _activeSlotInfoText: {fileID: 0}
-  _saveFeedbackText: {fileID: 0}
+  _activeSlotInfoText: {fileID: 1842457401990052744}
+  _saveFeedbackText: {fileID: 2460851158595830353}
   _languageHeaderLabel: {fileID: 1857423989047031392}
   _currentLanguageText: {fileID: 847553309381681079}
   _prevLanguageButton: {fileID: 9028506569839155055}

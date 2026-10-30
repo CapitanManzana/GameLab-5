@@ -74,6 +74,50 @@ MonoBehaviour:
     m_Localized: Finally, I sewed it successfully
     m_Metadata:
       m_Items: []
+  - m_Id: 4214612161372160
+    m_Localized: It looks like a letter. I wonder what it says
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864576
+    m_Localized: I think I have all the pieces now, maybe I can glue it back together somewhere?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864577
+    m_Localized: Hello Sahka, do you want to sneak out tonight?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864578
+    m_Localized: Why is all this trash laying around?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864579
+    m_Localized: Looks like someone has written something on it..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864580
+    m_Localized: It looks like a letter. I wonder what it says
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864581
+    m_Localized: It looks like a letter. I wonder what it says
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864582
+    m_Localized: I should find the rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864583
+    m_Localized: I think I have all the pieces now, maybe I can glue it back together somewhere?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864584
+    m_Localized: I think I have all the pieces now, maybe I can glue it back together somewhere?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864585
+    m_Localized: Maybe in my diary..
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

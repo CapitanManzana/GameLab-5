@@ -1512,8 +1512,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 44, y: 48}
+  m_AnchoredPosition: {x: -50, y: 0}
+  m_SizeDelta: {x: 95, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &387659526617314825
 CanvasRenderer:
@@ -1633,8 +1633,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -195, y: 0}
-  m_SizeDelta: {x: 100, y: 48}
+  m_AnchoredPosition: {x: -100, y: 0}
+  m_SizeDelta: {x: 180, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7777718711971921259
 CanvasRenderer:
@@ -1830,8 +1830,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -75, y: 0}
-  m_SizeDelta: {x: 110, y: 48}
+  m_AnchoredPosition: {x: -175, y: 0}
+  m_SizeDelta: {x: 130, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1698608462611306049
 CanvasRenderer:
@@ -2522,39 +2522,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2997dc68326f6b4881cb40cd44be0fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  _titleText: {fileID: 0}
-  _quickStartButton: {fileID: 0}
+  _titleText: {fileID: 2770667361358362917}
+  _quickStartButton: {fileID: 5798010519066043639}
   _quickStartButtonText: {fileID: 0}
   _quitButton: {fileID: 0}
   _quitButtonText: {fileID: 0}
-  _languageHeaderLabel: {fileID: 0}
-  _currentLanguageText: {fileID: 0}
-  _prevLanguageButton: {fileID: 0}
-  _nextLanguageButton: {fileID: 0}
+  _languageHeaderLabel: {fileID: 568600251467243421}
+  _currentLanguageText: {fileID: 6731572125217164240}
+  _prevLanguageButton: {fileID: 8005039776051616217}
+  _nextLanguageButton: {fileID: 5676463746186802108}
   _cycleLanguageButton: {fileID: 0}
-  _slotsSectionTitle: {fileID: 0}
+  _slotsSectionTitle: {fileID: 2187810970979940453}
   _slots:
-  - slotIndex: 0
-    titleText: {fileID: 0}
-    statusText: {fileID: 0}
-    loadButton: {fileID: 0}
-    newGameButton: {fileID: 0}
-    deleteButton: {fileID: 0}
-  - slotIndex: 0
-    titleText: {fileID: 0}
-    statusText: {fileID: 0}
-    loadButton: {fileID: 0}
-    newGameButton: {fileID: 0}
-    deleteButton: {fileID: 0}
-  - slotIndex: 0
-    titleText: {fileID: 0}
-    statusText: {fileID: 0}
-    loadButton: {fileID: 0}
-    newGameButton: {fileID: 0}
-    deleteButton: {fileID: 0}
+  - slotIndex: 1
+    titleText: {fileID: 5177774325063018956}
+    statusText: {fileID: 5013427509373602511}
+    loadButton: {fileID: 6715735027991874004}
+    newGameButton: {fileID: 5077482572218052415}
+    deleteButton: {fileID: 3455721257417255333}
+  - slotIndex: 2
+    titleText: {fileID: 5953138175799623725}
+    statusText: {fileID: 8475726777564454309}
+    loadButton: {fileID: 6386460855131043206}
+    newGameButton: {fileID: 2898233261969045581}
+    deleteButton: {fileID: 1023791901662088759}
+  - slotIndex: 3
+    titleText: {fileID: 8910546116926435141}
+    statusText: {fileID: 3989709591353533863}
+    loadButton: {fileID: 3386959114484383948}
+    newGameButton: {fileID: 257339355210841499}
+    deleteButton: {fileID: 7938148329377418389}
   _fader: {fileID: 6595798003858588231}
   _firstLevelBuildIndex: 1
-  _firstLevelSceneName: DormitoryV2
+  _firstLevelSceneName: CutSceneIntroDemo
   _uiTableName: UI
 --- !u!1 &4138780008525712060
 GameObject:
@@ -3498,8 +3498,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 44, y: 48}
+  m_AnchoredPosition: {x: -50, y: 0}
+  m_SizeDelta: {x: 95, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &925397325192895869
 CanvasRenderer:
@@ -4009,8 +4009,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -75, y: 0}
-  m_SizeDelta: {x: 110, y: 48}
+  m_AnchoredPosition: {x: -175, y: 0}
+  m_SizeDelta: {x: 130, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4544108359929417095
 CanvasRenderer:
@@ -4247,8 +4247,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -195, y: 0}
-  m_SizeDelta: {x: 100, y: 48}
+  m_AnchoredPosition: {x: -100, y: 0}
+  m_SizeDelta: {x: 180, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2046367169736848181
 CanvasRenderer:
@@ -4842,8 +4842,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -195, y: 0}
-  m_SizeDelta: {x: 100, y: 48}
+  m_AnchoredPosition: {x: -100, y: 0}
+  m_SizeDelta: {x: 180, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1855938695914012622
 CanvasRenderer:
@@ -5453,8 +5453,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -75, y: 0}
-  m_SizeDelta: {x: 110, y: 48}
+  m_AnchoredPosition: {x: -175, y: 0}
+  m_SizeDelta: {x: 130, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7002034347948280985
 CanvasRenderer:
@@ -5830,8 +5830,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 44, y: 48}
+  m_AnchoredPosition: {x: -50, y: 0}
+  m_SizeDelta: {x: 95, y: 48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7209818191071914676
 CanvasRenderer:

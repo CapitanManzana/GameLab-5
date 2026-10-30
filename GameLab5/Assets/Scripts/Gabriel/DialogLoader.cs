@@ -193,6 +193,48 @@ public class DialogLoader : MonoBehaviour
             count++;
         }
 
+        // Ensure base Dialog IDs (e.g. 'letter.dorm.3', 'letter.dorm.4') and 'letter.piece.*' aliases
+        // are also registered in the StringTables so direct lookups never fail.
+        foreach (var kvp in DialogueParser.ConversationsLocID)
+        {
+            string dialogId = kvp.Key;
+            DialogData head = kvp.Value;
+            if (head != null && !string.IsNullOrEmpty(head.locID) &&
+                !DialogueParser.ParsedText.ContainsKey(dialogId) &&
+                DialogueParser.ParsedText.TryGetValue(head.locID, out string[] headTrans))
+            {
+                SetOrUpdateTableEntry(enTable, dialogId, headTrans.Length > 0 ? headTrans[0] : string.Empty);
+                SetOrUpdateTableEntry(nbTable, dialogId, headTrans.Length > 1 ? headTrans[1] : string.Empty);
+                SetOrUpdateTableEntry(esTable, dialogId, headTrans.Length > 2 ? headTrans[2] : string.Empty);
+                count++;
+            }
+        }
+
+        string[][] aliasPairs = new string[][]
+        {
+            new[] { "letter.piece.1", "letter.dorm.1" },
+            new[] { "letter.piece.2", "letter.dorm.2" },
+            new[] { "letter.piece.3", "letter.dorm.3.1" },
+            new[] { "letter.piece.3.1", "letter.dorm.3.1" },
+            new[] { "letter.piece.3.2", "letter.dorm.3.2" },
+            new[] { "letter.piece.4", "letter.dorm.4.1" },
+            new[] { "letter.piece.4.1", "letter.dorm.4.1" },
+            new[] { "letter.piece.4.2", "letter.dorm.4.2" }
+        };
+
+        for (int i = 0; i < aliasPairs.Length; i++)
+        {
+            string aliasKey = aliasPairs[i][0];
+            string sourceKey = aliasPairs[i][1];
+            if (DialogueParser.ParsedText.TryGetValue(sourceKey, out string[] trans))
+            {
+                SetOrUpdateTableEntry(enTable, aliasKey, trans.Length > 0 ? trans[0] : string.Empty);
+                SetOrUpdateTableEntry(nbTable, aliasKey, trans.Length > 1 ? trans[1] : string.Empty);
+                SetOrUpdateTableEntry(esTable, aliasKey, trans.Length > 2 ? trans[2] : string.Empty);
+                count++;
+            }
+        }
+
         EditorUtility.SetDirty(stringTableCollection);
         EditorUtility.SetDirty(stringTableCollection.SharedData);
         EditorUtility.SetDirty(enTable);

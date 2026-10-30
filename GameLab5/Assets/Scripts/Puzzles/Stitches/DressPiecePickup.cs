@@ -68,6 +68,24 @@ public class DressPiecePickup : PuzzlePickableObject
         if (_targetPuzzle != null)
         {
             _targetPuzzle.AddGatheredPiece();
+
+            // Ensure dress piece pickup dialogue plays in strict sequential order (kofte.dorm.1 -> 2 -> 3)
+            // regardless of which physical piece the player collects first.
+            if (_pickupDialogTrigger == null)
+            {
+                TryGetComponent(out _pickupDialogTrigger);
+            }
+
+            if (_pickupDialogTrigger != null)
+            {
+                int step = Mathf.Clamp(_targetPuzzle.GatheredPieces, 1, _targetPuzzle.TotalPiecesNeeded);
+                string orderedId = $"kofte.dorm.{step}";
+                DialogLoader loader = DialogLoader.GetLoader();
+                if (loader != null && loader.TryGetDialogData(orderedId, out DialogData orderedData))
+                {
+                    _pickupDialogTrigger.SetDialogData(orderedData);
+                }
+            }
         }
         else
         {

@@ -4491,6 +4491,18 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 1842457401990052744, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 3873030066
+      objectReference: {fileID: 0}
+    - target: {fileID: 1842457401990052744, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224954048719475269, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 2577321146431587780, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4571,6 +4583,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2954269344426233746, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 3264808712482570276, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -4582,6 +4598,10 @@ PrefabInstance:
     - target: {fileID: 4386645944235687536, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_Name
       value: EscapeMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386645944235687536, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4807097619881023417, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -4600,6 +4620,10 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 6295876994789448107, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438191459921178037, guid: 447e6c5d04188e44082d351bc7849de6, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -21342,81 +21366,14 @@ GameObject:
   - component: {fileID: 1083032401}
   - component: {fileID: 1083032400}
   - component: {fileID: 1083032399}
-  - component: {fileID: 1083032398}
-  - component: {fileID: 1083032397}
-  m_Layer: 8
+  - component: {fileID: 1083032403}
+  m_Layer: 3
   m_Name: Classroom Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!59 &1083032397
-HingeJoint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1083032396}
-  serializedVersion: 3
-  m_ConnectedBody: {fileID: 0}
-  m_ConnectedArticulationBody: {fileID: 0}
-  m_Anchor: {x: 0.5, y: 0, z: -0.52}
-  m_Axis: {x: 0, y: 1, z: 0}
-  m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0, y: 0, z: 0}
-  m_UseSpring: 1
-  m_Spring:
-    spring: 4
-    damper: 20
-    targetPosition: 0
-  m_UseMotor: 0
-  m_Motor:
-    targetVelocity: 5
-    force: 6
-    freeSpin: 0
-  m_UseLimits: 1
-  m_ExtendedLimits: 0
-  m_UseAcceleration: 0
-  m_Limits:
-    min: -80
-    max: 80
-    bounciness: 0.3
-    bounceMinVelocity: 2.3
-    contactDistance: 0
-  m_BreakForce: Infinity
-  m_BreakTorque: Infinity
-  m_EnableCollision: 1
-  m_EnablePreprocessing: 1
-  m_MassScale: 0.4
-  m_ConnectedMassScale: 1
---- !u!54 &1083032398
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1083032396}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!65 &1083032399
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21510,6 +21467,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 432823521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1083032403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083032396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
+  _promptMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.goto
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _passThroughOffset: 1.35
+  _useFadeTransition: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1084161568
 GameObject:
   m_ObjectHideFlags: 0
@@ -22245,7 +22229,8 @@ GameObject:
   - component: {fileID: 1140415572}
   - component: {fileID: 1140415571}
   - component: {fileID: 1140415570}
-  m_Layer: 8
+  - component: {fileID: 1140415573}
+  m_Layer: 3
   m_Name: Classroom Door (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22345,6 +22330,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1140415566}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1140415573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1140415566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
+  _promptMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.goto
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _passThroughOffset: 1.35
+  _useFadeTransition: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1146441732
 GameObject:
   m_ObjectHideFlags: 0
@@ -39453,7 +39465,8 @@ GameObject:
   - component: {fileID: 2033570409}
   - component: {fileID: 2033570408}
   - component: {fileID: 2033570407}
-  m_Layer: 8
+  - component: {fileID: 2033570410}
+  m_Layer: 3
   m_Name: Classroom Door (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39553,6 +39566,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2033570405}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2033570410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033570405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
+  _promptMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.goto
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _passThroughOffset: 1.35
+  _useFadeTransition: 0
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2040637161
 GameObject:
   m_ObjectHideFlags: 0

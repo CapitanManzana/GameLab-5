@@ -19,27 +19,27 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 64436446339072
-    m_Localized: uhm que es el trash porque
+    m_Localized: "\xBFPor qu\xE9 hay tanta basura por el suelo?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436731551744
-    m_Localized: erm escribir porque ellos escriban??
+    m_Localized: Parece que alguien ha escrito algo...
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746048
-    m_Localized: Una tengo letter. Donde esta mucho letters
+    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746049
-    m_Localized: Una tengo letter. Donde esta mucho letters
+    m_Localized: "Tendr\xEDa que encontrar el resto"
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940352
-    m_Localized: El thinko, porque glue en mi diary
+    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940353
-    m_Localized: El thinko, porque glue en mi diary
+    m_Localized: A lo mejor en mi diario
     m_Metadata:
       m_Items: []
   - m_Id: 89714870624256
@@ -72,6 +72,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 92348834816000
     m_Localized: "Finalmente, lo cos\xED con \xE9xito"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612161372160
+    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864576
+    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864577
+    m_Localized: "Hola Sahka, \xBFquieres salir a escondidas esta noche?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864578
+    m_Localized: "\xBFPor qu\xE9 hay tanta basura por el suelo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864579
+    m_Localized: Parece que alguien ha escrito algo...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864580
+    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864581
+    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864582
+    m_Localized: "Tendr\xEDa que encontrar el resto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864583
+    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864584
+    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4214612387864585
+    m_Localized: A lo mejor en mi diario
     m_Metadata:
       m_Items: []
   references:

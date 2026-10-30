@@ -145,9 +145,61 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
             TryGetComponent(out _pickupDialogTrigger);
         }
 
-        if (_pickupDialogTrigger != null && _pickupDialogTrigger.HasDialogueData)
+        if (_pickupDialogTrigger != null)
         {
-            _pickupDialogTrigger.StartDialogue(player);
+            AssignSequentialPuzzlePickupDialogue(_pickupDialogTrigger);
+            if (_pickupDialogTrigger.HasDialogueData)
+            {
+                _pickupDialogTrigger.StartDialogue(player);
+            }
+        }
+    }
+
+    private void AssignSequentialPuzzlePickupDialogue(DialogTrigger trigger)
+    {
+        if (trigger == null || string.IsNullOrWhiteSpace(trigger.DialogID)) return;
+
+        string id = trigger.DialogID.Trim();
+        int lastDot = id.LastIndexOf('.');
+        if (lastDot <= 0 || lastDot >= id.Length - 1) return;
+
+        string suffix = id.Substring(lastDot + 1);
+        if (!int.TryParse(suffix, out _)) return;
+
+        string prefix = id.Substring(0, lastDot + 1);
+
+        PuzzlePickableObject[] allPickups = FindObjectsByType<PuzzlePickableObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        int collectedInGroup = 0;
+        int totalInGroup = 0;
+
+        if (allPickups != null)
+        {
+            for (int i = 0; i < allPickups.Length; i++)
+            {
+                PuzzlePickableObject p = allPickups[i];
+                if (p == null) continue;
+
+                DialogTrigger dt = p._pickupDialogTrigger != null ? p._pickupDialogTrigger : p.GetComponent<DialogTrigger>();
+                if (dt != null && !string.IsNullOrWhiteSpace(dt.DialogID) &&
+                    dt.DialogID.Trim().StartsWith(prefix, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    totalInGroup++;
+                    if (p._isPickedUp)
+                    {
+                        collectedInGroup++;
+                    }
+                }
+            }
+        }
+
+        if (collectedInGroup <= 0) collectedInGroup = 1;
+        if (totalInGroup > 0) collectedInGroup = Mathf.Clamp(collectedInGroup, 1, totalInGroup);
+
+        string orderedId = prefix + collectedInGroup;
+        DialogLoader loader = DialogLoader.GetLoader();
+        if (loader != null && loader.TryGetDialogData(orderedId, out DialogData orderedData))
+        {
+            trigger.SetDialogData(orderedData);
         }
     }
 

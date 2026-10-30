@@ -29,6 +29,7 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
     [SerializeField] private DialogTrigger _dialogTrigger;
 
     private bool _isPickedUp = false;
+    public bool IsPickedUp => _isPickedUp;
 
     public string UniqueId
     {
@@ -99,9 +100,13 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
             TryGetComponent(out _dialogTrigger);
         }
 
-        if (_dialogTrigger != null && _dialogTrigger.HasDialogueData)
+        if (_dialogTrigger != null)
         {
-            _dialogTrigger.StartDialogue(player);
+            AssignSequentialPickupDialogue(_dialogTrigger);
+            if (_dialogTrigger.HasDialogueData)
+            {
+                _dialogTrigger.StartDialogue(player);
+            }
         }
 
         // If a DialogTrigger on this same GameObject is actively playing a conversation,
@@ -115,6 +120,59 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
         else
         {
             gameObject.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// Ensures that sequential puzzle pickups (e.g., 'letter.dorm.1' through 'letter.dorm.4')
+    /// always play their narrative dialogue in strict chronological order (1 -> 2 -> 3 -> 4),
+    /// regardless of which physical piece the player interacts with first.
+    /// </summary>
+    private void AssignSequentialPickupDialogue(DialogTrigger trigger)
+    {
+        if (trigger == null || string.IsNullOrWhiteSpace(trigger.DialogID)) return;
+
+        string id = trigger.DialogID.Trim();
+        int lastDot = id.LastIndexOf('.');
+        if (lastDot <= 0 || lastDot >= id.Length - 1) return;
+
+        string suffix = id.Substring(lastDot + 1);
+        if (!int.TryParse(suffix, out _)) return;
+
+        string prefix = id.Substring(0, lastDot + 1); // e.g., "letter.dorm."
+
+        PickUpable[] allPickups = FindObjectsByType<PickUpable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        int collectedInGroup = 0;
+        int totalInGroup = 0;
+
+        if (allPickups != null)
+        {
+            for (int i = 0; i < allPickups.Length; i++)
+            {
+                PickUpable p = allPickups[i];
+                if (p == null) continue;
+
+                DialogTrigger dt = p._dialogTrigger != null ? p._dialogTrigger : p.GetComponent<DialogTrigger>();
+                if (dt != null && !string.IsNullOrWhiteSpace(dt.DialogID) &&
+                    dt.DialogID.Trim().StartsWith(prefix, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    totalInGroup++;
+                    if (p._isPickedUp)
+                    {
+                        collectedInGroup++;
+                    }
+                }
+            }
+        }
+
+        if (collectedInGroup <= 0) collectedInGroup = 1;
+        if (totalInGroup > 0) collectedInGroup = Mathf.Clamp(collectedInGroup, 1, totalInGroup);
+
+        string orderedId = prefix + collectedInGroup;
+        DialogLoader loader = DialogLoader.GetLoader();
+        if (loader != null && loader.TryGetDialogData(orderedId, out DialogData orderedData))
+        {
+            trigger.SetDialogData(orderedData);
         }
     }
 

@@ -148,6 +148,19 @@ public class InputManager : MonoBehaviour
     {
         EnablePlayerInput();
         EnableUIInput();
+        CleanDeadEventListeners();
+    }
+
+    private void CleanDeadEventListeners()
+    {
+        if (OnHPressed == null) return;
+        foreach (Delegate handler in OnHPressed.GetInvocationList())
+        {
+            if (handler.Target is UnityEngine.Object unityObj && unityObj == null)
+            {
+                OnHPressed -= (Action)handler;
+            }
+        }
     }
 
     private void OnEnable()
@@ -209,6 +222,14 @@ public class InputManager : MonoBehaviour
         //Interact
         ExitInteractTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
         ExitBookTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
+
+#if ENABLE_INPUT_SYSTEM
+        // Fallback check for H key to ensure tutorial toggle always works even if Player map is disabled
+        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame && (_inputActions == null || !_inputActions.Player.enabled))
+        {
+            TriggerHPressed();
+        }
+#endif
     }
 
     #region Callback Registration
@@ -292,7 +313,33 @@ public class InputManager : MonoBehaviour
     /// </summary>
     private void HandleExitInteractPerformed(InputAction.CallbackContext context) => OnExitInteractPerformed?.Invoke();
 
-    private void HandleHPressed(InputAction.CallbackContext context) => OnHPressed?.Invoke();
+    private void HandleHPressed(InputAction.CallbackContext context) => TriggerHPressed();
+
+    /// <summary>
+    /// Safely invokes OnHPressed listeners, pruning any destroyed/stale Unity object targets
+    /// to prevent unhandled MissingReferenceExceptions from breaking subsequent listeners.
+    /// </summary>
+    public void TriggerHPressed()
+    {
+        if (OnHPressed == null) return;
+        foreach (Delegate handler in OnHPressed.GetInvocationList())
+        {
+            try
+            {
+                if (handler.Target is UnityEngine.Object unityObj && unityObj == null)
+                {
+                    OnHPressed -= (Action)handler;
+                    continue;
+                }
+                ((Action)handler).Invoke();
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[InputManager] Error invoking OnHPressed handler: {ex.Message}");
+                OnHPressed -= (Action)handler;
+            }
+        }
+    }
     #endregion
 
     #region Action Map Management

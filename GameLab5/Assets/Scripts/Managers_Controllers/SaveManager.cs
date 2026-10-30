@@ -33,11 +33,15 @@ public class SaveManager : MonoBehaviour
         {
             if (_instance == null)
             {
-                _instance = FindAnyObjectByType<SaveManager>();
+                _instance = FindAnyObjectByType<SaveManager>(FindObjectsInactive.Include);
                 if (_instance == null)
                 {
                     GameObject go = new GameObject("SaveManager");
                     _instance = go.AddComponent<SaveManager>();
+                }
+                else if (!_instance.gameObject.activeSelf)
+                {
+                    _instance.gameObject.SetActive(true);
                 }
             }
             return _instance;
@@ -322,6 +326,15 @@ public class SaveManager : MonoBehaviour
     /// </summary>
     public void SaveGame(int slot = DEFAULT_SLOT)
     {
+        Scene currentScene = SceneManager.GetActiveScene();
+        if (string.Equals(currentScene.name, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(currentScene.name, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
+            currentScene.buildIndex == 0)
+        {
+            Debug.LogWarning($"[SaveManager] Ignoring SaveGame request in non-gameplay scene '{currentScene.name}' (buildIndex {currentScene.buildIndex}).");
+            return;
+        }
+
         _currentActiveSlot = slot;
 
         // 1. Update runtime session with current scene state
@@ -329,7 +342,6 @@ public class SaveManager : MonoBehaviour
 
         // 2. Build complete save data from session + current scene info + player transform
         GameSaveData data = BuildSessionSaveData();
-        Scene currentScene = SceneManager.GetActiveScene();
         data.sceneBuildIndex = currentScene.buildIndex;
         data.sceneName = currentScene.name;
         data.saveTimestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
@@ -409,52 +421,73 @@ public class SaveManager : MonoBehaviour
         _pendingLoadSlot = slot;
 
         // Prefer scene name to resolve current build index in case build settings were reordered
-        int targetIndex = -1;
-        if (!string.IsNullOrEmpty(data.sceneName))
+        int targetIndex = ResolvePlayableSceneBuildIndex(data.sceneName, data.sceneBuildIndex);
+
+        Fader activeFader = Fader.Instance;
+        if (activeFader == null)
         {
-            for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+            activeFader = FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
+        }
+
+        if (activeFader != null && !activeFader.IsChangingScene)
+        {
+            activeFader.FadeAndChangeScene(targetIndex);
+        }
+        else
+        {
+            SceneManager.LoadScene(targetIndex);
+        }
+    }
+
+    /// <summary>
+    /// Resolves the build index for a saved scene, ensuring it never resolves to MainMenu (0) or CutSceneIntroDemo (1).
+    /// </summary>
+    private static int ResolvePlayableSceneBuildIndex(string savedSceneName, int savedBuildIndex)
+    {
+        if (!string.IsNullOrEmpty(savedSceneName))
+        {
+            string trimmed = savedSceneName.Trim();
+            if (!string.Equals(trimmed, "MainMenu", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(trimmed, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase))
             {
-                string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
-                string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
-                if (string.Equals(sceneName, data.sceneName, StringComparison.OrdinalIgnoreCase))
+                for (int i = 2; i < SceneManager.sceneCountInBuildSettings; i++)
                 {
-                    targetIndex = i;
-                    break;
+                    string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+                    if (string.IsNullOrEmpty(scenePath)) continue;
+
+                    string sceneName = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+                    if (string.Equals(sceneName, trimmed, StringComparison.OrdinalIgnoreCase) ||
+                        scenePath.EndsWith("/" + trimmed + ".unity", StringComparison.OrdinalIgnoreCase) ||
+                        scenePath.EndsWith("\\" + trimmed + ".unity", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return i;
+                    }
+                }
+
+                // Explicit WebGL-safe name fallbacks matching EditorBuildSettings order
+                if (trimmed.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0 && SceneManager.sceneCountInBuildSettings > 4)
+                {
+                    return 4;
+                }
+                if (trimmed.IndexOf("Punishment", StringComparison.OrdinalIgnoreCase) >= 0 && SceneManager.sceneCountInBuildSettings > 3)
+                {
+                    return 3;
+                }
+                if (trimmed.IndexOf("Dormitory", StringComparison.OrdinalIgnoreCase) >= 0 && SceneManager.sceneCountInBuildSettings > 2)
+                {
+                    return 2;
                 }
             }
         }
 
-        if (targetIndex < 0 && data.sceneBuildIndex >= 0 && data.sceneBuildIndex < SceneManager.sceneCountInBuildSettings)
+        // Never load MainMenu (0) or CutSceneIntroDemo (1) when restoring a saved game
+        if (savedBuildIndex >= 2 && savedBuildIndex < SceneManager.sceneCountInBuildSettings)
         {
-            targetIndex = data.sceneBuildIndex;
+            return savedBuildIndex;
         }
 
-        if (targetIndex >= 0)
-        {
-            if (Fader.Instance != null && !Fader.Instance.IsChangingScene)
-            {
-                Fader.Instance.FadeAndChangeScene(targetIndex);
-            }
-            else
-            {
-                SceneManager.LoadScene(targetIndex);
-            }
-        }
-        else if (!string.IsNullOrEmpty(data.sceneName))
-        {
-            if (Fader.Instance != null && !Fader.Instance.IsChangingScene)
-            {
-                Fader.Instance.FadeAndChangeScene(data.sceneName);
-            }
-            else
-            {
-                SceneManager.LoadScene(data.sceneName);
-            }
-        }
-        else
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
+        // Default to first playable gameplay scene: DormitoryV2 (index 2)
+        return SceneManager.sceneCountInBuildSettings > 2 ? 2 : Mathf.Clamp(savedBuildIndex, 0, Mathf.Max(0, SceneManager.sceneCountInBuildSettings - 1));
     }
 
     /// <summary>
@@ -517,6 +550,13 @@ public class SaveManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Do not consume pending save data if an intermediate non-gameplay scene (MainMenu or CutSceneIntroDemo) loaded
+        if (string.Equals(scene.name, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(scene.name, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
         if (_applyDataCoroutine != null)
         {
             StopCoroutine(_applyDataCoroutine);

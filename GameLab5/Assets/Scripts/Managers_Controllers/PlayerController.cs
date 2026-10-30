@@ -165,8 +165,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     private void Start()
     {
         // Lock and hide cursor for first-person immersion
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        CursorHelper.LockCursor(fromUserGesture: false);
 
         // Initialize interaction UI to transparent
         if (_knob != null)
@@ -208,13 +207,24 @@ public class PlayerController : MonoBehaviour, ISaveable
         try
         {
             var handle = _promptLocalizeEvent.StringReference.GetLocalizedStringAsync();
-            if (handle.IsValid() && !handle.IsDone)
+            if (!handle.IsValid()) return;
+
+            if (handle.IsDone)
             {
-                handle.WaitForCompletion();
+                if (_promptText != null && !string.IsNullOrEmpty(handle.Result))
+                {
+                    _promptText.text = handle.Result;
+                }
             }
-            if (handle.IsValid() && handle.IsDone && _promptText != null)
+            else
             {
-                _promptText.text = handle.Result;
+                handle.Completed += op =>
+                {
+                    if (_promptText != null && op.IsValid() && !string.IsNullOrEmpty(op.Result))
+                    {
+                        _promptText.text = op.Result;
+                    }
+                };
             }
         }
         catch
@@ -272,14 +282,12 @@ public class PlayerController : MonoBehaviour, ISaveable
             var mouse = Mouse.current;
             if (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
             {
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
+                CursorHelper.LockCursor(fromUserGesture: true);
             }
 #else
             if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
             {
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
+                CursorHelper.LockCursor(fromUserGesture: true);
             }
 #endif
         }
@@ -660,21 +668,30 @@ public class PlayerController : MonoBehaviour, ISaveable
             _interactionStartFrame = Time.frameCount;
             IInteractable interactable = CurrentInteractable;
 
-            if (interactable.FreezePlayer)
+            bool shouldFreeze = interactable.FreezePlayer && !(interactable is Puzzle p && p.IsSolved);
+            if (shouldFreeze)
             {
                 StopMovement();
                 _isInteracting = true;
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
+                CursorHelper.UnlockCursor();
             }
             else
             {
-                // Non-freezing interactions (pickups, switches) do not lock the player
+                // Non-freezing interactions (pickups, switches, or already solved puzzles) do not lock the player
                 CurrentInteractable = null;
             }
 
             HideInteractionUI();
             interactable.OnInteract(this);
+
+            // Safety net: if a Puzzle was expected to freeze the player but aborted entering interaction
+            // (e.g., solved or missing requirements), restore exploration state immediately to prevent softlocks.
+            if (shouldFreeze && interactable is Puzzle puzzle && puzzle.CurrentPlayer == null)
+            {
+                _isInteracting = false;
+                CurrentInteractable = null;
+                CursorHelper.LockCursor(fromUserGesture: true);
+            }
         }
     }
 
@@ -698,8 +715,7 @@ public class PlayerController : MonoBehaviour, ISaveable
 
             _interactionExitFrame = Time.frameCount;
             _isInteracting = false;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            CursorHelper.LockCursor(fromUserGesture: true);
             IInteractable interactable = CurrentInteractable;
             CurrentInteractable = null;
             interactable?.OnExitInteract();
@@ -716,8 +732,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         {
             _interactionExitFrame = Time.frameCount;
             _isInteracting = false;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            CursorHelper.LockCursor(fromUserGesture: true);
             IInteractable interactable = CurrentInteractable;
             CurrentInteractable = null;
             interactable?.OnExitInteract();

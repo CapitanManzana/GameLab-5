@@ -62,6 +62,7 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
     private bool _isVisible = false;
     private CanvasGroup _canvasGroup;
     private Button _button;
+    private Sprite _initialSprite;
 
     public bool IsSewn => _isSewn;
 
@@ -70,6 +71,11 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
         if (_seamGraphic == null)
         {
             _seamGraphic = GetComponent<Graphic>();
+        }
+
+        if (_seamGraphic is Image img)
+        {
+            _initialSprite = img.sprite;
         }
 
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -213,6 +219,32 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
         {
             _stitchesPuzzle.OnPieceSewn();
         }
+    }
+
+    /// <summary>
+    /// Resets the seam back to its initial unsewn state so the puzzle can be replayed or reloaded cleanly.
+    /// </summary>
+    public void ResetSeam()
+    {
+        _isSewn = false;
+
+        if (_seamGraphic != null)
+        {
+            _seamGraphic.color = _unsewnColor;
+            if (_initialSprite != null && _seamGraphic is Image image)
+            {
+                image.sprite = _initialSprite;
+            }
+        }
+
+        TMP_Text tmpText = GetComponentInChildren<TMP_Text>(true);
+        if (tmpText != null)
+        {
+            tmpText.enabled = true;
+        }
+
+        SetVisible(false);
+        CheckAdjacentCondition();
     }
 
     private void SetVisible(bool visible)

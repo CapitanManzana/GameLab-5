@@ -265,6 +265,7 @@ public static class MainMenuBuilder
             st.fontSize = 20;
             st.fontStyle = FontStyles.Bold;
             st.color = Color.white;
+            st.raycastTarget = false;
 
             // Status
             var sStatus = new GameObject($"Txt_Slot{i}_Status", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -279,6 +280,7 @@ public static class MainMenuBuilder
             sst.font = fontAsset;
             sst.fontSize = 15;
             sst.color = new Color(0.70f, 0.75f, 0.82f, 1f);
+            sst.raycastTarget = false;
 
             // Actions container inside slot
             var sActions = new GameObject("Actions", typeof(RectTransform));
@@ -290,17 +292,17 @@ public static class MainMenuBuilder
             saRect.offsetMax = new Vector2(-15, -10);
 
             // Load button
-            var loadB = CreateButton(sActions.transform, $"Btn_Load_Slot{i}", "LOAD", new Vector2(-75, 0), new Vector2(110, 48), new Color(0.18f, 0.40f, 0.28f, 1f), "ui.pause.load");
+            var loadB = CreateButton(sActions.transform, $"Btn_Load_Slot{i}", "LOAD", new Vector2(-175, 0), new Vector2(130, 48), new Color(0.18f, 0.40f, 0.28f, 1f), "ui.pause.load");
             loadB.GetComponent<RectTransform>().anchorMin = new Vector2(1, 0.5f);
             loadB.GetComponent<RectTransform>().anchorMax = new Vector2(1, 0.5f);
 
             // New Game on Slot button
-            var newB = CreateButton(sActions.transform, $"Btn_New_Slot{i}", "NEW", new Vector2(-195, 0), new Vector2(100, 48), new Color(0.18f, 0.30f, 0.45f, 1f), "ui.menu.new_game");
+            var newB = CreateButton(sActions.transform, $"Btn_New_Slot{i}", "NEW", new Vector2(-100, 0), new Vector2(180, 48), new Color(0.18f, 0.30f, 0.45f, 1f), "ui.menu.new_game");
             newB.GetComponent<RectTransform>().anchorMin = new Vector2(1, 0.5f);
             newB.GetComponent<RectTransform>().anchorMax = new Vector2(1, 0.5f);
 
             // Delete button
-            var delB = CreateButton(sActions.transform, $"Btn_Del_Slot{i}", "X", new Vector2(0, 0), new Vector2(44, 48), new Color(0.40f, 0.16f, 0.18f, 1f), "ui.menu.delete");
+            var delB = CreateButton(sActions.transform, $"Btn_Del_Slot{i}", "DELETE", new Vector2(-50, 0), new Vector2(95, 48), new Color(0.40f, 0.16f, 0.18f, 1f), "ui.menu.delete");
             delB.GetComponent<RectTransform>().anchorMin = new Vector2(1, 0.5f);
             delB.GetComponent<RectTransform>().anchorMax = new Vector2(1, 0.5f);
         }

@@ -81,8 +81,9 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
 
     /// <summary>
     /// Halts player movement and frees the cursor when interacting.
+    /// Does not freeze the player if the puzzle is already solved.
     /// </summary>
-    public virtual bool FreezePlayer => _freezePlayer;
+    public virtual bool FreezePlayer => !_isSolved && _freezePlayer;
     #endregion
 
     #region IInteractable Implementation
