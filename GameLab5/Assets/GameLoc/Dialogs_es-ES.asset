@@ -118,6 +118,66 @@ MonoBehaviour:
     m_Localized: A lo mejor en mi diario
     m_Metadata:
       m_Items: []
+  - m_Id: 5093679362383872
+    m_Localized: "En casa siempre arregl\xE1bamos nuestras cosas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407296
+    m_Localized: "Mi madre siempre cos\xEDa mi ropa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407297
+    m_Localized: "Me dio mi propio costurero cuando empec\xE9 la escuela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407298
+    m_Localized: "Siempre arreglaba la ropa de Juh\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407299
+    m_Localized: "El verano antes de empezar la escuela. Ten\xEDa muchas ganas de hablar bien noruego.."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407300
+    m_Localized: "A mi padre le preocupaba si el personal de aqu\xED siquiera hablaba sami.."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407301
+    m_Localized: "As\xED que me dieron muchos libros para ayudarme a aprender."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407302
+    m_Localized: "Al principio fue muy dif\xEDcil, pero me los le\xED todos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407303
+    m_Localized: Nos hicimos fotos familiares una semana antes de irme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407304
+    m_Localized: "Nunca antes hab\xEDa estado lejos de mi familia, as\xED que estaba muy asustada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407305
+    m_Localized: "Mis padres tuvieron que ahorrar para que nos hicieran la foto. No sol\xEDa ser tan com\xFAn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407306
+    m_Localized: "Tener la foto aqu\xED me ayudaba a sentirme un poco m\xE1s cerca de ellos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407307
+    m_Localized: "Siempre arreglaba la ropa de Juh\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407308
+    m_Localized: "Al principio fue muy dif\xEDcil, pero me los le\xED todos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407309
+    m_Localized: "Tener la foto aqu\xED me ayudaba a sentirme un poco m\xE1s cerca de ellos."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

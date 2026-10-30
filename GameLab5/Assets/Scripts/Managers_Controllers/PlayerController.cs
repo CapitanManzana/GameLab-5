@@ -1,10 +1,35 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
+
+/// <summary>
+/// Defines a modular spawn point for the player depending on which scene they came from.
+/// </summary>
+[Serializable]
+public class SceneSpawnEntry
+{
+    [Tooltip("Name (or partial name) of the origin scene (e.g. 'Temp Classroom', 'CutSceneIntroDemo', 'PunishmentRoom').")]
+    public string fromSceneName;
+
+    [Tooltip("Build index of the origin scene in Build Settings (-1 to match by scene name only).")]
+    public int fromSceneBuildIndex = -1;
+
+    [Tooltip("Transform in the scene defining the spawn position and Y rotation (facing direction).")]
+    public Transform spawnTransform;
+
+    [Tooltip("Fallback world position used if no Spawn Transform is assigned.")]
+    public Vector3 fallbackPosition;
+
+    [Tooltip("Fallback Y rotation (yaw in degrees) used if no Spawn Transform is assigned.")]
+    public float fallbackYawRotation;
+}
 
 /// <summary>
 /// First-person exploration controller tailored for narrative adventure games (e.g. What Remains of Edith Finch).
@@ -109,6 +134,20 @@ public class PlayerController : MonoBehaviour, ISaveable
     [SerializeField] private Transform _handPosition;
     [SerializeField] private Transform _viewPosition;
 
+    [Header("Contextual Scene Spawns")]
+    [Tooltip("Modular list of spawn locations depending on which scene the player came from (e.g. 'Temp Classroom' -> Door, 'CutSceneIntroDemo' -> Bedroom).")]
+    [SerializeField] private List<SceneSpawnEntry> _spawnPoints = new List<SceneSpawnEntry>();
+
+    // Static scene transition tracking
+    private static string _lastActiveSceneName = string.Empty;
+    private static int _lastActiveSceneBuildIndex = -1;
+    private static string _previousSceneName = string.Empty;
+    private static int _previousSceneBuildIndex = -1;
+    private static bool _sceneTrackerSubscribed = false;
+
+    public static string PreviousSceneName => _previousSceneName;
+    public static int PreviousSceneBuildIndex => _previousSceneBuildIndex;
+
     // Runtime state fields
     private Vector3 _horizontalVelocity;
     private float _verticalVelocity;
@@ -120,6 +159,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     private bool _isSubscribedToInput = false;
     private int _interactionStartFrame = -1;
     private int _interactionExitFrame = -1;
+    private bool _hasAppliedContextualSpawn = false;
 
     #region Public Properties
     public bool IsGrounded { get; private set; }
@@ -130,8 +170,70 @@ public class PlayerController : MonoBehaviour, ISaveable
     public bool IsInteracting => _isInteracting;
     public bool WasInteractionExitedThisFrame => Time.frameCount == _interactionExitFrame;
     public IInteractable CurrentInteractable { get; private set; }
+    public List<SceneSpawnEntry> SpawnPoints => _spawnPoints;
     public static PlayerController Instance { get; private set; }
 
+    #endregion
+
+    #region Scene Transition Tracking
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSceneTracker()
+    {
+        _lastActiveSceneName = string.Empty;
+        _lastActiveSceneBuildIndex = -1;
+        _previousSceneName = string.Empty;
+        _previousSceneBuildIndex = -1;
+        _sceneTrackerSubscribed = false;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void InitializeSceneTracker()
+    {
+        EnsureSceneTrackerSubscribed();
+        UpdateTrackedScene(SceneManager.GetActiveScene());
+    }
+
+    private static void EnsureSceneTrackerSubscribed()
+    {
+        if (_sceneTrackerSubscribed) return;
+        SceneManager.sceneLoaded -= OnTrackedSceneLoaded;
+        SceneManager.sceneLoaded += OnTrackedSceneLoaded;
+        _sceneTrackerSubscribed = true;
+    }
+
+    private static void OnTrackedSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        UpdateTrackedScene(scene);
+    }
+
+    /// <summary>
+    /// Explicitly records the current active scene as the outgoing scene right before a scene transition begins.
+    /// </summary>
+    public static void NotifyOutgoingScene()
+    {
+        EnsureSceneTrackerSubscribed();
+        Scene active = SceneManager.GetActiveScene();
+        if (active.IsValid() && !string.IsNullOrEmpty(active.name))
+        {
+            _lastActiveSceneName = active.name;
+            _lastActiveSceneBuildIndex = active.buildIndex;
+        }
+    }
+
+    private static void UpdateTrackedScene(Scene newScene)
+    {
+        if (!newScene.IsValid() || string.IsNullOrEmpty(newScene.name)) return;
+
+        if (!string.IsNullOrEmpty(_lastActiveSceneName) &&
+            !string.Equals(_lastActiveSceneName, newScene.name, StringComparison.OrdinalIgnoreCase))
+        {
+            _previousSceneName = _lastActiveSceneName;
+            _previousSceneBuildIndex = _lastActiveSceneBuildIndex;
+        }
+
+        _lastActiveSceneName = newScene.name;
+        _lastActiveSceneBuildIndex = newScene.buildIndex;
+    }
     #endregion
 
     private void Awake()
@@ -148,12 +250,90 @@ public class PlayerController : MonoBehaviour, ISaveable
             _characterController = GetComponent<CharacterController>();
         }
 
+        // Disable any redundant CapsuleCollider on the same root as CharacterController to prevent double collision/bouncing
+        if (TryGetComponent<CapsuleCollider>(out CapsuleCollider redundantCapsule))
+        {
+            redundantCapsule.enabled = false;
+        }
+
+        if (_characterController != null)
+        {
+            _characterController.height = _standingHeight;
+            _characterController.center = new Vector3(0f, _standingHeight * 0.5f, 0f);
+        }
+
         if (_cameraHolder == null && Camera.main != null)
         {
             _cameraHolder = Camera.main.transform;
         }
 
         _currentCameraBasePosition = _standingCameraPosition;
+        if (_cameraHolder != null)
+        {
+            _cameraHolder.localPosition = _currentCameraBasePosition;
+        }
+
+        EnsureDefaultSceneSpawns();
+        EnsureSceneTrackerSubscribed();
+        UpdateTrackedScene(gameObject.scene);
+        _hasAppliedContextualSpawn = ApplyContextualSpawn();
+        if (!_hasAppliedContextualSpawn)
+        {
+            SnapToGround();
+        }
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        if (!Application.isPlaying)
+        {
+            EnsureDefaultSceneSpawns();
+        }
+    }
+#endif
+
+    /// <summary>
+    /// Populates default spawn entries for DormitoryV2 if the list is empty,
+    /// so Classroom -> Dormitory Door and Cutscene -> Bedroom work out of the box
+    /// while remaining 100% editable in the Inspector.
+    /// </summary>
+    public void EnsureDefaultSceneSpawns()
+    {
+        if (_spawnPoints == null)
+        {
+            _spawnPoints = new List<SceneSpawnEntry>();
+        }
+
+        if (_spawnPoints.Count > 0) return;
+
+        string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : string.Empty;
+        if (!string.IsNullOrEmpty(sceneName) && sceneName.IndexOf("Dormitory", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            _spawnPoints.Add(new SceneSpawnEntry
+            {
+                fromSceneName = "CutSceneIntroDemo",
+                fromSceneBuildIndex = 1,
+                fallbackPosition = new Vector3(4.77f, 1.24f, 5.93f),
+                fallbackYawRotation = 292.5f
+            });
+
+            _spawnPoints.Add(new SceneSpawnEntry
+            {
+                fromSceneName = "Temp Classroom",
+                fromSceneBuildIndex = 4,
+                fallbackPosition = new Vector3(-6.5f, 1.24f, 0f),
+                fallbackYawRotation = 90f
+            });
+
+            _spawnPoints.Add(new SceneSpawnEntry
+            {
+                fromSceneName = "PunishmentRoom",
+                fromSceneBuildIndex = 3,
+                fallbackPosition = new Vector3(6.5f, 1.24f, 0f),
+                fallbackYawRotation = 270f
+            });
+        }
     }
 
     private void OnEnable()
@@ -164,6 +344,11 @@ public class PlayerController : MonoBehaviour, ISaveable
 
     private void Start()
     {
+        if (!_hasAppliedContextualSpawn)
+        {
+            _hasAppliedContextualSpawn = ApplyContextualSpawn();
+        }
+
         // Lock and hide cursor for first-person immersion
         CursorHelper.LockCursor(fromUserGesture: false);
 
@@ -183,6 +368,148 @@ public class PlayerController : MonoBehaviour, ISaveable
         }
 
         SubscribeToInputEvents();
+    }
+
+    /// <summary>
+    /// Checks the modular _spawnPoints list for an entry matching the scene the player just came from
+    /// and teleports the player to that spawn point.
+    /// </summary>
+    public bool ApplyContextualSpawn()
+    {
+        if (SaveManager.Instance != null && SaveManager.Instance.HasPendingSlotLoad)
+        {
+            return false;
+        }
+
+        if (_spawnPoints == null || _spawnPoints.Count == 0)
+        {
+            return false;
+        }
+
+        if (string.IsNullOrEmpty(_previousSceneName) && _previousSceneBuildIndex < 0)
+        {
+            return false;
+        }
+
+        SceneSpawnEntry matched = null;
+
+        // 1. Exact build index or exact scene name match
+        for (int i = 0; i < _spawnPoints.Count; i++)
+        {
+            SceneSpawnEntry entry = _spawnPoints[i];
+            if (entry == null) continue;
+
+            if (entry.fromSceneBuildIndex >= 0 && entry.fromSceneBuildIndex == _previousSceneBuildIndex)
+            {
+                matched = entry;
+                break;
+            }
+
+            if (!string.IsNullOrWhiteSpace(entry.fromSceneName) && !string.IsNullOrEmpty(_previousSceneName))
+            {
+                if (string.Equals(entry.fromSceneName.Trim(), _previousSceneName.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    matched = entry;
+                    break;
+                }
+            }
+        }
+
+        // 2. Partial/substring scene name match fallback (e.g. 'Classroom' matches 'Temp Classroom', 'CutScene' matches 'CutSceneIntroDemo')
+        if (matched == null && !string.IsNullOrEmpty(_previousSceneName))
+        {
+            for (int i = 0; i < _spawnPoints.Count; i++)
+            {
+                SceneSpawnEntry entry = _spawnPoints[i];
+                if (entry == null || string.IsNullOrWhiteSpace(entry.fromSceneName)) continue;
+
+                string pattern = entry.fromSceneName.Trim();
+                if (_previousSceneName.IndexOf(pattern, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    pattern.IndexOf(_previousSceneName, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    matched = entry;
+                    break;
+                }
+            }
+        }
+
+        if (matched == null)
+        {
+            return false;
+        }
+
+        Vector3 targetPos = matched.spawnTransform != null ? matched.spawnTransform.position : matched.fallbackPosition;
+        float targetYaw = matched.spawnTransform != null ? matched.spawnTransform.eulerAngles.y : matched.fallbackYawRotation;
+
+        TeleportTo(targetPos, targetYaw, 0f);
+        Debug.Log($"[PlayerController] Contextual spawn applied -> '{(matched.spawnTransform != null ? matched.spawnTransform.name : targetPos.ToString())}' (came from scene '{_previousSceneName}' [index {_previousSceneBuildIndex}]).");
+        return true;
+    }
+
+    /// <summary>
+    /// Safely teleports the player to a world position and yaw rotation, disabling and re-enabling the CharacterController.
+    /// </summary>
+    public void TeleportTo(Vector3 position, float yawRotation, float pitchRotation = 0f)
+    {
+        if (_characterController == null)
+        {
+            _characterController = GetComponent<CharacterController>();
+        }
+
+        if (_characterController != null)
+        {
+            _characterController.enabled = false;
+        }
+
+        transform.position = position;
+        transform.rotation = Quaternion.Euler(0f, yawRotation, 0f);
+        _cameraPitch = pitchRotation;
+
+        if (_cameraHolder != null)
+        {
+            _cameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
+        }
+
+        if (_characterController != null)
+        {
+            _characterController.enabled = true;
+        }
+
+        SnapToGround();
+        StopMovement();
+    }
+
+    /// <summary>
+    /// Snaps the player cleanly onto the floor directly beneath them so there is no initial drop or double-fall on scene entry.
+    /// </summary>
+    public void SnapToGround()
+    {
+        if (_characterController == null)
+        {
+            _characterController = GetComponent<CharacterController>();
+        }
+
+        bool wasEnabled = _characterController != null && _characterController.enabled;
+        if (wasEnabled)
+        {
+            _characterController.enabled = false;
+        }
+
+        Vector3 rayOrigin = transform.position + Vector3.up * 0.5f;
+        int mask = ~((1 << gameObject.layer) | _interactionLayers.value);
+        if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 5f, mask, QueryTriggerInteraction.Ignore))
+        {
+            float skin = _characterController != null ? _characterController.skinWidth : 0.08f;
+            transform.position = new Vector3(transform.position.x, hit.point.y + skin, transform.position.z);
+        }
+
+        if (wasEnabled)
+        {
+            _characterController.enabled = true;
+        }
+
+        _verticalVelocity = -2f;
+        IsGrounded = true;
     }
 
     private void OnDisable()
@@ -238,7 +565,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         if (InputManager.Instance == null) return;
 
         // If the book, escape menu, modal UI, or a dialogue is active, freeze player movement and camera look completely
-        if ((UIManager.Instance != null && (UIManager.Instance.IsBookOpen || UIManager.Instance.IsEscapeMenuOpen)) ||
+        if ((UIManager.Instance != null && (UIManager.Instance.IsBookOpen || UIManager.Instance.IsEscapeMenuOpen || (UIManager.Instance.InformPopup != null && UIManager.Instance.InformPopup.IsOpen))) ||
             (DialogController.Instance != null && DialogController.Instance.IsTalking))
         {
             _smoothedLookInput = Vector2.zero;
@@ -439,12 +766,6 @@ public class PlayerController : MonoBehaviour, ISaveable
         Vector3 targetVelocity = moveDirection * targetSpeed;
         float currentRate = IsMoving ? _acceleration : _deceleration;
         _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, currentRate * Time.deltaTime);
-
-        // Handle Jump
-        //if (InputManager.Instance.JumpTriggered && IsGrounded && !IsCrouching)
-        //{
-        //    _verticalVelocity = Mathf.Sqrt(_jumpHeight * -2.0f * _gravity);
-        //}
 
         // Apply gravity
         _verticalVelocity += _gravity * Time.deltaTime;
@@ -915,6 +1236,27 @@ public class PlayerController : MonoBehaviour, ISaveable
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(_viewPosition.position, 0.2f);
         }
+
+        DrawSpawnGizmos();
+    }
+
+    private void DrawSpawnGizmos()
+    {
+        if (_spawnPoints == null) return;
+
+        for (int i = 0; i < _spawnPoints.Count; i++)
+        {
+            SceneSpawnEntry entry = _spawnPoints[i];
+            if (entry == null) continue;
+
+            Vector3 pos = entry.spawnTransform != null ? entry.spawnTransform.position : entry.fallbackPosition;
+            float yaw = entry.spawnTransform != null ? entry.spawnTransform.eulerAngles.y : entry.fallbackYawRotation;
+            Vector3 forward = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+
+            Gizmos.color = new Color(0.2f, 1f, 0.4f, 0.85f);
+            Gizmos.DrawWireSphere(pos, 0.35f);
+            Gizmos.DrawRay(pos, forward * 1.2f);
+        }
     }
 
     #region ISaveable Implementation
@@ -930,28 +1272,11 @@ public class PlayerController : MonoBehaviour, ISaveable
     {
         if (data.player == null || data.player.position == null) return;
 
-        // Briefly disable CharacterController so direct position assignment is not overridden by physics
-        if (_characterController != null)
-        {
-            _characterController.enabled = false;
-        }
-
-        transform.position = data.player.position.ToVector3();
-        transform.rotation = Quaternion.Euler(0f, data.player.rotationEuler.y, 0f);
-        _cameraPitch = data.player.cameraPitch;
-
-        if (_cameraHolder != null)
-        {
-            _cameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
-        }
-
-        if (_characterController != null)
-        {
-            _characterController.enabled = true;
-        }
-
-        StopMovement();
+        TeleportTo(
+            data.player.position.ToVector3(),
+            data.player.rotationEuler.y,
+            data.player.cameraPitch
+        );
     }
     #endregion
 }
-

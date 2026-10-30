@@ -33,7 +33,7 @@ public class SaveableObject : MonoBehaviour, ISaveable
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        if (string.IsNullOrEmpty(_objectId) && !Application.isPlaying)
+        if (string.IsNullOrEmpty(_objectId) && !Application.isPlaying && gameObject.scene.IsValid() && !UnityEditor.PrefabUtility.IsPartOfPrefabAsset(this))
         {
             _objectId = System.Guid.NewGuid().ToString().Substring(0, 8) + "_" + gameObject.name;
             UnityEditor.EditorUtility.SetDirty(this);

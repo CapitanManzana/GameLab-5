@@ -17,6 +17,7 @@ public class SceneSwitcher : MonoBehaviour
     {
         if (index >= 0 && index < SceneManager.sceneCountInBuildSettings)
         {
+            PlayerController.NotifyOutgoingScene();
             if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
             {
                 SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
@@ -32,6 +33,7 @@ public class SceneSwitcher : MonoBehaviour
     /// <param name="index">Target build index</param>
     public void FadeToScene(int index)
     {
+        PlayerController.NotifyOutgoingScene();
         if (Fader.Instance != null)
         {
             Fader.Instance.FadeAndChangeScene(index);
@@ -49,6 +51,7 @@ public class SceneSwitcher : MonoBehaviour
     /// <param name="sceneName">Target scene name</param>
     public void FadeToScene(string sceneName)
     {
+        PlayerController.NotifyOutgoingScene();
         if (Fader.Instance != null)
         {
             Fader.Instance.FadeAndChangeScene(sceneName);

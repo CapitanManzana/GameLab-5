@@ -56,9 +56,23 @@ public class UIManager : MonoBehaviour
             escapeMenuCanvas.SetActive(false);
         }
 
+        if (_fader == null)
+        {
+            _fader = GetComponentInChildren<Fader>(true);
+            if (_fader == null)
+            {
+                _fader = FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
+            }
+        }
+
         if (Fader.Instance == null && _fader != null && !_fader.gameObject.activeSelf)
         {
             _fader.gameObject.SetActive(true);
+        }
+
+        if (_informPopup == null)
+        {
+            _informPopup = GetComponentInChildren<UIInformPopup>(true);
         }
     }
 

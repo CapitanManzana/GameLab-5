@@ -32,6 +32,7 @@ public class Teleporter : MonoBehaviour, IInteractable
 
     public void OnInteract(PlayerController player)
     {
+        PlayerController.NotifyOutgoingScene();
         UIManager.Instance.Fader.FadeAndChangeScene(_index);
     }
 }

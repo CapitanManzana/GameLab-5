@@ -48,7 +48,7 @@ public class CutSceneHandler : MonoBehaviour
     [SerializeField] private float _fallbackDuration = 20f;
 
     [Tooltip("Allow the player to skip the cutscene with keyboard or mouse click.")]
-    [SerializeField] private bool _allowSkip = true;
+    [SerializeField] private bool _allowSkip = false;
 
     private VideoPlayer _videoPlayer;
     private RenderTexture _renderTexture;
@@ -192,6 +192,8 @@ public class CutSceneHandler : MonoBehaviour
         if (_isEnded) return;
 
         _timeSinceStart += Time.unscaledDeltaTime;
+
+        if (!_allowSkip) return;
 
         bool skipRequested = false;
 
@@ -383,63 +385,30 @@ public class CutSceneHandler : MonoBehaviour
             canvas.worldCamera = Camera.main;
         }
 
-        Button[] buttons = menu.GetComponentsInChildren<Button>(true);
-        Button dormBtn = null;
-        Button classBtn = null;
-        Button courtBtn = null;
+        CursorHelper.UnlockCursor();
 
+        Button[] buttons = menu.GetComponentsInChildren<Button>(true);
+        if (buttons == null || buttons.Length == 0) return;
+
+        Button dormBtn = null;
         foreach (Button b in buttons)
         {
+            if (b.onClick.GetPersistentEventCount() > 0)
+            {
+                // Respect buttons with persistent inspector bindings (e.g. Fader.FadeAndChangeScene)
+                continue;
+            }
+
             string bName = b.name.ToLowerInvariant();
-            if (bName.Contains("class") || bName.Contains("clase"))
-            {
-                classBtn = b;
-            }
-            else if (bName.Contains("court") || bName.Contains("campo") || bName.Contains("patio"))
-            {
-                courtBtn = b;
-            }
-            else if (bName.Contains("dorm") || dormBtn == null)
+            if (bName.Contains("dorm") || dormBtn == null)
             {
                 dormBtn = b;
             }
         }
 
-        if (dormBtn != null)
+        if (dormBtn != null && dormBtn.onClick.GetPersistentEventCount() == 0)
         {
-            dormBtn.name = "Btn_Dormitory";
-            dormBtn.onClick.RemoveAllListeners();
             dormBtn.onClick.AddListener(LoadDormitory);
-        }
-
-        if (classBtn == null && dormBtn != null)
-        {
-            GameObject classGo = Instantiate(dormBtn.gameObject, menu.transform);
-            classGo.name = "Btn_Classroom";
-            RectTransform rt = classGo.GetComponent<RectTransform>();
-            rt.anchoredPosition = new Vector2(196f, -38f);
-            rt.sizeDelta = new Vector2(288f, 54f);
-            classBtn = classGo.GetComponent<Button>();
-        }
-        if (classBtn != null)
-        {
-            classBtn.onClick.RemoveAllListeners();
-            classBtn.onClick.AddListener(LoadClassroom);
-        }
-
-        if (courtBtn == null && dormBtn != null)
-        {
-            GameObject courtGo = Instantiate(dormBtn.gameObject, menu.transform);
-            courtGo.name = "Btn_Courtyard";
-            RectTransform rt = courtGo.GetComponent<RectTransform>();
-            rt.anchoredPosition = new Vector2(196f, -193f);
-            rt.sizeDelta = new Vector2(288f, 54f);
-            courtBtn = courtGo.GetComponent<Button>();
-        }
-        if (courtBtn != null)
-        {
-            courtBtn.onClick.RemoveAllListeners();
-            courtBtn.onClick.AddListener(LoadCourtyard);
         }
     }
 

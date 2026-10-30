@@ -41,6 +41,8 @@ public class UIInformPopup : MonoBehaviour
 
     private Action _onCloseCallback;
     private bool _isOpen = false;
+    private int _openedFrame = -1;
+    private float _openedTime = -1f;
 
     public bool IsOpen => _isOpen;
 
@@ -56,6 +58,8 @@ public class UIInformPopup : MonoBehaviour
     private void Update()
     {
         if (!_isOpen) return;
+        // Ignore input during the frame it opened and for a brief grace window to prevent accidental instant closure
+        if (Time.frameCount <= _openedFrame || Time.unscaledTime - _openedTime < 0.2f) return;
 
 #if ENABLE_INPUT_SYSTEM
         var kb = Keyboard.current;
@@ -89,6 +93,8 @@ public class UIInformPopup : MonoBehaviour
     {
         if (_isOpen) return;
         _isOpen = true;
+        _openedFrame = Time.frameCount;
+        _openedTime = Time.unscaledTime;
         _onCloseCallback = onClose;
 
         gameObject.SetActive(true);

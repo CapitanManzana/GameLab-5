@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 /// Implements IInteractable for seamless integration with PlayerController and DialogTrigger,
 /// and ISaveable to track its picked-up state across save files.
 /// </summary>
-public class PickUpable : MonoBehaviour, IInteractable, ISaveable
+public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
 {
     [Header("Save System")]
     [Tooltip("Unique ID for this pickable item to track whether it has been collected. If empty, auto-generates.")]
@@ -141,7 +141,7 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
 
         string prefix = id.Substring(0, lastDot + 1); // e.g., "letter.dorm."
 
-        PickUpable[] allPickups = FindObjectsByType<PickUpable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        LetterPickable[] allPickups = FindObjectsByType<LetterPickable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         int collectedInGroup = 0;
         int totalInGroup = 0;
 
@@ -149,7 +149,7 @@ public class PickUpable : MonoBehaviour, IInteractable, ISaveable
         {
             for (int i = 0; i < allPickups.Length; i++)
             {
-                PickUpable p = allPickups[i];
+                LetterPickable p = allPickups[i];
                 if (p == null) continue;
 
                 DialogTrigger dt = p._dialogTrigger != null ? p._dialogTrigger : p.GetComponent<DialogTrigger>();

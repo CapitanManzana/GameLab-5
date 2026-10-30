@@ -9,7 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4915384632337095463}
-  m_Layer: 0
+  - component: {fileID: 3414159735347493542}
+  - component: {fileID: 7701755670352013079}
+  - component: {fileID: 8675156831420035560}
+  - component: {fileID: 2966968872971323648}
+  - component: {fileID: 8690542851996255746}
+  m_Layer: 3
   m_Name: FamilyPhoto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32,6 +37,139 @@ Transform:
   - {fileID: 2993279020719710620}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &3414159735347493542
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146962427168771769}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 0.06, z: 0.4}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7701755670352013079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146962427168771769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _triggerMode: 1
+  _dialogID: letter.dorm.1
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 3242464875854954588
+  _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3242464875854954588
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: letter.dorm.1
+        speaker: Sahka
+        nextLocID: 
+        next:
+          rid: -2
+--- !u!114 &8675156831420035560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146962427168771769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13332456e2f462c4da0501021802e1f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  _uniqueId: 
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
+    m_TableEntryReference:
+      m_KeyId: 38981299249152
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _dialogTrigger: {fileID: 7701755670352013079}
+  _onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7701755670352013079}
+        m_TargetAssemblyTypeName: DialogTrigger, Assembly-CSharp
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &2966968872971323648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146962427168771769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 8fdff517b407cc14db79ba32d0d6f49d, type: 2}
+  _outline: {fileID: 2100000, guid: c94b6d3496989cb4b9fba6ee230da2fe, type: 2}
+--- !u!114 &8690542851996255746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146962427168771769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba4b5c78ed4e22e4e927b2958ddcf30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveableObject
+  _objectId: 
+  _saveActiveState: 1
 --- !u!1 &1326689206401827007
 GameObject:
   m_ObjectHideFlags: 0
@@ -41,7 +179,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2993279020719710620}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Art
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +214,7 @@ GameObject:
   - component: {fileID: 438858109322357514}
   - component: {fileID: 5957644145934504638}
   - component: {fileID: 1706225093228310122}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979329
-    m_Localized: Annother one
+    m_Localized: Another one
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979330
@@ -116,6 +116,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4214612387864585
     m_Localized: Maybe in my diary..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679362383872
+    m_Localized: Back home we would always fix our stuff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407296
+    m_Localized: my mom always sewed my clothes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407297
+    m_Localized: she gave me my own kit when I started school
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407298
+    m_Localized: "I'd always fix Juh\xE1ns clothes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407299
+    m_Localized: The summer before I started school. I really wanted to be good at Norwegian..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407300
+    m_Localized: my dad was worried if the staff here even spoke Sami..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407301
+    m_Localized: so they gave me many books to help me learn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407302
+    m_Localized: It was really hard at first but I read every single one of them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407303
+    m_Localized: We took family pictures a week before I left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407304
+    m_Localized: I had never been away from my family before, so I was really scared.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407305
+    m_Localized: My parents had to save up to get our picture taken. It didn't use to be so common.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407306
+    m_Localized: Having the picture here helped me feel a bit closer to them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407307
+    m_Localized: "I'd always fix Juh\xE1ns clothes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407308
+    m_Localized: It was really hard at first but I read every single one of them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407309
+    m_Localized: Having the picture here helped me feel a bit closer to them.
     m_Metadata:
       m_Items: []
   references:

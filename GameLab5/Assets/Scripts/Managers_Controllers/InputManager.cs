@@ -224,8 +224,12 @@ public class InputManager : MonoBehaviour
         ExitBookTriggered = _inputActions.Interact.Exit.WasPressedThisFrame();
 
 #if ENABLE_INPUT_SYSTEM
-        // Fallback check for H key to ensure tutorial toggle always works even if Player map is disabled
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame && (_inputActions == null || !_inputActions.Player.enabled))
+        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+        {
+            TriggerHPressed();
+        }
+#else
+        if (Input.GetKeyDown(KeyCode.H))
         {
             TriggerHPressed();
         }
@@ -319,8 +323,16 @@ public class InputManager : MonoBehaviour
     /// Safely invokes OnHPressed listeners, pruning any destroyed/stale Unity object targets
     /// to prevent unhandled MissingReferenceExceptions from breaking subsequent listeners.
     /// </summary>
+    private int _lastHFrame = -1;
+    private float _lastHTime = -1f;
+
     public void TriggerHPressed()
     {
+        if (Time.frameCount == _lastHFrame) return;
+        if (Time.unscaledTime - _lastHTime < 0.25f) return;
+        _lastHFrame = Time.frameCount;
+        _lastHTime = Time.unscaledTime;
+
         if (OnHPressed == null) return;
         foreach (Delegate handler in OnHPressed.GetInvocationList())
         {

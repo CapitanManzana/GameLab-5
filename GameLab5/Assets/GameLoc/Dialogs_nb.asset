@@ -118,6 +118,66 @@ MonoBehaviour:
     m_Localized: Kanskje i dagboka mi..
     m_Metadata:
       m_Items: []
+  - m_Id: 5093679362383872
+    m_Localized: "Hjemme fikset vi alltid tinga v\xE5re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407296
+    m_Localized: "mamma sydde alltid kl\xE6a mine n\xE5r de ble \xF8delagt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407297
+    m_Localized: "hun ga meg mitt eget syskrin n\xE5r jeg startet p\xE5 skolen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407298
+    m_Localized: "jeg fiksa alltid Juh\xE1ns kl\xE6r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407299
+    m_Localized: "Sommeren f\xF8r jeg starta p\xE5 skolen hadde jeg veldig lyst til \xE5 bli god i norsk.."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407300
+    m_Localized: "pappa var redd for at de som jobbet her ikke engang kom til \xE5 snakke samisk.."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407301
+    m_Localized: "s\xE5 de ga meg mange b\xF8ker til \xE5 hjelpe meg \xE5 l\xE6re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407302
+    m_Localized: det var veldig vanskelig i starten, men jeg leste alle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407303
+    m_Localized: "Vi tok familiebilder en uke f\xF8r jeg dro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407304
+    m_Localized: "Jeg hadde aldri v\xE6rt borte fra familien min f\xF8r, s\xE5 jeg var veldig redd."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407305
+    m_Localized: "Foreldra mine m\xE5tte spare for \xE5 ta bildene v\xE5re. Det var ikke s\xE5 vanlig f\xF8r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407306
+    m_Localized: "\xC5 ha bildet av dem her hjalp meg \xE5 f\xF8le meg n\xE6rmere dem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407307
+    m_Localized: "jeg fiksa alltid Juh\xE1ns kl\xE6r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407308
+    m_Localized: det var veldig vanskelig i starten, men jeg leste alle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407309
+    m_Localized: "\xC5 ha bildet av dem her hjalp meg \xE5 f\xF8le meg n\xE6rmere dem."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

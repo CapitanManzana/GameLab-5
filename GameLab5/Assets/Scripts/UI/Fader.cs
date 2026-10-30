@@ -82,6 +82,21 @@ public class Fader : MonoBehaviour
         {
             SetupPersistentCanvas();
         }
+
+        if (_fadeImage != null && !_isFading)
+        {
+            if (_fadeInOnStart)
+            {
+                _fadeImage.enabled = true;
+                _fadeImage.color = new Color(_fadeImage.color.r, _fadeImage.color.g, _fadeImage.color.b, 1f);
+                _fadeImage.raycastTarget = true;
+            }
+            else
+            {
+                _fadeImage.color = new Color(_fadeImage.color.r, _fadeImage.color.g, _fadeImage.color.b, 0f);
+                _fadeImage.raycastTarget = false;
+            }
+        }
     }
 
     private void Start()

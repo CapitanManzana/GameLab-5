@@ -54,11 +54,11 @@ public class MainMenuController : MonoBehaviour
     [Tooltip("Reference to the Fader instance (from Fader.prefab). If not assigned, will find dynamically.")]
     [SerializeField] private Fader _fader;
 
-    [Tooltip("Build index of the first playable level (e.g. 1 for DormitoryV2).")]
+    [Tooltip("Build index of the first playable level (e.g. 1 for CutSceneIntroDemo).")]
     [SerializeField] private int _firstLevelBuildIndex = 1;
 
     [Tooltip("Fallback scene name for the first playable level.")]
-    [SerializeField] private string _firstLevelSceneName = "DormitoryV2";
+    [SerializeField] private string _firstLevelSceneName = "CutSceneIntroDemo";
 
     [Header("Localization Settings")]
     [SerializeField] private string _uiTableName = "UI";
@@ -564,31 +564,27 @@ public class MainMenuController : MonoBehaviour
     #region Game Actions
 
     /// <summary>
-    /// Starts the game on the default save slot using the Fader prefab.
+    /// Starts a new game from the beginning (playing the intro cutscene first).
+    /// Selects the first empty save slot if available, or resets the default slot.
     /// Parameterless signature ready for UnityEvent configuration directly in the Inspector.
     /// </summary>
     public void StartGame()
     {
+        int targetSlot = SaveManager.DEFAULT_SLOT;
+
         if (SaveManager.Instance != null)
         {
-            int activeSlot = SaveManager.Instance.CurrentActiveSlot;
-            if (SaveManager.Instance.HasSaveData(activeSlot))
-            {
-                OnLoadSlotClicked(activeSlot);
-                return;
-            }
-
             for (int i = 1; i <= SaveManager.MAX_SLOTS; i++)
             {
-                if (SaveManager.Instance.HasSaveData(i))
+                if (!SaveManager.Instance.HasSaveData(i))
                 {
-                    OnLoadSlotClicked(i);
-                    return;
+                    targetSlot = i;
+                    break;
                 }
             }
         }
 
-        StartNewGame(SaveManager.DEFAULT_SLOT);
+        StartNewGame(targetSlot);
     }
 
     /// <summary>
@@ -601,26 +597,26 @@ public class MainMenuController : MonoBehaviour
         {
             _firstLevelSceneName = sceneName;
         }
-        StartNewGame(SaveManager.DEFAULT_SLOT);
+        StartGame();
     }
 
     public void StartNewGame(int slotIndex = 1)
     {
         if (_isStartingGame) return;
 
-        if (SaveManager.Instance != null && SaveManager.Instance.HasSaveData(slotIndex))
-        {
-            OnLoadSlotClicked(slotIndex);
-            return;
-        }
-
         _isStartingGame = true;
 
         if (SaveManager.Instance != null)
         {
+            if (SaveManager.Instance.HasSaveData(slotIndex))
+            {
+                SaveManager.Instance.DeleteSaveData(slotIndex);
+            }
             SaveManager.Instance.CurrentActiveSlot = slotIndex;
             SaveManager.Instance.ClearRuntimeSession();
         }
+
+        tutorialScript.ResetTutorialStatus();
 
         // Transition to first playable scene using Fader prefab
         Fader faderToUse = Fader.Instance != null ? Fader.Instance : _fader;

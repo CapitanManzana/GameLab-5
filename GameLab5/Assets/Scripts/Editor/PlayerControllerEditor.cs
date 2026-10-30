@@ -1,12 +1,70 @@
+using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEditor;
 
 /// <summary>
 /// Custom inspector for PlayerController.
 /// </summary>
+[InitializeOnLoad]
 [CustomEditor(typeof(PlayerController))]
 public class PlayerControllerEditor : GameEditorBase
 {
+    static PlayerControllerEditor()
+    {
+        if (Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess()) return;
+        EditorApplication.delayCall += EnsureSceneSpawnObjectsOnLoad;
+    }
+
+    [MenuItem("Tools/Setup Dormitory Spawn Points")]
+    public static void EnsureSceneSpawnObjectsOnLoad()
+    {
+        if (Application.isPlaying || Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess()) return;
+
+        PlayerController player = Object.FindAnyObjectByType<PlayerController>();
+        if (player == null) return;
+
+        player.EnsureDefaultSceneSpawns();
+        if (player.SpawnPoints == null || player.SpawnPoints.Count == 0) return;
+
+        bool anyCreatedOrLinked = false;
+        GameObject container = GameObject.Find("SpawnPoints");
+
+        for (int i = 0; i < player.SpawnPoints.Count; i++)
+        {
+            SceneSpawnEntry entry = player.SpawnPoints[i];
+            if (entry == null || entry.spawnTransform != null) continue;
+
+            if (container == null)
+            {
+                container = new GameObject("SpawnPoints");
+                Undo.RegisterCreatedObjectUndo(container, "Create SpawnPoints Container");
+            }
+
+            string cleanName = string.IsNullOrWhiteSpace(entry.fromSceneName)
+                ? $"Spawn_{i + 1}"
+                : $"Spawn_From_{entry.fromSceneName.Replace(" ", "")}";
+
+            Transform existing = container.transform.Find(cleanName);
+            if (existing == null)
+            {
+                GameObject spawnGo = new GameObject(cleanName);
+                spawnGo.transform.SetParent(container.transform);
+                spawnGo.transform.position = entry.fallbackPosition;
+                spawnGo.transform.rotation = Quaternion.Euler(0f, entry.fallbackYawRotation, 0f);
+                existing = spawnGo.transform;
+            }
+
+            entry.spawnTransform = existing;
+            anyCreatedOrLinked = true;
+        }
+
+        if (anyCreatedOrLinked)
+        {
+            EditorUtility.SetDirty(player);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
+        }
+    }
     private PlayerController _controller;
 
     // References
@@ -54,6 +112,9 @@ public class PlayerControllerEditor : GameEditorBase
     private SerializedProperty _handPositionProp;
     private SerializedProperty _viewPositionProp;
 
+    // Contextual Scene Spawns
+    private SerializedProperty _spawnPointsProp;
+
     // Navigation Tabs
     private int _selectedTab = 0;
     private readonly string[] _tabNames = new string[]
@@ -62,6 +123,7 @@ public class PlayerControllerEditor : GameEditorBase
         "Camera",
         "Crouch",
         "Interaction",
+        "Spawns",
         "References"
     };
 
@@ -72,8 +134,13 @@ public class PlayerControllerEditor : GameEditorBase
         base.OnEnable();
         _controller = (PlayerController)target;
 
+        if (!Application.isPlaying)
+        {
+            EnsureSceneSpawnObjectsOnLoad();
+        }
+
         // Restore previously selected tab
-        _selectedTab = EditorPrefs.GetInt(PREF_KEY_TAB, 0);
+        _selectedTab = Mathf.Clamp(EditorPrefs.GetInt(PREF_KEY_TAB, 0), 0, _tabNames.Length - 1);
 
         // Bind serialized properties
         _characterControllerProp = serializedObject.FindProperty("_characterController");
@@ -113,6 +180,8 @@ public class PlayerControllerEditor : GameEditorBase
         _interactionLayersProp = serializedObject.FindProperty("_interactionLayers");
         _handPositionProp = serializedObject.FindProperty("_handPosition");
         _viewPositionProp = serializedObject.FindProperty("_viewPosition");
+
+        _spawnPointsProp = serializedObject.FindProperty("_spawnPoints");
     }
 
     private void OnDisable()
@@ -133,7 +202,7 @@ public class PlayerControllerEditor : GameEditorBase
             EditorPrefs.SetInt(PREF_KEY_TAB, _selectedTab);
         }
 
-        // 3. Render active tab content
+        // Render active tab content
         switch (_selectedTab)
         {
             case 0:
@@ -149,6 +218,9 @@ public class PlayerControllerEditor : GameEditorBase
                 DrawInteractionTab();
                 break;
             case 4:
+                DrawSpawnsTab();
+                break;
+            case 5:
                 DrawReferencesAndDebugTab();
                 break;
         }
@@ -156,7 +228,7 @@ public class PlayerControllerEditor : GameEditorBase
         serializedObject.ApplyModifiedProperties();
 
         // Smoothly update live status telemetry during Play Mode
-        if (Application.isPlaying && _selectedTab == 4)
+        if (Application.isPlaying && (_selectedTab == 4 || _selectedTab == 5))
         {
             Repaint();
         }
@@ -276,7 +348,159 @@ public class PlayerControllerEditor : GameEditorBase
     }
 
     /// <summary>
-    /// Tab 5: Critical references, auto-detect button, and real-time Play Mode telemetry.
+    /// Tab 5: Modular scene spawn points depending on origin scene.
+    /// </summary>
+    private void DrawSpawnsTab()
+    {
+        BeginCard("Contextual Scene Spawns", "Define where the player spawns in this scene depending on which scene they came from (e.g. 'Temp Classroom' -> Door, 'CutSceneIntroDemo' -> Bedroom).");
+
+        if (Application.isPlaying)
+        {
+            string prevName = string.IsNullOrEmpty(PlayerController.PreviousSceneName) ? "(None / Direct Play)" : PlayerController.PreviousSceneName;
+            DrawLiveStatusRow("Previous Scene", $"{prevName} (Index: {PlayerController.PreviousSceneBuildIndex})", ElectricBlue);
+            EditorGUILayout.Space(4);
+        }
+
+        if (_spawnPointsProp == null)
+        {
+            EndCard();
+            return;
+        }
+
+        // Gather scene names from Build Settings for quick selection
+        EditorBuildSettingsScene[] buildScenes = EditorBuildSettings.scenes;
+        List<string> sceneOptions = new List<string> { "Select Scene from Build Settings..." };
+        List<string> rawSceneNames = new List<string>();
+        List<int> rawBuildIndices = new List<int>();
+
+        int buildIdx = 0;
+        for (int s = 0; s < buildScenes.Length; s++)
+        {
+            if (!buildScenes[s].enabled) continue;
+            string sName = Path.GetFileNameWithoutExtension(buildScenes[s].path);
+            sceneOptions.Add($"[{buildIdx}] {sName}");
+            rawSceneNames.Add(sName);
+            rawBuildIndices.Add(buildIdx);
+            buildIdx++;
+        }
+
+        for (int i = 0; i < _spawnPointsProp.arraySize; i++)
+        {
+            SerializedProperty entryProp = _spawnPointsProp.GetArrayElementAtIndex(i);
+            SerializedProperty fromNameProp = entryProp.FindPropertyRelative("fromSceneName");
+            SerializedProperty fromIndexProp = entryProp.FindPropertyRelative("fromSceneBuildIndex");
+            SerializedProperty transformProp = entryProp.FindPropertyRelative("spawnTransform");
+            SerializedProperty fallbackPosProp = entryProp.FindPropertyRelative("fallbackPosition");
+            SerializedProperty fallbackYawProp = entryProp.FindPropertyRelative("fallbackYawRotation");
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+
+            EditorGUILayout.BeginHorizontal();
+            string title = !string.IsNullOrEmpty(fromNameProp.stringValue)
+                ? $"Spawn #{i + 1}  —  From: {fromNameProp.stringValue}"
+                : $"Spawn #{i + 1}  —  (Unassigned Scene)";
+            EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
+
+            GUI.backgroundColor = new Color(0.9f, 0.35f, 0.35f);
+            if (GUILayout.Button("X", GUILayout.Width(26), GUILayout.Height(20)))
+            {
+                _spawnPointsProp.DeleteArrayElementAtIndex(i);
+                GUI.backgroundColor = Color.white;
+                EditorGUILayout.EndHorizontal();
+                EditorGUILayout.EndVertical();
+                break;
+            }
+            GUI.backgroundColor = Color.white;
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.Space(2);
+
+            // Quick scene picker dropdown
+            int selectedPopup = EditorGUILayout.Popup("Quick Pick Origin Scene", 0, sceneOptions.ToArray());
+            if (selectedPopup > 0 && selectedPopup - 1 < rawSceneNames.Count)
+            {
+                fromNameProp.stringValue = rawSceneNames[selectedPopup - 1];
+                fromIndexProp.intValue = rawBuildIndices[selectedPopup - 1];
+            }
+
+            EditorGUILayout.PropertyField(fromNameProp, new GUIContent("From Scene Name", "Exact or partial name of the scene the player comes from."));
+            EditorGUILayout.PropertyField(fromIndexProp, new GUIContent("From Build Index", "Build Settings index of the origin scene (-1 to match by name only)."));
+            EditorGUILayout.PropertyField(transformProp, new GUIContent("Spawn Transform", "Transform in the scene marking where the player appears and looks."));
+
+            if (transformProp.objectReferenceValue == null)
+            {
+                EditorGUILayout.PropertyField(fallbackPosProp, new GUIContent("Fallback Position"));
+                EditorGUILayout.PropertyField(fallbackYawProp, new GUIContent("Fallback Yaw (deg)"));
+
+                if (GUILayout.Button("Create Spawn Transform at Current Player Position"))
+                {
+                    CreateSpawnTransformForEntry(fromNameProp.stringValue, transformProp, i);
+                }
+            }
+            else
+            {
+                Transform t = (Transform)transformProp.objectReferenceValue;
+                EditorGUILayout.BeginHorizontal();
+                if (GUILayout.Button("Move Transform to Player"))
+                {
+                    Undo.RecordObject(t, "Move Spawn Transform to Player");
+                    t.position = _controller.transform.position;
+                    t.rotation = Quaternion.Euler(0f, _controller.transform.eulerAngles.y, 0f);
+                    EditorUtility.SetDirty(t);
+                }
+                if (GUILayout.Button("Preview: Move Player Here"))
+                {
+                    Undo.RecordObject(_controller.transform, "Move Player to Spawn Transform");
+                    _controller.transform.position = t.position;
+                    _controller.transform.rotation = Quaternion.Euler(0f, t.eulerAngles.y, 0f);
+                    EditorUtility.SetDirty(_controller.transform);
+                }
+                EditorGUILayout.EndHorizontal();
+            }
+
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.Space(4);
+        }
+
+        EditorGUILayout.Space(4);
+        GUI.backgroundColor = ElectricBlue;
+        if (GUILayout.Button("+ Add New Spawn Point", GUILayout.Height(28)))
+        {
+            int newIdx = _spawnPointsProp.arraySize;
+            _spawnPointsProp.InsertArrayElementAtIndex(newIdx);
+            SerializedProperty newEntry = _spawnPointsProp.GetArrayElementAtIndex(newIdx);
+            newEntry.FindPropertyRelative("fromSceneName").stringValue = "";
+            newEntry.FindPropertyRelative("fromSceneBuildIndex").intValue = -1;
+            newEntry.FindPropertyRelative("spawnTransform").objectReferenceValue = null;
+            newEntry.FindPropertyRelative("fallbackPosition").vector3Value = _controller.transform.position;
+            newEntry.FindPropertyRelative("fallbackYawRotation").floatValue = _controller.transform.eulerAngles.y;
+        }
+        GUI.backgroundColor = Color.white;
+
+        EndCard();
+    }
+
+    private void CreateSpawnTransformForEntry(string sceneName, SerializedProperty transformProp, int index)
+    {
+        GameObject container = GameObject.Find("SpawnPoints");
+        if (container == null)
+        {
+            container = new GameObject("SpawnPoints");
+            Undo.RegisterCreatedObjectUndo(container, "Create SpawnPoints Container");
+        }
+
+        string cleanName = string.IsNullOrWhiteSpace(sceneName) ? $"Spawn_{index + 1}" : $"Spawn_From_{sceneName.Replace(" ", "")}";
+        GameObject spawnGo = new GameObject(cleanName);
+        Undo.RegisterCreatedObjectUndo(spawnGo, "Create Spawn Point Transform");
+        spawnGo.transform.SetParent(container.transform);
+        spawnGo.transform.position = _controller.transform.position;
+        spawnGo.transform.rotation = Quaternion.Euler(0f, _controller.transform.eulerAngles.y, 0f);
+
+        transformProp.objectReferenceValue = spawnGo.transform;
+    }
+
+    /// <summary>
+    /// Tab 6: Critical references, auto-detect button, and real-time Play Mode telemetry.
     /// </summary>
     private void DrawReferencesAndDebugTab()
     {

@@ -115,6 +115,66 @@ MonoBehaviour:
     m_Key: letter.piece.4.2
     m_Metadata:
       m_Items: []
+  - m_Id: 5093679362383872
+    m_Key: sewing.item.1.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407296
+    m_Key: sewing.item.1.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407297
+    m_Key: sewing.item.1.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407298
+    m_Key: sewing.item.1.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407299
+    m_Key: children.book.item1.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407300
+    m_Key: children.book.item1.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407301
+    m_Key: children.book.item1.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407302
+    m_Key: children.book.item1.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407303
+    m_Key: family.picture1.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407304
+    m_Key: family.picture1.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407305
+    m_Key: family.picture1.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407306
+    m_Key: family.picture1.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407307
+    m_Key: sewing.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407308
+    m_Key: children.book.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5093679492407309
+    m_Key: family.picture
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
