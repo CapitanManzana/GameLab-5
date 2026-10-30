@@ -171,10 +171,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 576cddd1576ba6a4e99ab4d2080ce5f5, type: 2}
+    - target: {fileID: -6443688806008068723, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5a5be961184bda84fb240e32719f2c18, type: 2}
     - target: {fileID: -3900854673316301269, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 576cddd1576ba6a4e99ab4d2080ce5f5, type: 2}
+    - target: {fileID: -682975097276374419, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f171d7d168005944cb42b5caef88f2c7, type: 2}
     - target: {fileID: 919132149155446097, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
       propertyPath: m_Name
       value: Teacher_Temp
@@ -183,10 +191,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: e25165618e5efdd418d7382dc5c88ee3, type: 2}
+    - target: {fileID: 1237824873458292910, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f171d7d168005944cb42b5caef88f2c7, type: 2}
     - target: {fileID: 3021941253271056939, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 56fb29fd800e7d54cac2c867bb4ff2c9, type: 2}
+    - target: {fileID: 5088815630488195741, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5a5be961184bda84fb240e32719f2c18, type: 2}
     - target: {fileID: 7953006600537199344, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
