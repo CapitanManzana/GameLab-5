@@ -253,6 +253,49 @@ public class SaveManager : MonoBehaviour
             puzzles = _sessionPuzzles.Values.Select(ClonePuzzleData).ToList(),
             customObjects = _sessionCustomObjects.Values.Select(CloneCustomObjectData).ToList()
         };
+
+        // Merge any saved progress from disk so that solved puzzles or collected items are never lost
+        if (HasSaveData(_currentActiveSlot))
+        {
+            GameSaveData diskData = GetSaveDataForSlot(_currentActiveSlot);
+            if (diskData != null)
+            {
+                if (diskData.collectedObjectIds != null)
+                {
+                    foreach (var id in diskData.collectedObjectIds)
+                    {
+                        if (!string.IsNullOrEmpty(id) && !data.collectedObjectIds.Contains(id))
+                        {
+                            data.collectedObjectIds.Add(id);
+                            _collectedObjectIds.Add(id);
+                        }
+                    }
+                }
+
+                if (diskData.puzzles != null)
+                {
+                    foreach (var p in diskData.puzzles)
+                    {
+                        if (p == null || string.IsNullOrEmpty(p.puzzleId)) continue;
+                        var existing = data.puzzles.Find(x => x.puzzleId == p.puzzleId);
+                        if (existing == null)
+                        {
+                            data.puzzles.Add(ClonePuzzleData(p));
+                            _sessionPuzzles[p.puzzleId] = ClonePuzzleData(p);
+                        }
+                        else if (p.isSolved)
+                        {
+                            existing.isSolved = true;
+                            if (_sessionPuzzles.ContainsKey(p.puzzleId))
+                            {
+                                _sessionPuzzles[p.puzzleId].isSolved = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         return data;
     }
 
@@ -531,6 +574,46 @@ public class SaveManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Registers a puzzle as solved immediately in the runtime session and disk save.
+    /// </summary>
+    public void RegisterPuzzleSolved(string puzzleId, int collectedPieces = -1, int totalPieces = -1)
+    {
+        if (string.IsNullOrEmpty(puzzleId)) return;
+
+        if (!_sessionPuzzles.TryGetValue(puzzleId, out PuzzleSaveData pData))
+        {
+            pData = new PuzzleSaveData { puzzleId = puzzleId };
+            _sessionPuzzles[puzzleId] = pData;
+        }
+
+        pData.isSolved = true;
+        if (collectedPieces >= 0) pData.collectedPieces = collectedPieces;
+        if (totalPieces >= 0) pData.totalPieces = totalPieces;
+    }
+
+    /// <summary>
+    /// Checks whether the transition is leaving the Dormitory scene for the School/Classroom scene,
+    /// and saves the Dormitory progress into persistent storage.
+    /// </summary>
+    public static void SaveIfTransitioningFromDormitoryToSchool(int targetBuildIndex, string targetSceneName = null)
+    {
+        if (Instance == null) return;
+
+        Scene currentScene = SceneManager.GetActiveScene();
+        bool isOutgoingDormitory = currentScene.IsValid() &&
+            (currentScene.name.IndexOf("Dormitory", StringComparison.OrdinalIgnoreCase) >= 0 || currentScene.buildIndex == 2);
+
+        bool isTargetSchool = targetBuildIndex == 4 ||
+            (!string.IsNullOrEmpty(targetSceneName) && (targetSceneName.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0 || targetSceneName.IndexOf("Colegio", StringComparison.OrdinalIgnoreCase) >= 0));
+
+        if (isOutgoingDormitory && isTargetSchool)
+        {
+            Instance.SaveGame(Instance.CurrentActiveSlot);
+            Debug.Log($"[SaveManager] Saved Dormitory scene progress before leaving for School (target index {targetBuildIndex}, '{targetSceneName}').");
+        }
+    }
+
+    /// <summary>
     /// Returns the raw JSON string currently saved in a slot, or empty string if none.
     /// </summary>
     public string GetRawSaveJson(int slot = DEFAULT_SLOT)
@@ -576,6 +659,16 @@ public class SaveManager : MonoBehaviour
             // Restore collected items, Book UI pieces, and puzzle progress for this scene without overriding the player's door spawn position.
             GameSaveData sessionData = BuildSessionSaveData();
             _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(sessionData, _currentActiveSlot, restorePlayerTransform: false));
+        }
+        else if (HasSaveData(_currentActiveSlot))
+        {
+            // If runtime session was empty upon entering scene, restore progress from active save slot
+            GameSaveData savedData = GetSaveDataForSlot(_currentActiveSlot);
+            if (savedData != null)
+            {
+                SyncSessionFromSaveData(savedData);
+                _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(savedData, _currentActiveSlot, restorePlayerTransform: false));
+            }
         }
     }
 

@@ -178,6 +178,14 @@ MonoBehaviour:
     m_Localized: "Tener la foto aqu\xED me ayudaba a sentirme un poco m\xE1s cerca de ellos."
     m_Metadata:
       m_Items: []
+  - m_Id: 6181917858635776
+    m_Localized: "dialogo de progresi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188899541884928
+    m_Localized: progression dialogue
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

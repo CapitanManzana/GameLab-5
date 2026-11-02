@@ -25,3 +25,5 @@ Items,sewing.item,NONE,sewing.item.1.1,Sahka,Back home we would always fix our s
 ,family.picture,family.picture1.1,family.picture1.2,Sahka,"I had never been away from my family before, so I was really scared.","Jeg hadde aldri vært borte fra familien min før, så jeg var veldig redd.","Nunca antes había estado lejos de mi familia, así que estaba muy asustada.",
 ,family.picture,family.picture1.2,family.picture1.3,Sahka,My parents had to save up to get our picture taken. It didn't use to be so common.,Foreldra mine måtte spare for å ta bildene våre. Det var ikke så vanlig før.,Mis padres tuvieron que ahorrar para que nos hicieran la foto. No solía ser tan común.,
 ,family.picture,family.picture1.3,family.picture1.4,Sahka,Having the picture here helped me feel a bit closer to them.,Å ha bildet av dem her hjalp meg å føle meg nærmere dem.,Tener la foto aquí me ayudaba a sentirme un poco más cerca de ellos.,
+temp,dialogue.trigger1,,,Sahka,"The girls I lived with were very nice, so I settled in quickly",,,
+,temp,,temp,Unknown,progression dialogue,progression dialogue,progression dialogue,

@@ -178,6 +178,14 @@ MonoBehaviour:
     m_Localized: Having the picture here helped me feel a bit closer to them.
     m_Metadata:
       m_Items: []
+  - m_Id: 6181917858635776
+    m_Localized: progression dialogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188899541884928
+    m_Localized: progression dialogue
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

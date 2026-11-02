@@ -163,6 +163,10 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
     public virtual void CompletePuzzle()
     {
         _isSolved = true;
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.RegisterPuzzleSolved(PuzzleId);
+        }
         OnPuzzleCompleted?.Invoke();
     }
 
@@ -217,7 +221,7 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
             data.puzzles.Add(pData);
         }
 
-        pData.isSolved = _isSolved;
+        pData.isSolved = _isSolved || pData.isSolved;
         OnSavePuzzleData(pData);
     }
 

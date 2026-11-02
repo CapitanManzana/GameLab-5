@@ -149,6 +149,16 @@ public class DialogTrigger : MonoBehaviour, IInteractable
         _controller = GetDialogueSystem();
         SubscribeToInput();
         EnsureDialogDataLoaded();
+
+        if (Application.isPlaying)
+        {
+            Transform visualiser = transform.Find("Visualiser");
+            if (visualiser != null)
+            {
+                MeshRenderer mr = visualiser.GetComponent<MeshRenderer>();
+                if (mr != null) mr.enabled = false;
+            }
+        }
     }
 
     private void OnDisable()
@@ -195,6 +205,10 @@ public class DialogTrigger : MonoBehaviour, IInteractable
             if (loader != null && loader.TryGetDialogData(_dialogID.Trim(), out DialogData loadedData))
             {
                 _dialogData = loadedData;
+            }
+            else
+            {
+                _dialogData = new DialogData(_dialogID.Trim(), "Sahka", null);
             }
         }
     }
@@ -255,8 +269,8 @@ public class DialogTrigger : MonoBehaviour, IInteractable
 #endif
         }
 
-        // Distance cancellation only applies in Character mode
-        if (_triggerMode == DialogTriggerMode.Character && _playerTransform != null)
+        // Distance cancellation: if the player walks further away than conversation distance, close dialogue
+        if (_isCurrentDialogue && _playerTransform != null)
         {
             if (Vector3.Distance(_playerTransform.position, transform.position) > _conversationDistance)
             {
@@ -265,11 +279,20 @@ public class DialogTrigger : MonoBehaviour, IInteractable
         }
     }
 
+    private bool IsPlayer(Collider other)
+    {
+        if (other == null) return false;
+        if (other.CompareTag("Player")) return true;
+        if (other.GetComponentInParent<PlayerController>() != null) return true;
+        if (other.attachedRigidbody != null && other.attachedRigidbody.CompareTag("Player")) return true;
+        return false;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (_triggerMode != DialogTriggerMode.Character) return;
+        if (!IsPlayer(other)) return;
 
-        if (_triggerOnEnter && other.CompareTag("Player"))
+        if (_triggerOnEnter)
         {
             _playerTransform = other.transform;
             if (!_isCurrentDialogue)
@@ -281,12 +304,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable
 
     private void OnTriggerExit(Collider other)
     {
-        if (_triggerMode != DialogTriggerMode.Character) return;
-
-        if (_isCurrentDialogue && other.CompareTag("Player"))
-        {
-            StopDialogue();
-        }
+        // Distance check in Update() handles cancellation smoothly if the player walks away
     }
 
     public void StartDialogue(PlayerController player)

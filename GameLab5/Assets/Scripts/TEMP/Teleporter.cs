@@ -33,6 +33,19 @@ public class Teleporter : MonoBehaviour, IInteractable
     public void OnInteract(PlayerController player)
     {
         PlayerController.NotifyOutgoingScene();
-        UIManager.Instance.Fader.FadeAndChangeScene(_index);
+        SaveManager.SaveIfTransitioningFromDormitoryToSchool(_index, _promtMessage);
+
+        if (UIManager.Instance != null && UIManager.Instance.Fader != null)
+        {
+            UIManager.Instance.Fader.FadeAndChangeScene(_index);
+        }
+        else if (Fader.Instance != null)
+        {
+            Fader.Instance.FadeAndChangeScene(_index);
+        }
+        else
+        {
+            SceneManager.LoadScene(_index);
+        }
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -10,11 +11,13 @@ using UnityEngine;
  * 
  * TIMELINE & RULES:
  * 1. The player finds dress pieces scattered in the dormitory.
- * 2. When pieces are collected, they register here via AddGatheredPiece.
- * 3. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (_tabletopUI).
- * 4. When adjacent pieces are dragged into position, SeamLine components appear.
- * 5. Clicking each seam sews it. When all seams are completed, the puzzle finishes,
+ * 2. When pieces are collected, their 2D/3D sprite appears on top of the bed in the 3D world and stays there.
+ * 3. Pieces stay on the bed across gameplay, saving, loading, and puzzle solving.
+ * 4. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (_tabletopUI).
+ * 5. When adjacent pieces are dragged into position, SeamLine components appear.
+ * 6. Clicking each seam sews it. When all seams are completed, the puzzle finishes,
  *    automatically closes the sewing screen, and triggers the completion DialogTrigger.
+ * 7. When completed or loaded as solved, all pieces/sprites remain permanently visible on the bed.
  * =========================================================================================================
  */
 /// <summary>
@@ -26,8 +29,31 @@ public class StitchesPuzzle : Puzzle
     [Tooltip("Total number of dress pieces required to start mending.")]
     [SerializeField] private int _totalPiecesNeeded = 3;
 
-    [Tooltip("3D visual props on the bed that activate as pieces are collected.")]
+    [Tooltip("3D visual props or sprites on the bed that activate as pieces are collected.")]
     [SerializeField] private GameObject[] _bedVisualPieces;
+
+    [Header("Bed 3D Sprites Configuration")]
+    [Tooltip("Optional parent transform for bed sprites. If null, uses this GameObject transform.")]
+    [SerializeField] private Transform _bedSpritesParent;
+
+    [Tooltip("Direct reference to the Collar bed sprite GameObject.")]
+    [SerializeField] private GameObject _bedVisualCollar;
+
+    [Tooltip("Direct reference to the Dress/Bottom bed sprite GameObject.")]
+    [SerializeField] private GameObject _bedVisualDress;
+
+    [Tooltip("Direct reference to the Sleeve bed sprite GameObject.")]
+    [SerializeField] private GameObject _bedVisualSleeve;
+
+    [Header("Fallback Sprites")]
+    [Tooltip("Collar sprite (samiDressTop) used if 3D sprites are generated dynamically.")]
+    [SerializeField] private Sprite _spriteCollar;
+
+    [Tooltip("Dress bottom sprite (samiDressBottom) used if 3D sprites are generated dynamically.")]
+    [SerializeField] private Sprite _spriteDress;
+
+    [Tooltip("Sleeve sprite (samiDressSleeve) used if 3D sprites are generated dynamically.")]
+    [SerializeField] private Sprite _spriteSleeve;
 
     [Header("Tabletop Minigame Interface")]
     [Tooltip("The Canvas or UI panel representing the close-up tabletop repair view.")]
@@ -50,6 +76,7 @@ public class StitchesPuzzle : Puzzle
     [SerializeField] private CinemachineCamera _camera;
 
     private bool _isChangingCamera = false;
+    private bool _isSewingActive = false;
     private CinemachineBrain _cinemachineBrain;
     private Coroutine _cameraTransitionRoutine;
 
@@ -58,10 +85,15 @@ public class StitchesPuzzle : Puzzle
     private int _sewnSeams = 0;
 
     #region Public Properties
+    public bool IsSewing => _isSewingActive;
     public int GatheredPieces => _gatheredPieces;
     public int TotalPiecesNeeded => _totalPiecesNeeded;
     public bool HasAllPieces => _gatheredPieces >= _totalPiecesNeeded;
     public int TotalSeamsCount => (_seams != null && _seams.Length > 0) ? _seams.Length : _totalPiecesNeeded;
+
+    public GameObject BedVisualCollar => _bedVisualCollar;
+    public GameObject BedVisualDress => _bedVisualDress;
+    public GameObject BedVisualSleeve => _bedVisualSleeve;
 
     /// <summary>
     /// Freezes player exploration only when starting the sewing minigame (all pieces collected).
@@ -104,6 +136,8 @@ public class StitchesPuzzle : Puzzle
         {
             TryGetComponent(out _incompleteDialogTrigger);
         }
+
+        EnsureBedVisualsConfigured();
     }
 
     private void Start()
@@ -119,6 +153,7 @@ public class StitchesPuzzle : Puzzle
             _seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
         }
 
+        EnsureBedVisualsConfigured();
         UpdateBedVisuals();
 
         _cinemachineBrain = FindAnyObjectByType<CinemachineBrain>();
@@ -161,7 +196,17 @@ public class StitchesPuzzle : Puzzle
     }
 
     /// <summary>
-    /// Called by dress piece pickups when collected in the dormitory.
+    /// Called when a specific dress piece pickup is collected in the room.
+    /// Immediately reveals its corresponding sprite on top of the bed.
+    /// </summary>
+    /// <param name="piece">The DressPiecePickup that was picked up.</param>
+    public void OnDressPieceCollected(DressPiecePickup piece)
+    {
+        AddGatheredPiece();
+    }
+
+    /// <summary>
+    /// Increments gathered count and updates bed sprites.
     /// </summary>
     public void AddGatheredPiece()
     {
@@ -189,6 +234,8 @@ public class StitchesPuzzle : Puzzle
         // Brief pause so the player sees the final stitch connect
         yield return new WaitForSeconds(_completionExitDelay);
 
+        _isSewingActive = false;
+
         // Mark puzzle complete
         CompletePuzzle();
 
@@ -200,8 +247,24 @@ public class StitchesPuzzle : Puzzle
         TriggerCompletionDialogue(interactingPlayer);
     }
 
+    public override void CompletePuzzle()
+    {
+        base.CompletePuzzle();
+        _isSewingActive = false;
+        _gatheredPieces = _totalPiecesNeeded;
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.RegisterPuzzleSolved(PuzzleId, _gatheredPieces, _totalPiecesNeeded);
+        }
+        UpdateBedVisuals();
+    }
+
     protected override void StartPuzzle()
     {
+        // Hide bed visual sprites while sewing in the tabletop minigame
+        _isSewingActive = true;
+        SetBedVisualsVisible(false);
+
         // Hide UI right as the camera transition begins
         if (_tabletopUI != null)
         {
@@ -218,6 +281,8 @@ public class StitchesPuzzle : Puzzle
 
     protected override void ExitPuzzle()
     {
+        _isSewingActive = false;
+
         if (_cameraTransitionRoutine != null)
         {
             StopCoroutine(_cameraTransitionRoutine);
@@ -236,6 +301,9 @@ public class StitchesPuzzle : Puzzle
         {
             _camera.enabled = false;
         }
+
+        // Bed visual sprites must stay visible on the bed when not in the minigame
+        UpdateBedVisuals();
     }
 
     private IEnumerator EnterPuzzleRoutine()
@@ -322,25 +390,238 @@ public class StitchesPuzzle : Puzzle
         }
     }
 
-    private void UpdateBedVisuals()
+    /// <summary>
+    /// Explicitly sets the visibility of the 3D dress sprites on top of the bed.
+    /// Used to hide them while the player is sewing in the tabletop minigame.
+    /// </summary>
+    public void SetBedVisualsVisible(bool visible)
     {
-        if (_bedVisualPieces == null) return;
-
-        for (int i = 0; i < _bedVisualPieces.Length; i++)
+        if (!visible)
         {
-            if (_bedVisualPieces[i] != null)
-            {
-                // Safety guard: if an item assigned to _bedVisualPieces is actually a world pickup (has PuzzlePickableObject),
-                // do NOT deactivate it because it's a world collectible item, not a decorative bed prop.
-                if (_bedVisualPieces[i].GetComponent<PuzzlePickableObject>() != null)
-                {
-                    Debug.LogWarning($"[StitchesPuzzle] GameObject '{_bedVisualPieces[i].name}' in _bedVisualPieces has a {nameof(PuzzlePickableObject)} component! World pickups must not be assigned to _bedVisualPieces (which is only for decorative props on the bed). Skipping to prevent deactivating the collectible item.", this);
-                    continue;
-                }
+            if (_bedVisualCollar != null && _bedVisualCollar.activeSelf) _bedVisualCollar.SetActive(false);
+            if (_bedVisualDress != null && _bedVisualDress.activeSelf) _bedVisualDress.SetActive(false);
+            if (_bedVisualSleeve != null && _bedVisualSleeve.activeSelf) _bedVisualSleeve.SetActive(false);
 
-                _bedVisualPieces[i].SetActive(i < _gatheredPieces);
+            if (_bedVisualPieces != null)
+            {
+                for (int i = 0; i < _bedVisualPieces.Length; i++)
+                {
+                    GameObject visual = _bedVisualPieces[i];
+                    if (visual != null && visual.activeSelf)
+                    {
+                        if (visual.GetComponent<DressPiecePickup>() != null) continue;
+                        visual.SetActive(false);
+                    }
+                }
             }
         }
+        else
+        {
+            _isSewingActive = false;
+            UpdateBedVisuals();
+        }
+    }
+
+    /// <summary>
+    /// Synchronizes the active state of all 3D sprites on top of the bed based on
+    /// collected pieces and puzzle completion status.
+    /// Once collected or solved, sprites remain permanently on the bed.
+    /// When sewing in the minigame, sprites remain hidden.
+    /// </summary>
+    public void UpdateBedVisuals()
+    {
+        EnsureBedVisualsConfigured();
+
+        // While sewing, hide the bed sprites
+        if (_isSewingActive)
+        {
+            SetBedVisualsVisible(false);
+            return;
+        }
+
+        bool puzzleSolved = IsSolved;
+
+        // 1. Check all DressPiecePickups in the scene (including inactive ones)
+        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        HashSet<GameObject> controlledVisuals = new HashSet<GameObject>();
+
+        if (allPieces != null && allPieces.Length > 0)
+        {
+            int collectedCount = 0;
+            foreach (var piece in allPieces)
+            {
+                if (piece == null) continue;
+
+                bool isCollected = puzzleSolved || piece.IsPickedUp;
+                if (!isCollected && SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(piece.UniqueId))
+                {
+                    isCollected = true;
+                }
+
+                if (isCollected)
+                {
+                    collectedCount++;
+                }
+
+                GameObject visual = GetVisualForPiece(piece);
+                if (visual != null)
+                {
+                    if (visual.activeSelf != isCollected)
+                    {
+                        visual.SetActive(isCollected);
+                    }
+                    controlledVisuals.Add(visual);
+                }
+            }
+
+            if (!puzzleSolved)
+            {
+                _gatheredPieces = Mathf.Clamp(collectedCount, 0, _totalPiecesNeeded);
+            }
+        }
+
+        // 2. Also update any visuals in _bedVisualPieces that weren't controlled by a direct pickup mapping
+        if (_bedVisualPieces != null)
+        {
+            for (int i = 0; i < _bedVisualPieces.Length; i++)
+            {
+                GameObject visual = _bedVisualPieces[i];
+                if (visual == null) continue;
+
+                // Safety guard: do not disable a world collectible if it was accidentally referenced
+                if (visual.GetComponent<PuzzlePickableObject>() != null) continue;
+
+                if (!controlledVisuals.Contains(visual))
+                {
+                    bool active = puzzleSolved || (i < _gatheredPieces);
+                    if (visual.activeSelf != active)
+                    {
+                        visual.SetActive(active);
+                    }
+                }
+            }
+        }
+
+        // 3. Ensure named references stay updated if not touched yet
+        if (puzzleSolved)
+        {
+            if (_bedVisualCollar != null && !_bedVisualCollar.activeSelf) _bedVisualCollar.SetActive(true);
+            if (_bedVisualDress != null && !_bedVisualDress.activeSelf) _bedVisualDress.SetActive(true);
+            if (_bedVisualSleeve != null && !_bedVisualSleeve.activeSelf) _bedVisualSleeve.SetActive(true);
+        }
+    }
+
+    /// <summary>
+    /// Resolves the corresponding 3D bed sprite GameObject for a given piece pickup.
+    /// </summary>
+    public GameObject GetVisualForPiece(DressPiecePickup piece)
+    {
+        if (piece == null) return null;
+
+        if (piece.BedVisualObject != null)
+        {
+            return piece.BedVisualObject;
+        }
+
+        string name = (piece.PieceName + " " + piece.gameObject.name).ToLowerInvariant();
+
+        if (name.Contains("collar") || name.Contains("cuello") || name.Contains("krage") || name.Contains("piece 1") || name.Contains("piece1") || name.Contains("top"))
+        {
+            if (_bedVisualCollar != null) return _bedVisualCollar;
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 0 && _bedVisualPieces[0] != null) return _bedVisualPieces[0];
+        }
+        else if (name.Contains("dress") || name.Contains("vestido") || name.Contains("kjole") || name.Contains("piece 2") || name.Contains("piece2") || name.Contains("bottom"))
+        {
+            if (_bedVisualDress != null) return _bedVisualDress;
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 1 && _bedVisualPieces[1] != null) return _bedVisualPieces[1];
+        }
+        else if (name.Contains("sleeve") || name.Contains("manga") || name.Contains("erme") || name.Contains("piece 3") || name.Contains("piece3"))
+        {
+            if (_bedVisualSleeve != null) return _bedVisualSleeve;
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 2 && _bedVisualPieces[2] != null) return _bedVisualPieces[2];
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Auto-detects or creates the 3D sprite visual objects on the bed if not assigned in Inspector.
+    /// </summary>
+    public void EnsureBedVisualsConfigured()
+    {
+        Transform parent = _bedSpritesParent != null ? _bedSpritesParent : transform;
+
+        // 1. Search for existing child objects
+        if (_bedVisualCollar == null)
+        {
+            Transform t = parent.Find("BedSprite_Collar");
+            if (t != null) _bedVisualCollar = t.gameObject;
+        }
+        if (_bedVisualDress == null)
+        {
+            Transform t = parent.Find("BedSprite_Dress");
+            if (t != null) _bedVisualDress = t.gameObject;
+        }
+        if (_bedVisualSleeve == null)
+        {
+            Transform t = parent.Find("BedSprite_Sleeve");
+            if (t != null) _bedVisualSleeve = t.gameObject;
+        }
+
+        // If _bedVisualPieces is empty but individual visuals exist, sync array
+        if ((_bedVisualPieces == null || _bedVisualPieces.Length == 0) &&
+            (_bedVisualCollar != null || _bedVisualDress != null || _bedVisualSleeve != null))
+        {
+            List<GameObject> list = new List<GameObject>();
+            if (_bedVisualCollar != null) list.Add(_bedVisualCollar);
+            if (_bedVisualDress != null) list.Add(_bedVisualDress);
+            if (_bedVisualSleeve != null) list.Add(_bedVisualSleeve);
+            _bedVisualPieces = list.ToArray();
+        }
+
+        // 2. If nothing exists at all, dynamically create the 3D sprite objects on top of the bed
+        if (_bedVisualCollar == null && _bedVisualDress == null && _bedVisualSleeve == null &&
+            (_bedVisualPieces == null || _bedVisualPieces.Length == 0))
+        {
+            CreateRuntimeBedSprites(parent);
+        }
+    }
+
+    private void CreateRuntimeBedSprites(Transform parent)
+    {
+        // Try to load default placeholder sprites if not assigned
+        if (_spriteCollar == null) _spriteCollar = Resources.Load<Sprite>("samiDressTop") ?? Resources.Load<Sprite>("Placeholders/samiDressTop");
+        if (_spriteDress == null) _spriteDress = Resources.Load<Sprite>("samiDressBottom") ?? Resources.Load<Sprite>("Placeholders/samiDressBottom");
+        if (_spriteSleeve == null) _spriteSleeve = Resources.Load<Sprite>("samiDressSleeve") ?? Resources.Load<Sprite>("Placeholders/samiDressSleeve");
+
+        _bedVisualCollar = CreateSpriteObject("BedSprite_Collar", parent, _spriteCollar,
+            new Vector3(0f, 0.656f, 0.20f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.16f, 0.16f, 0.16f), 1);
+
+        _bedVisualDress = CreateSpriteObject("BedSprite_Dress", parent, _spriteDress,
+            new Vector3(0f, 0.655f, -0.35f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.16f, 0.16f, 0.16f), 0);
+
+        _bedVisualSleeve = CreateSpriteObject("BedSprite_Sleeve", parent, _spriteSleeve,
+            new Vector3(0.18f, 0.657f, 0.22f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.16f, 0.16f, 0.16f), 2);
+
+        _bedVisualPieces = new GameObject[] { _bedVisualCollar, _bedVisualDress, _bedVisualSleeve };
+    }
+
+    private GameObject CreateSpriteObject(string name, Transform parent, Sprite sprite, Vector3 localPos, Quaternion localRot, Vector3 localScale, int sortingOrder)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localRotation = localRot;
+        go.transform.localScale = localScale;
+
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        if (sprite != null)
+        {
+            sr.sprite = sprite;
+        }
+        sr.sortingOrder = sortingOrder;
+        go.SetActive(false);
+        return go;
     }
 
     private void TriggerIncompleteDialogue(PlayerController player = null)
@@ -403,7 +684,7 @@ public class StitchesPuzzle : Puzzle
     {
         base.LoadData(data);
 
-        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include);
+        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
         if (IsSolved)
         {
@@ -432,14 +713,11 @@ public class StitchesPuzzle : Puzzle
                 if (isCollected)
                 {
                     matchedCount++;
+                    piece.RemoveFromWorld();
                 }
             }
 
-            if (_gatheredPieces != matchedCount)
-            {
-                Debug.Log($"[StitchesPuzzle] Synchronized gathered pieces from {_gatheredPieces} to {matchedCount} based on collected dress piece IDs.");
-                _gatheredPieces = matchedCount;
-            }
+            _gatheredPieces = matchedCount;
         }
 
         ResetMinigameUI();
