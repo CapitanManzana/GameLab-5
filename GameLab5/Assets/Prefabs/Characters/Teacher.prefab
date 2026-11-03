@@ -138,6 +138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Teacher_Temp
       objectReference: {fileID: 0}
+    - target: {fileID: 9211298272849241461, guid: 434a0777e000bc1458c27b2bfbd69b99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 576cddd1576ba6a4e99ab4d2080ce5f5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
