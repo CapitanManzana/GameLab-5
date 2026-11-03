@@ -37,9 +37,17 @@ public class MissingLettersPuzzle : MonoBehaviour, ISaveable
     {
         _collectedPieces++;
 
-        if (_collectedPieces >= _totalPieces && _completionDialogTrigger != null && _completionDialogTrigger.HasDialogueData)
+        if (_collectedPieces >= _totalPieces)
         {
-            _completionDialogTrigger.StartDialogue();
+            if (SaveManager.Instance != null)
+            {
+                SaveManager.Instance.RegisterPuzzleSolved(PuzzleId, _collectedPieces, _totalPieces);
+            }
+
+            if (_completionDialogTrigger != null && _completionDialogTrigger.HasDialogueData)
+            {
+                _completionDialogTrigger.StartDialogue();
+            }
         }
     }
 
@@ -57,7 +65,7 @@ public class MissingLettersPuzzle : MonoBehaviour, ISaveable
             data.puzzles.Add(pData);
         }
 
-        pData.isSolved = (_collectedPieces >= _totalPieces);
+        pData.isSolved = (_collectedPieces >= _totalPieces) || pData.isSolved;
         pData.collectedPieces = _collectedPieces;
         pData.totalPieces = _totalPieces;
     }

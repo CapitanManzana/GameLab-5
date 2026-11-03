@@ -10,6 +10,7 @@ using UnityEngine.Localization;
  * PURPOSE:
  * - Attached to 3D fabric meshes or placeholder cubes in the dormitory.
  * - When collected, it notifies the bed's StitchesPuzzle and triggers its DialogTrigger if assigned.
+ * - Manages its corresponding 3D world sprite on top of the bed so it appears upon collection and stays there.
  * =========================================================================================================
  */
 /// <summary>
@@ -23,6 +24,18 @@ public class DressPiecePickup : PuzzlePickableObject
 
     [Tooltip("Name of this dress section (e.g. 'Collar', 'Cuff', 'Hem').")]
     [SerializeField] private string _pieceName = "Dress Piece";
+
+    [Header("Bed Visual (3D World Sprite)")]
+    [Tooltip("The GameObject on top of the bed with a SpriteRenderer corresponding to this piece.")]
+    [SerializeField] private GameObject _bedVisualObject;
+
+    public GameObject BedVisualObject => _bedVisualObject;
+    public string PieceName => _pieceName;
+
+    public void SetBedVisualObject(GameObject visual)
+    {
+        _bedVisualObject = visual;
+    }
 
     public override string PromptMessage => $"Pick up {_pieceName}";
 
@@ -67,7 +80,7 @@ public class DressPiecePickup : PuzzlePickableObject
 
         if (_targetPuzzle != null)
         {
-            _targetPuzzle.AddGatheredPiece();
+            _targetPuzzle.OnDressPieceCollected(this);
 
             // Ensure dress piece pickup dialogue plays in strict sequential order (kofte.dorm.1 -> 2 -> 3)
             // regardless of which physical piece the player collects first.
@@ -90,6 +103,21 @@ public class DressPiecePickup : PuzzlePickableObject
         else
         {
             Debug.LogError($"[DressPiecePickup] Cannot find StitchesPuzzle in scene to register '{_pieceName}'!", this);
+        }
+    }
+
+    public override void LoadData(GameSaveData data)
+    {
+        base.LoadData(data);
+
+        if (_targetPuzzle == null)
+        {
+            _targetPuzzle = FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
+        }
+
+        if (_targetPuzzle != null)
+        {
+            _targetPuzzle.UpdateBedVisuals();
         }
     }
 }

@@ -262,7 +262,9 @@ public class Fader : MonoBehaviour
         }
         KillActiveTweens();
 
-        // If this is a normal scene transition (not a save slot load), capture the outgoing scene's state into the session
+        // If this is a normal scene transition (not a save slot load), check if we are transitioning from Dormitory to School and save
+        SaveManager.SaveIfTransitioningFromDormitoryToSchool(sceneIndex, sceneName);
+
         if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
         {
             SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
