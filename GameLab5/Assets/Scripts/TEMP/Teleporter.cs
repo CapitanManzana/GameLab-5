@@ -33,7 +33,7 @@ public class Teleporter : MonoBehaviour, IInteractable
     public void OnInteract(PlayerController player)
     {
         PlayerController.NotifyOutgoingScene();
-        SaveManager.SaveIfTransitioningFromDormitoryToSchool(_index, _promtMessage);
+        SaveManager.SaveOnSceneTransition(_index, _promtMessage);
 
         if (UIManager.Instance != null && UIManager.Instance.Fader != null)
         {

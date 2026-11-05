@@ -18,7 +18,7 @@ public class SceneSwitcher : MonoBehaviour
         if (index >= 0 && index < SceneManager.sceneCountInBuildSettings)
         {
             PlayerController.NotifyOutgoingScene();
-            SaveManager.SaveIfTransitioningFromDormitoryToSchool(index);
+            SaveManager.SaveOnSceneTransition(index);
             if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
             {
                 SaveManager.Instance.CaptureCurrentSceneStateIntoSession();

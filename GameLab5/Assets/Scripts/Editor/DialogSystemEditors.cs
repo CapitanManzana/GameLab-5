@@ -100,6 +100,7 @@ public class DialogTriggerEditor : GameEditorBase
     private SerializedProperty _conversationDistanceProp;
     private SerializedProperty _triggerOnEnterProp;
     private SerializedProperty _playOnceProp;
+    private SerializedProperty _uniqueIdProp;
 
     protected override void OnEnable()
     {
@@ -111,6 +112,7 @@ public class DialogTriggerEditor : GameEditorBase
         _conversationDistanceProp = serializedObject.FindProperty("_conversationDistance");
         _triggerOnEnterProp = serializedObject.FindProperty("_triggerOnEnter");
         _playOnceProp = serializedObject.FindProperty("_playOnce");
+        _uniqueIdProp = serializedObject.FindProperty("_uniqueId");
     }
 
     public override void OnInspectorGUI()
@@ -129,6 +131,14 @@ public class DialogTriggerEditor : GameEditorBase
         {
             _triggerModeProp.enumValueIndex = currentMode;
         }
+
+        BeginCard("Save System", "Persistent identification to track whether this dialogue was triggered/read across saves.");
+        DrawString(_uniqueIdProp, "Unique ID", "Auto-generated unique ID for save game tracking.");
+        if (Application.isPlaying)
+        {
+            EditorGUILayout.LabelField("Is Read / Has Played", trigger.IsRead ? "Yes" : "No", EditorStyles.boldLabel);
+        }
+        EndCard();
 
         BeginCard("Dialogue Content", "Dialogue identifier from the CSV, optional speaker portrait, and playback behavior.");
         DrawString(_dialogIDProp, "Dialog ID", "Conversation identifier matching the 'Dialog ID' column in the CSV (e.g. 'letter.dorm.3').");

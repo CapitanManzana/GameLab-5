@@ -92,4 +92,7 @@ public class GameSaveData
 
     [Tooltip("List of generic saveable objects in the world.")]
     public List<CustomObjectSaveData> customObjects = new List<CustomObjectSaveData>();
+
+    [Tooltip("List of unique IDs or DialogIDs for dialogue triggers that have already been played/read.")]
+    public List<string> readDialogTriggerIds = new List<string>();
 }

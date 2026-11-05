@@ -74,50 +74,6 @@ MonoBehaviour:
     m_Localized: Endelig sydde jeg den ferdig
     m_Metadata:
       m_Items: []
-  - m_Id: 4214612161372160
-    m_Localized: "Det ser ut som et brev. Jeg lurer p\xE5 hva det st\xE5r"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864576
-    m_Localized: "Jeg tror jeg har alle bitene n\xE5, kanskje jeg kan lime det sammen igjen et sted?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864577
-    m_Localized: Hei Sahka, vil du snike deg ut i kveld?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864578
-    m_Localized: "Hvorfor er det s\xE5 mye s\xF8ppel her?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864579
-    m_Localized: "Ser ut som noen har skrevet p\xE5 det.."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864580
-    m_Localized: "Det ser ut som et brev. Jeg lurer p\xE5 hva det st\xE5r"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864581
-    m_Localized: "Det ser ut som et brev. Jeg lurer p\xE5 hva det st\xE5r"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864582
-    m_Localized: Jeg burde lete etter resten
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864583
-    m_Localized: "Jeg tror jeg har alle bitene n\xE5, kanskje jeg kan lime det sammen igjen et sted?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864584
-    m_Localized: "Jeg tror jeg har alle bitene n\xE5, kanskje jeg kan lime det sammen igjen et sted?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864585
-    m_Localized: Kanskje i dagboka mi..
-    m_Metadata:
-      m_Items: []
   - m_Id: 5093679362383872
     m_Localized: "Hjemme fikset vi alltid tinga v\xE5re"
     m_Metadata:
@@ -166,24 +122,36 @@ MonoBehaviour:
     m_Localized: "\xC5 ha bildet av dem her hjalp meg \xE5 f\xF8le meg n\xE6rmere dem."
     m_Metadata:
       m_Items: []
-  - m_Id: 5093679492407307
-    m_Localized: "jeg fiksa alltid Juh\xE1ns kl\xE6r"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5093679492407308
-    m_Localized: det var veldig vanskelig i starten, men jeg leste alle
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5093679492407309
-    m_Localized: "\xC5 ha bildet av dem her hjalp meg \xE5 f\xF8le meg n\xE6rmere dem."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6181917858635776
-    m_Localized: progression dialogue
-    m_Metadata:
-      m_Items: []
   - m_Id: 6188899541884928
     m_Localized: progression dialogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168235999232
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354304
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354305
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354306
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354307
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354308
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318216187486208
+    m_Localized: 
     m_Metadata:
       m_Items: []
   references:

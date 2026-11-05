@@ -74,50 +74,6 @@ MonoBehaviour:
     m_Localized: "Finalmente, lo cos\xED con \xE9xito"
     m_Metadata:
       m_Items: []
-  - m_Id: 4214612161372160
-    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864576
-    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864577
-    m_Localized: "Hola Sahka, \xBFquieres salir a escondidas esta noche?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864578
-    m_Localized: "\xBFPor qu\xE9 hay tanta basura por el suelo?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864579
-    m_Localized: Parece que alguien ha escrito algo...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864580
-    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864581
-    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864582
-    m_Localized: "Tendr\xEDa que encontrar el resto"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864583
-    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864584
-    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4214612387864585
-    m_Localized: A lo mejor en mi diario
-    m_Metadata:
-      m_Items: []
   - m_Id: 5093679362383872
     m_Localized: "En casa siempre arregl\xE1bamos nuestras cosas"
     m_Metadata:
@@ -166,24 +122,36 @@ MonoBehaviour:
     m_Localized: "Tener la foto aqu\xED me ayudaba a sentirme un poco m\xE1s cerca de ellos."
     m_Metadata:
       m_Items: []
-  - m_Id: 5093679492407307
-    m_Localized: "Siempre arreglaba la ropa de Juh\xE1n"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5093679492407308
-    m_Localized: "Al principio fue muy dif\xEDcil, pero me los le\xED todos"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5093679492407309
-    m_Localized: "Tener la foto aqu\xED me ayudaba a sentirme un poco m\xE1s cerca de ellos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6181917858635776
-    m_Localized: "dialogo de progresi\xF3n"
-    m_Metadata:
-      m_Items: []
   - m_Id: 6188899541884928
     m_Localized: progression dialogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168235999232
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354304
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354305
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354306
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354307
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7312168416354308
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318216187486208
+    m_Localized: 
     m_Metadata:
       m_Items: []
   references:

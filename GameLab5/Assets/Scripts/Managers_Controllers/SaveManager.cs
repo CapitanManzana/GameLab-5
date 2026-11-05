@@ -76,6 +76,7 @@ public class SaveManager : MonoBehaviour
     private readonly HashSet<string> _collectedObjectIds = new HashSet<string>();
     private readonly Dictionary<string, PuzzleSaveData> _sessionPuzzles = new Dictionary<string, PuzzleSaveData>();
     private readonly Dictionary<string, CustomObjectSaveData> _sessionCustomObjects = new Dictionary<string, CustomObjectSaveData>();
+    private readonly HashSet<string> _readDialogTriggerIds = new HashSet<string>();
 
     private GameSaveData _pendingLoadData = null;
     private int _pendingLoadSlot = DEFAULT_SLOT;
@@ -216,7 +217,8 @@ public class SaveManager : MonoBehaviour
         int solved = data.puzzles != null ? data.puzzles.Count(p => p.isSolved) : 0;
         int total = data.puzzles != null ? data.puzzles.Count : 0;
 
-        return $"{scene}  |  {date}\nPuzzles: {solved}/{total}  |  Items: {data.collectedObjectIds.Count}";
+        int dialogs = data.readDialogTriggerIds != null ? data.readDialogTriggerIds.Count : 0;
+        return $"{scene}  |  {date}\nPuzzles: {solved}/{total}  |  Items: {data.collectedObjectIds.Count}  |  Dialogs: {dialogs}";
     }
 
     /// <summary>
@@ -251,7 +253,8 @@ public class SaveManager : MonoBehaviour
         {
             collectedObjectIds = new List<string>(_collectedObjectIds),
             puzzles = _sessionPuzzles.Values.Select(ClonePuzzleData).ToList(),
-            customObjects = _sessionCustomObjects.Values.Select(CloneCustomObjectData).ToList()
+            customObjects = _sessionCustomObjects.Values.Select(CloneCustomObjectData).ToList(),
+            readDialogTriggerIds = new List<string>(_readDialogTriggerIds)
         };
 
         // Merge any saved progress from disk so that solved puzzles or collected items are never lost
@@ -293,6 +296,18 @@ public class SaveManager : MonoBehaviour
                         }
                     }
                 }
+
+                if (diskData.readDialogTriggerIds != null)
+                {
+                    foreach (var id in diskData.readDialogTriggerIds)
+                    {
+                        if (!string.IsNullOrEmpty(id) && !data.readDialogTriggerIds.Contains(id))
+                        {
+                            data.readDialogTriggerIds.Add(id);
+                            _readDialogTriggerIds.Add(id);
+                        }
+                    }
+                }
             }
         }
 
@@ -304,6 +319,7 @@ public class SaveManager : MonoBehaviour
         _collectedObjectIds.Clear();
         _sessionPuzzles.Clear();
         _sessionCustomObjects.Clear();
+        _readDialogTriggerIds.Clear();
 
         if (data == null) return;
 
@@ -336,6 +352,17 @@ public class SaveManager : MonoBehaviour
                 if (c != null && !string.IsNullOrEmpty(c.objectId))
                 {
                     _sessionCustomObjects[c.objectId] = CloneCustomObjectData(c);
+                }
+            }
+        }
+
+        if (data.readDialogTriggerIds != null)
+        {
+            foreach (var id in data.readDialogTriggerIds)
+            {
+                if (!string.IsNullOrEmpty(id))
+                {
+                    _readDialogTriggerIds.Add(id);
                 }
             }
         }
@@ -419,6 +446,7 @@ public class SaveManager : MonoBehaviour
         _collectedObjectIds.Clear();
         _sessionPuzzles.Clear();
         _sessionCustomObjects.Clear();
+        _readDialogTriggerIds.Clear();
         _pendingLoadData = null;
 
         if (_applyDataCoroutine != null)
@@ -592,25 +620,72 @@ public class SaveManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Registers a dialogue trigger as read/played so it is preserved across scene changes and saves.
+    /// </summary>
+    public void RegisterDialogTriggerRead(string uniqueId)
+    {
+        if (!string.IsNullOrEmpty(uniqueId))
+        {
+            _readDialogTriggerIds.Add(uniqueId);
+        }
+    }
+
+    /// <summary>
+    /// Unregisters a dialogue trigger from read status.
+    /// </summary>
+    public void UnregisterDialogTriggerRead(string uniqueId)
+    {
+        if (!string.IsNullOrEmpty(uniqueId))
+        {
+            _readDialogTriggerIds.Remove(uniqueId);
+        }
+    }
+
+    /// <summary>
+    /// Checks whether a dialogue trigger with the specified ID has already been read/played.
+    /// </summary>
+    public bool IsDialogTriggerRead(string uniqueId)
+    {
+        return !string.IsNullOrEmpty(uniqueId) && _readDialogTriggerIds.Contains(uniqueId);
+    }
+
+    /// <summary>
+    /// Checks whether the transition is between playable gameplay scenes,
+    /// and saves progress into persistent storage.
+    /// </summary>
+    public static void SaveOnSceneTransition(int targetBuildIndex, string targetSceneName = null)
+    {
+        if (Instance == null) return;
+
+        Scene currentScene = SceneManager.GetActiveScene();
+        if (!currentScene.IsValid()) return;
+
+        // Never auto-save if outgoing scene is MainMenu or CutSceneIntroDemo
+        if (string.Equals(currentScene.name, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(currentScene.name, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
+            currentScene.buildIndex < 2)
+        {
+            return;
+        }
+
+        // Never auto-save if returning to MainMenu
+        if (targetBuildIndex == 0 ||
+            (!string.IsNullOrEmpty(targetSceneName) && string.Equals(targetSceneName, "MainMenu", StringComparison.OrdinalIgnoreCase)))
+        {
+            return;
+        }
+
+        Instance.SaveGame(Instance.CurrentActiveSlot);
+        Debug.Log($"[SaveManager] Saved scene progress for '{currentScene.name}' before transitioning to target scene (index {targetBuildIndex}, '{targetSceneName}').");
+    }
+
+    /// <summary>
     /// Checks whether the transition is leaving the Dormitory scene for the School/Classroom scene,
     /// and saves the Dormitory progress into persistent storage.
     /// </summary>
     public static void SaveIfTransitioningFromDormitoryToSchool(int targetBuildIndex, string targetSceneName = null)
     {
-        if (Instance == null) return;
-
-        Scene currentScene = SceneManager.GetActiveScene();
-        bool isOutgoingDormitory = currentScene.IsValid() &&
-            (currentScene.name.IndexOf("Dormitory", StringComparison.OrdinalIgnoreCase) >= 0 || currentScene.buildIndex == 2);
-
-        bool isTargetSchool = targetBuildIndex == 4 ||
-            (!string.IsNullOrEmpty(targetSceneName) && (targetSceneName.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0 || targetSceneName.IndexOf("Colegio", StringComparison.OrdinalIgnoreCase) >= 0));
-
-        if (isOutgoingDormitory && isTargetSchool)
-        {
-            Instance.SaveGame(Instance.CurrentActiveSlot);
-            Debug.Log($"[SaveManager] Saved Dormitory scene progress before leaving for School (target index {targetBuildIndex}, '{targetSceneName}').");
-        }
+        SaveOnSceneTransition(targetBuildIndex, targetSceneName);
     }
 
     /// <summary>
@@ -653,7 +728,7 @@ public class SaveManager : MonoBehaviour
             _pendingLoadData = null;
             _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(loadData, loadSlot, restorePlayerTransform: true));
         }
-        else if (_collectedObjectIds.Count > 0 || _sessionPuzzles.Count > 0 || _sessionCustomObjects.Count > 0)
+        else if (_collectedObjectIds.Count > 0 || _sessionPuzzles.Count > 0 || _sessionCustomObjects.Count > 0 || _readDialogTriggerIds.Count > 0)
         {
             // Normal scene transition during an active session (e.g. walking through a door/teleporter between Classroom and Dormitory).
             // Restore collected items, Book UI pieces, and puzzle progress for this scene without overriding the player's door spawn position.

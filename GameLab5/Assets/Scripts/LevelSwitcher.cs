@@ -20,6 +20,12 @@ public class LevelSwitcher : MonoBehaviour
     void ChangeScene()
     {
         Debug.Log("next scene");
+        PlayerController.NotifyOutgoingScene();
+        SaveManager.SaveOnSceneTransition(nextScene);
+        if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
+        {
+            SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
+        }
         SceneManager.LoadScene(nextScene);
     }
 }

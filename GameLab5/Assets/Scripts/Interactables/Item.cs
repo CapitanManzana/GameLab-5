@@ -92,43 +92,8 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
         // but wait until the dialogue finishes before deactivating the GameObject.
         if (_dialogTrigger != null && _dialogTrigger.IsCurrentDialogue && _dialogTrigger.gameObject == gameObject)
         {
-            HideVisualsAndColliders();
             _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
             _dialogTrigger.OnDialogueFinished += HandleDialogueFinished;
-        }
-        else
-        {
-            gameObject.SetActive(false);
-        }
-    }
-
-    private void HideVisualsAndColliders()
-    {
-        Collider[] colliders = GetComponentsInChildren<Collider>(true);
-        for (int i = 0; i < colliders.Length; i++)
-        {
-            if (colliders[i] != null) colliders[i].enabled = false;
-        }
-
-        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
-        {
-            if (renderers[i] != null) renderers[i].enabled = false;
-        }
-    }
-
-    private void ShowVisualsAndColliders()
-    {
-        Collider[] colliders = GetComponentsInChildren<Collider>(true);
-        for (int i = 0; i < colliders.Length; i++)
-        {
-            if (colliders[i] != null) colliders[i].enabled = true;
-        }
-
-        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
-        {
-            if (renderers[i] != null) renderers[i].enabled = true;
         }
     }
 
@@ -137,11 +102,6 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
         if (_dialogTrigger != null)
         {
             _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
-        }
-
-        if (this != null && gameObject != null)
-        {
-            gameObject.SetActive(false);
         }
     }
 
@@ -188,15 +148,10 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
         if (isCollected)
         {
             _isPickedUp = true;
-            if (gameObject != null)
-            {
-                gameObject.SetActive(false);
-            }
         }
         else
         {
             _isPickedUp = false;
-            ShowVisualsAndColliders();
             if (gameObject != null && !gameObject.activeSelf)
             {
                 gameObject.SetActive(true);

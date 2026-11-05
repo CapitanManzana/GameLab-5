@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -49,6 +50,17 @@ public class DialogLoader : MonoBehaviour
 
     public bool EnsureParsed(bool forceReparse = false)
     {
+#if UNITY_EDITOR
+        if (dialogCSV == null)
+        {
+            dialogCSV = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/GameLoc/Dialog.csv");
+            if (dialogCSV == null)
+            {
+                dialogCSV = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/GameLoc/Dialogue.csv");
+            }
+        }
+#endif
+
         if (dialogCSV == null)
         {
             Debug.LogWarning("[DialogLoader] No CSV file is assigned to DialogLoader.", this);
@@ -70,7 +82,16 @@ public class DialogLoader : MonoBehaviour
         if (string.IsNullOrEmpty(dialogId)) return false;
         if (!EnsureParsed()) return false;
 
-        if (DialogueParser.ConversationsLocID.TryGetValue(dialogId, out DialogData sourceNode))
+        string trimmed = dialogId.Trim();
+        if (DialogueParser.ConversationsLocID.TryGetValue(trimmed, out DialogData sourceNode))
+        {
+            data = CloneDialogChain(sourceNode);
+            return true;
+        }
+
+        // Try normalized key variants (dots vs spaces)
+        if (DialogueParser.ConversationsLocID.TryGetValue(trimmed.Replace(" ", "."), out sourceNode) ||
+            DialogueParser.ConversationsLocID.TryGetValue(trimmed.Replace(".", " "), out sourceNode))
         {
             data = CloneDialogChain(sourceNode);
             return true;
@@ -94,7 +115,7 @@ public class DialogLoader : MonoBehaviour
             if (trigger == null || string.IsNullOrWhiteSpace(trigger.DialogID)) continue;
 
             string trimmedId = trigger.DialogID.Trim();
-            if (DialogueParser.ConversationsLocID.TryGetValue(trimmedId, out DialogData sourceData))
+            if (TryGetDialogData(trimmedId, out DialogData sourceData))
             {
 #if UNITY_EDITOR
                 if (markDirtyInEditor)
@@ -102,7 +123,7 @@ public class DialogLoader : MonoBehaviour
                     Undo.RecordObject(trigger, "Assign Dialogue Data from CSV");
                 }
 #endif
-                trigger.SetDialogData(CloneDialogChain(sourceData));
+                trigger.SetDialogData(sourceData);
                 updatedCount++;
 
 #if UNITY_EDITOR
@@ -152,15 +173,19 @@ public class DialogLoader : MonoBehaviour
         int updatedTriggers = AssignDialoguesToSceneTriggers(markDirtyInEditor: true);
 
         AssetDatabase.SaveAssets();
-        Debug.Log($"[DialogLoader] Editor load complete: {updatedStrings} localization keys updated and {updatedTriggers} DialogTrigger(s) linked in scene.");
+        Debug.Log($"[DialogLoader] Editor load complete: {updatedStrings} unique localization keys updated and {updatedTriggers} DialogTrigger(s) linked in scene.");
     }
 
     public int UpdateLocalizationTables()
     {
         if (stringTableCollection == null)
         {
-            Debug.LogError("[DialogLoader] No StringTableCollection is assigned in the Inspector.", this);
-            return 0;
+            stringTableCollection = AssetDatabase.LoadAssetAtPath<StringTableCollection>("Assets/GameLoc/Dialogs.asset");
+            if (stringTableCollection == null)
+            {
+                Debug.LogError("[DialogLoader] No StringTableCollection is assigned or found at Assets/GameLoc/Dialogs.asset.", this);
+                return 0;
+            }
         }
 
         if (!EnsureParsed(forceReparse: true)) return 0;
@@ -181,6 +206,19 @@ public class DialogLoader : MonoBehaviour
         Undo.RecordObject(nbTable, "Update NB Table");
         Undo.RecordObject(esTable, "Update ES Table");
 
+        // 1. Clean up duplicate or obsolete entries in the StringTableCollection
+        var existingEntries = stringTableCollection.SharedData.Entries.ToList();
+        int removedCount = 0;
+        foreach (var entry in existingEntries)
+        {
+            if (!DialogueParser.ParsedText.ContainsKey(entry.Key))
+            {
+                stringTableCollection.RemoveEntry(entry.Id);
+                removedCount++;
+            }
+        }
+
+        // 2. Set/update all valid entries from the CSV (1:1 with unique LocIDs)
         int count = 0;
         foreach (var entry in DialogueParser.ParsedText)
         {
@@ -193,54 +231,13 @@ public class DialogLoader : MonoBehaviour
             count++;
         }
 
-        // Ensure base Dialog IDs (e.g. 'letter.dorm.3', 'letter.dorm.4') and 'letter.piece.*' aliases
-        // are also registered in the StringTables so direct lookups never fail.
-        foreach (var kvp in DialogueParser.ConversationsLocID)
-        {
-            string dialogId = kvp.Key;
-            DialogData head = kvp.Value;
-            if (head != null && !string.IsNullOrEmpty(head.locID) &&
-                !DialogueParser.ParsedText.ContainsKey(dialogId) &&
-                DialogueParser.ParsedText.TryGetValue(head.locID, out string[] headTrans))
-            {
-                SetOrUpdateTableEntry(enTable, dialogId, headTrans.Length > 0 ? headTrans[0] : string.Empty);
-                SetOrUpdateTableEntry(nbTable, dialogId, headTrans.Length > 1 ? headTrans[1] : string.Empty);
-                SetOrUpdateTableEntry(esTable, dialogId, headTrans.Length > 2 ? headTrans[2] : string.Empty);
-                count++;
-            }
-        }
-
-        string[][] aliasPairs = new string[][]
-        {
-            new[] { "letter.piece.1", "letter.dorm.1" },
-            new[] { "letter.piece.2", "letter.dorm.2" },
-            new[] { "letter.piece.3", "letter.dorm.3.1" },
-            new[] { "letter.piece.3.1", "letter.dorm.3.1" },
-            new[] { "letter.piece.3.2", "letter.dorm.3.2" },
-            new[] { "letter.piece.4", "letter.dorm.4.1" },
-            new[] { "letter.piece.4.1", "letter.dorm.4.1" },
-            new[] { "letter.piece.4.2", "letter.dorm.4.2" }
-        };
-
-        for (int i = 0; i < aliasPairs.Length; i++)
-        {
-            string aliasKey = aliasPairs[i][0];
-            string sourceKey = aliasPairs[i][1];
-            if (DialogueParser.ParsedText.TryGetValue(sourceKey, out string[] trans))
-            {
-                SetOrUpdateTableEntry(enTable, aliasKey, trans.Length > 0 ? trans[0] : string.Empty);
-                SetOrUpdateTableEntry(nbTable, aliasKey, trans.Length > 1 ? trans[1] : string.Empty);
-                SetOrUpdateTableEntry(esTable, aliasKey, trans.Length > 2 ? trans[2] : string.Empty);
-                count++;
-            }
-        }
-
         EditorUtility.SetDirty(stringTableCollection);
         EditorUtility.SetDirty(stringTableCollection.SharedData);
         EditorUtility.SetDirty(enTable);
         EditorUtility.SetDirty(nbTable);
         EditorUtility.SetDirty(esTable);
 
+        Debug.Log($"[DialogLoader] Cleaned {removedCount} obsolete/duplicate entries and updated {count} unique entries in StringTableCollection.");
         return count;
     }
 

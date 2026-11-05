@@ -33,9 +33,39 @@ public class DialogData
 /// - Character: Standalone NPC or trigger zone with its own HUD prompt, distance check, and trigger-on-enter.
 /// - Object: Attached to an interactable item or puzzle that already has its own IInteractable script.
 /// </summary>
-public class DialogTrigger : MonoBehaviour, IInteractable
+public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
 {
     private static DialogTrigger _activeTrigger;
+
+    [Header("Save System")]
+    [Tooltip("Unique ID for tracking whether this dialogue trigger has been played/read across saves. If empty, auto-generates.")]
+    [SerializeField] private string _uniqueId;
+
+    public string UniqueId
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_uniqueId))
+            {
+                string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+                string idPart = !string.IsNullOrEmpty(_dialogID) ? _dialogID : $"{Mathf.RoundToInt(transform.position.x * 10)}_{Mathf.RoundToInt(transform.position.y * 10)}_{Mathf.RoundToInt(transform.position.z * 10)}";
+                _uniqueId = $"{sceneName}_{gameObject.name}_{idPart}";
+            }
+            return _uniqueId;
+        }
+    }
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        AutoDetectTriggerMode();
+        if (string.IsNullOrEmpty(_uniqueId) && !Application.isPlaying && gameObject.scene.IsValid() && !UnityEditor.PrefabUtility.IsPartOfPrefabAsset(this))
+        {
+            _uniqueId = System.Guid.NewGuid().ToString().Substring(0, 8) + "_" + gameObject.name;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+    }
+#endif
 
     [Header("Mode")]
     [Tooltip("Character: Standalone NPC/trigger with its own interaction prompt and distance check. Object: Triggered by another interactable or puzzle script on this object.")]
@@ -94,6 +124,42 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     public DialogData DialogData => _dialogData;
     public bool IsCurrentDialogue => _isCurrentDialogue;
     public bool HasDialogueData => _dialogData != null && !string.IsNullOrEmpty(_dialogData.locID);
+    public bool HasPlayed
+    {
+        get => _hasPlayed;
+        set => _hasPlayed = value;
+    }
+    public bool IsRead
+    {
+        get => _hasPlayed;
+        set => _hasPlayed = value;
+    }
+
+    public void MarkAsRead()
+    {
+        _hasPlayed = true;
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.RegisterDialogTriggerRead(UniqueId);
+            if (!string.IsNullOrEmpty(_dialogID))
+            {
+                SaveManager.Instance.RegisterDialogTriggerRead(_dialogID);
+            }
+        }
+    }
+
+    public void MarkAsUnread()
+    {
+        _hasPlayed = false;
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.UnregisterDialogTriggerRead(UniqueId);
+            if (!string.IsNullOrEmpty(_dialogID))
+            {
+                SaveManager.Instance.UnregisterDialogTriggerRead(_dialogID);
+            }
+        }
+    }
 
     public void SetDialogData(DialogData data)
     {
@@ -110,6 +176,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable
     public void OnInteract(PlayerController player)
     {
         if (_triggerMode == DialogTriggerMode.Object) return;
+        if (_playOnce && _hasPlayed) return;
 
         if (player != null)
         {
@@ -149,6 +216,13 @@ public class DialogTrigger : MonoBehaviour, IInteractable
         _controller = GetDialogueSystem();
         SubscribeToInput();
         EnsureDialogDataLoaded();
+
+        if (SaveManager.Instance != null &&
+            (SaveManager.Instance.IsDialogTriggerRead(UniqueId) ||
+            (!string.IsNullOrEmpty(_dialogID) && SaveManager.Instance.IsDialogTriggerRead(_dialogID))))
+        {
+            _hasPlayed = true;
+        }
 
         if (Application.isPlaying)
         {
@@ -199,17 +273,20 @@ public class DialogTrigger : MonoBehaviour, IInteractable
 
     private void EnsureDialogDataLoaded()
     {
-        if ((_dialogData == null || string.IsNullOrEmpty(_dialogData.locID)) && !string.IsNullOrEmpty(_dialogID))
+        if (string.IsNullOrEmpty(_dialogID)) return;
+
+        DialogLoader loader = DialogLoader.GetLoader();
+        if (loader != null && loader.TryGetDialogData(_dialogID.Trim(), out DialogData loadedData) && loadedData != null)
         {
-            DialogLoader loader = DialogLoader.GetLoader();
-            if (loader != null && loader.TryGetDialogData(_dialogID.Trim(), out DialogData loadedData))
+            if (_dialogData == null || string.IsNullOrEmpty(_dialogData.locID) || _dialogData.locID == _dialogID.Trim() ||
+                (_dialogData.next == null && loadedData.next != null))
             {
                 _dialogData = loadedData;
             }
-            else
-            {
-                _dialogData = new DialogData(_dialogID.Trim(), "Sahka", null);
-            }
+        }
+        else if (_dialogData == null || string.IsNullOrEmpty(_dialogData.locID))
+        {
+            _dialogData = new DialogData(_dialogID.Trim(), "Sahka", null);
         }
     }
 
@@ -294,6 +371,8 @@ public class DialogTrigger : MonoBehaviour, IInteractable
 
         if (_triggerOnEnter)
         {
+            if (_playOnce && _hasPlayed) return;
+
             _playerTransform = other.transform;
             if (!_isCurrentDialogue)
             {
@@ -358,6 +437,15 @@ public class DialogTrigger : MonoBehaviour, IInteractable
         _hasPlayed = true;
         _isCurrentDialogue = true;
         _dialogueStartFrame = Time.frameCount;
+
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.RegisterDialogTriggerRead(UniqueId);
+            if (!string.IsNullOrEmpty(_dialogID))
+            {
+                SaveManager.Instance.RegisterDialogTriggerRead(_dialogID);
+            }
+        }
 
         DisplayCurrentNode();
     }
@@ -474,4 +562,39 @@ public class DialogTrigger : MonoBehaviour, IInteractable
         _controller = DialogController.GetOrCreateInstance();
         return _controller;
     }
+
+    #region ISaveable Implementation
+    public void SaveData(GameSaveData data)
+    {
+        if (data == null) return;
+
+        if (_hasPlayed)
+        {
+            if (data.readDialogTriggerIds == null)
+            {
+                data.readDialogTriggerIds = new System.Collections.Generic.List<string>();
+            }
+
+            if (!data.readDialogTriggerIds.Contains(UniqueId))
+            {
+                data.readDialogTriggerIds.Add(UniqueId);
+            }
+            if (!string.IsNullOrEmpty(_dialogID) && !data.readDialogTriggerIds.Contains(_dialogID))
+            {
+                data.readDialogTriggerIds.Add(_dialogID);
+            }
+        }
+    }
+
+    public void LoadData(GameSaveData data)
+    {
+        if (data == null || data.readDialogTriggerIds == null) return;
+
+        if (data.readDialogTriggerIds.Contains(UniqueId) ||
+            (!string.IsNullOrEmpty(_dialogID) && data.readDialogTriggerIds.Contains(_dialogID)))
+        {
+            _hasPlayed = true;
+        }
+    }
+    #endregion
 }

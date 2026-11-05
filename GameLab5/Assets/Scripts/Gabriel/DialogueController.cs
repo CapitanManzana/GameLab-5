@@ -502,6 +502,13 @@ public class DialogController : MonoBehaviour
             textBoxParent.SetActive(true);
         }
 
+        string resolvedLoc = loc;
+        DialogLoader loader = DialogLoader.GetLoader();
+        if (loader != null && loader.TryGetDialogData(loc, out DialogData dataNode) && dataNode != null && !string.IsNullOrEmpty(dataNode.locID))
+        {
+            resolvedLoc = dataNode.locID;
+        }
+
         if (locString != null)
         {
             if (locString.StringReference.TableReference.ReferenceType == TableReference.Type.Empty && !string.IsNullOrEmpty(defaultTableName))
@@ -509,12 +516,12 @@ public class DialogController : MonoBehaviour
                 locString.StringReference.TableReference = defaultTableName;
             }
 
-            locString.StringReference.TableEntryReference = loc;
+            locString.StringReference.TableEntryReference = resolvedLoc;
             locString.RefreshString();
 
             // Also query StringDatabase directly as a WebGL safety net in case LocalizeStringEvent
             // does not fire synchronously while table preloading is completing.
-            var asyncOp = LocalizationSettings.StringDatabase.GetLocalizedStringAsync(defaultTableName, loc);
+            var asyncOp = LocalizationSettings.StringDatabase.GetLocalizedStringAsync(defaultTableName, resolvedLoc);
             if (asyncOp.IsValid())
             {
                 if (asyncOp.IsDone && !string.IsNullOrEmpty(asyncOp.Result) && currentDialogue != asyncOp.Result)
