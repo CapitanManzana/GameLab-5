@@ -1170,6 +1170,8 @@ MonoBehaviour:
   _totalPiecesNeeded: 3
   _bedVisualPieces: []
   _bedSpritesParent: {fileID: 3998269782827931455}
+  _completedKofteVisual: {fileID: 0}
+  _spriteCompletedKofte: {fileID: -9026471561926947617, guid: 68069d95d00707344a4ed4a8f0aa8759, type: 3}
   _bedVisualCollar: {fileID: 5436172909886566997}
   _bedVisualDress: {fileID: 7898156956444246349}
   _bedVisualSleeve: {fileID: 4202094379052893384}
@@ -1201,6 +1203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
   _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1001 &1933811846053873561
 PrefabInstance:
   m_ObjectHideFlags: 0

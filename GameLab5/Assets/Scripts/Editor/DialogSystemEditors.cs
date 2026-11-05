@@ -183,6 +183,22 @@ public class DialogTriggerEditor : GameEditorBase
             DrawString(_promptMessageProp, "Prompt Message", "Prompt text displayed on the HUD when aiming at this character.");
             DrawSlider(_conversationDistanceProp, 1f, 25f, "Conversation Distance", "Maximum distance before the dialogue automatically ends.");
             DrawProperty(_triggerOnEnterProp, "Trigger On Enter", "If enabled, automatically starts the dialogue when the player enters the Trigger collider.");
+
+            if (trigger.GetComponent<DialogueCameraLookTrigger>() == null)
+            {
+                EditorGUILayout.Space(4);
+                if (GUILayout.Button("Add Camera Look Trigger Component", GUILayout.Height(24)))
+                {
+                    var lookTrigger = Undo.AddComponent<DialogueCameraLookTrigger>(trigger.gameObject);
+                    lookTrigger.DialogTrigger = trigger;
+                    EditorUtility.SetDirty(trigger.gameObject);
+                }
+            }
+            else
+            {
+                DrawInfoNote("A DialogueCameraLookTrigger component is attached to this object and will handle camera look-at rotation on trigger entry.");
+            }
+
             EndCard();
         }
         else
@@ -214,5 +230,69 @@ public class DialogTriggerEditor : GameEditorBase
         {
             Debug.LogWarning($"[DialogTrigger] DialogID '{trigger.DialogID}' was not found in the CSV.", trigger);
         }
+    }
+}
+
+/// <summary>
+/// Custom Inspector for DialogueCameraLookTrigger.
+/// </summary>
+[CustomEditor(typeof(DialogueCameraLookTrigger))]
+public class DialogueCameraLookTriggerEditor : GameEditorBase
+{
+    private SerializedProperty _uniqueIdProp;
+    private SerializedProperty _dialogTriggerProp;
+    private SerializedProperty _lookAtTargetProp;
+    private SerializedProperty _targetPositionProp;
+    private SerializedProperty _rotationSpeedProp;
+    private SerializedProperty _playOnceProp;
+    private SerializedProperty _restoreCameraOnDialogueEndProp;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _uniqueIdProp = serializedObject.FindProperty("_uniqueId");
+        _dialogTriggerProp = serializedObject.FindProperty("_dialogTrigger");
+        _lookAtTargetProp = serializedObject.FindProperty("_lookAtTarget");
+        _targetPositionProp = serializedObject.FindProperty("_targetPosition");
+        _rotationSpeedProp = serializedObject.FindProperty("_rotationSpeed");
+        _playOnceProp = serializedObject.FindProperty("_playOnce");
+        _restoreCameraOnDialogueEndProp = serializedObject.FindProperty("_restoreCameraOnDialogueEnd");
+    }
+
+    public override void OnInspectorGUI()
+    {
+        serializedObject.Update();
+
+        DrawHeader("Dialogue Camera Look Trigger", "Trigger Volume with Smooth Camera Turn");
+
+        DialogueCameraLookTrigger comp = (DialogueCameraLookTrigger)target;
+
+        BeginCard("Save System", "Persistent identification to track whether this trigger has already activated across saves.");
+        DrawString(_uniqueIdProp, "Unique ID", "Auto-generated unique ID for save game tracking.");
+        if (Application.isPlaying)
+        {
+            EditorGUILayout.LabelField("Has Played", comp.HasPlayed ? "Yes" : "No", EditorStyles.boldLabel);
+        }
+        EndCard();
+
+        BeginCard("Dialogue Reference", "Associated DialogTrigger that starts when the player enters this trigger volume.");
+        DrawReferenceField(_dialogTriggerProp, "Dialog Trigger", "Reference to the DialogTrigger component (auto-detects if on the same GameObject).");
+        EndCard();
+
+        BeginCard("Camera Look Target", "Point of interest towards which the player's camera smoothly rotates.");
+        DrawProperty(_lookAtTargetProp, "Look At Target (Transform)", "Optional Transform target to look at. Takes priority over Target Position.");
+        if (_lookAtTargetProp.objectReferenceValue == null)
+        {
+            DrawProperty(_targetPositionProp, "Target Position (Fallback)", "World-space target coordinates used when no Transform is assigned.");
+        }
+        EndCard();
+
+        BeginCard("Rotation & Playback Options", "Configure rotation speed, one-shot behavior, and post-dialogue camera restoration.");
+        DrawSlider(_rotationSpeedProp, 10f, 360f, "Rotation Speed (deg/s)", "Angular velocity in degrees per second for the camera look interpolation.");
+        DrawProperty(_playOnceProp, "Play Once", "If enabled, only triggers the dialogue and camera turn once.");
+        DrawProperty(_restoreCameraOnDialogueEndProp, "Restore Camera On Dialogue End", "If enabled, smoothly returns the camera to its original orientation after the dialogue finishes.");
+        EndCard();
+
+        serializedObject.ApplyModifiedProperties();
     }
 }

@@ -171,6 +171,11 @@ public class PlayerController : MonoBehaviour, ISaveable
     public bool WasInteractionExitedThisFrame => Time.frameCount == _interactionExitFrame;
     public IInteractable CurrentInteractable { get; private set; }
     public List<SceneSpawnEntry> SpawnPoints => _spawnPoints;
+    public Transform CameraHolder => _cameraHolder;
+    public float CameraPitch => _cameraPitch;
+    public float MinLookAngle => _minLookAngle;
+    public float MaxLookAngle => _maxLookAngle;
+    public bool IsExternalCameraRotationActive { get; set; }
     public static PlayerController Instance { get; private set; }
 
     #endregion
@@ -698,14 +703,57 @@ public class PlayerController : MonoBehaviour, ISaveable
     }
 
     /// <summary>
+    /// Sets the player's horizontal yaw (on transform) and vertical pitch (on _cameraHolder, clamped to look limits),
+    /// keeping internal _cameraPitch state synchronized so manual mouse control never snaps afterwards.
+    /// </summary>
+    public void SetLookAngles(float yawRotation, float pitchRotation)
+    {
+        transform.rotation = Quaternion.Euler(0f, yawRotation, 0f);
+        _cameraPitch = Mathf.Clamp(pitchRotation, _minLookAngle, _maxLookAngle);
+        _smoothedLookInput = Vector2.zero;
+
+        if (_cameraHolder != null)
+        {
+            _cameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
+        }
+    }
+
+    /// <summary>
+    /// Computes the target yaw (Y) and clamped pitch (X) needed for the player camera to look at a world position.
+    /// </summary>
+    public bool TryCalculateLookAnglesToPoint(Vector3 worldTarget, out float targetYaw, out float targetPitch)
+    {
+        Vector3 eyeOrigin = _cameraHolder != null ? _cameraHolder.position : (transform.position + Vector3.up * _standingCameraPosition.y);
+        Vector3 dir = worldTarget - eyeOrigin;
+        if (dir.sqrMagnitude < 0.0001f)
+        {
+            targetYaw = transform.eulerAngles.y;
+            targetPitch = _cameraPitch;
+            return false;
+        }
+
+        Quaternion lookRotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
+        targetYaw = lookRotation.eulerAngles.y;
+
+        float rawPitch = lookRotation.eulerAngles.x;
+        if (rawPitch > 180f)
+        {
+            rawPitch -= 360f;
+        }
+
+        targetPitch = Mathf.Clamp(rawPitch, _minLookAngle, _maxLookAngle);
+        return true;
+    }
+
+    /// <summary>
     /// Handles first-person camera rotation with smooth cinematic interpolation and pitch clamping.
     /// </summary>
     private void HandleCameraLook()
     {
         if (_cameraHolder == null) return;
 
-        // Stop camera rotation during inspection, when book is open, or when cursor is unlocked (e.g. menus/browser focus)
-        if (_isInteracting || Cursor.lockState != CursorLockMode.Locked || (UIManager.Instance != null && UIManager.Instance.IsBookOpen))
+        // Stop camera rotation during external scripted look-at, inspection, when book is open, or when cursor is unlocked
+        if (IsExternalCameraRotationActive || _isInteracting || Cursor.lockState != CursorLockMode.Locked || (UIManager.Instance != null && UIManager.Instance.IsBookOpen))
         {
             _smoothedLookInput = Vector2.zero;
             return;

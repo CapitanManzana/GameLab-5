@@ -1305,6 +1305,7 @@ GameObject:
   - component: {fileID: 318595248}
   - component: {fileID: 318595247}
   - component: {fileID: 318595246}
+  - component: {fileID: 318595251}
   m_Layer: 3
   m_Name: Neck_Part_0 (5)
   m_TagString: Untagged
@@ -1470,7 +1471,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1504,6 +1505,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &318595251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 318595244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1 &320085091
 GameObject:
   m_ObjectHideFlags: 0
@@ -1518,6 +1534,7 @@ GameObject:
   - component: {fileID: 320085096}
   - component: {fileID: 320085095}
   - component: {fileID: 320085098}
+  - component: {fileID: 320085099}
   m_Layer: 3
   m_Name: Neck_Part_0 (4)
   m_TagString: Untagged
@@ -1551,7 +1568,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1717,6 +1734,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &320085099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320085091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1001 &320963626
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2277,6 +2309,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 721898815}
     - target: {fileID: 2134374806334573034, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: _completedKofteVisual
+      value: 
+      objectReference: {fileID: 1998204086}
+    - target: {fileID: 2134374806334573034, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: _spriteCompletedKofte
+      value: 
+      objectReference: {fileID: -9026471561926947617, guid: 68069d95d00707344a4ed4a8f0aa8759, type: 3}
+    - target: {fileID: 2134374806334573034, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
       value: 92348742541312
       objectReference: {fileID: 0}
@@ -2448,6 +2488,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3998269782827931455, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 414958333}
+    - targetCorrespondingSourceObject: {fileID: 3998269782827931455, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1998204087}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
 --- !u!4 &372226746 stripped
@@ -3352,6 +3395,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &509548568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3592,6 +3636,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &519965904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4526,6 +4571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &590142658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4822,6 +4868,7 @@ GameObject:
   - component: {fileID: 618723663}
   - component: {fileID: 618723662}
   - component: {fileID: 618723665}
+  - component: {fileID: 618723666}
   m_Layer: 3
   m_Name: Neck_Part_0 (2)
   m_TagString: Untagged
@@ -4855,7 +4902,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5021,6 +5068,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &618723666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618723658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1 &629657097
 GameObject:
   m_ObjectHideFlags: 0
@@ -7945,6 +8007,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &934665131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9060,6 +9123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &1109053689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10258,6 +10322,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &1250753735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10439,6 +10504,7 @@ GameObject:
   - component: {fileID: 1252399782}
   - component: {fileID: 1252399781}
   - component: {fileID: 1252399784}
+  - component: {fileID: 1252399785}
   m_Layer: 3
   m_Name: Neck_Part_0
   m_TagString: Untagged
@@ -10472,7 +10538,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -10638,6 +10704,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &1252399785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252399777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1 &1277999796
 GameObject:
   m_ObjectHideFlags: 0
@@ -11971,6 +12052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &1545493716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12131,6 +12213,7 @@ GameObject:
   - component: {fileID: 1575863070}
   - component: {fileID: 1575863069}
   - component: {fileID: 1575863072}
+  - component: {fileID: 1575863073}
   m_Layer: 3
   m_Name: Neck_Part_0 (3)
   m_TagString: Untagged
@@ -12164,7 +12247,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12330,6 +12413,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &1575863073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575863065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1 &1576802739
 GameObject:
   m_ObjectHideFlags: 0
@@ -12883,9 +12981,11 @@ MonoBehaviour:
   - {fileID: 1062766189}
   - {fileID: 414958332}
   _bedSpritesParent: {fileID: 1720857640}
+  _completedKofteVisual: {fileID: 0}
   _bedVisualCollar: {fileID: 0}
   _bedVisualDress: {fileID: 0}
   _bedVisualSleeve: {fileID: 0}
+  _spriteCompletedKofte: {fileID: -9026471561926947617, guid: 68069d95d00707344a4ed4a8f0aa8759, type: 3}
   _spriteCollar: {fileID: 0}
   _spriteDress: {fileID: 0}
   _spriteSleeve: {fileID: 0}
@@ -14622,6 +14722,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &1767422474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14794,6 +14895,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &1773248395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15830,6 +15932,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &1976231088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15902,6 +16005,98 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &1998204086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1998204087}
+  - component: {fileID: 1998204088}
+  m_Layer: 0
+  m_Name: CompletedKofteVisual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1998204087
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998204086}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.61543435, y: 0.3481962, z: -0.3481962, w: -0.61543435}
+  m_LocalPosition: {x: 0, y: 0.501, z: 0}
+  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1720857640}
+  m_LocalEulerAnglesHint: {x: 90, y: 211, z: 0}
+--- !u!212 &1998204088
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998204086}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -9026471561926947617, guid: 68069d95d00707344a4ed4a8f0aa8759, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 16.4, y: 23.6}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &2000236765
 GameObject:
   m_ObjectHideFlags: 0
@@ -16183,6 +16378,7 @@ GameObject:
   - component: {fileID: 2036528879}
   - component: {fileID: 2036528878}
   - component: {fileID: 2036528881}
+  - component: {fileID: 2036528882}
   m_Layer: 3
   m_Name: Neck_Part_0 (1)
   m_TagString: Untagged
@@ -16216,7 +16412,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16382,6 +16578,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &2036528882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036528874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1 &2081578498
 GameObject:
   m_ObjectHideFlags: 0
@@ -19330,6 +19541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!114 &8858488905873527002
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,12 +12,15 @@ using UnityEngine;
  * TIMELINE & RULES:
  * 1. The player finds dress pieces scattered in the dormitory.
  * 2. When pieces are collected, their 2D/3D sprite appears on top of the bed in the 3D world and stays there.
- * 3. Pieces stay on the bed across gameplay, saving, loading, and puzzle solving.
- * 4. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (_tabletopUI).
+ * 3. While the puzzle is unsolved (!IsSolved), collected individual pieces remain visible on the bed and
+ *    _completedKofteVisual stays hidden (SetActive(false)).
+ * 4. Once all pieces are gathered, interacting with the bed opens the tabletop repair UI (_tabletopUI)
+ *    and hides all bed visuals during the sewing minigame (_isSewingActive).
  * 5. When adjacent pieces are dragged into position, SeamLine components appear.
  * 6. Clicking each seam sews it. When all seams are completed, the puzzle finishes,
  *    automatically closes the sewing screen, and triggers the completion DialogTrigger.
- * 7. When completed or loaded as solved, all pieces/sprites remain permanently visible on the bed.
+ * 7. When completed or loaded as solved (IsSolved), all individual pieces on the bed are hidden and
+ *    _completedKofteVisual (Full_Dress.PNG) is activated on the bed.
  * =========================================================================================================
  */
 /// <summary>
@@ -36,6 +39,9 @@ public class StitchesPuzzle : Puzzle
     [Tooltip("Optional parent transform for bed sprites. If null, uses this GameObject transform.")]
     [SerializeField] private Transform _bedSpritesParent;
 
+    [Tooltip("Visual GameObject on the bed representing the completed/mended Kofte dress (Full_Dress.PNG). Active only when the puzzle is solved.")]
+    [SerializeField] private GameObject _completedKofteVisual;
+
     [Tooltip("Direct reference to the Collar bed sprite GameObject.")]
     [SerializeField] private GameObject _bedVisualCollar;
 
@@ -46,6 +52,9 @@ public class StitchesPuzzle : Puzzle
     [SerializeField] private GameObject _bedVisualSleeve;
 
     [Header("Fallback Sprites")]
+    [Tooltip("Completed Kofte sprite (Full_Dress.PNG) used if _completedKofteVisual is generated dynamically.")]
+    [SerializeField] private Sprite _spriteCompletedKofte;
+
     [Tooltip("Collar sprite (samiDressTop) used if 3D sprites are generated dynamically.")]
     [SerializeField] private Sprite _spriteCollar;
 
@@ -91,6 +100,7 @@ public class StitchesPuzzle : Puzzle
     public bool HasAllPieces => _gatheredPieces >= _totalPiecesNeeded;
     public int TotalSeamsCount => (_seams != null && _seams.Length > 0) ? _seams.Length : 4;
 
+    public GameObject CompletedKofteVisual => _completedKofteVisual;
     public GameObject BedVisualCollar => _bedVisualCollar;
     public GameObject BedVisualDress => _bedVisualDress;
     public GameObject BedVisualSleeve => _bedVisualSleeve;
@@ -139,6 +149,17 @@ public class StitchesPuzzle : Puzzle
 
         EnsureBedVisualsConfigured();
     }
+
+#if UNITY_EDITOR
+    protected override void OnValidate()
+    {
+        base.OnValidate();
+        if (_spriteCompletedKofte == null)
+        {
+            _spriteCompletedKofte = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Kofte/Full_Dress.PNG");
+        }
+    }
+#endif
 
     private void Start()
     {
@@ -232,7 +253,7 @@ public class StitchesPuzzle : Puzzle
 
         _isSewingActive = false;
 
-        // Mark puzzle complete
+        // Mark puzzle complete (hides individual pieces and activates _completedKofteVisual)
         CompletePuzzle();
 
         // Exit sewing screen and restore first-person exploration control
@@ -346,9 +367,6 @@ public class StitchesPuzzle : Puzzle
     }
 
     /// <summary>
-    /// Ensures all seam lines remain at the top of the hierarchy, rendered on top of the dress pieces.
-    /// </summary>
-    /// <summary>
     /// Synchronizes all Tabletop UI slots with their draggables, and ensures all SeamLines are activated and linked.
     /// </summary>
     public void ConfigureTabletopSlotsAndPieces()
@@ -385,6 +403,9 @@ public class StitchesPuzzle : Puzzle
         }
     }
 
+    /// <summary>
+    /// Ensures all seam lines remain at the top of the hierarchy, rendered on top of the dress pieces.
+    /// </summary>
     public void EnsureSeamsOnTop()
     {
         if ((_seams == null || _seams.Length == 0) && _tabletopUI != null)
@@ -424,55 +445,75 @@ public class StitchesPuzzle : Puzzle
         }
     }
 
+    private bool IsCompletedKofteObject(GameObject obj)
+    {
+        if (obj == null) return false;
+        if (_completedKofteVisual != null && obj == _completedKofteVisual) return true;
+        string n = obj.name;
+        return string.Equals(n, "CompletedKofteVisual", System.StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(n, "Full_Dress", System.StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(n, "Full_Dress_0", System.StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void HideAllIndividualBedPieces()
+    {
+        if (_bedVisualCollar != null && _bedVisualCollar.activeSelf) _bedVisualCollar.SetActive(false);
+        if (_bedVisualDress != null && _bedVisualDress.activeSelf) _bedVisualDress.SetActive(false);
+        if (_bedVisualSleeve != null && _bedVisualSleeve.activeSelf) _bedVisualSleeve.SetActive(false);
+
+        if (_bedVisualPieces != null)
+        {
+            for (int i = 0; i < _bedVisualPieces.Length; i++)
+            {
+                GameObject visual = _bedVisualPieces[i];
+                if (visual != null && !IsCompletedKofteObject(visual) && visual.activeSelf)
+                {
+                    if (visual.GetComponent<PuzzlePickableObject>() != null) continue;
+                    visual.SetActive(false);
+                }
+            }
+        }
+
+        if (_bedSpritesParent != null)
+        {
+            for (int i = 0; i < _bedSpritesParent.childCount; i++)
+            {
+                Transform child = _bedSpritesParent.GetChild(i);
+                if (child != null && !IsCompletedKofteObject(child.gameObject) && child.gameObject.activeSelf)
+                {
+                    if (child.GetComponent<PuzzlePickableObject>() != null) continue;
+                    child.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        DressPiecePickup[] allPickups = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include);
+        if (allPickups != null)
+        {
+            foreach (var p in allPickups)
+            {
+                if (p != null && p.BedVisualObject != null && !IsCompletedKofteObject(p.BedVisualObject) && p.BedVisualObject.activeSelf)
+                {
+                    if (p.BedVisualObject.GetComponent<PuzzlePickableObject>() != null) continue;
+                    p.BedVisualObject.SetActive(false);
+                }
+            }
+        }
+    }
+
     /// <summary>
-    /// Explicitly sets the visibility of the 3D dress sprites on top of the bed.
+    /// Explicitly sets the visibility of all 3D dress sprites on top of the bed (both individual pieces and completed Kofte).
     /// Used to hide them while the player is sewing in the tabletop minigame.
     /// </summary>
     public void SetBedVisualsVisible(bool visible)
     {
         if (!visible)
         {
-            if (_bedVisualCollar != null && _bedVisualCollar.activeSelf) _bedVisualCollar.SetActive(false);
-            if (_bedVisualDress != null && _bedVisualDress.activeSelf) _bedVisualDress.SetActive(false);
-            if (_bedVisualSleeve != null && _bedVisualSleeve.activeSelf) _bedVisualSleeve.SetActive(false);
+            HideAllIndividualBedPieces();
 
-            if (_bedVisualPieces != null)
+            if (_completedKofteVisual != null && _completedKofteVisual.activeSelf)
             {
-                for (int i = 0; i < _bedVisualPieces.Length; i++)
-                {
-                    GameObject visual = _bedVisualPieces[i];
-                    if (visual != null && visual.activeSelf)
-                    {
-                        if (visual.GetComponent<PuzzlePickableObject>() != null) continue;
-                        visual.SetActive(false);
-                    }
-                }
-            }
-
-            if (_bedSpritesParent != null)
-            {
-                for (int i = 0; i < _bedSpritesParent.childCount; i++)
-                {
-                    Transform child = _bedSpritesParent.GetChild(i);
-                    if (child != null && child.gameObject.activeSelf)
-                    {
-                        if (child.GetComponent<PuzzlePickableObject>() != null) continue;
-                        child.gameObject.SetActive(false);
-                    }
-                }
-            }
-
-            DressPiecePickup[] allPickups = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            if (allPickups != null)
-            {
-                foreach (var p in allPickups)
-                {
-                    if (p != null && p.BedVisualObject != null && p.BedVisualObject.activeSelf)
-                    {
-                        if (p.BedVisualObject.GetComponent<PuzzlePickableObject>() != null) continue;
-                        p.BedVisualObject.SetActive(false);
-                    }
-                }
+                _completedKofteVisual.SetActive(false);
             }
         }
         else
@@ -484,15 +525,16 @@ public class StitchesPuzzle : Puzzle
 
     /// <summary>
     /// Synchronizes the active state of all 3D sprites on top of the bed based on
-    /// collected pieces and puzzle completion status.
-    /// Once collected or solved, sprites remain permanently on the bed.
-    /// When sewing in the minigame, sprites remain hidden.
+    /// collected pieces and puzzle completion status:
+    /// - During sewing (_isSewingActive): hides ALL bed visuals (individual pieces and _completedKofteVisual).
+    /// - When solved (IsSolved): hides all individual pieces and activates _completedKofteVisual.
+    /// - While unsolved (!IsSolved): keeps _completedKofteVisual deactivated and activates only collected individual pieces.
     /// </summary>
     public void UpdateBedVisuals()
     {
         EnsureBedVisualsConfigured();
 
-        // While sewing, hide all bed sprites
+        // 1. While sewing in the minigame, hide all bed visuals (pieces + completed Kofte)
         if (_isSewingActive)
         {
             SetBedVisualsVisible(false);
@@ -501,8 +543,29 @@ public class StitchesPuzzle : Puzzle
 
         bool puzzleSolved = IsSolved;
 
-        // 1. Check all DressPiecePickups in the scene (including inactive ones)
-        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        // 2. When the puzzle is solved, hide all individual pieces and show the completed Kofte visual
+        if (puzzleSolved)
+        {
+            HideAllIndividualBedPieces();
+
+            if (_completedKofteVisual != null)
+            {
+                if (!_completedKofteVisual.activeSelf)
+                {
+                    _completedKofteVisual.SetActive(true);
+                }
+            }
+            return;
+        }
+
+        // 3. While the puzzle is NOT solved, ensure _completedKofteVisual remains hidden
+        if (_completedKofteVisual != null && _completedKofteVisual.activeSelf)
+        {
+            _completedKofteVisual.SetActive(false);
+        }
+
+        // 4. Check all DressPiecePickups in the scene (including inactive ones) and activate collected pieces
+        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include);
         HashSet<GameObject> controlledVisuals = new HashSet<GameObject>();
 
         if (allPieces != null && allPieces.Length > 0)
@@ -512,8 +575,7 @@ public class StitchesPuzzle : Puzzle
             {
                 if (piece == null) continue;
 
-                // Ignore inactive objects that are not marked collected
-                bool isCollected = puzzleSolved || piece.IsPickedUp;
+                bool isCollected = piece.IsPickedUp;
                 if (!isCollected && SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(piece.UniqueId))
                 {
                     isCollected = true;
@@ -530,7 +592,7 @@ public class StitchesPuzzle : Puzzle
                 }
 
                 GameObject visual = GetVisualForPiece(piece);
-                if (visual != null)
+                if (visual != null && !IsCompletedKofteObject(visual))
                 {
                     if (visual.activeSelf != isCollected)
                     {
@@ -540,47 +602,25 @@ public class StitchesPuzzle : Puzzle
                 }
             }
 
-            if (!puzzleSolved)
-            {
-                _gatheredPieces = Mathf.Clamp(collectedCount, 0, _totalPiecesNeeded);
-            }
+            _gatheredPieces = Mathf.Clamp(collectedCount, 0, _totalPiecesNeeded);
         }
 
-        // 2. Also update any visuals in _bedVisualPieces that weren't controlled by a direct pickup mapping
+        // 5. Update any visuals in _bedVisualPieces that weren't controlled by a direct pickup mapping
         if (_bedVisualPieces != null)
         {
             for (int i = 0; i < _bedVisualPieces.Length; i++)
             {
                 GameObject visual = _bedVisualPieces[i];
-                if (visual == null) continue;
+                if (visual == null || IsCompletedKofteObject(visual)) continue;
 
                 if (visual.GetComponent<PuzzlePickableObject>() != null) continue;
 
                 if (!controlledVisuals.Contains(visual))
                 {
-                    bool active = puzzleSolved || (i < _gatheredPieces);
+                    bool active = i < _gatheredPieces;
                     if (visual.activeSelf != active)
                     {
                         visual.SetActive(active);
-                    }
-                }
-            }
-        }
-
-        // 3. Ensure named references stay updated if not touched yet
-        if (puzzleSolved)
-        {
-            if (_bedVisualCollar != null && !_bedVisualCollar.activeSelf) _bedVisualCollar.SetActive(true);
-            if (_bedVisualDress != null && !_bedVisualDress.activeSelf) _bedVisualDress.SetActive(true);
-            if (_bedVisualSleeve != null && !_bedVisualSleeve.activeSelf) _bedVisualSleeve.SetActive(true);
-            if (_bedSpritesParent != null)
-            {
-                for (int i = 0; i < _bedSpritesParent.childCount; i++)
-                {
-                    Transform child = _bedSpritesParent.GetChild(i);
-                    if (child != null && !child.gameObject.activeSelf && child.GetComponent<PuzzlePickableObject>() == null)
-                    {
-                        child.gameObject.SetActive(true);
                     }
                 }
             }
@@ -634,6 +674,7 @@ public class StitchesPuzzle : Puzzle
 
     /// <summary>
     /// Auto-detects or creates the 3D sprite visual objects on the bed if not assigned in Inspector.
+    /// Ensures _completedKofteVisual is resolved and excluded from the individual _bedVisualPieces list.
     /// </summary>
     public void EnsureBedVisualsConfigured()
     {
@@ -648,7 +689,17 @@ public class StitchesPuzzle : Puzzle
 
         Transform parent = _bedSpritesParent != null ? _bedSpritesParent : transform;
 
-        // 1. If _bedVisualPieces is empty or incomplete, populate from _bedSpritesParent or DressPiecePickups
+        // 0. Resolve or create _completedKofteVisual first so it is never mistaken for an individual piece
+        if (_completedKofteVisual == null)
+        {
+            Transform foundCompleted = parent.Find("CompletedKofteVisual") ?? parent.Find("Full_Dress") ?? parent.Find("Full_Dress_0");
+            if (foundCompleted != null)
+            {
+                _completedKofteVisual = foundCompleted.gameObject;
+            }
+        }
+
+        // 1. If _bedVisualPieces is empty or incomplete, populate from _bedSpritesParent or DressPiecePickups (excluding _completedKofteVisual)
         if (_bedVisualPieces == null || _bedVisualPieces.Length < _totalPiecesNeeded)
         {
             List<GameObject> visualsList = new List<GameObject>();
@@ -657,18 +708,24 @@ public class StitchesPuzzle : Puzzle
             {
                 for (int i = 0; i < _bedSpritesParent.childCount; i++)
                 {
-                    visualsList.Add(_bedSpritesParent.GetChild(i).gameObject);
+                    GameObject childObj = _bedSpritesParent.GetChild(i).gameObject;
+                    if (childObj != null && !IsCompletedKofteObject(childObj))
+                    {
+                        visualsList.Add(childObj);
+                    }
                 }
             }
 
             if (visualsList.Count < _totalPiecesNeeded)
             {
-                DressPiecePickup[] allPickups = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                DressPiecePickup[] allPickups = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include);
                 if (allPickups != null)
                 {
                     foreach (var p in allPickups)
                     {
-                        if (p != null && p.BedVisualObject != null && !visualsList.Contains(p.BedVisualObject))
+                        if (p != null && p.BedVisualObject != null &&
+                            !IsCompletedKofteObject(p.BedVisualObject) &&
+                            !visualsList.Contains(p.BedVisualObject))
                         {
                             visualsList.Add(p.BedVisualObject);
                         }
@@ -704,6 +761,24 @@ public class StitchesPuzzle : Puzzle
             (_bedVisualPieces == null || _bedVisualPieces.Length == 0))
         {
             CreateRuntimeBedSprites(parent);
+        }
+
+        // 4. Fallback creation for _completedKofteVisual if still not present in the hierarchy
+        if (_completedKofteVisual == null && _spriteCompletedKofte != null)
+        {
+            Vector3 refPos = new Vector3(0f, 0.501f, 0f);
+            Quaternion refRot = Quaternion.Euler(90f, 211f, 0f);
+            Vector3 refScale = new Vector3(0.04f, 0.04f, 0.04f);
+
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 0 && _bedVisualPieces[0] != null)
+            {
+                Transform refT = _bedVisualPieces[0].transform;
+                refPos = refT.localPosition;
+                refRot = refT.localRotation;
+                refScale = refT.localScale;
+            }
+
+            _completedKofteVisual = CreateSpriteObject("CompletedKofteVisual", parent, _spriteCompletedKofte, refPos, refRot, refScale, 2);
         }
     }
 
@@ -805,7 +880,7 @@ public class StitchesPuzzle : Puzzle
     {
         base.LoadData(data);
 
-        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        DressPiecePickup[] allPieces = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include);
 
         if (IsSolved)
         {

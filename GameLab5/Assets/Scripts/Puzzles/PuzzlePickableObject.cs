@@ -87,6 +87,11 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
         {
             TryGetComponent(out _pickupDialogTrigger);
         }
+
+        if (GetComponentInParent<InteractableHighlighter>() == null && GetComponentInChildren<InteractableHighlighter>(true) == null)
+        {
+            gameObject.AddComponent<InteractableHighlighter>();
+        }
     }
 
     protected virtual void Start()
@@ -168,7 +173,7 @@ public abstract class PuzzlePickableObject : MonoBehaviour, IInteractable, ISave
 
         string prefix = id.Substring(0, lastDot + 1);
 
-        PuzzlePickableObject[] allPickups = FindObjectsByType<PuzzlePickableObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        PuzzlePickableObject[] allPickups = FindObjectsByType<PuzzlePickableObject>(FindObjectsInactive.Include);
         int collectedInGroup = 0;
         int totalInGroup = 0;
 
