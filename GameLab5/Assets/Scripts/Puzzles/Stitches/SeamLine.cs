@@ -20,7 +20,7 @@ using TMPro;
 /// <summary>
 /// Clickable seam line or stitch point that appears when adjacent pieces are placed and sews when clicked.
 /// </summary>
-public class SeamLine : MonoBehaviour, IPointerClickHandler
+public class SeamLine : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
 {
     [Header("Puzzle Reference")]
     [Tooltip("The StitchesPuzzle controller managing this minigame.")]
@@ -66,6 +66,13 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
 
     public bool IsSewn => _isSewn;
 
+    public void SetPuzzle(StitchesPuzzle puzzle) => _stitchesPuzzle = puzzle;
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        // Required for Unity EventSystem click detection
+    }
+
     private void Awake()
     {
         if (_seamGraphic == null)
@@ -92,7 +99,7 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
 
         if (_stitchesPuzzle == null)
         {
-            _stitchesPuzzle = UnityEngine.Object.FindAnyObjectByType<StitchesPuzzle>();
+            _stitchesPuzzle = UnityEngine.Object.FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
         }
 
         // Start hidden until pieces are placed
@@ -144,6 +151,10 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
             {
                 _seamGraphic.color = _unsewnColor;
             }
+        }
+        else
+        {
+            SetVisible(false);
         }
     }
 
@@ -247,9 +258,14 @@ public class SeamLine : MonoBehaviour, IPointerClickHandler
         CheckAdjacentCondition();
     }
 
-    private void SetVisible(bool visible)
+    public void SetVisible(bool visible)
     {
         _isVisible = visible;
+
+        if (visible && !gameObject.activeSelf)
+        {
+            gameObject.SetActive(true);
+        }
 
         if (_canvasGroup != null)
         {

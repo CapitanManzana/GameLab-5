@@ -27,7 +27,7 @@ public class StitchesPuzzle : Puzzle
 {
     [Header("Dress Pieces Requirements")]
     [Tooltip("Total number of dress pieces required to start mending.")]
-    [SerializeField] private int _totalPiecesNeeded = 3;
+    [SerializeField] private int _totalPiecesNeeded = 6;
 
     [Tooltip("3D visual props or sprites on the bed that activate as pieces are collected.")]
     [SerializeField] private GameObject[] _bedVisualPieces;
@@ -89,7 +89,7 @@ public class StitchesPuzzle : Puzzle
     public int GatheredPieces => _gatheredPieces;
     public int TotalPiecesNeeded => _totalPiecesNeeded;
     public bool HasAllPieces => _gatheredPieces >= _totalPiecesNeeded;
-    public int TotalSeamsCount => (_seams != null && _seams.Length > 0) ? _seams.Length : _totalPiecesNeeded;
+    public int TotalSeamsCount => (_seams != null && _seams.Length > 0) ? _seams.Length : 4;
 
     public GameObject BedVisualCollar => _bedVisualCollar;
     public GameObject BedVisualDress => _bedVisualDress;
@@ -148,11 +148,7 @@ public class StitchesPuzzle : Puzzle
         }
 
         // Auto-detect seams if not assigned in Inspector
-        if ((_seams == null || _seams.Length == 0) && _tabletopUI != null)
-        {
-            _seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
-        }
-
+        ConfigureTabletopSlotsAndPieces();
         EnsureBedVisualsConfigured();
         UpdateBedVisuals();
 
@@ -340,6 +336,7 @@ public class StitchesPuzzle : Puzzle
         // Activate tabletop UI once camera blend completes
         if (_tabletopUI != null)
         {
+            ConfigureTabletopSlotsAndPieces();
             _tabletopUI.SetActive(true);
             EnsureSeamsOnTop();
         }
@@ -351,6 +348,43 @@ public class StitchesPuzzle : Puzzle
     /// <summary>
     /// Ensures all seam lines remain at the top of the hierarchy, rendered on top of the dress pieces.
     /// </summary>
+    /// <summary>
+    /// Synchronizes all Tabletop UI slots with their draggables, and ensures all SeamLines are activated and linked.
+    /// </summary>
+    public void ConfigureTabletopSlotsAndPieces()
+    {
+        if (_tabletopUI == null) return;
+
+        // 1. Auto-link DropSlots and their accepted Draggables
+        UIDropSlot[] slots = _tabletopUI.GetComponentsInChildren<UIDropSlot>(true);
+        if (slots != null)
+        {
+            foreach (var slot in slots)
+            {
+                if (slot != null && slot.AcceptedDraggable != null)
+                {
+                    slot.AcceptedDraggable.TargetSlot = slot.GetComponent<RectTransform>();
+                }
+            }
+        }
+
+        // 2. Auto-detect and configure all SeamLines (including inactive ones)
+        SeamLine[] seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
+        if (seams != null && seams.Length > 0)
+        {
+            _seams = seams;
+            foreach (var seam in _seams)
+            {
+                if (seam != null)
+                {
+                    seam.gameObject.SetActive(true);
+                    seam.SetPuzzle(this);
+                    seam.CheckAdjacentCondition();
+                }
+            }
+        }
+    }
+
     public void EnsureSeamsOnTop()
     {
         if ((_seams == null || _seams.Length == 0) && _tabletopUI != null)
@@ -409,8 +443,34 @@ public class StitchesPuzzle : Puzzle
                     GameObject visual = _bedVisualPieces[i];
                     if (visual != null && visual.activeSelf)
                     {
-                        if (visual.GetComponent<DressPiecePickup>() != null) continue;
+                        if (visual.GetComponent<PuzzlePickableObject>() != null) continue;
                         visual.SetActive(false);
+                    }
+                }
+            }
+
+            if (_bedSpritesParent != null)
+            {
+                for (int i = 0; i < _bedSpritesParent.childCount; i++)
+                {
+                    Transform child = _bedSpritesParent.GetChild(i);
+                    if (child != null && child.gameObject.activeSelf)
+                    {
+                        if (child.GetComponent<PuzzlePickableObject>() != null) continue;
+                        child.gameObject.SetActive(false);
+                    }
+                }
+            }
+
+            DressPiecePickup[] allPickups = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            if (allPickups != null)
+            {
+                foreach (var p in allPickups)
+                {
+                    if (p != null && p.BedVisualObject != null && p.BedVisualObject.activeSelf)
+                    {
+                        if (p.BedVisualObject.GetComponent<PuzzlePickableObject>() != null) continue;
+                        p.BedVisualObject.SetActive(false);
                     }
                 }
             }
@@ -432,7 +492,7 @@ public class StitchesPuzzle : Puzzle
     {
         EnsureBedVisualsConfigured();
 
-        // While sewing, hide the bed sprites
+        // While sewing, hide all bed sprites
         if (_isSewingActive)
         {
             SetBedVisualsVisible(false);
@@ -452,10 +512,16 @@ public class StitchesPuzzle : Puzzle
             {
                 if (piece == null) continue;
 
+                // Ignore inactive objects that are not marked collected
                 bool isCollected = puzzleSolved || piece.IsPickedUp;
                 if (!isCollected && SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(piece.UniqueId))
                 {
                     isCollected = true;
+                }
+
+                if (!piece.gameObject.activeInHierarchy && !isCollected)
+                {
+                    continue;
                 }
 
                 if (isCollected)
@@ -488,7 +554,6 @@ public class StitchesPuzzle : Puzzle
                 GameObject visual = _bedVisualPieces[i];
                 if (visual == null) continue;
 
-                // Safety guard: do not disable a world collectible if it was accidentally referenced
                 if (visual.GetComponent<PuzzlePickableObject>() != null) continue;
 
                 if (!controlledVisuals.Contains(visual))
@@ -508,6 +573,17 @@ public class StitchesPuzzle : Puzzle
             if (_bedVisualCollar != null && !_bedVisualCollar.activeSelf) _bedVisualCollar.SetActive(true);
             if (_bedVisualDress != null && !_bedVisualDress.activeSelf) _bedVisualDress.SetActive(true);
             if (_bedVisualSleeve != null && !_bedVisualSleeve.activeSelf) _bedVisualSleeve.SetActive(true);
+            if (_bedSpritesParent != null)
+            {
+                for (int i = 0; i < _bedSpritesParent.childCount; i++)
+                {
+                    Transform child = _bedSpritesParent.GetChild(i);
+                    if (child != null && !child.gameObject.activeSelf && child.GetComponent<PuzzlePickableObject>() == null)
+                    {
+                        child.gameObject.SetActive(true);
+                    }
+                }
+            }
         }
     }
 
@@ -525,20 +601,32 @@ public class StitchesPuzzle : Puzzle
 
         string name = (piece.PieceName + " " + piece.gameObject.name).ToLowerInvariant();
 
-        if (name.Contains("collar") || name.Contains("cuello") || name.Contains("krage") || name.Contains("piece 1") || name.Contains("piece1") || name.Contains("top"))
+        if (name.Contains("collar") || name.Contains("cuello") || name.Contains("neck") || name.Contains("krage") || name.Contains("piece 1") || name.Contains("piece1") || name.Contains("top"))
         {
             if (_bedVisualCollar != null) return _bedVisualCollar;
             if (_bedVisualPieces != null && _bedVisualPieces.Length > 0 && _bedVisualPieces[0] != null) return _bedVisualPieces[0];
         }
+        else if (name.Contains("body") || name.Contains("cuerpo") || name.Contains("torso"))
+        {
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 1 && _bedVisualPieces[1] != null) return _bedVisualPieces[1];
+        }
         else if (name.Contains("dress") || name.Contains("vestido") || name.Contains("kjole") || name.Contains("piece 2") || name.Contains("piece2") || name.Contains("bottom"))
         {
             if (_bedVisualDress != null) return _bedVisualDress;
-            if (_bedVisualPieces != null && _bedVisualPieces.Length > 1 && _bedVisualPieces[1] != null) return _bedVisualPieces[1];
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 2 && _bedVisualPieces[2] != null) return _bedVisualPieces[2];
         }
-        else if (name.Contains("sleeve") || name.Contains("manga") || name.Contains("erme") || name.Contains("piece 3") || name.Contains("piece3"))
+        else if (name.Contains("left arm") || name.Contains("manga izq") || name.Contains("sleeve") || name.Contains("manga"))
         {
             if (_bedVisualSleeve != null) return _bedVisualSleeve;
-            if (_bedVisualPieces != null && _bedVisualPieces.Length > 2 && _bedVisualPieces[2] != null) return _bedVisualPieces[2];
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 3 && _bedVisualPieces[3] != null) return _bedVisualPieces[3];
+        }
+        else if (name.Contains("right arm") || name.Contains("manga der") || name.Contains("rignt arm"))
+        {
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 4 && _bedVisualPieces[4] != null) return _bedVisualPieces[4];
+        }
+        else if (name.Contains("belt") || name.Contains("cinturon") || name.Contains("belte"))
+        {
+            if (_bedVisualPieces != null && _bedVisualPieces.Length > 5 && _bedVisualPieces[5] != null) return _bedVisualPieces[5];
         }
 
         return null;
@@ -549,9 +637,52 @@ public class StitchesPuzzle : Puzzle
     /// </summary>
     public void EnsureBedVisualsConfigured()
     {
+        if (_bedSpritesParent == null)
+        {
+            GameObject pv = GameObject.Find("Parts Visuals");
+            if (pv != null)
+            {
+                _bedSpritesParent = pv.transform;
+            }
+        }
+
         Transform parent = _bedSpritesParent != null ? _bedSpritesParent : transform;
 
-        // 1. Search for existing child objects
+        // 1. If _bedVisualPieces is empty or incomplete, populate from _bedSpritesParent or DressPiecePickups
+        if (_bedVisualPieces == null || _bedVisualPieces.Length < _totalPiecesNeeded)
+        {
+            List<GameObject> visualsList = new List<GameObject>();
+
+            if (_bedSpritesParent != null && _bedSpritesParent.childCount > 0)
+            {
+                for (int i = 0; i < _bedSpritesParent.childCount; i++)
+                {
+                    visualsList.Add(_bedSpritesParent.GetChild(i).gameObject);
+                }
+            }
+
+            if (visualsList.Count < _totalPiecesNeeded)
+            {
+                DressPiecePickup[] allPickups = FindObjectsByType<DressPiecePickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                if (allPickups != null)
+                {
+                    foreach (var p in allPickups)
+                    {
+                        if (p != null && p.BedVisualObject != null && !visualsList.Contains(p.BedVisualObject))
+                        {
+                            visualsList.Add(p.BedVisualObject);
+                        }
+                    }
+                }
+            }
+
+            if (visualsList.Count > 0)
+            {
+                _bedVisualPieces = visualsList.ToArray();
+            }
+        }
+
+        // 2. Search for legacy named objects
         if (_bedVisualCollar == null)
         {
             Transform t = parent.Find("BedSprite_Collar");
@@ -568,18 +699,7 @@ public class StitchesPuzzle : Puzzle
             if (t != null) _bedVisualSleeve = t.gameObject;
         }
 
-        // If _bedVisualPieces is empty but individual visuals exist, sync array
-        if ((_bedVisualPieces == null || _bedVisualPieces.Length == 0) &&
-            (_bedVisualCollar != null || _bedVisualDress != null || _bedVisualSleeve != null))
-        {
-            List<GameObject> list = new List<GameObject>();
-            if (_bedVisualCollar != null) list.Add(_bedVisualCollar);
-            if (_bedVisualDress != null) list.Add(_bedVisualDress);
-            if (_bedVisualSleeve != null) list.Add(_bedVisualSleeve);
-            _bedVisualPieces = list.ToArray();
-        }
-
-        // 2. If nothing exists at all, dynamically create the 3D sprite objects on top of the bed
+        // 3. Fallback: only if completely empty and no visuals exist
         if (_bedVisualCollar == null && _bedVisualDress == null && _bedVisualSleeve == null &&
             (_bedVisualPieces == null || _bedVisualPieces.Length == 0))
         {
@@ -667,6 +787,7 @@ public class StitchesPuzzle : Puzzle
             }
         }
 
+        ConfigureTabletopSlotsAndPieces();
         if (_seams != null)
         {
             for (int i = 0; i < _seams.Length; i++)

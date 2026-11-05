@@ -42,6 +42,18 @@ public class UIDropSlot : MonoBehaviour, IDropHandler
     private void Awake()
     {
         EnsureAcceptedDraggable();
+        if (_acceptedDraggable != null)
+        {
+            _acceptedDraggable.TargetSlot = GetComponent<RectTransform>();
+        }
+    }
+
+    private void Start()
+    {
+        if (_acceptedDraggable != null)
+        {
+            _acceptedDraggable.TargetSlot = GetComponent<RectTransform>();
+        }
     }
 
     /// <summary>
