@@ -278,6 +278,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3520fb17f43cbb546a185fd6c1af6f88, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 91796e96369dc3e42a7e4b8c631ce47d, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8f582fe1f133a6745985d616de32e515, type: 2}
     - target: {fileID: 919132149155446097, guid: 91796e96369dc3e42a7e4b8c631ce47d, type: 3}
       propertyPath: m_Name
       value: OutsideDoorFrame
