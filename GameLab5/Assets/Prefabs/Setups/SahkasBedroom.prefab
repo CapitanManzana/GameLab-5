@@ -357,6 +357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _uniqueId: 3de0d277_IncompleteDIalogTrigger
   _triggerMode: 1
   _dialogID: kofte.puzzle.incomplete
   _speakerSprite: {fileID: 0}
@@ -432,6 +433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _uniqueId: 81973c06_CompleteDIalogTrigger
   _triggerMode: 1
   _dialogID: kofte.puzzle.complete
   _speakerSprite: {fileID: 0}
@@ -1037,6 +1039,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: _triggerMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7083182570061240141, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: m_Name
       value: SAHKAS BED3
@@ -1171,10 +1177,10 @@ MonoBehaviour:
   _bedVisualPieces: []
   _bedSpritesParent: {fileID: 3998269782827931455}
   _completedKofteVisual: {fileID: 0}
-  _spriteCompletedKofte: {fileID: -9026471561926947617, guid: 68069d95d00707344a4ed4a8f0aa8759, type: 3}
   _bedVisualCollar: {fileID: 5436172909886566997}
   _bedVisualDress: {fileID: 7898156956444246349}
   _bedVisualSleeve: {fileID: 4202094379052893384}
+  _spriteCompletedKofte: {fileID: -9026471561926947617, guid: 68069d95d00707344a4ed4a8f0aa8759, type: 3}
   _spriteCollar: {fileID: 21300000, guid: 69f9c31ab4697a94c9e4370c8f3fbdcc, type: 3}
   _spriteDress: {fileID: 21300000, guid: 7d35833118949734cb2ab0c74c235a83, type: 3}
   _spriteSleeve: {fileID: 21300000, guid: d1d6c29c2b44df649a74a53d6c34e048, type: 3}
