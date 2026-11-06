@@ -170,6 +170,18 @@ MonoBehaviour:
     m_Localized: Samhandle
     m_Metadata:
       m_Items: []
+  - m_Id: 38981299249166
+    m_Localized: "G\xE5 til Gangen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249167
+    m_Localized: "G\xE5 til Klasserommet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249168
+    m_Localized: "G\xE5 til Soverommet"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

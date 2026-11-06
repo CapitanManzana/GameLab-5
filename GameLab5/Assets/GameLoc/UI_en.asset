@@ -170,6 +170,18 @@ MonoBehaviour:
     m_Localized: Interact
     m_Metadata:
       m_Items: []
+  - m_Id: 38981299249166
+    m_Localized: Go to Hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249167
+    m_Localized: Go to Classroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249168
+    m_Localized: Go to Bedroom
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

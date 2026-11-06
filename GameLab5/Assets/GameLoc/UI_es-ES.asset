@@ -170,6 +170,18 @@ MonoBehaviour:
     m_Localized: Interactuar
     m_Metadata:
       m_Items: []
+  - m_Id: 38981299249166
+    m_Localized: Ir al Pasillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249167
+    m_Localized: Ir a la Clase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249168
+    m_Localized: "Ir a la Habitaci\xF3n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

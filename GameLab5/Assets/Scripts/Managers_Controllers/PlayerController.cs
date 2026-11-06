@@ -1213,6 +1213,9 @@ public class PlayerController : MonoBehaviour, ISaveable
         if (lower == "go to" || lower == "ir a" || lower == "gå til") return "prompt.goto";
         if (lower == "exit dormitory" || lower == "salir del dormitorio" || lower == "forlat sovesalen") return "prompt.exit_dormitory";
         if (lower == "go to dormitory" || lower == "ir al dormitorio" || lower == "gå til sovesalen") return "prompt.goto_dormitory";
+        if (lower == "go to hallway" || lower == "ir al pasillo" || lower == "gå til gangen" || lower == "hallway" || lower == "pasillo" || lower == "gang") return "prompt.goto_hallway";
+        if (lower == "go to classroom" || lower == "ir a la clase" || lower == "ir al aula" || lower == "gå til klasserommet" || lower == "classroom" || lower == "clase" || lower == "aula" || lower == "klasserom") return "prompt.goto_classroom";
+        if (lower == "go to bedroom" || lower == "ir a la habitación" || lower == "ir a la habitacion" || lower == "gå til soverommet" || lower == "bedroom" || lower == "habitación" || lower == "habitacion" || lower == "soverom") return "prompt.goto_bedroom";
         if (lower == "pick up collar" || lower == "recoger cuello" || lower == "plukk opp krage") return "prompt.pickup_collar";
         if (lower == "pick up dress" || lower == "recoger vestido" || lower == "plukk opp kjole") return "prompt.pickup_dress";
         if (lower == "pick up sleeve" || lower == "recoger manga" || lower == "plukk opp erme") return "prompt.pickup_sleeve";

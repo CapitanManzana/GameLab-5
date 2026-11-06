@@ -151,6 +151,138 @@ MonoBehaviour:
     m_Key: dialogue.trigger1
     m_Metadata:
       m_Items: []
+  - m_Id: 7437103604342784
+    m_Key: kofte.bag1.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498496
+    m_Key: sami.drum1.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498497
+    m_Key: sami.drum1.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498498
+    m_Key: dialogue.trigger2.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692800
+    m_Key: dialogue.trigger3.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692801
+    m_Key: dialogue.trigger4.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692802
+    m_Key: dialogue.trigger5.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464117669371904
+    m_Key: bedroom.door1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608000
+    m_Key: bed1.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608001
+    m_Key: bed1.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608002
+    m_Key: bed1.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608003
+    m_Key: bed2.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608004
+    m_Key: bed2.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608005
+    m_Key: bed2.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190912
+    m_Key: bed2.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190913
+    m_Key: bed3.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190914
+    m_Key: bed3.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190915
+    m_Key: bed3.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190916
+    m_Key: bed4.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190917
+    m_Key: bed4.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190918
+    m_Key: bed4.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190919
+    m_Key: bed4.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190920
+    m_Key: bed5.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190921
+    m_Key: bed5.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190922
+    m_Key: girls.journal.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190923
+    m_Key: girls.journal.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190924
+    m_Key: candy.box.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190925
+    m_Key: candy.box.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190926
+    m_Key: girls.doll.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190927
+    m_Key: knife.seeth.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190928
+    m_Key: knife.seeth.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190929
+    m_Key: wooden.toys.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190930
+    m_Key: wooden.toys.2
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

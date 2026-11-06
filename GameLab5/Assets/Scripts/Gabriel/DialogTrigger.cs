@@ -168,7 +168,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
 
     #region IInteractable Implementation
     public string PromptMessage => _promptMessage;
-    public LocalizedString LocalizedPrompt => (_localizedPrompt != null && !_localizedPrompt.IsEmpty) ? _localizedPrompt : new LocalizedString("UI", "prompt.talk");
+    public LocalizedString LocalizedPrompt => (_localizedPrompt != null && !_localizedPrompt.IsEmpty) ? _localizedPrompt : null;
 
     // Talking doesn't freeze the character by default, but cancels if the player walks away in Character mode
     public bool FreezePlayer => false;

@@ -123,35 +123,167 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6188899541884928
-    m_Localized: progression dialogue
+    m_Localized: Progressjonsdialog
     m_Metadata:
       m_Items: []
   - m_Id: 7312168235999232
-    m_Localized: 
+    m_Localized: "\xC5 det er her jeg la veska mi!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354304
-    m_Localized: 
+    m_Localized: "Mamma ga den til meg n\xE5r de lagde meg Gapkaen min"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354305
-    m_Localized: 
+    m_Localized: Denne veska henger fortsatt i skapet mitt et sted
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354306
-    m_Localized: 
+    m_Localized: Gievrie-en min!
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354307
-    m_Localized: 
+    m_Localized: Bestefar lagde en liten en til meg.
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354308
-    m_Localized: 
+    m_Localized: "Pappaen hans l\xE6rte han \xE5 lage dem, og han ville at jeg skulle ha en liten en med meg."
     m_Metadata:
       m_Items: []
   - m_Id: 7318216187486208
-    m_Localized: 
+    m_Localized: "Jentene p\xE5 rommet mitt var veldig snille, s\xE5 jeg ble fort vant til \xE5 bo her"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103604342784
+    m_Localized: "Jeg fikk egentlig ikke lov, men jeg pleide \xE5 bruke den til alt mulig, s\xE5 den er ganske slitt n\xE5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498496
+    m_Localized: "Familien min var kristen, som de fleste andre Samer, men oldefaren min jobbet for \xE5 bevare gammel kultur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498497
+    m_Localized: "Jeg l\xE6rte aldri \xE5 bruke den, men jeg hadde den i kommoden for \xE5 f\xF8le meg n\xE6rmere bestefar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498498
+    m_Localized: "Det var ganske trangt med seks jenter p\xE5 ett rom"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692800
+    m_Localized: "men vi hadde ikke s\xE5 mange ting, s\xE5 vi fikk plass"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692801
+    m_Localized: "Vi pleide \xE5 lage fort med putene og dynene v\xE5re p\xE5 kveldene. Det er et av favorittminnene mine herifra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692802
+    m_Localized: "Jeg kunne alltid h\xF8re bestevennen min Juhan snakke med vennene sine p\xE5 andre siden av gangen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464117669371904
+    m_Localized: "Jeg vil fikse Gapta-en min f\xF8r vi g\xE5r videre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608000
+    m_Localized: "Jeg pleide \xE5 se opp til hun som sov her"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608001
+    m_Localized: "Hun fant alltid p\xE5 noe morsomt, jeg synes hun var den kuleste p\xE5 rommet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608002
+    m_Localized: "Jeg husker en gang, s\xE5 spionerte vi p\xE5 fr\xF8ken Berg i to timer f\xF8r hun s\xE5 oss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608003
+    m_Localized: "Denne senga tilh\xF8rte en jente som het S\xF6\xF6fe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608004
+    m_Localized: "Hun var en av de n\xE6rmere venninnene mine p\xE5 skolen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608005
+    m_Localized: "Vi pleide \xE5 holde alle v\xE5kne med hvor mye vi snakka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190912
+    m_Localized: "Jeg likte spesielt \xE5 h\xF8re om familien hennes, det gjorde at jeg f\xF8lte meg litt n\xE6rmere mamma og pappa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190913
+    m_Localized: "Tvillings\xF8steren til Marja sov jer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190914
+    m_Localized: Hun tok meg brettspill som vi spilte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190915
+    m_Localized: Jeg kjente henne ikke like godt som Marja, men hun var alltid veldig snill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190916
+    m_Localized: "Jeg pleide \xE5 v\xE6re god venn med denne jenta ogs\xE5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190917
+    m_Localized: Vi satt alltid ved siden av hverandre i timene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190918
+    m_Localized: "Og hun var ogs\xE5 reinsame som meg!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190919
+    m_Localized: Jeg tror hun het Marja?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190920
+    m_Localized: Hun her var veldig stille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190921
+    m_Localized: Jeg husker ikke navnet hennes lengre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190922
+    m_Localized: Om jeg husker riktig ville hun bli forfatter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190923
+    m_Localized: Hun skrev alltid noe i dagboka si
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190924
+    m_Localized: "S\xF6\xF6fe sine foreldre bodde ikke s\xE5 langt unna, s\xE5 hun fikk lov \xE5 dra hjem noen helger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190925
+    m_Localized: "Resten av jentene var alltid litt sjalue p\xE5 det, men hun tok alltid med noe godt til oss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190926
+    m_Localized: "Hun hadde alltid dukken sin n\xE6rme n\xE5r hun sov"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190927
+    m_Localized: "Jeg tror denne h\xF8rte til en av tvillingene, det ga mening siden de dreiv med rein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190928
+    m_Localized: "Den l\xE5 oftest gjemt bort i kommoden, fr\xF8ken Berg ville aldri latt dem beholde den "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190929
+    m_Localized: Innimellom lagde vi disse ute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190930
+    m_Localized: "Vi hadde en samling vi alle lagde, n\xE5r vi ble uteksaminert ga vi de til de minste barna i gave, s\xE5 de hadde noe \xE5 leke med"
     m_Metadata:
       m_Items: []
   references:

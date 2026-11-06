@@ -97,6 +97,7 @@ public class DialogTriggerEditor : GameEditorBase
     private SerializedProperty _dialogIDProp;
     private SerializedProperty _speakerSpriteProp;
     private SerializedProperty _promptMessageProp;
+    private SerializedProperty _localizedPromptProp;
     private SerializedProperty _conversationDistanceProp;
     private SerializedProperty _triggerOnEnterProp;
     private SerializedProperty _playOnceProp;
@@ -109,6 +110,7 @@ public class DialogTriggerEditor : GameEditorBase
         _dialogIDProp = serializedObject.FindProperty("_dialogID");
         _speakerSpriteProp = serializedObject.FindProperty("_speakerSprite");
         _promptMessageProp = serializedObject.FindProperty("_promptMessage");
+        _localizedPromptProp = serializedObject.FindProperty("_localizedPrompt");
         _conversationDistanceProp = serializedObject.FindProperty("_conversationDistance");
         _triggerOnEnterProp = serializedObject.FindProperty("_triggerOnEnter");
         _playOnceProp = serializedObject.FindProperty("_playOnce");
@@ -180,7 +182,14 @@ public class DialogTriggerEditor : GameEditorBase
         if (currentMode == (int)DialogTriggerMode.Character)
         {
             BeginCard("Character Interaction Settings", "Direct interaction settings for NPCs and standalone trigger zones.");
-            DrawString(_promptMessageProp, "Prompt Message", "Prompt text displayed on the HUD when aiming at this character.");
+            if (_localizedPromptProp != null)
+            {
+                EditorGUILayout.PropertyField(
+                    _localizedPromptProp,
+                    new GUIContent("Localized Prompt", "Select a LocalizedString from the table to display on screen when aiming at this object."),
+                    true);
+            }
+            DrawString(_promptMessageProp, "Fallback Prompt Message", "Fallback text displayed on the HUD if no Localized Prompt is assigned.");
             DrawSlider(_conversationDistanceProp, 1f, 25f, "Conversation Distance", "Maximum distance before the dialogue automatically ends.");
             DrawProperty(_triggerOnEnterProp, "Trigger On Enter", "If enabled, automatically starts the dialogue when the player enters the Trigger collider.");
 

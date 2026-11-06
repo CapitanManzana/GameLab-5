@@ -167,6 +167,18 @@ MonoBehaviour:
     m_Key: prompt.interact
     m_Metadata:
       m_Items: []
+  - m_Id: 38981299249166
+    m_Key: prompt.goto_hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249167
+    m_Key: prompt.goto_classroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249168
+    m_Key: prompt.goto_bedroom
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

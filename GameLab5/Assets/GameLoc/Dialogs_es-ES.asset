@@ -123,35 +123,167 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6188899541884928
-    m_Localized: progression dialogue
+    m_Localized: "Dialogo de progresi\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168235999232
-    m_Localized: 
+    m_Localized: "\xA1Ah, aqu\xED es donde dej\xE9 mi bolso!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354304
-    m_Localized: 
+    m_Localized: Me lo dio mi madre cuando me hicieron mi Gapta.
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354305
-    m_Localized: 
+    m_Localized: "A\xFAn tengo esto colgado en mi armario,"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354306
-    m_Localized: 
+    m_Localized: "\xA1Mi gievrie!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354307
-    m_Localized: 
+    m_Localized: Mi abuelo me hizo uno diminuto.
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354308
-    m_Localized: 
+    m_Localized: "Su padre le ense\xF1\xF3 a hacerlos, y quer\xEDa que lo llevara conmigo."
     m_Metadata:
       m_Items: []
   - m_Id: 7318216187486208
-    m_Localized: 
+    m_Localized: "Las chicas con las que viv\xEDa eran muy amables, as\xED que me adapt\xE9 r\xE1pido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103604342784
+    m_Localized: "No deb\xEDa hacerlo, pero lo usaba para todo, as\xED que est\xE1 muy desgastado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498496
+    m_Localized: "Mi familia era cristiana, como la mayor\xEDa de los dem\xE1s samis, pero mi bisabuelo se esforzaba por preservar la cultura antigua."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498497
+    m_Localized: "Nunca aprend\xED a usarlo, pero lo guardaba en mi c\xF3moda para sentirme m\xE1s cerca de \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103931498498
+    m_Localized: "Est\xE1bamos un poco apretadas con seis chicas en una habitaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692800
+    m_Localized: "No ten\xEDamos tantas cosas, as\xED que nos las arreglamos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692801
+    m_Localized: "Sol\xEDamos hacer fuertes con todas nuestras almohadas y mantas por la noche; son uno de mis recuerdos favoritos de aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7437103935692802
+    m_Localized: "Siempre pod\xEDa o\xEDr a mi mejor amigo Juhan hablar con su amigo al final del pasillo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464117669371904
+    m_Localized: Quiero arreglar mi Gapta y las cartas antes de que nos vayamos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608000
+    m_Localized: "Sol\xEDa admirar mucho a la chica que dorm\xEDa aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608001
+    m_Localized: "Siempre estaba tramando algo divertido, me parec\xEDa la chica m\xE1s genial de aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608002
+    m_Localized: "Recuerdo una vez que espiamos a la se\xF1orita Berg durante dos horas antes de que se diera cuenta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608003
+    m_Localized: "Esta cama pertenec\xEDa a una chica llamada S\xF6\xF6fe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608004
+    m_Localized: "Era una de mis amigas m\xE1s cercanas en la escuela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118084608005
+    m_Localized: "Sol\xEDamos quedarnos despiertas hablando todas las noches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190912
+    m_Localized: "Me gustaba especialmente escuchar cosas sobre su familia, me hac\xEDa sentir m\xE1s cerca de mis padres."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190913
+    m_Localized: "La hermana gemela de Marja ten\xEDa esta cama."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190914
+    m_Localized: "Tra\xEDa juegos para que jug\xE1ramos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190915
+    m_Localized: "No la conoc\xEDa tan bien como a Marja, pero siempre era muy simp\xE1tica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190916
+    m_Localized: "Sol\xEDa ser muy buena amiga de esta chica tambi\xE9n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190917
+    m_Localized: "Nos sent\xE1bamos juntas en todas las clases."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190918
+    m_Localized: "\xA1Ella tambi\xE9n era una sami de renos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190919
+    m_Localized: "\xBFCreo que se llamaba Marja?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190920
+    m_Localized: "Esta chica era muy callada, realmente no llegu\xE9 a conocerla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190921
+    m_Localized: Ya ni siquiera me acuerdo de su nombre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190922
+    m_Localized: "Si mal no recuerdo, quer\xEDa ser escritora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190923
+    m_Localized: Siempre estaba escribiendo en su diario.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190924
+    m_Localized: "Los padres de S\xF6\xF6fe no viv\xEDan muy lejos, as\xED que pod\xEDa ir a casa algunos fines de semana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190925
+    m_Localized: "El resto de las chicas ten\xEDamos un poco de envidia de eso, pero siempre nos tra\xEDa algo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190926
+    m_Localized: "Siempre ten\xEDa su mu\xF1eca cerca cuando dorm\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190927
+    m_Localized: "Creo que esto pertenec\xEDa a una de las gemelas; ten\xEDa sentido ya que pastoreaban renos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190928
+    m_Localized: "Sol\xEDa estar escondido en una c\xF3moda, la se\xF1orita Berg nunca les habr\xEDa dejado conservarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190929
+    m_Localized: "A veces hac\xEDamos estos fuera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7464118097190930
+    m_Localized: "Hicimos una colecci\xF3n entre todas y, cuando nos graduamos, se la regalamos a los ni\xF1os m\xE1s peque\xF1os para que jugaran."
     m_Metadata:
       m_Items: []
   references:

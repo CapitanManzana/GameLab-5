@@ -1743,13 +1743,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
-  _promptMessage: Go to
+  _promptMessage: Go to Dormitory
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: prompt.goto
+      m_KeyId: 38981299249158
+      m_Key: prompt.goto_dormitory
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _useBidirectionalPrompts: 1
+  _promptMessageSideA: Go to Dormitory
+  _localizedPromptSideA:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 38981299249158
+      m_Key: prompt.goto_dormitory
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _promptMessageSideB: Go to Bedroom
+  _localizedPromptSideB:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 38981299249168
+      m_Key: prompt.goto_bedroom
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

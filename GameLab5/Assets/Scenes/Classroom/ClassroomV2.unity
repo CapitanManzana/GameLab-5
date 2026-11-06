@@ -2494,13 +2494,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   _index: 2
-  _promtMessage: Go to
+  _promtMessage: Go to Dormitory
   _localizedPrompt:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: 
+      m_KeyId: 38981299249158
+      m_Key: prompt.goto_dormitory
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -3165,8 +3165,29 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: prompt.goto
+      m_KeyId: 38981299249167
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _useBidirectionalPrompts: 1
+  _promptMessageSideA: 
+  _localizedPromptSideA:
+    m_TableReference:
+      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
+    m_TableEntryReference:
+      m_KeyId: 38981299249166
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _promptMessageSideB: 
+  _localizedPromptSideB:
+    m_TableReference:
+      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
+    m_TableEntryReference:
+      m_KeyId: 38981299249167
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -9691,7 +9712,7 @@ Transform:
   m_GameObject: {fileID: 2130695806}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.258, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
