@@ -45,8 +45,8 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _Grass: {r: 0.7563398, g: 0.90943396, b: 0.23164818, a: 1}
-    - _GrassGradiant: {r: 0.7660377, g: 0.5104879, b: 0, a: 1}
+    - _Grass: {r: 0.79622644, g: 0.73699343, b: 0.124692, a: 1}
+    - _GrassGradiant: {r: 0.94716984, g: 0.9320125, b: 0.2627056, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &3692281255236040937
