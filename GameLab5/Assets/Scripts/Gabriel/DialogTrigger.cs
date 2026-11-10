@@ -45,10 +45,10 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
     {
         get
         {
-            if (string.IsNullOrEmpty(_uniqueId))
+            string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+            if (string.IsNullOrEmpty(_uniqueId) || _uniqueId == "1d8147d8_DialogueTrigger" || !_uniqueId.Contains(sceneName))
             {
-                string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
-                string idPart = !string.IsNullOrEmpty(_dialogID) ? _dialogID : $"{Mathf.RoundToInt(transform.position.x * 10)}_{Mathf.RoundToInt(transform.position.y * 10)}_{Mathf.RoundToInt(transform.position.z * 10)}";
+                string idPart = (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp") ? _dialogID : $"{Mathf.RoundToInt(transform.position.x * 10)}_{Mathf.RoundToInt(transform.position.y * 10)}_{Mathf.RoundToInt(transform.position.z * 10)}";
                 _uniqueId = $"{sceneName}_{gameObject.name}_{idPart}";
             }
             return _uniqueId;
@@ -115,6 +115,12 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         set => _triggerMode = value;
     }
 
+    public bool TriggerOnEnter
+    {
+        get => _triggerOnEnter;
+        set => _triggerOnEnter = value;
+    }
+
     public string DialogID
     {
         get => _dialogID;
@@ -141,7 +147,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         if (SaveManager.Instance != null)
         {
             SaveManager.Instance.RegisterDialogTriggerRead(UniqueId);
-            if (!string.IsNullOrEmpty(_dialogID))
+            if (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp")
             {
                 SaveManager.Instance.RegisterDialogTriggerRead(_dialogID);
             }
@@ -154,7 +160,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         if (SaveManager.Instance != null)
         {
             SaveManager.Instance.UnregisterDialogTriggerRead(UniqueId);
-            if (!string.IsNullOrEmpty(_dialogID))
+            if (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp")
             {
                 SaveManager.Instance.UnregisterDialogTriggerRead(_dialogID);
             }
@@ -219,7 +225,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
 
         if (SaveManager.Instance != null &&
             (SaveManager.Instance.IsDialogTriggerRead(UniqueId) ||
-            (!string.IsNullOrEmpty(_dialogID) && SaveManager.Instance.IsDialogTriggerRead(_dialogID))))
+            (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp" && SaveManager.Instance.IsDialogTriggerRead(_dialogID))))
         {
             _hasPlayed = true;
         }
@@ -441,7 +447,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         if (SaveManager.Instance != null)
         {
             SaveManager.Instance.RegisterDialogTriggerRead(UniqueId);
-            if (!string.IsNullOrEmpty(_dialogID))
+            if (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp")
             {
                 SaveManager.Instance.RegisterDialogTriggerRead(_dialogID);
             }
@@ -579,7 +585,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
             {
                 data.readDialogTriggerIds.Add(UniqueId);
             }
-            if (!string.IsNullOrEmpty(_dialogID) && !data.readDialogTriggerIds.Contains(_dialogID))
+            if (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp" && !data.readDialogTriggerIds.Contains(_dialogID))
             {
                 data.readDialogTriggerIds.Add(_dialogID);
             }
@@ -591,7 +597,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         if (data == null || data.readDialogTriggerIds == null) return;
 
         if (data.readDialogTriggerIds.Contains(UniqueId) ||
-            (!string.IsNullOrEmpty(_dialogID) && data.readDialogTriggerIds.Contains(_dialogID)))
+            (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp" && data.readDialogTriggerIds.Contains(_dialogID)))
         {
             _hasPlayed = true;
         }

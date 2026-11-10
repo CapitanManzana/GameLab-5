@@ -172,6 +172,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     public IInteractable CurrentInteractable { get; private set; }
     public List<SceneSpawnEntry> SpawnPoints => _spawnPoints;
     public Transform CameraHolder => _cameraHolder;
+    public CharacterController CharacterController => _characterController;
     public float CameraPitch => _cameraPitch;
     public float MinLookAngle => _minLookAngle;
     public float MaxLookAngle => _maxLookAngle;

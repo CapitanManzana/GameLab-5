@@ -46,10 +46,10 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
     {
         get
         {
-            if (string.IsNullOrEmpty(_uniqueId))
+            string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+            if (string.IsNullOrEmpty(_uniqueId) || _uniqueId == "4ca69b76_DialogueTrigger" || _uniqueId == "1d8147d8_DialogueTrigger" || !_uniqueId.Contains(sceneName))
             {
-                string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
-                string dialogPart = (_dialogTrigger != null && !string.IsNullOrEmpty(_dialogTrigger.DialogID))
+                string dialogPart = (_dialogTrigger != null && !string.IsNullOrEmpty(_dialogTrigger.DialogID) && _dialogTrigger.DialogID != "temp")
                     ? _dialogTrigger.DialogID
                     : $"{Mathf.RoundToInt(transform.position.x * 10)}_{Mathf.RoundToInt(transform.position.y * 10)}_{Mathf.RoundToInt(transform.position.z * 10)}";
                 _uniqueId = $"{sceneName}_{gameObject.name}_CamLook_{dialogPart}";
@@ -99,11 +99,6 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
     private void Reset()
     {
         EnsureReferences();
-        Collider col = GetComponent<Collider>();
-        if (col != null)
-        {
-            col.isTrigger = true;
-        }
     }
 
 #if UNITY_EDITOR
@@ -117,7 +112,8 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
 
         if (string.IsNullOrEmpty(_uniqueId) && !Application.isPlaying && gameObject.scene.IsValid() && !UnityEditor.PrefabUtility.IsPartOfPrefabAsset(this))
         {
-            _uniqueId = System.Guid.NewGuid().ToString().Substring(0, 8) + "_" + gameObject.name;
+            string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : "Scene";
+            _uniqueId = $"{sceneName}_{gameObject.name}_CamLook_{System.Guid.NewGuid().ToString().Substring(0, 8)}";
             UnityEditor.EditorUtility.SetDirty(this);
         }
     }
@@ -134,8 +130,7 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
 
         if (SaveManager.Instance != null)
         {
-            if (SaveManager.Instance.IsDialogTriggerRead(UniqueId) ||
-                (_dialogTrigger != null && SaveManager.Instance.IsDialogTriggerRead(_dialogTrigger.UniqueId)))
+            if (SaveManager.Instance.IsDialogTriggerRead(UniqueId))
             {
                 _hasPlayed = true;
             }
@@ -152,14 +147,40 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         CleanupActiveState();
     }
 
+    private void EnsureRigidbody()
+    {
+        if (!TryGetComponent<Rigidbody>(out var rb))
+        {
+            rb = gameObject.AddComponent<Rigidbody>();
+        }
+        rb.isKinematic = true;
+        rb.useGravity = false;
+        rb.constraints = RigidbodyConstraints.FreezeAll;
+    }
+
     private void EnsureReferences()
     {
+        Collider col = GetComponent<Collider>();
+        if (col != null)
+        {
+            col.isTrigger = true;
+        }
+
+        EnsureRigidbody();
+
         if (_dialogTrigger == null)
         {
             if (!TryGetComponent(out _dialogTrigger))
             {
                 _dialogTrigger = GetComponentInChildren<DialogTrigger>(true);
             }
+        }
+
+        // If DialogTrigger is attached to the same GameObject, disable its independent TriggerOnEnter
+        // so this DialogueCameraLookTrigger orchestrates the dialogue trigger entry and camera rotation seamlessly
+        if (_dialogTrigger != null && _dialogTrigger.gameObject == gameObject)
+        {
+            _dialogTrigger.TriggerOnEnter = false;
         }
     }
 
@@ -177,11 +198,31 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
             return player != null;
         }
 
+        if (PlayerController.Instance != null)
+        {
+            if (other.gameObject == PlayerController.Instance.gameObject ||
+                other.transform.IsChildOf(PlayerController.Instance.transform) ||
+                other == PlayerController.Instance.CharacterController)
+            {
+                player = PlayerController.Instance;
+                return true;
+            }
+        }
+
         return false;
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        if (_playOnce && _hasPlayed) return;
+        if (!IsPlayer(other, out PlayerController player)) return;
+
+        TriggerDialogueAndLook(player);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (_playOnce && _hasPlayed) return;
         if (!IsPlayer(other, out PlayerController player)) return;
 
         TriggerDialogueAndLook(player);
@@ -201,13 +242,6 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         if (player == null) return;
 
         if (_playOnce && _hasPlayed) return;
-
-        // If the associated DialogTrigger has already been played in a previous interaction (and is not the dialogue that just started on this frame)
-        if (_playOnce && _dialogTrigger != null && _dialogTrigger.HasPlayed && !_dialogTrigger.IsCurrentDialogue)
-        {
-            _hasPlayed = true;
-            return;
-        }
 
         _hasPlayed = true;
         _activePlayer = player;
@@ -230,8 +264,8 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
 
             if (!_dialogTrigger.IsCurrentDialogue)
             {
-                // If _playOnce is false on this trigger, ensure _dialogTrigger can also replay if needed
-                if (!_playOnce && _dialogTrigger.HasPlayed)
+                // Ensure _dialogTrigger can play even if it had a transient hasPlayed flag from a shared ID
+                if (!_playOnce || !_dialogTrigger.HasPlayed)
                 {
                     _dialogTrigger.HasPlayed = false;
                 }
@@ -432,8 +466,7 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
     {
         if (data == null || data.readDialogTriggerIds == null) return;
 
-        if (data.readDialogTriggerIds.Contains(UniqueId) ||
-            (_dialogTrigger != null && data.readDialogTriggerIds.Contains(_dialogTrigger.UniqueId)))
+        if (data.readDialogTriggerIds.Contains(UniqueId))
         {
             _hasPlayed = true;
         }
