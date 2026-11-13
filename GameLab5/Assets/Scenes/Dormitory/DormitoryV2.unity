@@ -267,13 +267,13 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 1
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
     m_Bias: 0.05
     m_NormalBias: 0.4
-    m_NearPlane: 0.2
+    m_NearPlane: 0.1
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -5855,6 +5855,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lamp (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 6059322956983360733, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7891676795363482679, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -6968,6 +6972,14 @@ PrefabInstance:
     - target: {fileID: 6394848158687928298, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: m_Name
       value: DoorWallsegment
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050057801819880924, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6.0429525
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050057801819880924, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0215
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8112,6 +8124,10 @@ PrefabInstance:
     - target: {fileID: 6059322956983360733, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_Name
       value: Lamp (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059322956983360733, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7891676795363482679, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_IsActive
@@ -9826,6 +9842,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 5b1b55a45d5fc62459cf6b2384f223a3, type: 2}
+    - target: {fileID: 9050057801819880924, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6.3549685
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050057801819880924, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.2679
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15744,7 +15768,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &1873251487
 Transform:
@@ -15755,8 +15779,8 @@ Transform:
   m_GameObject: {fileID: 1873251486}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.4, z: -1.2843}
-  m_LocalScale: {x: 18, y: 0.2, z: 19.431152}
+  m_LocalPosition: {x: 0, y: 6.8604, z: -1.2843}
+  m_LocalScale: {x: 18, y: 9.020695, z: 19.431152}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1576802740}
@@ -15790,7 +15814,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1873251486}
   m_Enabled: 1
-  m_CastShadows: 2
+  m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -15807,7 +15831,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 3f3692dcad83c9c48b1d23a887919b1b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15902,6 +15926,10 @@ PrefabInstance:
     - target: {fileID: 6059322956983360733, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_Name
       value: Lamp (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059322956983360733, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7891676795363482679, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
       propertyPath: m_IsActive
