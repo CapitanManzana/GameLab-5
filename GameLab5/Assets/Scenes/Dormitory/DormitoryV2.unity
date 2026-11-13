@@ -1800,6 +1800,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: nameTextColor.b
+      value: 0.9999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: nameTextColor.g
+      value: 0.6094339
+      objectReference: {fileID: 0}
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: nameTextColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.344566
@@ -1875,7 +1887,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 910901377}
   m_SourcePrefab: {fileID: 100100000, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
 --- !u!1 &345764013
 GameObject:
@@ -8120,6 +8135,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4224055147147148222, guid: 3cc7b6832e235824f9f47fb98c06e8d3, type: 3}
   m_PrefabInstance: {fileID: 889763152}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &910901370 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+  m_PrefabInstance: {fileID: 320963626}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &910901377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910901370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5c929539da91ce4a93cfacef72afd04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueColorController
+  youngSahkaColor: {r: 0, g: 0, b: 0, a: 0}
+  oldSahkaColor: {r: 0, g: 0, b: 0, a: 0}
+  juhanColor: {r: 0.6289609, g: 0.5617586, b: 0.96981126, a: 1}
+  gretaColor: {r: 0, g: 0, b: 0, a: 0}
+  character: 
 --- !u!1 &921067296
 GameObject:
   m_ObjectHideFlags: 0

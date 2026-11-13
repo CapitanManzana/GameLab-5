@@ -74,6 +74,7 @@ public class DialogController : MonoBehaviour
 
     [Tooltip("TextMeshPro component displaying the speaker's name.")]
     [SerializeField] private TMP_Text nameText;
+    [SerializeField] Color nameTextColor = Color.white;
     [Tooltip("Image component displaying the speaker's character sprite.")]
     [SerializeField] private Image characterSprite;
 
@@ -105,6 +106,8 @@ public class DialogController : MonoBehaviour
     private bool _listenerRegistered = false;
     private static bool _defaultLocaleInitialized = false;
     private Coroutine _typingCoroutine;
+
+    DialogueColorController dialogueColorController;
 
     private void Awake()
     {
@@ -138,6 +141,10 @@ public class DialogController : MonoBehaviour
         {
             characterSprite.gameObject.SetActive(false);
         }
+
+        //nameText.GetComponent<TMPro.TextMeshProUGUI>().color = nameTextColor;
+
+        dialogueColorController = GetComponent<DialogueColorController>();
     }
 
     private const string PREF_KEY_LOCALE = "SelectedLocale_Code";
@@ -612,6 +619,10 @@ public class DialogController : MonoBehaviour
             characterSprite.sprite = speakerSprite;
             characterSprite.gameObject.SetActive(hasSprite);
         }
+
+        nameTextColor = dialogueColorController.GetColorForCharacter(speakerName);
+        nameText.GetComponent<TMPro.TextMeshProUGUI>().color = nameTextColor;
+
     }
 
     /// <summary>

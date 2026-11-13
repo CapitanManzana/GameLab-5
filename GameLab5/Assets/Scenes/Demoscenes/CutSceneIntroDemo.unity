@@ -477,8 +477,14 @@ MonoBehaviour:
   _nextSceneName: DormitoryV2
   _nextSceneBuildIndex: 2
   _loadNextSceneOnEnd: 0
+  _dormitorySceneName: DormitoryV2
+  _dormitoryBuildIndex: 2
+  _classroomSceneName: Temp Classroom
+  _classroomBuildIndex: 4
+  _courtyardSceneName: Temp Classroom
+  _courtyardBuildIndex: 4
   _fallbackDuration: 20
-  _allowSkip: 0
+  _allowSkip: 1
 --- !u!1 &852979673
 GameObject:
   m_ObjectHideFlags: 0
