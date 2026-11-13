@@ -2695,6 +2695,10 @@ PrefabInstance:
       propertyPath: _promptMessage
       value: Interact
       objectReference: {fileID: 0}
+    - target: {fileID: 7392239044246182437, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 20f22024309f4804cb9a5fddc0cd6c9e, type: 2}
     - target: {fileID: 7536222426741405619, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_Size.y
       value: 0.47984198
@@ -2715,6 +2719,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 8645901523082319116, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 20f22024309f4804cb9a5fddc0cd6c9e, type: 2}
     m_RemovedComponents:
     - {fileID: 8878038240195183484, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
     - {fileID: 4031806089450002009, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
