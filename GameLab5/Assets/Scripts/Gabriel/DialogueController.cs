@@ -620,8 +620,18 @@ public class DialogController : MonoBehaviour
             characterSprite.gameObject.SetActive(hasSprite);
         }
 
-        nameTextColor = dialogueColorController.GetColorForCharacter(speakerName);
-        nameText.GetComponent<TMPro.TextMeshProUGUI>().color = nameTextColor;
+        if (dialogueColorController == null)
+        {
+            TryGetComponent(out dialogueColorController);
+            if (dialogueColorController == null)
+            {
+                dialogueColorController = FindAnyObjectByType<DialogueColorController>(FindObjectsInactive.Include);
+            }
+        }
+        nameTextColor = dialogueColorController != null
+            ? dialogueColorController.GetColorForCharacter(speakerName ?? string.Empty)
+            : Color.white;
+        if (nameText != null) nameText.color = nameTextColor;
 
     }
 

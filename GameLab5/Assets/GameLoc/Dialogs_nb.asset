@@ -286,6 +286,38 @@ MonoBehaviour:
     m_Localized: "Vi hadde en samling vi alle lagde, n\xE5r vi ble uteksaminert ga vi de til de minste barna i gave, s\xE5 de hadde noe \xE5 leke med"
     m_Metadata:
       m_Items: []
+  - m_Id: 10185832686067712
+    m_Localized: "Vent litt... her er dagens avis, og rett ved siden av ligger et brev fra l\xE6reren om den samme nyheten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536704
+    m_Localized: "Hun har vridd p\xE5 hele historien for \xE5 lyve! Jeg m\xE5 velge hver l\xF8gn i brevet hennes og koble den til faktaene i avisen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536705
+    m_Localized: "Det var alle sammen. Hver eneste l\xF8gn i l\xE6rerens brev er avsl\xF8rt mot avisartikkelen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536706
+    m_Localized: "N\xE5 vil alle som leser begge deler se sannheten om hva som skjer p\xE5 skolen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535626440704
+    m_Localized: "Denne lappen har kveldsb\xF8nnen v\xE5r skrevet p\xE5 seg, men flere ord mangler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881216
+    m_Localized: "Ordene som dukker opp i tankene mine er p\xE5 samisk... Hvis jeg fokuserer p\xE5 hvert ord, kan jeg huske hva det betyr og fullf\xF8re lappen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881217
+    m_Localized: "Jeg husker fortsatt hvert eneste ord p\xE5 samisk, selv om de tvinger oss til \xE5 fremsi den p\xE5 norsk hver dag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881218
+    m_Localized: "De kan ta b\xF8kene v\xE5re, men de kan ikke viske ut spr\xE5ket v\xE5rt fra hjertene v\xE5re."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

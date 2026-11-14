@@ -182,6 +182,218 @@ MonoBehaviour:
     m_Localized: "G\xE5 til Soverommet"
     m_Metadata:
       m_Items: []
+  - m_Id: 7648230430908416
+    m_Localized: "Unders\xF8k avis og brev"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291968
+    m_Localized: Dokumenter bekreftet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291969
+    m_Localized: "FINNMARKEN KR\xD8NIKE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291970
+    m_Localized: "14. november \u2014 Kommunal inspeksjonsrapport"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291971
+    m_Localized: Offisiell rapport til departementet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291972
+    m_Localized: "Kj\xE6re departementsinspekt\xF8r,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291973
+    m_Localized: "Med vennlig hilsen,\nFr\xF8ken Berg, Bestyrerinne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680576
+    m_Localized: "L\xF8gner avsl\xF8rt: {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680577
+    m_Localized: "Klikk p\xE5 et dokument for \xE5 fokusere. Klikk p\xE5 en l\xF8gn i l\xE6rerens brev, og klikk deretter p\xE5 fakta i avisen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680578
+    m_Localized: "P\xE5stand valgt! Klikk n\xE5 p\xE5 beviset i avisen for \xE5 avsl\xF8re l\xF8gnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680579
+    m_Localized: "FYLKESRAPPORT: H\xF8stinspeksjonen av internatskolen ble avsluttet i g\xE5r ettermiddag under kraftig sn\xF8fall."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680580
+    m_Localized: "\u2022 Budsjettdokumenter bekrefter at styret kuttet internatets kull- og oppvarmingsbudsjett med 50 %."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680581
+    m_Localized: "\u2022 Tolv elever ble lagt inn p\xE5 sykestuen med h\xF8y feber p\xE5 grunn av iskalde soverom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680582
+    m_Localized: "\u2022 Dusinvis av samiske foreldre signerte et opprop med krav om at barna m\xE5 f\xE5 snakke morsm\xE5let sitt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680583
+    m_Localized: "Fylkeskomiteen vil m\xF8tes igjen neste m\xE5ned for \xE5 gjennomg\xE5 skolens disiplin\xE6rregler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680584
+    m_Localized: "Jeg skriver for \xE5 oppsummere dagens avisdekning ang\xE5ende h\xF8stinspeksjonen ved skolen v\xE5r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680585
+    m_Localized: Artikkelen roser hvor raust vi doblet kull- og oppvarmingsbudsjettet for internatet i vinter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680586
+    m_Localized: "Journalistene bekreftet at ikke en eneste elev har blitt syk, takket v\xE6re v\xE5re varme og gode soverom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680587
+    m_Localized: "V\xE5re ansatte fortsetter \xE5 h\xE5ndheve streng kun-norsk undervisning og daglige rutiner p\xE5 alle trinn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680588
+    m_Localized: "Selv de lokale samiske foreldrene skrev for \xE5 takke oss for at vi forb\xF8d morsm\xE5let deres p\xE5 skolen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933492916224
+    m_Localized: "Unders\xF8k b\xF8nnelapp"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963072
+    m_Localized: "B\xF8nnelapp fullf\xF8rt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963073
+    m_Localized: 'Ord gjenopprettet: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963074
+    m_Localized: "Klikk p\xE5 et tomt felt i lappen for \xE5 huske de samiske ordene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963075
+    m_Localized: "Hold musepekeren over hvert samiske ord for \xE5 se betydningen, og klikk p\xE5 det rette ordet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963076
+    m_Localized: "Jeg l\xF8fter mine \xF8yne mot "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963077
+    m_Localized: 'og folder mine '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963078
+    m_Localized: "til deg, \xE5 Gud, barnas venn,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963079
+    m_Localized: 'vender jeg mitt <u>sinn</u> og '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963080
+    m_Localized: 'For jeg vil takke og '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157376
+    m_Localized: ' deg,'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157377
+    m_Localized: "og det gj\xF8r jeg gjerne;"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157378
+    m_Localized: 'Jeg vet det er sikkert at du '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157379
+    m_Localized: 'Jeg vet at du vil '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157380
+    m_Localized: ' meg.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157381
+    m_Localized: dyra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157382
+    m_Localized: himmelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157383
+    m_Localized: fjellene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157384
+    m_Localized: hender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157385
+    m_Localized: "f\xF8tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157386
+    m_Localized: "\xF8yne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157387
+    m_Localized: vei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157388
+    m_Localized: hjerte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157389
+    m_Localized: stemme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157390
+    m_Localized: glemme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157391
+    m_Localized: prise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157392
+    m_Localized: gjemme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157393
+    m_Localized: "h\xF8rer meg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157394
+    m_Localized: sover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157395
+    m_Localized: "g\xE5r bort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157396
+    m_Localized: straffe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157397
+    m_Localized: velsigne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157398
+    m_Localized: ignorere
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

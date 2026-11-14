@@ -115,10 +115,10 @@ public class PlayerController : MonoBehaviour, ISaveable
 
     [Header("Interaction & Inspection")]
     [Tooltip("Maximum distance to inspect or interact with objects.")]
-    [SerializeField] private float _interactionDistance = 2.4f;
+    [SerializeField] private float _interactionDistance = 1.6f;
 
     [Tooltip("SphereCast radius used for forgiving volumetric detection of small interactables.")]
-    [SerializeField] private float _interactionRadius = 0.2f;
+    [SerializeField] private float _interactionRadius = 0.1f;
 
     [Tooltip("The image used to mark the interaction")]
     [SerializeField] private Image _knob;
@@ -570,9 +570,10 @@ public class PlayerController : MonoBehaviour, ISaveable
     {
         if (InputManager.Instance == null) return;
 
-        // If the book, escape menu, modal UI, or a dialogue is active, freeze player movement and camera look completely
+        // If the book, escape menu, modal UI, a dialogue, or a screen fade transition is active, freeze player movement and camera look completely
         if ((UIManager.Instance != null && (UIManager.Instance.IsBookOpen || UIManager.Instance.IsEscapeMenuOpen || (UIManager.Instance.InformPopup != null && UIManager.Instance.InformPopup.IsOpen))) ||
-            (DialogController.Instance != null && DialogController.Instance.IsTalking))
+            (DialogController.Instance != null && DialogController.Instance.IsTalking) ||
+            (Fader.Instance != null && (Fader.Instance.IsFading || Fader.Instance.IsChangingScene)))
         {
             _smoothedLookInput = Vector2.zero;
             _horizontalVelocity = Vector3.zero;
@@ -905,11 +906,16 @@ public class PlayerController : MonoBehaviour, ISaveable
         }
 
         IInteractable detectedInteractable = null;
+        int occluderMask = GetInteractionOccluderMask();
 
         // Stage 1: Direct precision raycast (bullseye check)
         if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers, QueryTriggerInteraction.Collide))
         {
-            detectedInteractable = ResolveInteractable(hit.collider);
+            IInteractable candidate = ResolveInteractable(hit.collider);
+            if (candidate != null && !IsPointOccluded(ray.origin, hit.point, hit.collider, candidate, occluderMask))
+            {
+                detectedInteractable = candidate;
+            }
         }
 
         // Stage 2: Volumetric fallback (SphereCast) for forgiving detection on small/thin colliders (notes, keys)
@@ -928,18 +934,14 @@ public class PlayerController : MonoBehaviour, ISaveable
                     IInteractable candidate = ResolveInteractable(candidateHit.collider);
                     if (candidate == null) continue;
 
-                    // Ensure solid environmental geometry (walls, large obstacles) does not occlude the interactable
-                    Vector3 targetPoint = candidateHit.point != Vector3.zero ? candidateHit.point : candidateHit.collider.bounds.center;
-                    Vector3 directionToTarget = targetPoint - ray.origin;
-                    float distanceToTarget = directionToTarget.magnitude;
+                    // Ensure solid environmental geometry (walls, furniture, other objects) does not occlude the interactable
+                    Vector3 targetPoint = (candidateHit.distance > 0f && candidateHit.point != Vector3.zero)
+                        ? candidateHit.point
+                        : candidateHit.collider.ClosestPoint(ray.origin);
 
-                    if (distanceToTarget > 0.05f)
+                    if (IsPointOccluded(ray.origin, targetPoint, candidateHit.collider, candidate, occluderMask))
                     {
-                        if (Physics.Raycast(ray.origin, directionToTarget.normalized, out RaycastHit occluderHit, distanceToTarget - 0.05f, ~_interactionLayers, QueryTriggerInteraction.Ignore))
-                        {
-                            // Target is completely behind an environmental wall or solid obstacle
-                            continue;
-                        }
+                        continue;
                     }
 
                     // Score candidate: favor objects aligned with screen center, with slight distance weighting
@@ -970,6 +972,43 @@ public class PlayerController : MonoBehaviour, ISaveable
                 HideInteractionUI();
             }
         }
+    }
+
+    private int GetInteractionOccluderMask()
+    {
+        int ignoreRaycastLayer = LayerMask.NameToLayer("Ignore Raycast");
+        int excludedLayers = (1 << gameObject.layer) | (ignoreRaycastLayer >= 0 ? (1 << ignoreRaycastLayer) : 0);
+        return ~excludedLayers;
+    }
+
+    private bool IsPointOccluded(Vector3 origin, Vector3 targetPoint, Collider targetCollider, IInteractable targetInteractable, int occluderMask)
+    {
+        Vector3 direction = targetPoint - origin;
+        float distance = direction.magnitude;
+        if (distance <= 0.02f) return false;
+
+        RaycastHit[] occluderHits = Physics.RaycastAll(origin, direction / distance, distance - 0.01f, occluderMask, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < occluderHits.Length; i++)
+        {
+            Collider occCollider = occluderHits[i].collider;
+            if (occCollider == null || occCollider == targetCollider) continue;
+            if (occCollider.transform.IsChildOf(transform)) continue;
+
+            // Allow child/sibling colliders belonging to the exact same interactable object
+            if (targetCollider != null && (occCollider.transform.IsChildOf(targetCollider.transform) || targetCollider.transform.IsChildOf(occCollider.transform)))
+            {
+                continue;
+            }
+
+            if (targetInteractable is MonoBehaviour targetMb && targetMb != null && occCollider.transform.IsChildOf(targetMb.transform))
+            {
+                continue;
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     private static IInteractable ResolveInteractable(Collider collider)
@@ -1032,6 +1071,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     private void HandleInteractTriggered()
     {
         if (DialogController.Instance != null && DialogController.Instance.IsTalking) return;
+        if (Fader.Instance != null && (Fader.Instance.IsFading || Fader.Instance.IsChangingScene)) return;
 
         if (!_isInteracting && CurrentInteractable != null)
         {

@@ -102,6 +102,7 @@ public class InteractableDoor : MonoBehaviour, IInteractable
 
         if (_useFadeTransition && Fader.Instance != null && !Fader.Instance.IsFading)
         {
+            player.StopMovement();
             var fadeEvent = new UnityEngine.Events.UnityEvent();
             fadeEvent.AddListener(() => TeleportPlayerAcrossDoor(player));
             Fader.Instance.FadeOut(fadeEvent, null, false);

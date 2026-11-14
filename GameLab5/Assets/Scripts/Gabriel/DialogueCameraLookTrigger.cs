@@ -215,6 +215,7 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
     private void OnTriggerEnter(Collider other)
     {
         if (_playOnce && _hasPlayed) return;
+        if (Fader.Instance != null && (Fader.Instance.IsFading || Fader.Instance.IsChangingScene)) return;
         if (!IsPlayer(other, out PlayerController player)) return;
 
         TriggerDialogueAndLook(player);
@@ -223,6 +224,7 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
     private void OnTriggerStay(Collider other)
     {
         if (_playOnce && _hasPlayed) return;
+        if (Fader.Instance != null && (Fader.Instance.IsFading || Fader.Instance.IsChangingScene)) return;
         if (!IsPlayer(other, out PlayerController player)) return;
 
         TriggerDialogueAndLook(player);

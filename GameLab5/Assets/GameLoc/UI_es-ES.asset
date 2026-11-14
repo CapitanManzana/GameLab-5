@@ -182,6 +182,220 @@ MonoBehaviour:
     m_Localized: "Ir a la Habitaci\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 7648230430908416
+    m_Localized: "Examinar peri\xF3dico y carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291968
+    m_Localized: Documentos verificados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291969
+    m_Localized: "CR\xD3NICA DE FINNMARK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291970
+    m_Localized: "14 de noviembre \u2014 Informe de inspecci\xF3n municipal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291971
+    m_Localized: Informe oficial para el Ministerio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291972
+    m_Localized: 'Estimado inspector del Ministerio:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291973
+    m_Localized: 'Atentamente,
+
+      Srta. Berg, Directora'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680576
+    m_Localized: 'Mentiras desmentidas: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680577
+    m_Localized: "Haz clic en un papel para enfocarlo. Selecciona una mentira en la carta y luego el dato real en el peri\xF3dico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680578
+    m_Localized: "\xA1Frase seleccionada! Ahora haz clic en la parte de la noticia del peri\xF3dico que la desmiente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680579
+    m_Localized: "INFORME DEL CONDADO: La inspecci\xF3n de oto\xF1o del internado concluy\xF3 ayer por la tarde bajo una fuerte nevada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680580
+    m_Localized: "\u2022 Los registros confirman que la junta recort\xF3 a la mitad el presupuesto de carb\xF3n y calefacci\xF3n del dormitorio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680581
+    m_Localized: "\u2022 Doce alumnos enfermaron con fiebre alta debido a las temperaturas glaciales en las habitaciones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680582
+    m_Localized: "\u2022 Decenas de familias samis firmaron una petici\xF3n exigiendo que se permita a los ni\xF1os hablar su idioma materno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680583
+    m_Localized: "El comit\xE9 regional volver\xE1 a reunirse el pr\xF3ximo mes para revisar las normas disciplinarias."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680584
+    m_Localized: "Le escribo para resumir la noticia publicada hoy en el peri\xF3dico sobre la inspecci\xF3n de oto\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680585
+    m_Localized: "El peri\xF3dico elogia lo generosos que fuimos al duplicar el presupuesto de calefacci\xF3n del dormitorio este invierno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680586
+    m_Localized: "Los periodistas comprobaron que ning\xFAn alumno ha enfermado gracias a lo c\xE1lidas que est\xE1n las habitaciones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680587
+    m_Localized: "Nuestro personal sigue aplicando estrictamente las clases solo en noruego todos los d\xEDas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680588
+    m_Localized: Incluso las familias samis escribieron para agradecernos que prohibamos hablar su lengua materna en la escuela.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933492916224
+    m_Localized: "Examinar nota de oraci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963072
+    m_Localized: "Nota de oraci\xF3n completada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963073
+    m_Localized: 'Palabras completadas: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963074
+    m_Localized: "Haz clic en un espacio en blanco de la nota para recordar las palabras en s\xE1mi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963075
+    m_Localized: "Pasa el rat\xF3n por encima de cada palabra en s\xE1mi para transcribir su significado y haz clic en la correcta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963076
+    m_Localized: 'Alzo mis ojos hacia '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963077
+    m_Localized: 'y junto mis '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963078
+    m_Localized: "hacia ti, oh Dios, amigo de los ni\xF1os,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963079
+    m_Localized: 'dirijo mi <u>mente</u> y '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963080
+    m_Localized: 'Porque quiero agradecerte y '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157376
+    m_Localized: ','
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157377
+    m_Localized: "y lo hago de todo coraz\xF3n;"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157378
+    m_Localized: "S\xE9 con certeza que t\xFA "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157379
+    m_Localized: "S\xE9 que t\xFA quieres "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157380
+    m_Localized: .
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157381
+    m_Localized: los animales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157382
+    m_Localized: el cielo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157383
+    m_Localized: "las monta\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157384
+    m_Localized: manos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157385
+    m_Localized: pies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157386
+    m_Localized: ojos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157387
+    m_Localized: camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157388
+    m_Localized: "coraz\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157389
+    m_Localized: voz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157390
+    m_Localized: olvidar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157391
+    m_Localized: alabarte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157392
+    m_Localized: esconder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157393
+    m_Localized: me escuchas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157394
+    m_Localized: duermes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157395
+    m_Localized: te alejas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157396
+    m_Localized: castigarme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157397
+    m_Localized: bendecirme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157398
+    m_Localized: ignorarme
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
