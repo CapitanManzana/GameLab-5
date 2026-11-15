@@ -182,6 +182,220 @@ MonoBehaviour:
     m_Localized: Go to Bedroom
     m_Metadata:
       m_Items: []
+  - m_Id: 7648230430908416
+    m_Localized: Examine Newspaper & Letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291968
+    m_Localized: Documents Verified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291969
+    m_Localized: FINNMARKEN CHRONICLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291970
+    m_Localized: "November 14 \u2014 Municipal Inspection Report"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291971
+    m_Localized: Official Report to the Ministry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291972
+    m_Localized: Dear Ministry Inspector,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291973
+    m_Localized: 'Sincerely,
+
+      Ms. Berg, Headmistress'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680576
+    m_Localized: 'Lies Debunked: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680577
+    m_Localized: Click a paper to focus it. Click a lie in the Teacher's Letter, then click the contradicting fact in the Newspaper.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680578
+    m_Localized: Claim selected! Now click the matching evidence in the Newspaper to debunk it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680579
+    m_Localized: 'COUNTY REPORT: The autumn inspection of the boarding school concluded yesterday afternoon during heavy snowfall.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680580
+    m_Localized: "\u2022 Budget records confirm the board cut the dormitory winter coal and heating allowance by 50%."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680581
+    m_Localized: "\u2022 Twelve pupils were confined to the infirmary with severe fever caused by freezing bedroom temperatures."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680582
+    m_Localized: "\u2022 Dozens of S\xE1mi parents signed an urgent petition demanding that children be allowed to speak their native language."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680583
+    m_Localized: The regional committee will reconvene next month to review the school's disciplinary rules.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680584
+    m_Localized: I am writing to summarize today's newspaper coverage regarding our autumn school inspection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680585
+    m_Localized: The article praises how generously we doubled the coal and heating budget for the dormitories this winter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680586
+    m_Localized: Reporters verified that not a single student has fallen ill, thanks to our warm and comfortable bedrooms.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680587
+    m_Localized: Our staff continues to enforce strict Norwegian-only lessons and daily schedules across all grades.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680588
+    m_Localized: "Even the local S\xE1mi parents wrote to thank us for forbidding their native language inside the school."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933492916224
+    m_Localized: Examine Prayer Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963072
+    m_Localized: Prayer Note Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963073
+    m_Localized: 'Words Restored: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963074
+    m_Localized: "Click on a blank line in the note to recall the S\xE1mi words."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963075
+    m_Localized: "Hover the mouse over each S\xE1mi word to transcribe its meaning, then click the right word."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963076
+    m_Localized: 'I raise my eyes towards '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963077
+    m_Localized: 'and fold my '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963078
+    m_Localized: to you, oh God, the children's friend,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963079
+    m_Localized: 'I turn my <u>mind</u> and '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963080
+    m_Localized: 'For I want to thank and '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157376
+    m_Localized: ' you,'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157377
+    m_Localized: and I do so willingly;
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157378
+    m_Localized: 'I know it is certain that you '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157379
+    m_Localized: 'I know that you want to '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157380
+    m_Localized: ' me.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157381
+    m_Localized: the animals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157382
+    m_Localized: heaven / the sky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157383
+    m_Localized: the mountains
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157384
+    m_Localized: hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157385
+    m_Localized: feet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157386
+    m_Localized: eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157387
+    m_Localized: path
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157388
+    m_Localized: heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157389
+    m_Localized: voice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157390
+    m_Localized: forget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157391
+    m_Localized: praise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157392
+    m_Localized: hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157393
+    m_Localized: hear me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157394
+    m_Localized: are sleeping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157395
+    m_Localized: walk away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157396
+    m_Localized: punish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157397
+    m_Localized: bless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157398
+    m_Localized: ignore
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

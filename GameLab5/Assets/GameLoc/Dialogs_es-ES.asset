@@ -286,6 +286,38 @@ MonoBehaviour:
     m_Localized: "Hicimos una colecci\xF3n entre todas y, cuando nos graduamos, se la regalamos a los ni\xF1os m\xE1s peque\xF1os para que jugaran."
     m_Metadata:
       m_Items: []
+  - m_Id: 10185832686067712
+    m_Localized: "Espera... aqu\xED est\xE1 el peri\xF3dico de hoy, y justo al lado hay una carta de la profesora sobre la misma noticia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536704
+    m_Localized: "\xA1Ha modificado toda la historia para mentir! Tengo que seleccionar cada mentira de su carta y desmentirla con la noticia real del peri\xF3dico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536705
+    m_Localized: "Ya est\xE1n todas. Cada mentira de la carta de la profesora ha quedado desmentida frente a la noticia del peri\xF3dico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536706
+    m_Localized: "Ahora cualquiera que lea ambos documentos ver\xE1 la verdad sobre lo que ocurre en la escuela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535626440704
+    m_Localized: "Esta nota tiene escrita nuestra oraci\xF3n de la tarde, pero le faltan varias palabras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881216
+    m_Localized: "Las palabras que me vienen a la mente est\xE1n en s\xE1mi... Si me concentro en cada una, puedo recordar su significado y completar la nota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881217
+    m_Localized: "Todav\xEDa recuerdo cada palabra en s\xE1mi, aunque nos obliguen a recitarla en noruego todos los d\xEDas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881218
+    m_Localized: "Pueden quitarnos los libros, pero no pueden borrar nuestro idioma de nuestro coraz\xF3n."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -185,8 +185,8 @@ MonoBehaviour:
   _bobFrequency: 1.6
   _bobHorizontalAmplitude: 0.02
   _bobVerticalAmplitude: 0.035
-  _interactionDistance: 2.4
-  _interactionRadius: 0.2
+  _interactionDistance: 1.6
+  _interactionRadius: 0.1
   _knob: {fileID: 0}
   _promptText: {fileID: 0}
   _promptLocalizeEvent: {fileID: 0}
