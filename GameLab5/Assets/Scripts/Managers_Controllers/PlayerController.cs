@@ -144,6 +144,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     private static string _previousSceneName = string.Empty;
     private static int _previousSceneBuildIndex = -1;
     private static bool _sceneTrackerSubscribed = false;
+    private static bool _cameThroughBookSelector = false;
 
     public static string PreviousSceneName => _previousSceneName;
     public static int PreviousSceneBuildIndex => _previousSceneBuildIndex;
@@ -190,6 +191,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         _previousSceneName = string.Empty;
         _previousSceneBuildIndex = -1;
         _sceneTrackerSubscribed = false;
+        _cameThroughBookSelector = false;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -219,7 +221,8 @@ public class PlayerController : MonoBehaviour, ISaveable
     {
         EnsureSceneTrackerSubscribed();
         Scene active = SceneManager.GetActiveScene();
-        if (active.IsValid() && !string.IsNullOrEmpty(active.name))
+        if (active.IsValid() && !string.IsNullOrEmpty(active.name) &&
+            !string.Equals(active.name, "BookLevelSelector", StringComparison.OrdinalIgnoreCase))
         {
             _lastActiveSceneName = active.name;
             _lastActiveSceneBuildIndex = active.buildIndex;
@@ -229,6 +232,30 @@ public class PlayerController : MonoBehaviour, ISaveable
     private static void UpdateTrackedScene(Scene newScene)
     {
         if (!newScene.IsValid() || string.IsNullOrEmpty(newScene.name)) return;
+
+        if (string.Equals(newScene.name, "BookLevelSelector", StringComparison.OrdinalIgnoreCase))
+        {
+            _cameThroughBookSelector = true;
+            return;
+        }
+
+        if (_cameThroughBookSelector)
+        {
+            _cameThroughBookSelector = false;
+            if (newScene.name.IndexOf("Dormitory", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _previousSceneName = "ClassroomV2";
+                _previousSceneBuildIndex = 4;
+            }
+            else if (newScene.name.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _previousSceneName = "DormitoryV2";
+                _previousSceneBuildIndex = 2;
+            }
+            _lastActiveSceneName = newScene.name;
+            _lastActiveSceneBuildIndex = newScene.buildIndex;
+            return;
+        }
 
         if (!string.IsNullOrEmpty(_lastActiveSceneName) &&
             !string.Equals(_lastActiveSceneName, newScene.name, StringComparison.OrdinalIgnoreCase))
@@ -326,7 +353,7 @@ public class PlayerController : MonoBehaviour, ISaveable
 
             _spawnPoints.Add(new SceneSpawnEntry
             {
-                fromSceneName = "Temp Classroom",
+                fromSceneName = "ClassroomV2",
                 fromSceneBuildIndex = 4,
                 fallbackPosition = new Vector3(-6.5f, 1.24f, 0f),
                 fallbackYawRotation = 90f
@@ -414,6 +441,26 @@ public class PlayerController : MonoBehaviour, ISaveable
             if (!string.IsNullOrWhiteSpace(entry.fromSceneName) && !string.IsNullOrEmpty(_previousSceneName))
             {
                 if (string.Equals(entry.fromSceneName.Trim(), _previousSceneName.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    matched = entry;
+                    break;
+                }
+            }
+        }
+
+        // 1b. Treat MainMenu (1) and CutSceneIntroDemo (0) interchangeably as initial entry spawn
+        if (matched == null && (_previousSceneBuildIndex == 0 || _previousSceneBuildIndex == 1 ||
+            string.Equals(_previousSceneName, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(_previousSceneName, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase)))
+        {
+            for (int i = 0; i < _spawnPoints.Count; i++)
+            {
+                SceneSpawnEntry entry = _spawnPoints[i];
+                if (entry == null) continue;
+                if (entry.fromSceneBuildIndex == 0 || entry.fromSceneBuildIndex == 1 ||
+                    (!string.IsNullOrEmpty(entry.fromSceneName) &&
+                     (entry.fromSceneName.IndexOf("CutScene", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                      entry.fromSceneName.IndexOf("MainMenu", StringComparison.OrdinalIgnoreCase) >= 0)))
                 {
                     matched = entry;
                     break;

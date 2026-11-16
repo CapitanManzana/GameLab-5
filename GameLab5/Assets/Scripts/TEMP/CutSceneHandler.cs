@@ -22,13 +22,13 @@ public class CutSceneHandler : MonoBehaviour
 
     [Header("Scene Transition")]
     [Tooltip("Name of the default gameplay scene to load if no menu is used.")]
-    [SerializeField] private string _nextSceneName = "DormitoryV2";
+    [SerializeField] private string _nextSceneName = "MainMenu";
 
     [Tooltip("Fallback build index of the default gameplay scene to load (2 = DormitoryV2).")]
-    [SerializeField] private int _nextSceneBuildIndex = 2;
+    [SerializeField] private int _nextSceneBuildIndex = 1;
 
     [Tooltip("If true, automatically transitions to the gameplay scene when the cutscene ends. If false, activates the level selector menu so the player can choose where to go.")]
-    [SerializeField] private bool _loadNextSceneOnEnd = false;
+    [SerializeField] private bool _loadNextSceneOnEnd = true;
 
     [Header("Level Selector Destination Scenes")]
     [Tooltip("Name of the dormitory gameplay scene (default: DormitoryV2).")]
@@ -335,44 +335,18 @@ public class CutSceneHandler : MonoBehaviour
 
         if (_videoPlayer != null && _videoPlayer.isPlaying)
         {
-            _videoPlayer.Stop();
+            _videoPlayer.Pause();
         }
 
-        if (_canvasGo != null)
-        {
-            Destroy(_canvasGo);
-            _canvasGo = null;
-        }
-
-        if (_renderTexture != null)
-        {
-            if (_videoPlayer != null)
-            {
-                _videoPlayer.targetTexture = null;
-            }
-            _renderTexture.Release();
-            Destroy(_renderTexture);
-            _renderTexture = null;
-        }
-
-        // Always ensure the mouse cursor is unlocked and visible for the level selector UI
+        // Always ensure the mouse cursor is unlocked and visible for the main menu UI
         CursorHelper.UnlockCursor();
 
-        if (menu != null && !_loadNextSceneOnEnd)
+        if (menu != null)
         {
-            SetupLevelSelectorButtons();
-            menu.SetActive(true);
-            gameObject.SetActive(false);
+            menu.SetActive(false);
         }
-        else
-        {
-            if (menu != null)
-            {
-                menu.SetActive(false);
-            }
 
-            LoadNextGameplayScene();
-        }
+        StartCoroutine(FadeToBlackAndLoadNextSceneRoutine());
     }
 
     private void SetupLevelSelectorButtons()
@@ -441,6 +415,49 @@ public class CutSceneHandler : MonoBehaviour
             {
                 SceneManager.LoadScene(fallbackIndex);
             }
+        }
+    }
+
+
+    private IEnumerator FadeToBlackAndLoadNextSceneRoutine()
+    {
+        Fader fader = Fader.Instance != null ? Fader.Instance : FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
+        if (fader != null && !fader.IsChangingScene)
+        {
+            if (!string.IsNullOrEmpty(_nextSceneName))
+            {
+                fader.FadeAndChangeScene(_nextSceneName);
+            }
+            else
+            {
+                fader.FadeAndChangeScene(_nextSceneBuildIndex);
+            }
+            yield break;
+        }
+
+        // Fallback smooth fade to black directly on the cutscene RawImage if no Fader prefab is in the scene
+        if (_rawImage != null)
+        {
+            float duration = 0.8f;
+            float elapsed = 0f;
+            Color startColor = _rawImage.color;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                _rawImage.color = Color.Lerp(startColor, Color.black, t);
+                yield return null;
+            }
+            _rawImage.color = Color.black;
+        }
+
+        if (!string.IsNullOrEmpty(_nextSceneName))
+        {
+            SceneManager.LoadScene(_nextSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(_nextSceneBuildIndex);
         }
     }
 

@@ -568,18 +568,23 @@ public static class MainMenuBuilder
 
     public static string UpdateBuildSettings()
     {
-        string mainMenuPath = "Assets/Scenes/MainMenu.unity";
-        var currentScenes = EditorBuildSettings.scenes;
+        string[] desiredOrder = new string[]
+        {
+            "Assets/Scenes/Demoscenes/CutSceneIntroDemo.unity",
+            "Assets/Scenes/MainMenu.unity",
+            "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "Assets/Scenes/Gamescenes/PunishmentRoom.unity",
+            "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "Assets/Scenes/BookLevelSelector.unity"
+        };
 
-        var list = new System.Collections.Generic.List<EditorBuildSettingsScene>(currentScenes);
-
-        // Remove any existing entry for MainMenu
-        list.RemoveAll(s => s.path == mainMenuPath);
-
-        // Insert MainMenu at index 0
-        list.Insert(0, new EditorBuildSettingsScene(mainMenuPath, true));
+        var list = new System.Collections.Generic.List<EditorBuildSettingsScene>();
+        foreach (string p in desiredOrder)
+        {
+            list.Add(new EditorBuildSettingsScene(p, true));
+        }
 
         EditorBuildSettings.scenes = list.ToArray();
-        return "Build Settings updated with MainMenu at index 0.";
+        return "Build Settings updated (0: CutSceneIntroDemo, 1: MainMenu, 2: DormitoryV2, 3: PunishmentRoom, 4: ClassroomV2, 5: BookLevelSelector).";
     }
 }

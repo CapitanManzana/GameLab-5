@@ -17,7 +17,31 @@ MonoBehaviour:
   m_Entries:
   - m_Id: 300064612352
     m_Key: ui.pause.title
+    - m_Id: 7698933757157401
+    m_Key: ui.menu.settings
     m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157402
+    m_Key: ui.menu.save_load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157403
+    m_Key: ui.menu.select_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157404
+    m_Key: ui.menu.level_dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157405
+    m_Key: ui.menu.level_classroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157406
+    m_Key: ui.menu.locked
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
       m_Items: []
   - m_Id: 300190441472
     m_Key: ui.pause.resume

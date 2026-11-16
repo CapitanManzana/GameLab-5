@@ -100,6 +100,12 @@ public class InteractableDoor : MonoBehaviour, IInteractable
         if (player == null) player = PlayerController.Instance;
         if (player == null) return;
 
+        if (SaveManager.Instance != null && !string.IsNullOrEmpty(_promptMessage) &&
+            _promptMessage.IndexOf("Classroom", System.StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            SaveManager.Instance.UnlockClassroom();
+        }
+
         if (_useFadeTransition && Fader.Instance != null && !Fader.Instance.IsFading)
         {
             player.StopMovement();

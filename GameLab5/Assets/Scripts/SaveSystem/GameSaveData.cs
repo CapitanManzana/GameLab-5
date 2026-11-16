@@ -95,4 +95,7 @@ public class GameSaveData
 
     [Tooltip("List of unique IDs or DialogIDs for dialogue triggers that have already been played/read.")]
     public List<string> readDialogTriggerIds = new List<string>();
+
+    [Tooltip("Whether the Classroom level has been unlocked in this playthrough.")]
+    public bool classroomUnlocked;
 }

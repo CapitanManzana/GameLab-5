@@ -394,6 +394,30 @@ MonoBehaviour:
     m_Localized: ignorere
     m_Metadata:
       m_Items: []
+  - m_Id: 7698933757157401
+    m_Localized: INNSTILLINGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157402
+    m_Localized: LAGRE / LAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157403
+    m_Localized: "VELG NIV\xC5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157404
+    m_Localized: SOVESAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157405
+    m_Localized: KLASSEROM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157406
+    m_Localized: "L\xC5ST"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -81,7 +81,7 @@ public class EscapeMenuController : MonoBehaviour
 
     [Header("Scene Navigation")]
     [Tooltip("Build index or name of the Main Menu scene.")]
-    [SerializeField] private int _mainMenuBuildIndex = 0;
+    [SerializeField] private int _mainMenuBuildIndex = 1;
     [SerializeField] private string _mainMenuSceneName = "MainMenu";
 
     [Header("Localization Table Settings")]
@@ -831,24 +831,24 @@ public class EscapeMenuController : MonoBehaviour
         // Return to main menu scene
         if (Fader.Instance != null && !Fader.Instance.IsChangingScene)
         {
-            if (_mainMenuBuildIndex >= 0 && _mainMenuBuildIndex < SceneManager.sceneCountInBuildSettings)
+            if (!string.IsNullOrEmpty(_mainMenuSceneName))
             {
-                Fader.Instance.FadeAndChangeScene(_mainMenuBuildIndex);
+                Fader.Instance.FadeAndChangeScene(_mainMenuSceneName);
             }
             else
             {
-                Fader.Instance.FadeAndChangeScene(_mainMenuSceneName);
+                Fader.Instance.FadeAndChangeScene(_mainMenuBuildIndex);
             }
         }
         else
         {
-            if (_mainMenuBuildIndex >= 0 && _mainMenuBuildIndex < SceneManager.sceneCountInBuildSettings)
+            if (!string.IsNullOrEmpty(_mainMenuSceneName))
             {
-                SceneManager.LoadScene(_mainMenuBuildIndex);
+                SceneManager.LoadScene(_mainMenuSceneName);
             }
             else
             {
-                SceneManager.LoadScene(_mainMenuSceneName);
+                SceneManager.LoadScene(_mainMenuBuildIndex);
             }
         }
     }

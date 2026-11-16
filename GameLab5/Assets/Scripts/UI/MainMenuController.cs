@@ -36,8 +36,21 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private TMP_Text _titleText;
     [SerializeField] private Button _quickStartButton;
     [SerializeField] private TMP_Text _quickStartButtonText;
+    [SerializeField] private Button _settingsButton;
+    [SerializeField] private Button _saveLoadButton;
     [SerializeField] private Button _quitButton;
     [SerializeField] private TMP_Text _quitButtonText;
+
+    [Header("Right Page Panels")]
+    [SerializeField] private GameObject _levelSelectPanel;
+    [SerializeField] private GameObject _settingsPanel;
+    [SerializeField] private GameObject _saveLoadPanel;
+
+    [Header("Level Selector")]
+    [SerializeField] private Button _dormitoryButton;
+    [SerializeField] private Button _classroomButton;
+    [SerializeField] private string _dormitorySceneName = "DormitoryV2";
+    [SerializeField] private string _classroomSceneName = "ClassroomV2";
 
     [Header("Language Selector")]
     [SerializeField] private TMP_Text _languageHeaderLabel;
@@ -54,11 +67,11 @@ public class MainMenuController : MonoBehaviour
     [Tooltip("Reference to the Fader instance (from Fader.prefab). If not assigned, will find dynamically.")]
     [SerializeField] private Fader _fader;
 
-    [Tooltip("Build index of the first playable level (e.g. 1 for CutSceneIntroDemo).")]
-    [SerializeField] private int _firstLevelBuildIndex = 1;
+    [Tooltip("Build index of the first playable level (2 = DormitoryV2).")]
+    [SerializeField] private int _firstLevelBuildIndex = 2;
 
     [Tooltip("Fallback scene name for the first playable level.")]
-    [SerializeField] private string _firstLevelSceneName = "CutSceneIntroDemo";
+    [SerializeField] private string _firstLevelSceneName = "DormitoryV2";
 
     [Header("Localization Settings")]
     [SerializeField] private string _uiTableName = "UI";
@@ -73,8 +86,24 @@ public class MainMenuController : MonoBehaviour
     {
         AutoFindReferences();
         DisableNonInteractiveRaycasts();
+        AttachButtonFeedback();
         SetupListeners();
+        HideAllRightPanels();
         RefreshAllSlots();
+    }
+
+    private void AttachButtonFeedback()
+    {
+        Button[] allButtons = GetComponentsInChildren<Button>(true);
+        if (allButtons == null) return;
+
+        for (int i = 0; i < allButtons.Length; i++)
+        {
+            if (allButtons[i] != null && allButtons[i].GetComponent<MenuButtonFeedback>() == null)
+            {
+                allButtons[i].gameObject.AddComponent<MenuButtonFeedback>();
+            }
+        }
     }
 
     private void DisableNonInteractiveRaycasts()
@@ -161,7 +190,8 @@ public class MainMenuController : MonoBehaviour
 
         if (_quickStartButton == null)
         {
-            Transform t = transform.Find("Container/LeftColumn/Btn_StartGame");
+            Transform t = transform.Find("Image/Panel/Btn_StartGame");
+            if (t == null) t = transform.Find("Container/LeftColumn/Btn_StartGame");
             if (t != null) _quickStartButton = t.GetComponent<Button>();
         }
         if (_quickStartButtonText == null && _quickStartButton != null)
@@ -169,9 +199,22 @@ public class MainMenuController : MonoBehaviour
             _quickStartButtonText = _quickStartButton.GetComponentInChildren<TMP_Text>();
         }
 
+        if (_settingsButton == null)
+        {
+            Transform t = transform.Find("Image/Panel/Btn_Settings");
+            if (t != null) _settingsButton = t.GetComponent<Button>();
+        }
+
+        if (_saveLoadButton == null)
+        {
+            Transform t = transform.Find("Image/Panel/Btn_Load/Save");
+            if (t != null) _saveLoadButton = t.GetComponent<Button>();
+        }
+
         if (_quitButton == null)
         {
-            Transform t = transform.Find("Container/LeftColumn/Btn_Quit");
+            Transform t = transform.Find("Image/Panel/Btn_Quit");
+            if (t == null) t = transform.Find("Container/LeftColumn/Btn_Quit");
             if (t != null) _quitButton = t.GetComponent<Button>();
         }
         if (_quitButtonText == null && _quitButton != null)
@@ -179,8 +222,48 @@ public class MainMenuController : MonoBehaviour
             _quitButtonText = _quitButton.GetComponentInChildren<TMP_Text>();
         }
 
+        // Right Page Panels
+        Transform rightPage = transform.Find("Image/RightPage");
+        if (rightPage != null)
+        {
+            if (_levelSelectPanel == null)
+            {
+                Transform t = rightPage.Find("Panel_LevelSelect");
+                if (t != null) _levelSelectPanel = t.gameObject;
+            }
+            if (_settingsPanel == null)
+            {
+                Transform t = rightPage.Find("Panel_Settings");
+                if (t != null) _settingsPanel = t.gameObject;
+            }
+            if (_saveLoadPanel == null)
+            {
+                Transform t = rightPage.Find("Panel_SaveLoad");
+                if (t != null) _saveLoadPanel = t.gameObject;
+            }
+        }
+
+        // Level Select buttons
+        if (_levelSelectPanel != null)
+        {
+            if (_dormitoryButton == null)
+            {
+                Transform t = _levelSelectPanel.transform.Find("Btn_Level_Dormitory");
+                if (t != null) _dormitoryButton = t.GetComponent<Button>();
+            }
+            if (_classroomButton == null)
+            {
+                Transform t = _levelSelectPanel.transform.Find("Btn_Level_Classroom");
+                if (t != null) _classroomButton = t.GetComponent<Button>();
+            }
+        }
+
         // Language
-        Transform langRoot = transform.Find("Container/LeftColumn/LanguageSelector");
+        Transform langRoot = _settingsPanel != null
+            ? _settingsPanel.transform.Find("LanguageSelector")
+            : null;
+        if (langRoot == null) langRoot = transform.Find("Container/LeftColumn/LanguageSelector");
+
         if (langRoot != null)
         {
             if (_languageHeaderLabel == null)
@@ -210,9 +293,13 @@ public class MainMenuController : MonoBehaviour
         }
 
         // Slots
-        if (_slotsSectionTitle == null)
+        Transform slotsRoot = _saveLoadPanel != null
+            ? _saveLoadPanel.transform
+            : transform.Find("Container/RightColumn_Slots");
+
+        if (_slotsSectionTitle == null && slotsRoot != null)
         {
-            Transform t = transform.Find("Container/RightColumn_Slots/Txt_SlotsHeader");
+            Transform t = slotsRoot.Find("Txt_SlotsHeader");
             if (t != null) _slotsSectionTitle = t.GetComponent<TMP_Text>();
         }
 
@@ -234,7 +321,7 @@ public class MainMenuController : MonoBehaviour
             if (_slots[i] == null) _slots[i] = new MainMenuSlotUI { slotIndex = slotNum };
             _slots[i].slotIndex = slotNum;
 
-            Transform slotTrans = transform.Find($"Container/RightColumn_Slots/Slot_{slotNum}");
+            Transform slotTrans = slotsRoot != null ? slotsRoot.Find($"Slot_{slotNum}") : null;
             if (slotTrans != null)
             {
                 if (_slots[i].titleText == null)
@@ -283,12 +370,32 @@ public class MainMenuController : MonoBehaviour
     {
         if (_quickStartButton != null)
         {
-            // Do NOT call RemoveAllListeners() so UnityEvents configured in the Inspector are preserved!
-            // Only add a runtime fallback listener if no persistent Inspector events are configured.
-            if (_quickStartButton.onClick.GetPersistentEventCount() == 0)
-            {
-                _quickStartButton.onClick.AddListener(StartGame);
-            }
+            _quickStartButton.onClick.RemoveAllListeners();
+            _quickStartButton.onClick.AddListener(ShowLevelSelectPanel);
+        }
+
+        if (_settingsButton != null)
+        {
+            _settingsButton.onClick.RemoveAllListeners();
+            _settingsButton.onClick.AddListener(ShowSettingsPanel);
+        }
+
+        if (_saveLoadButton != null)
+        {
+            _saveLoadButton.onClick.RemoveAllListeners();
+            _saveLoadButton.onClick.AddListener(ShowSaveLoadPanel);
+        }
+
+        if (_dormitoryButton != null)
+        {
+            _dormitoryButton.onClick.RemoveAllListeners();
+            _dormitoryButton.onClick.AddListener(StartDormitory);
+        }
+
+        if (_classroomButton != null)
+        {
+            _classroomButton.onClick.RemoveAllListeners();
+            _classroomButton.onClick.AddListener(StartClassroom);
         }
 
         if (_quitButton != null)
@@ -482,6 +589,8 @@ public class MainMenuController : MonoBehaviour
                 }
             }
         }
+
+        RefreshLevelSelectorState();
     }
 
     #endregion
@@ -557,6 +666,102 @@ public class MainMenuController : MonoBehaviour
             slot.deleteButton.gameObject.SetActive(hasData);
             slot.deleteButton.interactable = hasData;
         }
+    }
+
+    #endregion
+
+    #region Right Page Panels
+
+    public void HideAllRightPanels()
+    {
+        ShowRightPanel(null);
+    }
+
+    public void ShowLevelSelectPanel()
+    {
+        RefreshLevelSelectorState();
+        ShowRightPanel(_levelSelectPanel);
+    }
+
+    public void RefreshLevelSelectorState()
+    {
+        if (_classroomButton == null) return;
+
+        bool isUnlocked = SaveManager.Instance != null && SaveManager.Instance.IsClassroomUnlocked;
+        _classroomButton.interactable = isUnlocked;
+
+        var lse = _classroomButton.GetComponentInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>(true);
+        if (lse != null)
+        {
+            lse.enabled = isUnlocked;
+        }
+
+        var txt = _classroomButton.GetComponentInChildren<TMP_Text>(true);
+        if (txt != null)
+        {
+            string classLabel = GetUIText("ui.menu.level_classroom", "CLASSROOM");
+            if (isUnlocked)
+            {
+                txt.text = classLabel;
+                txt.alpha = 1f;
+            }
+            else
+            {
+                string lockedLabel = GetUIText("ui.menu.locked", "LOCKED");
+                txt.text = $"{classLabel}\n<size=65%>({lockedLabel})</size>";
+                txt.alpha = 0.45f;
+            }
+        }
+    }
+
+    public void ShowSettingsPanel()
+    {
+        ShowRightPanel(_settingsPanel);
+    }
+
+    public void ShowSaveLoadPanel()
+    {
+        ShowRightPanel(_saveLoadPanel);
+        RefreshAllSlots();
+    }
+
+    private void ShowRightPanel(GameObject targetPanel)
+    {
+        if (_levelSelectPanel != null) _levelSelectPanel.SetActive(targetPanel == _levelSelectPanel);
+        if (_settingsPanel != null) _settingsPanel.SetActive(targetPanel == _settingsPanel);
+        if (_saveLoadPanel != null) _saveLoadPanel.SetActive(targetPanel == _saveLoadPanel);
+
+        SetTabSelected(_quickStartButton, targetPanel != null && targetPanel == _levelSelectPanel);
+        SetTabSelected(_settingsButton, targetPanel != null && targetPanel == _settingsPanel);
+        SetTabSelected(_saveLoadButton, targetPanel != null && targetPanel == _saveLoadPanel);
+
+        if (targetPanel != null)
+        {
+            targetPanel.transform.DOKill();
+            targetPanel.transform.localScale = new Vector3(0.96f, 0.96f, 1f);
+            targetPanel.transform.DOScale(1f, 0.16f).SetEase(Ease.OutQuad).SetUpdate(true);
+        }
+    }
+
+    private static void SetTabSelected(Button button, bool selected)
+    {
+        if (button == null) return;
+        var feedback = button.GetComponent<MenuButtonFeedback>();
+        if (feedback != null)
+        {
+            feedback.SetSelected(selected);
+        }
+    }
+
+    public void StartDormitory()
+    {
+        StartGame(_dormitorySceneName);
+    }
+
+    public void StartClassroom()
+    {
+        if (SaveManager.Instance == null || !SaveManager.Instance.IsClassroomUnlocked) return;
+        StartGame(_classroomSceneName);
     }
 
     #endregion

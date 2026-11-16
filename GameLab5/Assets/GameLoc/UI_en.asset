@@ -396,6 +396,30 @@ MonoBehaviour:
     m_Localized: ignore
     m_Metadata:
       m_Items: []
+  - m_Id: 7698933757157401
+    m_Localized: SETTINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157402
+    m_Localized: SAVE / LOAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157403
+    m_Localized: SELECT LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157404
+    m_Localized: DORMITORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157405
+    m_Localized: CLASSROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157406
+    m_Localized: LOCKED
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

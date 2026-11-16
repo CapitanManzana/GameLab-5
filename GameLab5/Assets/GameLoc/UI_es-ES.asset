@@ -396,6 +396,30 @@ MonoBehaviour:
     m_Localized: ignorarme
     m_Metadata:
       m_Items: []
+  - m_Id: 7698933757157401
+    m_Localized: AJUSTES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157402
+    m_Localized: GUARDAR / CARGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157403
+    m_Localized: SELECCIONAR NIVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157404
+    m_Localized: DORMITORIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157405
+    m_Localized: CLASE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157406
+    m_Localized: BLOQUEADO
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

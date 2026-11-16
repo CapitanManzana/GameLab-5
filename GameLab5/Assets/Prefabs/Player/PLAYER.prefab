@@ -202,7 +202,7 @@ MonoBehaviour:
     spawnTransform: {fileID: 0}
     fallbackPosition: {x: 4.77, y: 1.24, z: 5.93}
     fallbackYawRotation: 292.5
-  - fromSceneName: Temp Classroom
+  - fromSceneName: ClassroomV2
     fromSceneBuildIndex: 4
     spawnTransform: {fileID: 0}
     fallbackPosition: {x: -6.5, y: 1.24, z: 0}

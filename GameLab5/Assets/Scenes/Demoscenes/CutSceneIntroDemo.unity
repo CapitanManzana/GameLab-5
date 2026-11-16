@@ -474,9 +474,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutSceneHandler
   menu: {fileID: 1357653370}
-  _nextSceneName: DormitoryV2
-  _nextSceneBuildIndex: 2
-  _loadNextSceneOnEnd: 0
+  _nextSceneName: MainMenu
+  _nextSceneBuildIndex: 1
+  _loadNextSceneOnEnd: 1
   _dormitorySceneName: DormitoryV2
   _dormitoryBuildIndex: 2
   _classroomSceneName: Temp Classroom

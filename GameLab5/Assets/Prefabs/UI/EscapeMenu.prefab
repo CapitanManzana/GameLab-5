@@ -729,7 +729,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 300190441474
       m_Key: ui.pause.language
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1044,7 +1044,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 300190441472
       m_Key: ui.pause.resume
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1301,7 +1301,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 26161807532038
       m_Key: ui.pause.save_game
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2237,7 +2237,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 26161807532039
       m_Key: ui.pause.load_game
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2911,7 +2911,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 26161807532040
       m_Key: ui.pause.main_menu
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5451,7 +5451,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 26161807532041
       m_Key: ui.pause.saved_feedback
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5940,7 +5940,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 300064612352
       m_Key: ui.pause.title
     m_FallbackState: 0
     m_WaitForCompletion: 0

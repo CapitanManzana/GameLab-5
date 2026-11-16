@@ -46,7 +46,33 @@ public class Teleporter : MonoBehaviour, IInteractable
     public void OnInteract(PlayerController player)
     {
         PlayerController.NotifyOutgoingScene();
+
+        // Interacting with the door leading to Classroom (index 4) unlocks the Classroom level
+        if (_index == 4 && SaveManager.Instance != null)
+        {
+            SaveManager.Instance.UnlockClassroom();
+        }
+
         SaveManager.SaveOnSceneTransition(_index, _promtMessage);
+
+        // Transitions between Dormitory (2) and Classroom (4) go through the BookLevelSelector scene
+        if (_index == 2 || _index == 4)
+        {
+            const string bookSelectorScene = "BookLevelSelector";
+            if (UIManager.Instance != null && UIManager.Instance.Fader != null)
+            {
+                UIManager.Instance.Fader.FadeAndChangeScene(bookSelectorScene);
+            }
+            else if (Fader.Instance != null)
+            {
+                Fader.Instance.FadeAndChangeScene(bookSelectorScene);
+            }
+            else
+            {
+                SceneManager.LoadScene(bookSelectorScene);
+            }
+            return;
+        }
 
         if (UIManager.Instance != null && UIManager.Instance.Fader != null)
         {

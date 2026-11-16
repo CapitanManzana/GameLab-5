@@ -77,8 +77,31 @@ public class SaveManager : MonoBehaviour
     private readonly Dictionary<string, PuzzleSaveData> _sessionPuzzles = new Dictionary<string, PuzzleSaveData>();
     private readonly Dictionary<string, CustomObjectSaveData> _sessionCustomObjects = new Dictionary<string, CustomObjectSaveData>();
     private readonly HashSet<string> _readDialogTriggerIds = new HashSet<string>();
+    private bool _sessionClassroomUnlocked = false;
 
     private GameSaveData _pendingLoadData = null;
+
+    public bool IsClassroomUnlocked => _sessionClassroomUnlocked;
+
+    public void UnlockClassroom()
+    {
+        _sessionClassroomUnlocked = true;
+    }
+
+    public static bool IsNonGameplayScene(string sceneName, int buildIndex = -1)
+    {
+        if (!string.IsNullOrEmpty(sceneName))
+        {
+            string trimmed = sceneName.Trim();
+            if (string.Equals(trimmed, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trimmed, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trimmed, "BookLevelSelector", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        return buildIndex >= 0 && buildIndex < 2;
+    }
     private int _pendingLoadSlot = DEFAULT_SLOT;
     private Coroutine _applyDataCoroutine = null;
 
@@ -254,7 +277,8 @@ public class SaveManager : MonoBehaviour
             collectedObjectIds = new List<string>(_collectedObjectIds),
             puzzles = _sessionPuzzles.Values.Select(ClonePuzzleData).ToList(),
             customObjects = _sessionCustomObjects.Values.Select(CloneCustomObjectData).ToList(),
-            readDialogTriggerIds = new List<string>(_readDialogTriggerIds)
+            readDialogTriggerIds = new List<string>(_readDialogTriggerIds),
+            classroomUnlocked = _sessionClassroomUnlocked
         };
 
         // Merge any saved progress from disk so that solved puzzles or collected items are never lost
@@ -308,6 +332,12 @@ public class SaveManager : MonoBehaviour
                         }
                     }
                 }
+
+                if (diskData.classroomUnlocked)
+                {
+                    data.classroomUnlocked = true;
+                    _sessionClassroomUnlocked = true;
+                }
             }
         }
 
@@ -320,8 +350,12 @@ public class SaveManager : MonoBehaviour
         _sessionPuzzles.Clear();
         _sessionCustomObjects.Clear();
         _readDialogTriggerIds.Clear();
+        _sessionClassroomUnlocked = false;
 
         if (data == null) return;
+
+        _sessionClassroomUnlocked = data.classroomUnlocked ||
+            (!string.IsNullOrEmpty(data.sceneName) && data.sceneName.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0);
 
         if (data.collectedObjectIds != null)
         {
@@ -397,9 +431,7 @@ public class SaveManager : MonoBehaviour
     public void SaveGame(int slot = DEFAULT_SLOT)
     {
         Scene currentScene = SceneManager.GetActiveScene();
-        if (string.Equals(currentScene.name, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(currentScene.name, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
-            currentScene.buildIndex == 0)
+        if (IsNonGameplayScene(currentScene.name, currentScene.buildIndex))
         {
             Debug.LogWarning($"[SaveManager] Ignoring SaveGame request in non-gameplay scene '{currentScene.name}' (buildIndex {currentScene.buildIndex}).");
             return;
@@ -447,6 +479,7 @@ public class SaveManager : MonoBehaviour
         _sessionPuzzles.Clear();
         _sessionCustomObjects.Clear();
         _readDialogTriggerIds.Clear();
+        _sessionClassroomUnlocked = false;
         _pendingLoadData = null;
 
         if (_applyDataCoroutine != null)
@@ -518,8 +551,7 @@ public class SaveManager : MonoBehaviour
         if (!string.IsNullOrEmpty(savedSceneName))
         {
             string trimmed = savedSceneName.Trim();
-            if (!string.Equals(trimmed, "MainMenu", StringComparison.OrdinalIgnoreCase) &&
-                !string.Equals(trimmed, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase))
+            if (!IsNonGameplayScene(trimmed))
             {
                 for (int i = 2; i < SceneManager.sceneCountInBuildSettings; i++)
                 {
@@ -660,16 +692,14 @@ public class SaveManager : MonoBehaviour
         Scene currentScene = SceneManager.GetActiveScene();
         if (!currentScene.IsValid()) return;
 
-        // Never auto-save if outgoing scene is MainMenu or CutSceneIntroDemo
-        if (string.Equals(currentScene.name, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(currentScene.name, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
-            currentScene.buildIndex < 2)
+        // Never auto-save if outgoing scene is a non-gameplay scene
+        if (IsNonGameplayScene(currentScene.name, currentScene.buildIndex))
         {
             return;
         }
 
-        // Never auto-save if returning to MainMenu
-        if (targetBuildIndex == 0 ||
+        // Never auto-save if returning to MainMenu or CutSceneIntroDemo
+        if ((targetBuildIndex >= 0 && targetBuildIndex < 2) ||
             (!string.IsNullOrEmpty(targetSceneName) && string.Equals(targetSceneName, "MainMenu", StringComparison.OrdinalIgnoreCase)))
         {
             return;
@@ -708,9 +738,8 @@ public class SaveManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Do not consume pending save data if an intermediate non-gameplay scene (MainMenu or CutSceneIntroDemo) loaded
-        if (string.Equals(scene.name, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(scene.name, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase))
+        // Do not consume pending save data if an intermediate non-gameplay scene (MainMenu, CutSceneIntroDemo, BookLevelSelector) loaded
+        if (IsNonGameplayScene(scene.name, scene.buildIndex))
         {
             return;
         }
