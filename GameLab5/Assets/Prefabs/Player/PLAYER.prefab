@@ -77,6 +77,7 @@ GameObject:
   - component: {fileID: 4644833732889004728}
   - component: {fileID: 2820058570046630336}
   - component: {fileID: 2921517136171814632}
+  - component: {fileID: 923333267025060416}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Player
@@ -249,6 +250,7 @@ MonoBehaviour:
   textBox: {fileID: 0}
   locString: {fileID: 0}
   nameText: {fileID: 0}
+  nameTextColor: {r: 1, g: 1, b: 1, a: 1}
   characterSprite: {fileID: 0}
   textBoxParent: {fileID: 0}
   defaultLocaleCode: en
@@ -259,6 +261,23 @@ MonoBehaviour:
   textSize: 32
   currentDialogue: 
   currentDialogElement: 0
+--- !u!114 &923333267025060416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4861124797269523610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5c929539da91ce4a93cfacef72afd04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueColorController
+  youngSahkaColor: {r: 0.6886792, g: 0.2956123, b: 0.36939234, a: 0}
+  oldSahkaColor: {r: 0.4245283, g: 0, b: 0, a: 0}
+  juhanColor: {r: 0.2759434, g: 0.30931354, b: 0.5, a: 0}
+  gretaColor: {r: 0.31461376, g: 0.6603774, b: 0.33234474, a: 0}
+  character: 
 --- !u!1 &5092491646651447276
 GameObject:
   m_ObjectHideFlags: 0
