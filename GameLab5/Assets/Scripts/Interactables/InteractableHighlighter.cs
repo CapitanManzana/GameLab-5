@@ -23,6 +23,12 @@ public class InteractableHighlighter : MonoBehaviour
     private static readonly int OutlineEnabledId = Shader.PropertyToID("_OutlineEnabled");
     private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        _fallbackSpriteOutlineMaterial = null;
+    }
+
     private void Awake()
     {
         // 1. Inicializar MeshRenderers 3D
@@ -119,7 +125,8 @@ public class InteractableHighlighter : MonoBehaviour
             {
                 _fallbackSpriteOutlineMaterial = new Material(shader)
                 {
-                    name = "SpriteOutline_Runtime"
+                    name = "SpriteOutline_Runtime",
+                    hideFlags = HideFlags.HideAndDontSave
                 };
 
                 Material ref3D = GetReference3DOutlineMaterial();

@@ -61,6 +61,7 @@ public class CSVParser
             // Columns:
             // 0: Dependencies | 1: Dialog ID | 2: Next Dialog | 3: Loc ID | 4: Narrator | 5: EN | 6: NB | 7: ES | (8: RO)
             string dialogId = section.Length > 1 ? section[1].Trim() : string.Empty;
+            if (string.Equals(dialogId, "Dialog ID", StringComparison.OrdinalIgnoreCase)) continue;
             string nextDialog = section.Length > 2 ? section[2].Trim() : string.Empty;
             string locId = section.Length > 3 ? section[3].Trim() : string.Empty;
             string narrator = section.Length > 4 ? section[4].Trim() : "Sahka";

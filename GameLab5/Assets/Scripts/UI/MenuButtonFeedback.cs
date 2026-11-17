@@ -59,6 +59,17 @@ public class MenuButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerE
             _label.DOKill();
             _label.color = _isSelected ? _selectedTextColor : _baseTextColor;
         }
+        if (_background != null)
+        {
+            _background.DOKill();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        transform.DOKill();
+        if (_label != null) _label.DOKill();
+        if (_background != null) _background.DOKill();
     }
 
     private void CacheComponents()
@@ -140,7 +151,7 @@ public class MenuButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerE
         }
         else
         {
-            transform.DOScale(targetScale, duration).SetEase(Ease.OutQuad).SetUpdate(true);
+            transform.DOScale(targetScale, duration).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject);
         }
 
         if (_label != null && _hasBaseTextColor)
@@ -152,7 +163,7 @@ public class MenuButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerE
             }
             else
             {
-                _label.DOColor(targetTextColor, duration).SetEase(Ease.OutQuad).SetUpdate(true);
+                _label.DOColor(targetTextColor, duration).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(_label.gameObject);
             }
         }
 
@@ -171,7 +182,7 @@ public class MenuButtonFeedback : MonoBehaviour, IPointerEnterHandler, IPointerE
             }
             else
             {
-                _background.DOColor(targetBgColor, duration).SetEase(Ease.OutQuad).SetUpdate(true);
+                _background.DOColor(targetBgColor, duration).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(_background.gameObject);
             }
         }
     }

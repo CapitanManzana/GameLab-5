@@ -271,7 +271,8 @@ public class Fader : MonoBehaviour
         }
 
 #if UNITY_EDITOR
-        if (UnityEditor.Selection.activeGameObject == gameObject || UnityEditor.Selection.activeObject == _fadeImage)
+        if (UnityEditor.Selection.activeGameObject != null && UnityEditor.Selection.activeGameObject.scene.IsValid() ||
+            UnityEditor.Selection.activeObject == _fadeImage)
         {
             UnityEditor.Selection.activeObject = null;
         }

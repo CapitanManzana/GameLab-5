@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 64436446339072
-    m_Localized: Why is all this trash laying around?
+    m_Localized: Why is all this paper laying around?
     m_Metadata:
       m_Items: []
   - m_Id: 64436731551744
@@ -79,11 +79,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407296
-    m_Localized: my mom always sewed my clothes
+    m_Localized: My mom always sewed my clothes
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407297
-    m_Localized: she gave me my own kit when I started school
+    m_Localized: She gave me my own kit when I started school
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407298
@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407300
-    m_Localized: my dad was worried if the staff here even spoke Sami..
+    m_Localized: My dad was worried if the staff here even spoke Sami..
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407301
@@ -420,10 +420,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 11659606279233546
     m_Localized: "S\xF6\xF6fe was always in such high spirits. No matter how downtrodden we'd get from classes. Even if she didnt do well, she always helped us stay in high spirits."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11676048956473344
-    m_Localized: Line English
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904

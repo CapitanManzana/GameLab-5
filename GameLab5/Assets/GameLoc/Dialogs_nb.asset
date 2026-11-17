@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 64436446339072
-    m_Localized: "Hvorfor er det s\xE5 mye s\xF8ppel her?"
+    m_Localized: "Hvorfor er det s\xE5 mye papir her?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436731551744
@@ -79,15 +79,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407296
-    m_Localized: "mamma sydde alltid kl\xE6a mine n\xE5r de ble \xF8delagt"
+    m_Localized: "Mamma sydde alltid kl\xE6a mine n\xE5r de ble \xF8delagt"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407297
-    m_Localized: "hun ga meg mitt eget syskrin n\xE5r jeg startet p\xE5 skolen"
+    m_Localized: "Hun ga meg mitt eget syskrin n\xE5r jeg startet p\xE5 skolen"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407298
-    m_Localized: "jeg fiksa alltid Juh\xE1ns kl\xE6r"
+    m_Localized: "Jeg fiksa alltid Juh\xE1ns kl\xE6r"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407299
@@ -95,15 +95,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407300
-    m_Localized: "pappa var redd for at de som jobbet her ikke engang kom til \xE5 snakke samisk.."
+    m_Localized: "Pappa var redd for at de som jobbet her ikke engang kom til \xE5 snakke samisk.."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407301
-    m_Localized: "s\xE5 de ga meg mange b\xF8ker til \xE5 hjelpe meg \xE5 l\xE6re"
+    m_Localized: "S\xE5 de ga meg mange b\xF8ker til \xE5 hjelpe meg \xE5 l\xE6re"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407302
-    m_Localized: det var veldig vanskelig i starten, men jeg leste alle
+    m_Localized: Det var veldig vanskelig i starten, men jeg leste alle
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407303
@@ -420,10 +420,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 11659606279233546
     m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11676048956473344
-    m_Localized: "Line Norwegian Bokm\xE5l"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904

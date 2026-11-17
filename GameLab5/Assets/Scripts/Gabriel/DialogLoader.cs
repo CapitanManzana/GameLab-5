@@ -41,11 +41,25 @@ public class DialogLoader : MonoBehaviour
         return null;
     }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        Instance = null;
+    }
+
     private void Awake()
     {
-        if (Instance == null) Instance = this;
+        Instance = this;
         EnsureParsed();
         AssignDialoguesToSceneTriggers(markDirtyInEditor: false);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 
     public bool EnsureParsed(bool forceReparse = false)

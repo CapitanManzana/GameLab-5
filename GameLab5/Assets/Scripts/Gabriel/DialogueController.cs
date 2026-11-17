@@ -109,12 +109,16 @@ public class DialogController : MonoBehaviour
 
     DialogueColorController dialogueColorController;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        _instance = null;
+        _defaultLocaleInitialized = false;
+    }
+
     private void Awake()
     {
-        if (_instance == null)
-        {
-            _instance = this;
-        }
+        _instance = this;
 
         AutoDiscoverReferences();
         RegisterLocalizationListener();

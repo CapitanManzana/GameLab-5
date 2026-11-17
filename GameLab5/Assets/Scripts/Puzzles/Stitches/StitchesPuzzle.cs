@@ -92,6 +92,8 @@ public class StitchesPuzzle : Puzzle
     // Runtime state
     private int _gatheredPieces = 0;
     private int _sewnSeams = 0;
+    private bool _isFinishingMending = false;
+    private UIDraggable[] _draggables;
 
     #region Public Properties
     public bool IsSewing => _isSewingActive;
@@ -238,10 +240,43 @@ public class StitchesPuzzle : Puzzle
     public void OnPieceSewn()
     {
         _sewnSeams++;
+        CheckMendingCompletion();
+    }
 
-        // When all seams are completed, trigger completion flow
-        if (_sewnSeams >= TotalSeamsCount)
+    private void OnDraggablePieceSnapped()
+    {
+        EnsureSeamsOnTop();
+        CheckMendingCompletion();
+    }
+
+    private bool AreAllPiecesSnapped()
+    {
+        if ((_draggables == null || _draggables.Length == 0) && _tabletopUI != null)
         {
+            _draggables = _tabletopUI.GetComponentsInChildren<UIDraggable>(true);
+        }
+
+        if (_draggables == null || _draggables.Length == 0) return true;
+
+        for (int i = 0; i < _draggables.Length; i++)
+        {
+            if (_draggables[i] != null && !_draggables[i].IsSnapped)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private void CheckMendingCompletion()
+    {
+        if (_isFinishingMending || IsSolved) return;
+
+        // Require all seams to be sewn AND all draggable pieces (including the belt) to be placed
+        if (_sewnSeams >= TotalSeamsCount && AreAllPiecesSnapped())
+        {
+            _isFinishingMending = true;
             StartCoroutine(FinishMendingRoutine());
         }
     }
@@ -386,6 +421,20 @@ public class StitchesPuzzle : Puzzle
             }
         }
 
+        // 1b. Track all UIDraggables (including Belt) so completion requires all pieces placed
+        _draggables = _tabletopUI.GetComponentsInChildren<UIDraggable>(true);
+        if (_draggables != null)
+        {
+            for (int i = 0; i < _draggables.Length; i++)
+            {
+                if (_draggables[i] != null)
+                {
+                    _draggables[i].OnSnapped.RemoveListener(OnDraggablePieceSnapped);
+                    _draggables[i].OnSnapped.AddListener(OnDraggablePieceSnapped);
+                }
+            }
+        }
+
         // 2. Auto-detect and configure all SeamLines (including inactive ones)
         SeamLine[] seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
         if (seams != null && seams.Length > 0)
@@ -404,10 +453,50 @@ public class StitchesPuzzle : Puzzle
     }
 
     /// <summary>
-    /// Ensures all seam lines remain at the top of the hierarchy, rendered on top of the dress pieces.
+    /// Ensures the belt stays above all other dress pieces, and all seam lines remain at the very top.
     /// </summary>
     public void EnsureSeamsOnTop()
     {
+        if ((_draggables == null || _draggables.Length == 0) && _tabletopUI != null)
+        {
+            _draggables = _tabletopUI.GetComponentsInChildren<UIDraggable>(true);
+        }
+
+        // Keep Belt always above all other UIDraggable dress pieces regardless of placement order
+        if (_draggables != null)
+        {
+            for (int i = 0; i < _draggables.Length; i++)
+            {
+                UIDraggable d = _draggables[i];
+                if (d == null || d.transform.parent == null) continue;
+
+                string dName = d.gameObject.name;
+                if (dName.IndexOf("Belt", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    dName.IndexOf("Cinturon", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    Transform beltT = d.transform;
+                    Transform parent = beltT.parent;
+                    int beltIndex = beltT.GetSiblingIndex();
+                    bool hasDraggableAfterBelt = false;
+
+                    for (int c = beltIndex + 1; c < parent.childCount; c++)
+                    {
+                        Transform sibling = parent.GetChild(c);
+                        if (sibling.GetComponent<UIDraggable>() != null)
+                        {
+                            hasDraggableAfterBelt = true;
+                            break;
+                        }
+                    }
+
+                    if (hasDraggableAfterBelt)
+                    {
+                        beltT.SetAsLastSibling();
+                    }
+                }
+            }
+        }
+
         if ((_seams == null || _seams.Length == 0) && _tabletopUI != null)
         {
             _seams = _tabletopUI.GetComponentsInChildren<SeamLine>(true);
@@ -841,6 +930,7 @@ public class StitchesPuzzle : Puzzle
     public void ResetMinigameUI()
     {
         _sewnSeams = 0;
+        _isFinishingMending = false;
 
         if (_tabletopUI != null)
         {

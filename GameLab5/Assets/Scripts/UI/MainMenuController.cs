@@ -143,6 +143,10 @@ public class MainMenuController : MonoBehaviour
     private void OnDestroy()
     {
         LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+        if (_levelSelectPanel != null) _levelSelectPanel.transform.DOKill();
+        if (_settingsPanel != null) _settingsPanel.transform.DOKill();
+        if (_saveLoadPanel != null) _saveLoadPanel.transform.DOKill();
+        if (_cycleLanguageButton != null) _cycleLanguageButton.transform.DOKill();
     }
 
     #endregion
@@ -739,7 +743,7 @@ public class MainMenuController : MonoBehaviour
         {
             targetPanel.transform.DOKill();
             targetPanel.transform.localScale = new Vector3(0.96f, 0.96f, 1f);
-            targetPanel.transform.DOScale(1f, 0.16f).SetEase(Ease.OutQuad).SetUpdate(true);
+            targetPanel.transform.DOScale(1f, 0.16f).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(targetPanel);
         }
     }
 

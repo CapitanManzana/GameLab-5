@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 64436446339072
-    m_Localized: "\xBFPor qu\xE9 hay tanta basura por el suelo?"
+    m_Localized: "\xBFPor qu\xE9 hay tanta papel por el suelo?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436731551744
@@ -420,10 +420,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 11659606279233546
     m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11676048956473344
-    m_Localized: Line Spanish??
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904
