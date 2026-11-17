@@ -419,6 +419,34 @@ MonoBehaviour:
     m_Key: desk.8.0
     m_Metadata:
       m_Items: []
+  - m_Id: 11676048956473344
+    m_Key: "Loc ID (object/place/n\xBA)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387904
+    m_Key: cutscene.dialogue.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387905
+    m_Key: cutscene.dialogue.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387906
+    m_Key: cutscene.dialogue.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387907
+    m_Key: cutscene.dialogue.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387908
+    m_Key: cutscene.dialogue.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387909
+    m_Key: cutscene.dialogue.6
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

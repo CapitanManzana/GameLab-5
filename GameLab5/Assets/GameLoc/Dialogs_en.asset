@@ -422,6 +422,34 @@ MonoBehaviour:
     m_Localized: "S\xF6\xF6fe was always in such high spirits. No matter how downtrodden we'd get from classes. Even if she didnt do well, she always helped us stay in high spirits."
     m_Metadata:
       m_Items: []
+  - m_Id: 11676048956473344
+    m_Localized: Line English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387904
+    m_Localized: Whats this book Grandma? It looks really old.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387905
+    m_Localized: Oh that? That's my old diary. I wrote it when I went to school.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387906
+    m_Localized: Oh really, can I hear about it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387907
+    m_Localized: I don't know if we have time for that dear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387908
+    m_Localized: Please grandma! I really really want to!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11676049019387909
+    m_Localized: Fine then, come over here and sit down. I can tell you my story.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
