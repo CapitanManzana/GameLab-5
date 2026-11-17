@@ -273,10 +273,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5c929539da91ce4a93cfacef72afd04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueColorController
-  youngSahkaColor: {r: 0.6886792, g: 0.2956123, b: 0.36939234, a: 0}
-  oldSahkaColor: {r: 0.4245283, g: 0, b: 0, a: 0}
-  juhanColor: {r: 0.2759434, g: 0.30931354, b: 0.5, a: 0}
-  gretaColor: {r: 0.31461376, g: 0.6603774, b: 0.33234474, a: 0}
+  youngSahkaColor: {r: 0.6886792, g: 0.2956123, b: 0.36939234, a: 1}
+  oldSahkaColor: {r: 0.4245283, g: 0, b: 0, a: 1}
+  juhanColor: {r: 0.2759434, g: 0.30931354, b: 0.5, a: 1}
+  gretaColor: {r: 0.31461376, g: 0.6603774, b: 0.33234474, a: 1}
   character: 
 --- !u!1 &5092491646651447276
 GameObject:

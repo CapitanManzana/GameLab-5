@@ -284,11 +284,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         DialogLoader loader = DialogLoader.GetLoader();
         if (loader != null && loader.TryGetDialogData(_dialogID.Trim(), out DialogData loadedData) && loadedData != null)
         {
-            if (_dialogData == null || string.IsNullOrEmpty(_dialogData.locID) || _dialogData.locID == _dialogID.Trim() ||
-                (_dialogData.next == null && loadedData.next != null))
-            {
-                _dialogData = loadedData;
-            }
+            _dialogData = loadedData;
         }
         else if (_dialogData == null || string.IsNullOrEmpty(_dialogData.locID))
         {

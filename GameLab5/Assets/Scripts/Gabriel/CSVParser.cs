@@ -86,6 +86,14 @@ public class CSVParser
             string es = section.Length > 7 ? section[7] : string.Empty;
             string ro = section.Length > 8 ? section[8] : string.Empty;
 
+            // Skip empty placeholder rows (e.g. unwritten trigger rows in later sheets)
+            // so they don't overwrite valid translations or append duplicate empty nodes.
+            if (string.IsNullOrWhiteSpace(en) && string.IsNullOrWhiteSpace(nb) &&
+                string.IsNullOrWhiteSpace(es) && string.IsNullOrWhiteSpace(ro))
+            {
+                continue;
+            }
+
             string[] lang = string.IsNullOrEmpty(ro)
                 ? new string[] { en, nb, es }
                 : new string[] { en, nb, es, ro };

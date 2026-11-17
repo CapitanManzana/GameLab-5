@@ -405,7 +405,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400232
+      value: 5110897677926400345
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400232]'
@@ -413,6 +413,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400233]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400345]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400346]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -424,11 +432,27 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400345].next
+      value: 5110897677926400346
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400346].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400232].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400233].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400345].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400346].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -440,11 +464,27 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400345].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400346].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400232].nextLocID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400233].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400345].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400346].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7083182570061240141, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -959,7 +999,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400240
+      value: 5110897677926400365
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897336744149114]'
@@ -991,6 +1031,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897677926400241]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400365]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400366]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -1026,6 +1074,14 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400365].next
+      value: 5110897677926400366
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400366].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149114].locID
       value: temp
       objectReference: {fileID: 0}
@@ -1055,6 +1111,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400241].locID
+      value: dialogue.trigger2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400365].locID
+      value: dialogue.trigger2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400366].locID
       value: dialogue.trigger2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -1090,6 +1154,14 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400365].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400366].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149114].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -1119,6 +1191,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400241].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400365].nextLocID
+      value: dialogue.trigger2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400366].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -1484,7 +1564,7 @@ MonoBehaviour:
   _dialogID: temp
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400260
+    rid: 5110897677926400379
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -1503,7 +1583,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400260
+    - rid: 5110897677926400379
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: temp
@@ -1753,7 +1833,7 @@ MonoBehaviour:
   _dialogID: temp
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400261
+    rid: 5110897677926400396
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -1772,7 +1852,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400261
+    - rid: 5110897677926400396
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: temp
@@ -2277,7 +2357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400211
+      value: 5110897677926400331
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _triggerMode
@@ -2296,11 +2376,27 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400331]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400332]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400211].next
       value: 5110897677926400212
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400212].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400331].next
+      value: 5110897677926400332
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400332].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2312,6 +2408,14 @@ PrefabInstance:
       value: bed5.2
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400331].locID
+      value: bed5.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400332].locID
+      value: bed5.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400211].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -2320,11 +2424,27 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400331].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400332].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400211].nextLocID
       value: bed5.2
       objectReference: {fileID: 0}
     - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400212].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400331].nextLocID
+      value: bed5.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 223383609087676998, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400332].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 886816105247697097, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2341,7 +2461,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400215
+      value: 5110897677926400344
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: 'managedReferences[5110897407279235176]'
@@ -2365,6 +2485,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: 'managedReferences[5110897677926400215]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400344]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2392,6 +2516,10 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400344].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897407279235176].locID
       value: kofte.puzzle.complete
       objectReference: {fileID: 0}
@@ -2413,6 +2541,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400215].locID
+      value: kofte.puzzle.complete
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400344].locID
       value: kofte.puzzle.complete
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2440,6 +2572,10 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400344].speaker
+      value: YoungSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897407279235176].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -2461,6 +2597,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400215].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081381339255247066, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400344].nextLocID
       value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 1377993618127910510, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2665,7 +2805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400204
+      value: 5110897677926400372
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _promptMessage
@@ -2688,6 +2828,22 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400372]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400373]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400374]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400375]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400204].next
       value: 5110897677926400205
       objectReference: {fileID: 0}
@@ -2701,6 +2857,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400207].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400372].next
+      value: 5110897677926400373
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400373].next
+      value: 5110897677926400374
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400374].next
+      value: 5110897677926400375
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400375].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2720,6 +2892,22 @@ PrefabInstance:
       value: bed4.4
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400372].locID
+      value: bed4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400373].locID
+      value: bed4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400374].locID
+      value: bed4.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400375].locID
+      value: bed4.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400204].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -2734,6 +2922,22 @@ PrefabInstance:
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400207].speaker
       value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400372].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400373].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400374].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400375].speaker
+      value: OldSahka
       objectReference: {fileID: 0}
     - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400204].nextLocID
@@ -2751,13 +2955,29 @@ PrefabInstance:
       propertyPath: managedReferences[5110897677926400207].nextLocID
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400372].nextLocID
+      value: bed4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400373].nextLocID
+      value: bed4.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400374].nextLocID
+      value: bed4.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3509762673791031781, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400375].nextLocID
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _uniqueId
       value: 35a2ce9f_IncompleteDIalogTrigger
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400213
+      value: 5110897677926400367
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: 'managedReferences[5110897407279235177]'
@@ -2781,6 +3001,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: 'managedReferences[5110897677926400213]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400367]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2808,6 +3032,10 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400367].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897407279235177].locID
       value: kofte.puzzle.incomplete
       objectReference: {fileID: 0}
@@ -2829,6 +3057,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400213].locID
+      value: kofte.puzzle.incomplete
+      objectReference: {fileID: 0}
+    - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400367].locID
       value: kofte.puzzle.incomplete
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2856,6 +3088,10 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400367].speaker
+      value: YoungSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897407279235177].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -2877,6 +3113,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400213].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 3678804136321079368, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400367].nextLocID
       value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 3905042361102132790, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2901,7 +3141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400208
+      value: 5110897677926400327
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _promptMessage
@@ -2920,6 +3160,18 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400327]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400328]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400329]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400208].next
       value: 5110897677926400209
       objectReference: {fileID: 0}
@@ -2929,6 +3181,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400210].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400327].next
+      value: 5110897677926400328
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400328].next
+      value: 5110897677926400329
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400329].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -2944,6 +3208,18 @@ PrefabInstance:
       value: bed1.3
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400327].locID
+      value: bed1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400328].locID
+      value: bed1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400329].locID
+      value: bed1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400208].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -2956,6 +3232,18 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400327].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400328].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400329].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400208].nextLocID
       value: bed1.2
       objectReference: {fileID: 0}
@@ -2965,6 +3253,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400210].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400327].nextLocID
+      value: bed1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400328].nextLocID
+      value: bed1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400329].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5416818909151599893, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -3001,7 +3301,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400220
+      value: 5110897677926400333
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _promptMessage
@@ -3020,6 +3320,18 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400333]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400334]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400335]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400220].next
       value: 5110897677926400221
       objectReference: {fileID: 0}
@@ -3029,6 +3341,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400222].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400333].next
+      value: 5110897677926400334
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400334].next
+      value: 5110897677926400335
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400335].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -3044,6 +3368,18 @@ PrefabInstance:
       value: bed3.3
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400333].locID
+      value: bed3.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400334].locID
+      value: bed3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400335].locID
+      value: bed3.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400220].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -3056,6 +3392,18 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400333].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400334].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400335].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400220].nextLocID
       value: bed3.2
       objectReference: {fileID: 0}
@@ -3065,6 +3413,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400222].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400333].nextLocID
+      value: bed3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400334].nextLocID
+      value: bed3.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5417206918326909196, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400335].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5794107285276230225, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -3081,7 +3441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400223
+      value: 5110897677926400355
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _triggerMode
@@ -3108,6 +3468,22 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400355]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400356]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400357]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: 'managedReferences[5110897677926400358]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400223].next
       value: 5110897677926400224
       objectReference: {fileID: 0}
@@ -3121,6 +3497,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400226].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400355].next
+      value: 5110897677926400356
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400356].next
+      value: 5110897677926400357
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400357].next
+      value: 5110897677926400358
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400358].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -3140,6 +3532,22 @@ PrefabInstance:
       value: bed2.4
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400355].locID
+      value: bed2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400356].locID
+      value: bed2.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400357].locID
+      value: bed2.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400358].locID
+      value: bed2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400223].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -3156,6 +3564,22 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400355].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400356].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400357].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400358].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400223].nextLocID
       value: bed2.2
       objectReference: {fileID: 0}
@@ -3169,6 +3593,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: managedReferences[5110897677926400226].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400355].nextLocID
+      value: bed2.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400356].nextLocID
+      value: bed2.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400357].nextLocID
+      value: bed2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6995202336129222249, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: managedReferences[5110897677926400358].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7392239044246182437, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
@@ -3379,7 +3819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400234
+      value: 5110897677926400349
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _triggerMode
@@ -3422,6 +3862,14 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400349]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400350]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744148992].next
       value: -2
       objectReference: {fileID: 0}
@@ -3455,6 +3903,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400235].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400349].next
+      value: 5110897677926400350
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400350].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -3494,6 +3950,14 @@ PrefabInstance:
       value: dialogue.trigger5
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400349].locID
+      value: dialogue.trigger5.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400350].locID
+      value: dialogue.trigger5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744148992].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -3530,6 +3994,14 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400349].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400350].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744148992].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -3563,6 +4035,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400235].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400349].nextLocID
+      value: dialogue.trigger5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400350].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -3934,7 +4414,7 @@ MonoBehaviour:
   _dialogID: kofte.puzzle.complete
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400250
+    rid: 5110897677926400395
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -3953,11 +4433,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400250
+    - rid: 5110897677926400395
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.puzzle.complete
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -4235,7 +4715,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.4
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400251
+    rid: 5110897677926400385
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -4254,19 +4734,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400251
+    - rid: 5110897677926400385
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.4.1
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: letter.dorm.4.2
         next:
-          rid: 5110897677926400252
-    - rid: 5110897677926400252
+          rid: 5110897677926400386
+    - rid: 5110897677926400386
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.4.2
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -4476,7 +4956,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.2
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400249
+    rid: 5110897677926400388
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -4495,11 +4975,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400249
+    - rid: 5110897677926400388
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.2
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -4767,7 +5247,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400242
+      value: 5110897677926400361
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: 'managedReferences[3242464878327496794]'
@@ -4895,6 +5375,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: 'managedReferences[5110897677926400245]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: 'managedReferences[5110897677926400361]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: 'managedReferences[5110897677926400362]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: 'managedReferences[5110897677926400363]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: 'managedReferences[5110897677926400364]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
@@ -5026,6 +5522,22 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400361].next
+      value: 5110897677926400362
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400362].next
+      value: 5110897677926400363
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400363].next
+      value: 5110897677926400364
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400364].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: managedReferences[3242464878327496794].locID
       value: children.book.item1.4
       objectReference: {fileID: 0}
@@ -5151,6 +5663,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: managedReferences[5110897677926400245].locID
+      value: children.book.item1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400361].locID
+      value: children.book.item1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400362].locID
+      value: children.book.item1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400363].locID
+      value: children.book.item1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400364].locID
       value: children.book.item1.4
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
@@ -5282,6 +5810,22 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400361].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400362].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400363].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400364].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: managedReferences[3242464878327496794].nextLocID
       value: children.book.item1.3
       objectReference: {fileID: 0}
@@ -5407,6 +5951,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: managedReferences[5110897677926400245].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400361].nextLocID
+      value: children.book.item1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400362].nextLocID
+      value: children.book.item1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400363].nextLocID
+      value: children.book.item1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013078, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: managedReferences[5110897677926400364].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035559, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
@@ -5651,7 +6211,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400258
+    rid: 5110897677926400398
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -5670,19 +6230,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400258
+    - rid: 5110897677926400398
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.3.1
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: letter.dorm.3.2
         next:
-          rid: 5110897677926400259
-    - rid: 5110897677926400259
+          rid: 5110897677926400399
+    - rid: 5110897677926400399
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.3.2
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -6030,7 +6590,7 @@ MonoBehaviour:
   _dialogID: kofte dorm 3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400257
+    rid: 5110897677926400392
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -6049,11 +6609,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400257
+    - rid: 5110897677926400392
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.dorm.3
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -6683,7 +7243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400230
+      value: 5110897677926400426
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897336744149113]'
@@ -6723,6 +7283,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897677926400231]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400351]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400352]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400426]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400427]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -6766,6 +7342,26 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400351].next
+      value: 5110897677926400352
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400352].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400426].next
+      value: 5110897677926400427
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400427].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_Key
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149113].locID
       value: temp
       objectReference: {fileID: 0}
@@ -6803,6 +7399,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400231].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400351].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400352].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400426].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400427].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -6846,6 +7458,22 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400351].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400352].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400426].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400427].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149113].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -6885,6 +7513,22 @@ PrefabInstance:
       propertyPath: managedReferences[5110897677926400231].nextLocID
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400351].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400352].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400426].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400427].nextLocID
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.5
@@ -6899,7 +7543,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.943
+      value: 0.484
       objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7122,7 +7766,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400216
+      value: 5110897677926400376
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897336744149117]'
@@ -7154,6 +7798,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897677926400217]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400376]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400377]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -7189,6 +7841,14 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400376].next
+      value: 5110897677926400377
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400377].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149117].locID
       value: temp
       objectReference: {fileID: 0}
@@ -7218,6 +7878,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400217].locID
+      value: dialogue.trigger3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400376].locID
+      value: dialogue.trigger3.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400377].locID
       value: dialogue.trigger3
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -7253,6 +7921,14 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400376].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400377].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149117].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -7282,6 +7958,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400217].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400376].nextLocID
+      value: dialogue.trigger3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400377].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6823040500499377934, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -7990,7 +8674,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400236
+      value: 5110897677926400338
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: 'managedReferences[3242464878327496786]'
@@ -8134,6 +8818,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: 'managedReferences[5110897677926400239]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: 'managedReferences[5110897677926400338]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: 'managedReferences[5110897677926400339]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: 'managedReferences[5110897677926400340]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: 'managedReferences[5110897677926400341]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
@@ -8281,6 +8981,22 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400338].next
+      value: 5110897677926400339
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400339].next
+      value: 5110897677926400340
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400340].next
+      value: 5110897677926400341
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400341].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: managedReferences[3242464878327496786].locID
       value: sewing.item.1.4
       objectReference: {fileID: 0}
@@ -8422,6 +9138,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: managedReferences[5110897677926400239].locID
+      value: sewing.item.1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400338].locID
+      value: sewing.item.1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400339].locID
+      value: sewing.item.1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400340].locID
+      value: sewing.item.1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400341].locID
       value: sewing.item.1.4
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
@@ -8569,6 +9301,22 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400338].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400339].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400340].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400341].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: managedReferences[3242464878327496786].nextLocID
       value: sewing.item.1.3
       objectReference: {fileID: 0}
@@ -8710,6 +9458,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: managedReferences[5110897677926400239].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400338].nextLocID
+      value: sewing.item.1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400339].nextLocID
+      value: sewing.item.1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400340].nextLocID
+      value: sewing.item.1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013080, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: managedReferences[5110897677926400341].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035561, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
@@ -9562,7 +10326,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400196
+      value: 5110897677926400347
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897336744149115]'
@@ -9594,6 +10358,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897677926400197]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400347]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897677926400348]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -9629,6 +10401,14 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400347].next
+      value: 5110897677926400348
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400348].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149115].locID
       value: temp
       objectReference: {fileID: 0}
@@ -9658,6 +10438,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400197].locID
+      value: dialogue.trigger4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400347].locID
+      value: dialogue.trigger4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400348].locID
       value: dialogue.trigger4
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -9693,6 +10481,14 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400347].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400348].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149115].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -9722,6 +10518,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897677926400197].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400347].nextLocID
+      value: dialogue.trigger4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897677926400348].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -10148,7 +10952,7 @@ MonoBehaviour:
   _dialogID: kofte.puzzle.incomplete
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400253
+    rid: 5110897677926400393
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -10167,11 +10971,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400253
+    - rid: 5110897677926400393
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.puzzle.incomplete
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -10272,7 +11076,7 @@ MonoBehaviour:
   _dialogID: letter.dorm.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400265
+    rid: 5110897677926400387
   _promptMessage: Pick Up
   _localizedPrompt:
     m_TableReference:
@@ -10291,11 +11095,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400265
+    - rid: 5110897677926400387
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: letter.dorm.1
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -10808,7 +11612,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400194
+      value: 5110897677926400353
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400194]'
@@ -10816,6 +11620,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400195]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400353]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400354]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -10827,11 +11639,27 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400353].next
+      value: 5110897677926400354
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400354].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400194].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400195].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400353].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400354].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -10843,11 +11671,27 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400353].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400354].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400194].nextLocID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400195].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400353].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400354].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7083182570061240141, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -11134,7 +11978,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400214
+      value: 5110897677926400330
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: 'managedReferences[3242464875854954588]'
@@ -11174,6 +12018,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: 'managedReferences[5110897677926400214]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: 'managedReferences[5110897677926400330]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
@@ -11217,6 +12065,10 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: managedReferences[5110897677926400330].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: managedReferences[3242464875854954588].locID
       value: letter.dorm.1
       objectReference: {fileID: 0}
@@ -11254,6 +12106,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: managedReferences[5110897677926400214].locID
+      value: temp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: managedReferences[5110897677926400330].locID
       value: temp
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
@@ -11297,6 +12153,10 @@ PrefabInstance:
       value: Unknown
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: managedReferences[5110897677926400330].speaker
+      value: Unknown
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: managedReferences[3242464875854954588].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -11334,6 +12194,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: managedReferences[5110897677926400214].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013077, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: managedReferences[5110897677926400330].nextLocID
       value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
@@ -11475,7 +12339,7 @@ MonoBehaviour:
   _dialogID: juhan.conversation.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400246
+    rid: 5110897677926400382
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -11494,23 +12358,23 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400246
+    - rid: 5110897677926400382
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.1
         speaker: Juhan
         nextLocID: juhan.conversation.1.2
         next:
-          rid: 5110897677926400247
-    - rid: 5110897677926400247
+          rid: 5110897677926400383
+    - rid: 5110897677926400383
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.2
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: juhan.conversation.1.3
         next:
-          rid: 5110897677926400248
-    - rid: 5110897677926400248
+          rid: 5110897677926400384
+    - rid: 5110897677926400384
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.3
@@ -11929,7 +12793,7 @@ MonoBehaviour:
   _dialogID: kofte dorm 1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400255
+    rid: 5110897677926400380
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -11948,11 +12812,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400255
+    - rid: 5110897677926400380
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.dorm.1
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -12199,7 +13063,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400227
+      value: 5110897677926400359
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400227]'
@@ -12207,6 +13071,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400228]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400359]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400360]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -12218,11 +13090,27 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400359].next
+      value: 5110897677926400360
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400360].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400227].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400228].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400359].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400360].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -12234,11 +13122,27 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400359].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400360].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400227].nextLocID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400228].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400359].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400360].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7083182570061240141, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -13277,7 +14181,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400218
+      value: 5110897677926400336
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400218]'
@@ -13285,6 +14189,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400219]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400336]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400337]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -13296,11 +14208,27 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400336].next
+      value: 5110897677926400337
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400337].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400218].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400219].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400336].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400337].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -13312,11 +14240,27 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400336].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400337].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400218].nextLocID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400219].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400336].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400337].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7083182570061240141, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -14566,7 +15510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400198
+      value: 5110897677926400368
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: 'managedReferences[3242464878327496782]'
@@ -14710,6 +15654,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: 'managedReferences[5110897677926400201]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: 'managedReferences[5110897677926400368]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: 'managedReferences[5110897677926400369]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: 'managedReferences[5110897677926400370]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: 'managedReferences[5110897677926400371]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
@@ -14857,6 +15817,22 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400368].next
+      value: 5110897677926400369
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400369].next
+      value: 5110897677926400370
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400370].next
+      value: 5110897677926400371
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400371].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: managedReferences[3242464878327496782].locID
       value: family.picture1.4
       objectReference: {fileID: 0}
@@ -14998,6 +15974,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: managedReferences[5110897677926400201].locID
+      value: family.picture1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400368].locID
+      value: family.picture1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400369].locID
+      value: family.picture1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400370].locID
+      value: family.picture1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400371].locID
       value: family.picture1.4
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
@@ -15145,6 +16137,22 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400368].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400369].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400370].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400371].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: managedReferences[3242464878327496782].nextLocID
       value: family.picture1.3
       objectReference: {fileID: 0}
@@ -15286,6 +16294,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: managedReferences[5110897677926400201].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400368].nextLocID
+      value: family.picture1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400369].nextLocID
+      value: family.picture1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400370].nextLocID
+      value: family.picture1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013079, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: managedReferences[5110897677926400371].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035560, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
@@ -15616,7 +16640,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400229
+      value: 5110897677926400378
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: 'managedReferences[3242464878327496798]'
@@ -15652,6 +16676,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: 'managedReferences[5110897677926400229]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
+      propertyPath: 'managedReferences[5110897677926400378]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
@@ -15691,6 +16719,10 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
+      propertyPath: managedReferences[5110897677926400378].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: managedReferences[3242464878327496798].locID
       value: letter.dorm.1
       objectReference: {fileID: 0}
@@ -15724,6 +16756,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: managedReferences[5110897677926400229].locID
+      value: temp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
+      propertyPath: managedReferences[5110897677926400378].locID
       value: temp
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
@@ -15763,6 +16799,10 @@ PrefabInstance:
       value: Unknown
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
+      propertyPath: managedReferences[5110897677926400378].speaker
+      value: Unknown
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: managedReferences[3242464878327496798].nextLocID
       value: 
       objectReference: {fileID: 0}
@@ -15796,6 +16836,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: managedReferences[5110897677926400229].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
+      propertyPath: managedReferences[5110897677926400378].nextLocID
       value: NONE
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -16334,7 +17378,7 @@ MonoBehaviour:
   _dialogID: juhan.conversation.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400262
+    rid: 5110897677926400389
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -16353,23 +17397,23 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400262
+    - rid: 5110897677926400389
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.1
         speaker: Juhan
         nextLocID: juhan.conversation.1.2
         next:
-          rid: 5110897677926400263
-    - rid: 5110897677926400263
+          rid: 5110897677926400390
+    - rid: 5110897677926400390
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.2
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: juhan.conversation.1.3
         next:
-          rid: 5110897677926400264
-    - rid: 5110897677926400264
+          rid: 5110897677926400391
+    - rid: 5110897677926400391
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: juhan.conversation.1.3
@@ -17664,7 +18708,7 @@ MonoBehaviour:
   _dialogID: kofte dorm 2
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400266
+    rid: 5110897677926400381
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -17683,11 +18727,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400266
+    - rid: 5110897677926400381
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.dorm.2
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -20734,7 +21778,7 @@ MonoBehaviour:
   _dialogID: kofte.puzzle.incomplete
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400254
+    rid: 5110897677926400394
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -20753,11 +21797,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400254
+    - rid: 5110897677926400394
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.puzzle.incomplete
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -20778,7 +21822,7 @@ MonoBehaviour:
   _dialogID: kofte.puzzle.complete
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897677926400256
+    rid: 5110897677926400397
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -20797,11 +21841,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897677926400256
+    - rid: 5110897677926400397
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: kofte.puzzle.complete
-        speaker: Sahka
+        speaker: YoungSahka
         nextLocID: NONE
         next:
           rid: -2
@@ -20900,7 +21944,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: _dialogData
-      value: 5110897677926400202
+      value: 5110897677926400342
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400202]'
@@ -20908,6 +21952,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: 'managedReferences[5110897677926400203]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400342]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: 'managedReferences[5110897677926400343]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -20919,11 +21971,27 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400342].next
+      value: 5110897677926400343
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400343].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400202].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400203].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400342].locID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400343].locID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
@@ -20935,11 +22003,27 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400342].speaker
+      value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400343].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400202].nextLocID
       value: dialogue.trigger1
       objectReference: {fileID: 0}
     - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
       propertyPath: managedReferences[5110897677926400203].nextLocID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400342].nextLocID
+      value: dialogue.trigger1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7057627962638857327, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
+      propertyPath: managedReferences[5110897677926400343].nextLocID
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7083182570061240141, guid: 2d8e533487411164d9c84fad266098c9, type: 3}
