@@ -209,7 +209,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5842732857705049403, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9952256050000001}
   m_SourcePrefab: {fileID: 100100000, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
 --- !u!4 &5225606 stripped
 Transform:
@@ -438,6 +441,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3605876112996265397, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
   m_PrefabInstance: {fileID: 15272493}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &20810867 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5004413693262046061, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+  m_PrefabInstance: {fileID: 1656332958}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &20810871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20810867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: c94b6d3496989cb4b9fba6ee230da2fe, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1001 &31358894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2913,6 +2936,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f7b1c795da3955946b5c2119956a2b21, type: 2}
+    - target: {fileID: 2164275064403766918, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3605876112996265397, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.059
@@ -2957,10 +2984,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: StudentDesk (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5842732857705049403, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5842732857705049403, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2022870378}
   m_SourcePrefab: {fileID: 100100000, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
 --- !u!4 &169440840 stripped
 Transform:
@@ -10016,7 +10050,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8123350874646392216, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9970000000000002}
   m_SourcePrefab: {fileID: 100100000, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
 --- !u!1 &542297654
 GameObject:
@@ -10537,6 +10574,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 824255934849071894, guid: 60c82e052dca86442b738e8f702ecae8, type: 3}
   m_PrefabInstance: {fileID: 575373303}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &576080202 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6793865357903843814, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+  m_PrefabInstance: {fileID: 1500742404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &576080206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576080202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
+  _outline: {fileID: 2100000, guid: c94b6d3496989cb4b9fba6ee230da2fe, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1001 &576700772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23726,7 +23783,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8123350874646392216, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9970000000000009}
   m_SourcePrefab: {fileID: 100100000, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
 --- !u!1001 &1369364546
 PrefabInstance:
@@ -24233,7 +24293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897588189528170
+      value: 5110897655968956541
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _triggerOnEnter
@@ -24244,7 +24304,23 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897655968956532]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[5110897655968956541]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956532].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956541].next
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -24252,11 +24328,35 @@ PrefabInstance:
       value: temp
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956532].locID
+      value: temp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956541].locID
+      value: temp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].speaker
       value: Unknown
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956532].speaker
+      value: Unknown
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956541].speaker
+      value: Unknown
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956532].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[5110897655968956541].nextLocID
       value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 7269482675661214115, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
@@ -26706,7 +26806,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: _dialogData
-      value: 5110897588189528171
+      value: 5110897655968956537
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: 'managedReferences[5110897588189528171]'
@@ -26714,6 +26814,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: 'managedReferences[5110897588189528172]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956528]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956529]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956537]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956538]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
@@ -26725,11 +26841,43 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956528].next
+      value: 5110897655968956529
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956529].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956537].next
+      value: 5110897655968956538
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956538].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528171].locID
       value: factcheck.puzzle.complete.1
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528172].locID
+      value: factcheck.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956528].locID
+      value: factcheck.puzzle.complete.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956529].locID
+      value: factcheck.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956537].locID
+      value: factcheck.puzzle.complete.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956538].locID
       value: factcheck.puzzle.complete.2
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
@@ -26741,6 +26889,22 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956528].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956529].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956537].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956538].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528171].nextLocID
       value: factcheck.puzzle.complete.2
       objectReference: {fileID: 0}
@@ -26748,9 +26912,25 @@ PrefabInstance:
       propertyPath: managedReferences[5110897588189528172].nextLocID
       value: NONE
       objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956528].nextLocID
+      value: factcheck.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956529].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956537].nextLocID
+      value: factcheck.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956538].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: _dialogData
-      value: 5110897588189528173
+      value: 5110897655968956535
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: 'managedReferences[5110897588189528173]'
@@ -26758,6 +26938,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: 'managedReferences[5110897588189528174]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956526]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956527]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956535]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[5110897655968956536]'
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
@@ -26769,11 +26965,43 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956526].next
+      value: 5110897655968956527
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956527].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956535].next
+      value: 5110897655968956536
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956536].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528173].locID
       value: factcheck.puzzle.intro.1
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528174].locID
+      value: factcheck.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956526].locID
+      value: factcheck.puzzle.intro.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956527].locID
+      value: factcheck.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956535].locID
+      value: factcheck.puzzle.intro.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956536].locID
       value: factcheck.puzzle.intro.2
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
@@ -26785,11 +27013,43 @@ PrefabInstance:
       value: Sahka
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956526].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956527].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956535].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956536].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528173].nextLocID
       value: factcheck.puzzle.intro.2
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528174].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956526].nextLocID
+      value: factcheck.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956527].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956535].nextLocID
+      value: factcheck.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[5110897655968956536].nextLocID
       value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 2444864876559654527, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
@@ -27107,7 +27367,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6793865357903843814, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 576080206}
   m_SourcePrefab: {fileID: 100100000, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
 --- !u!1 &1503245819
 GameObject:
@@ -29777,6 +30040,174 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: _dialogData
+      value: 5110897655968956533
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956524]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956525]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956533]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956534]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956524].next
+      value: 5110897655968956525
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956525].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956533].next
+      value: 5110897655968956534
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956534].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956524].locID
+      value: saminote.puzzle.intro.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956525].locID
+      value: saminote.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956533].locID
+      value: saminote.puzzle.intro.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956534].locID
+      value: saminote.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956524].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956525].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956533].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956534].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956524].nextLocID
+      value: saminote.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956525].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956533].nextLocID
+      value: saminote.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956534].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: _dialogData
+      value: 5110897655968956539
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956530]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956531]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956539]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[5110897655968956540]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956530].next
+      value: 5110897655968956531
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956531].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956539].next
+      value: 5110897655968956540
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956540].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956530].locID
+      value: saminote.puzzle.complete.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956531].locID
+      value: saminote.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956539].locID
+      value: saminote.puzzle.complete.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956540].locID
+      value: saminote.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956530].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956531].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956539].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956540].speaker
+      value: Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956530].nextLocID
+      value: saminote.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956531].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956539].nextLocID
+      value: saminote.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[5110897655968956540].nextLocID
+      value: NONE
+      objectReference: {fileID: 0}
     - target: {fileID: 8741345139511917552, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -29784,7 +30215,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5004413693262046061, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 20810871}
   m_SourcePrefab: {fileID: 100100000, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
 --- !u!1001 &1660819558
 PrefabInstance:
@@ -33060,17 +33494,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 452016955}
     - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      propertyPath: _spawnPoints.Array.data[0].spawnTransform
-      value: 
-      objectReference: {fileID: 1432369974}
-    - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: _spawnPoints.Array.data[1].fromSceneName
       value: DormitoryV2
       objectReference: {fileID: 0}
     - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      propertyPath: _spawnPoints.Array.data[1].fromSceneBuildIndex
-      value: 2
-      objectReference: {fileID: 0}
+      propertyPath: _spawnPoints.Array.data[0].spawnTransform
+      value: 
+      objectReference: {fileID: 1432369974}
     - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: _spawnPoints.Array.data[1].spawnTransform
       value: 
@@ -33079,6 +33509,10 @@ PrefabInstance:
       propertyPath: _spawnPoints.Array.data[2].spawnTransform
       value: 
       objectReference: {fileID: 3871056}
+    - target: {fileID: 4644833732889004728, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: _spawnPoints.Array.data[1].fromSceneBuildIndex
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4861124797269523610, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_Name
       value: PLAYER
@@ -35206,7 +35640,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8123350874646392216, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9970000000000006}
   m_SourcePrefab: {fileID: 100100000, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
 --- !u!1 &1977511224
 GameObject:
@@ -35683,6 +36120,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3605876112996265397, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
   m_PrefabInstance: {fileID: 2007476251}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2022870376 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5842732857705049403, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
+  m_PrefabInstance: {fileID: 169440839}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2022870378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022870376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9503eda1b2f3844a93b96ed3ebaed67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
+  _outlineMask: {fileID: 2100000, guid: 8fdff517b407cc14db79ba32d0d6f49d, type: 2}
+  _outline: {fileID: 2100000, guid: c94b6d3496989cb4b9fba6ee230da2fe, type: 2}
+  _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
 --- !u!1 &2022916566
 GameObject:
   m_ObjectHideFlags: 0
@@ -41601,6 +42058,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1066728516105394457, guid: ccf796026854c7e45a489f6ead70d826, type: 3}
   m_PrefabInstance: {fileID: 2142535531}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9952256050000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9952256050000002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6997dc68326f6b4881cb40cd44be0ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashbackInteractable
+  _flashbackPrefab: {fileID: 5149732077320298361, guid: 471c8353315052e46b85039c0dda9d90, type: 3}
+  _flashbackInstance: {fileID: 0}
+  _promptMessage: Interact
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _uniqueId: ClassroomV2_FlashbackDesk
+  references:
+    version: 2
+    RefIds: []
+--- !u!1 &9952256050000002 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5842732857705049403, guid: 63ea48eae9539bb449ac2593ff026894, type: 3}
+  m_PrefabInstance: {fileID: 5225605}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1682916304421938441
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41909,3 +42399,152 @@ SceneRoots:
   - {fileID: 1656332958}
   - {fileID: 1398053594}
   - {fileID: 188582350}
+--- !u!1 &9970000000000003 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8123350874646392216, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
+  m_PrefabInstance: {fileID: 539305441}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9970000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9970000000000003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _uniqueId: ClassroomV2_Door_MoreRooms
+  _triggerMode: 0
+  _dialogID: morerooms.door
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 9970000000000004
+  _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 38981072756736
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 9970000000000004
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: morerooms.door.1
+        speaker: Sahka
+        nextLocID: morerooms.door2
+        next:
+          rid: 9970000000000005
+    - rid: 9970000000000005
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: morerooms.door2
+        speaker: Sahka
+        nextLocID: NONE
+        next:
+          rid: -2
+--- !u!1 &9970000000000007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8123350874646392216, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
+  m_PrefabInstance: {fileID: 1976931785}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9970000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9970000000000007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _uniqueId: ClassroomV2_Door_FoodHall
+  _triggerMode: 0
+  _dialogID: foodhall.door
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 9970000000000008
+  _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 38981072756736
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 9970000000000008
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: foodhall.door.1
+        speaker: Sahka
+        nextLocID: NONE
+        next:
+          rid: -2
+--- !u!1 &9970000000000010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8123350874646392216, guid: dc3ca60d44b1f5b47a4254900d7c09e6, type: 3}
+  m_PrefabInstance: {fileID: 1366203436}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9970000000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9970000000000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _uniqueId: ClassroomV2_Door_Outdoor
+  _triggerMode: 0
+  _dialogID: outdoor.door
+  _speakerSprite: {fileID: 0}
+  _dialogData:
+    rid: 9970000000000011
+  _promptMessage: Talk
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 38981072756736
+      m_Key: prompt.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _conversationDistance: 7
+  _triggerOnEnter: 0
+  _playOnce: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 9970000000000011
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: outdoor.door.1
+        speaker: Sahka
+        nextLocID: NONE
+        next:
+          rid: -2

@@ -266,7 +266,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249165
       m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0

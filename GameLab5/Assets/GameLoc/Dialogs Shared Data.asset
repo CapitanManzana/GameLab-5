@@ -315,6 +315,110 @@ MonoBehaviour:
     m_Key: saminote.puzzle.complete.2
     m_Metadata:
       m_Items: []
+  - m_Id: 11659605822054400
+    m_Key: dialogue.trigger2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650624
+    m_Key: dialogue.trigger3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650625
+    m_Key: dialogue.trigger4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650626
+    m_Key: dialogue.trigger5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650627
+    m_Key: dialogue.trigger6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650628
+    m_Key: dialogue.trigger7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650629
+    m_Key: dialogue.trigger8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650630
+    m_Key: dialogue.trigger9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650631
+    m_Key: dialogue.trigger10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650632
+    m_Key: student.desk.3.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650633
+    m_Key: student.desk.3.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650634
+    m_Key: blackboard.item.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650635
+    m_Key: window.classroom.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650636
+    m_Key: window.classroom.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650637
+    m_Key: window.classroom.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233536
+    m_Key: window.classroom.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233537
+    m_Key: teacher.podium.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233538
+    m_Key: foodhall.door.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233539
+    m_Key: outdoor.door.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233540
+    m_Key: morerooms.door.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233541
+    m_Key: morerooms.door2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233542
+    m_Key: desk.2.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233543
+    m_Key: desk.0.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233544
+    m_Key: desk.4.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233545
+    m_Key: desk.6.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233546
+    m_Key: desk.8.0
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

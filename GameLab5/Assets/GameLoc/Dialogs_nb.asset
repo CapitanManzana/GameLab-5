@@ -151,7 +151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7318216187486208
-    m_Localized: "Jentene p\xE5 rommet mitt var veldig snille, s\xE5 jeg ble fort vant til \xE5 bo her"
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 7437103604342784
@@ -316,6 +316,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10236535743881218
     m_Localized: "De kan ta b\xF8kene v\xE5re, men de kan ikke viske ut spr\xE5ket v\xE5rt fra hjertene v\xE5re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659605822054400
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650624
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650625
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650626
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650627
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650628
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650629
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650630
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650631
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650632
+    m_Localized: "Jeg syns fortsatt synn p\xE5 ungene som ble plassert bakerst. De ble ikke noe enkelere for de \xE5 l\xE6re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650633
+    m_Localized: "L\xE6rerne pirket p\xE5 de som satt bakerst fordi de ikke var flinke nok."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650634
+    m_Localized: "Det f\xF8ltes s\xE5 fremmed \xE5 lese alt n\xE5r jeg kom der. Selv om vi var ment til \xE5 v\xE6re naboer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650635
+    m_Localized: "I det f\xF8rste \xE5ret brukte jeg \xE5 se ut vinduet i timen, jeg sonet ut \xE5 tenkte p\xE5 min mamma og pappa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650636
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650637
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233536
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233537
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233538
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233539
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233540
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233541
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233542
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233543
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233544
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233545
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233546
+    m_Localized: 
     m_Metadata:
       m_Items: []
   references:

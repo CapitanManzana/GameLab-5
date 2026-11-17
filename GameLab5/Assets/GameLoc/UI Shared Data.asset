@@ -19,6 +19,382 @@ MonoBehaviour:
     m_Key: ui.pause.title
     m_Metadata:
       m_Items: []
+  - m_Id: 300190441472
+    m_Key: ui.pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441473
+    m_Key: ui.pause.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441474
+    m_Key: ui.pause.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441475
+    m_Key: ui.pause.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441476
+    m_Key: ui.pause.save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441477
+    m_Key: ui.pause.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441478
+    m_Key: ui.pause.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441479
+    m_Key: ui.pause.saved_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441480
+    m_Key: ui.pause.puzzles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300190441481
+    m_Key: ui.pause.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161648148480
+    m_Key: ui.menu.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532032
+    m_Key: ui.menu.new_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532033
+    m_Key: ui.menu.load_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532034
+    m_Key: ui.menu.slots_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532035
+    m_Key: ui.menu.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532036
+    m_Key: ui.menu.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532037
+    m_Key: ui.menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532038
+    m_Key: ui.pause.save_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532039
+    m_Key: ui.pause.load_game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532040
+    m_Key: ui.pause.main_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532041
+    m_Key: ui.pause.saved_feedback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26161807532042
+    m_Key: ui.pause.active_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981072756736
+    m_Key: prompt.talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249152
+    m_Key: prompt.pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249153
+    m_Key: prompt.examine_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249154
+    m_Key: prompt.puzzle_interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249155
+    m_Key: prompt.puzzle_solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249156
+    m_Key: prompt.goto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249157
+    m_Key: prompt.exit_dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249158
+    m_Key: prompt.goto_dormitory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249159
+    m_Key: prompt.torn_dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249160
+    m_Key: prompt.mend_dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249161
+    m_Key: prompt.dress_mended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249162
+    m_Key: prompt.pickup_collar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249163
+    m_Key: prompt.pickup_dress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249164
+    m_Key: prompt.pickup_sleeve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249165
+    m_Key: prompt.interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249166
+    m_Key: prompt.goto_hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249167
+    m_Key: prompt.goto_classroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38981299249168
+    m_Key: prompt.goto_bedroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230430908416
+    m_Key: prompt.factcheck_interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291968
+    m_Key: prompt.factcheck_solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291969
+    m_Key: factcheck.ui.newspaper_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291970
+    m_Key: factcheck.ui.newspaper_date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291971
+    m_Key: factcheck.ui.letter_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291972
+    m_Key: factcheck.ui.letter_salutation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230590291973
+    m_Key: factcheck.ui.letter_signoff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680576
+    m_Key: factcheck.ui.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680577
+    m_Key: factcheck.ui.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680578
+    m_Key: factcheck.ui.hint_select_evidence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680579
+    m_Key: factcheck.news.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680580
+    m_Key: factcheck.news.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680581
+    m_Key: factcheck.news.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680582
+    m_Key: factcheck.news.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680583
+    m_Key: factcheck.news.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680584
+    m_Key: factcheck.letter.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680585
+    m_Key: factcheck.letter.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680586
+    m_Key: factcheck.letter.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680587
+    m_Key: factcheck.letter.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7648230598680588
+    m_Key: factcheck.letter.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933492916224
+    m_Key: prompt.saminote_interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963072
+    m_Key: prompt.saminote_solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963073
+    m_Key: saminote.ui.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963074
+    m_Key: saminote.ui.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963075
+    m_Key: saminote.ui.hint_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963076
+    m_Key: saminote.line1.prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963077
+    m_Key: saminote.line2.prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963078
+    m_Key: saminote.line3.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963079
+    m_Key: saminote.line4.prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933752963080
+    m_Key: saminote.line5.prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157376
+    m_Key: saminote.line5.suffix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157377
+    m_Key: saminote.line6.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157378
+    m_Key: saminote.line7.prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157379
+    m_Key: saminote.line8.prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157380
+    m_Key: saminote.line8.suffix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157381
+    m_Key: saminote.word.animals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157382
+    m_Key: saminote.word.sky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157383
+    m_Key: saminote.word.mountains
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157384
+    m_Key: saminote.word.hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157385
+    m_Key: saminote.word.feet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157386
+    m_Key: saminote.word.eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157387
+    m_Key: saminote.word.path
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157388
+    m_Key: saminote.word.heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157389
+    m_Key: saminote.word.voice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157390
+    m_Key: saminote.word.forget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157391
+    m_Key: saminote.word.praise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157392
+    m_Key: saminote.word.hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157393
+    m_Key: saminote.word.hearme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157394
+    m_Key: saminote.word.sleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157395
+    m_Key: saminote.word.walkaway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157396
+    m_Key: saminote.word.punish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157397
+    m_Key: saminote.word.bless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157398
+    m_Key: saminote.word.ignore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7698933757157401
+    m_Key: ui.menu.settings
+    m_Metadata:
+      m_Items: []
   - m_Id: 7698933757157402
     m_Key: ui.menu.save_load
     m_Metadata:

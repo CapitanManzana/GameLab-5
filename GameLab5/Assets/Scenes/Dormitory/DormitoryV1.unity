@@ -8176,7 +8176,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249152
       m_Key: prompt.pickup
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -8542,7 +8542,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249152
       m_Key: prompt.pickup
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -10156,7 +10156,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249152
       m_Key: prompt.pickup
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -18280,7 +18280,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249152
       m_Key: prompt.pickup
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -20761,7 +20761,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981072756736
       m_Key: prompt.talk
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -21485,7 +21485,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249156
       m_Key: prompt.goto
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -25314,7 +25314,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249152
       m_Key: prompt.pickup
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -32450,7 +32450,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981299249152
       m_Key: prompt.pickup
     m_FallbackState: 0
     m_WaitForCompletion: 0

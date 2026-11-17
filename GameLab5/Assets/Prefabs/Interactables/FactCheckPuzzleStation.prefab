@@ -154,7 +154,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680588
       m_Key: factcheck.letter.5
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -285,7 +285,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680587
       m_Key: factcheck.letter.4
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680585
       m_Key: factcheck.letter.2
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -596,7 +596,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680585
       m_Key: factcheck.letter.2
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -829,7 +829,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680581
       m_Key: factcheck.news.3
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1078,7 +1078,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680581
       m_Key: factcheck.news.3
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1152,7 +1152,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981072756736
       m_Key: prompt.talk
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1335,7 +1335,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230590291972
       m_Key: factcheck.ui.letter_salutation
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1466,7 +1466,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680583
       m_Key: factcheck.news.5
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1604,7 +1604,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680580
       m_Key: factcheck.news.2
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1777,7 +1777,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230590291970
       m_Key: factcheck.ui.newspaper_date
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1908,7 +1908,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680579
       m_Key: factcheck.news.1
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2046,7 +2046,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680582
       m_Key: factcheck.news.4
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2219,7 +2219,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680579
       m_Key: factcheck.news.1
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2690,7 +2690,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680580
       m_Key: factcheck.news.2
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2821,7 +2821,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680588
       m_Key: factcheck.letter.5
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2994,7 +2994,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680576
       m_Key: factcheck.ui.progress
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3160,7 +3160,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680587
       m_Key: factcheck.letter.4
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3326,7 +3326,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230590291969
       m_Key: factcheck.ui.newspaper_title
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3687,7 +3687,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230590291973
       m_Key: factcheck.ui.letter_signoff
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3890,7 +3890,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680582
       m_Key: factcheck.news.4
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4056,7 +4056,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680586
       m_Key: factcheck.letter.3
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4222,7 +4222,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680583
       m_Key: factcheck.news.5
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4388,7 +4388,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680577
       m_Key: factcheck.ui.hint
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4519,7 +4519,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680584
       m_Key: factcheck.letter.1
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4657,7 +4657,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680586
       m_Key: factcheck.letter.3
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5078,7 +5078,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680576
       m_Key: factcheck.ui.progress
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5087,7 +5087,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680577
       m_Key: factcheck.ui.hint
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5096,7 +5096,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680578
       m_Key: factcheck.ui.hint_select_evidence
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5269,7 +5269,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230598680584
       m_Key: factcheck.letter.1
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5510,7 +5510,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7648230590291971
       m_Key: factcheck.ui.letter_title
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5577,7 +5577,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981072756736
       m_Key: prompt.talk
     m_FallbackState: 0
     m_WaitForCompletion: 0

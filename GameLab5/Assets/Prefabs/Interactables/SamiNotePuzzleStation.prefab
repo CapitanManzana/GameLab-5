@@ -317,7 +317,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963076
       m_Key: saminote.line1.prefix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -829,7 +829,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963079
       m_Key: saminote.line4.prefix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -1841,7 +1841,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963073
       m_Key: saminote.ui.progress
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -2059,7 +2059,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157381
         m_Key: saminote.word.animals
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -2071,7 +2071,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157382
         m_Key: saminote.word.sky
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -2083,7 +2083,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157383
         m_Key: saminote.word.mountains
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -2908,7 +2908,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933757157377
       m_Key: saminote.line6.full
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3175,7 +3175,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157390
         m_Key: saminote.word.forget
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3187,7 +3187,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157391
         m_Key: saminote.word.praise
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3199,7 +3199,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157392
         m_Key: saminote.word.hide
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3338,7 +3338,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157396
         m_Key: saminote.word.punish
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3350,7 +3350,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157397
         m_Key: saminote.word.bless
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3362,7 +3362,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157398
         m_Key: saminote.word.ignore
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3596,7 +3596,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933757157379
       m_Key: saminote.line8.prefix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3665,8 +3665,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.55, y: 0.2, z: 0.55}
-  m_Center: {x: 0, y: 0.06, z: 0}
+  m_Size: {x: 0.6, y: 0.25, z: 0.6}
+  m_Center: {x: 0, y: 0.08, z: 0}
 --- !u!114 &6961320019171953562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3730,7 +3730,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963073
       m_Key: saminote.ui.progress
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3739,7 +3739,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963074
       m_Key: saminote.ui.hint
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3748,7 +3748,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963075
       m_Key: saminote.ui.hint_hover
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3821,7 +3821,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981072756736
       m_Key: prompt.talk
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -3968,7 +3968,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157387
         m_Key: saminote.word.path
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3980,7 +3980,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157388
         m_Key: saminote.word.heart
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -3992,7 +3992,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157389
         m_Key: saminote.word.voice
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4131,7 +4131,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157393
         m_Key: saminote.word.hearme
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4143,7 +4143,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157394
         m_Key: saminote.word.sleep
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4155,7 +4155,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157395
         m_Key: saminote.word.walkaway
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4431,7 +4431,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157384
         m_Key: saminote.word.hands
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4443,7 +4443,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157385
         m_Key: saminote.word.feet
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4455,7 +4455,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: UI
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 7698933757157386
         m_Key: saminote.word.eyes
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -4751,7 +4751,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963077
       m_Key: saminote.line2.prefix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5035,7 +5035,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963074
       m_Key: saminote.ui.hint
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5201,7 +5201,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963078
       m_Key: saminote.line3.full
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -5847,7 +5847,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933752963080
       m_Key: saminote.line5.prefix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -6125,7 +6125,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933757157378
       m_Key: saminote.line7.prefix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -6412,7 +6412,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933757157380
       m_Key: saminote.line8.suffix
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -6566,7 +6566,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 38981072756736
       m_Key: prompt.talk
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -6749,7 +6749,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 7698933757157376
       m_Key: saminote.line5.suffix
     m_FallbackState: 0
     m_WaitForCompletion: 0

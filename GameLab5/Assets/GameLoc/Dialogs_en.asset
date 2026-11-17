@@ -151,7 +151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7318216187486208
-    m_Localized: The girls I lived with were very nice, so I settled in quickly
+    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 7437103604342784
@@ -316,6 +316,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10236535743881218
     m_Localized: They can take our books, but they can't erase our language from our hearts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659605822054400
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650624
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650625
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650626
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650627
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650628
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650629
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650630
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650631
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650632
+    m_Localized: I still feel bad for those kids. It didnt make it any easier for them to learn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650633
+    m_Localized: The teachers kept pestering the kids in the back for doing poorly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650634
+    m_Localized: Sami and Norwegian are wierdly close when written. So reading norwegian always felt slightly off, where you understand it while not understanding it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650635
+    m_Localized: In my first year at the school I sometimes used to sit and look out the window, spacing out thinking about my mom and dad.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650636
+    m_Localized: I learned pretty fast that I should focus on the class going on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650637
+    m_Localized: Oh your great-grandparents would have shown you so much fun. Did you dad ever tell you how many reindeer they had?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233536
+    m_Localized: It was a lot of fun when I was growing up, to go out and travel with the pack through the year.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233537
+    m_Localized: It wasn't before later in my life that I found out about the rules regarding disiplinary actions. Yet the teacher kept a ruler at hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233538
+    m_Localized: Being forced to clear our bowls honestly almost felt as bad as being starved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233539
+    m_Localized: It was nice to be able to go out and just run through the field. It was one of the few things that felt like home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233540
+    m_Localized: 'There was always some sort of noise comming from these doors during morning, although the it was dead quiet during their classes. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233541
+    m_Localized: "I was always a little worried for how Juh\xE1n was doing during his classes. I sometimes helped him practice after school."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233542
+    m_Localized: I used to practice Norwegian with Marja and her Twin. All of us used to sit at the front. Sometimes we helped the other girls in our room aswell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233543
+    m_Localized: Right, this is where Marja's twin used to sit. She used to raise her hand so often to answer questions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233544
+    m_Localized: 'She behaved so differently during class, getting to know this outgoing girl be dead quite a lot of the time. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233545
+    m_Localized: This girl used to be in our room too, i dont remember too much about her. I suppose she didnt take it to well.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233546
+    m_Localized: "S\xF6\xF6fe was always in such high spirits. No matter how downtrodden we'd get from classes. Even if she didnt do well, she always helped us stay in high spirits."
     m_Metadata:
       m_Items: []
   references:
