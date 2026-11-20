@@ -407,10 +407,6 @@ MonoBehaviour:
     m_Key: cutscene.dialogue.6
     m_Metadata:
       m_Items: []
-  - m_Id: 12702533464412160
-    m_Key: kofte.dorm.4
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
