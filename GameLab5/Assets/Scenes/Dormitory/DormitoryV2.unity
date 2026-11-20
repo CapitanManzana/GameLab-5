@@ -886,13 +886,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 249343092}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.61543435, y: 0.3481962, z: -0.3481962, w: -0.61543435}
-  m_LocalPosition: {x: -0.211, y: 0.501, z: 0.572}
+  m_LocalRotation: {x: -0.6892553, y: 0.15788366, z: -0.15788366, w: -0.6892553}
+  m_LocalPosition: {x: -0.179, y: 0.501, z: 0.432}
   m_LocalScale: {x: 0.040000007, y: 0.03999999, z: 0.04}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1720857640}
-  m_LocalEulerAnglesHint: {x: 90, y: 211, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 180, z: -154.196}
 --- !u!114 &249343094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2217,6 +2217,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DoorWallsegment (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8391621935385421992, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b1b55a45d5fc62459cf6b2384f223a3, type: 2}
     - target: {fileID: 8391631796313110112, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -2776,6 +2780,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1251986996}
     - target: {fileID: 3071560876857530579, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: dormitoryDoor
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3071560876857530579, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _passThroughOffset
       value: 0.3
       objectReference: {fileID: 0}
@@ -3146,6 +3154,26 @@ PrefabInstance:
     - target: {fileID: 4125728824246635619, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_Layer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4561734843319225925, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4561734843319225925, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4561734843319225925, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4561734843319225925, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4561734843319225925, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 4590441797279258604, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _dialogID
@@ -4669,7 +4697,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.63003683, y: 0.3210197, z: -0.3210197, w: 0.63003683}
   m_LocalPosition: {x: -1.167, y: -0.449, z: 4.32}
-  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 712588208}
@@ -4693,7 +4721,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981299249152
-      m_Key: prompt.pickup
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -4786,7 +4814,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981299249152
-      m_Key: prompt.pickup
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -4910,8 +4938,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.50865006, y: 0.49119762, z: -0.49119762, w: 0.50865006}
   m_LocalPosition: {x: 0.212, y: -0.435, z: 4.824}
-  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 712588208}
   m_LocalEulerAnglesHint: {x: 90, y: 88, z: 0}
@@ -6165,8 +6193,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.68938404, y: -0.15732029, z: 0.15732029, w: 0.68938404}
   m_LocalPosition: {x: -0.392, y: 0.392, z: 6.086}
-  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 712588208}
   m_LocalEulerAnglesHint: {x: 90, y: -25.71, z: 0}
@@ -11124,8 +11152,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.5930297, y: 0.38511795, z: -0.38511795, w: 0.5930297}
   m_LocalPosition: {x: -0.854, y: -0.436, z: 5.376}
-  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 712588208}
   m_LocalEulerAnglesHint: {x: 90, y: 66, z: 0}
@@ -11503,6 +11531,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DoorWallsegment (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8391621935385421992, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b1b55a45d5fc62459cf6b2384f223a3, type: 2}
     - target: {fileID: 8391631796313110112, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -12967,7 +12999,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981299249152
-      m_Key: prompt.pickup
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -16613,6 +16645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DoorWallsegment (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8391621935385421992, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5b1b55a45d5fc62459cf6b2384f223a3, type: 2}
     - target: {fileID: 8391631796313110112, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -17571,7 +17607,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -17621,7 +17657,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -17767,7 +17803,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1773308488}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 1.25, y: 1.41, z: 7.500001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -18487,7 +18523,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1998204087
 Transform:
   m_ObjectHideFlags: 0
@@ -18496,13 +18532,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998204086}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.61543435, y: 0.3481962, z: -0.3481962, w: -0.61543435}
+  m_LocalRotation: {x: -0.68475693, y: -0.17637469, z: 0.17637469, w: -0.68475693}
   m_LocalPosition: {x: 0, y: 0.501, z: 0}
   m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1720857640}
-  m_LocalEulerAnglesHint: {x: 90, y: 211, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 180, z: -208.888}
 --- !u!212 &1998204088
 SpriteRenderer:
   serializedVersion: 3

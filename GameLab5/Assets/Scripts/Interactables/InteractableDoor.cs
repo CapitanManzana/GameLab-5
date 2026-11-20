@@ -39,6 +39,7 @@ public class InteractableDoor : MonoBehaviour, IInteractable
     [Tooltip("If true, uses Fader to briefly fade to black while passing through the door.")]
     [SerializeField] private bool _useFadeTransition = false;
 
+    [SerializeField] bool dormitoryDoor;
     public bool canInteract;
     [SerializeField] StitchesPuzzle stitches;
     [SerializeField] BookLetterPuzzle bookPuzzle;
@@ -108,10 +109,16 @@ public class InteractableDoor : MonoBehaviour, IInteractable
 
     public bool CanInteract()
     {
-        if (stitches.Kofte_isFinishingMending && LetterPuzzleIsCompleted)
+        if (dormitoryDoor)
         {
-            canInteract = true;
-        } else canInteract = false;
+            if (stitches.Kofte_isFinishingMending && LetterPuzzleIsCompleted)
+            {
+                canInteract = true;
+            }
+            else canInteract = false;
+        }
+
+        else canInteract = true;
 
         return canInteract;
     }
