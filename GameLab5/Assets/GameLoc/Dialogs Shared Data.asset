@@ -315,42 +315,6 @@ MonoBehaviour:
     m_Key: saminote.puzzle.complete.2
     m_Metadata:
       m_Items: []
-  - m_Id: 11659605822054400
-    m_Key: dialogue.trigger2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650624
-    m_Key: dialogue.trigger3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650625
-    m_Key: dialogue.trigger4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650626
-    m_Key: dialogue.trigger5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650627
-    m_Key: dialogue.trigger6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650628
-    m_Key: dialogue.trigger7
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650629
-    m_Key: dialogue.trigger8
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650630
-    m_Key: dialogue.trigger9
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650631
-    m_Key: dialogue.trigger10
-    m_Metadata:
-      m_Items: []
   - m_Id: 11659606266650632
     m_Key: student.desk.3.1
     m_Metadata:
@@ -441,6 +405,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 11676049019387909
     m_Key: cutscene.dialogue.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12702533464412160
+    m_Key: kofte.dorm.4
     m_Metadata:
       m_Items: []
   m_Metadata:

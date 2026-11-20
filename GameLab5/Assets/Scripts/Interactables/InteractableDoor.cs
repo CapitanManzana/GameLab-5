@@ -34,10 +34,15 @@ public class InteractableDoor : MonoBehaviour, IInteractable
 
     [Header("Pass Through Settings")]
     [Tooltip("Distance in meters along the door's normal axis to place the player on the opposite side of the door.")]
-    [SerializeField] private float _passThroughOffset = 1.35f;
+    [SerializeField] private float _passThroughOffset = 1f;
 
     [Tooltip("If true, uses Fader to briefly fade to black while passing through the door.")]
     [SerializeField] private bool _useFadeTransition = false;
+
+    public bool canInteract;
+    [SerializeField] StitchesPuzzle stitches;
+    [SerializeField] BookLetterPuzzle bookPuzzle;
+    public bool LetterPuzzleIsCompleted;
 
     public string PromptMessage
     {
@@ -72,6 +77,10 @@ public class InteractableDoor : MonoBehaviour, IInteractable
             return ResolveFallbackLocalizedString(_promptMessage);
         }
     }
+    public void UpdateInteract()
+    {
+        LetterPuzzleIsCompleted = true;
+    }
 
     public bool FreezePlayer => false;
 
@@ -93,10 +102,24 @@ public class InteractableDoor : MonoBehaviour, IInteractable
         {
             gameObject.layer = interactableLayer;
         }
+        stitches = FindAnyObjectByType<StitchesPuzzle>();
+        bookPuzzle = FindAnyObjectByType<BookLetterPuzzle>();
+    }
+
+    public bool CanInteract()
+    {
+        if (stitches.Kofte_isFinishingMending && LetterPuzzleIsCompleted)
+        {
+            canInteract = true;
+        } else canInteract = false;
+
+        return canInteract;
     }
 
     public void OnInteract(PlayerController player)
     {
+        canInteract = CanInteract();
+        if (!canInteract) return;
         if (player == null) player = PlayerController.Instance;
         if (player == null) return;
 

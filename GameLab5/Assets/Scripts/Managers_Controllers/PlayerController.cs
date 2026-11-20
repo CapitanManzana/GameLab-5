@@ -1295,24 +1295,24 @@ public class PlayerController : MonoBehaviour, ISaveable
 
         if (lower == "talk" || lower == "hablar" || lower == "snakk") return "prompt.talk";
         if (lower == "pick up" || lower == "recoger" || lower == "plukk opp") return "prompt.pickup";
-        if (lower == "examine note" || lower == "examinar nota" || lower == "undersøk notat") return "prompt.examine_note";
-        if (lower == "interact with puzzle" || lower == "examinar puzle" || lower == "undersøk gåte") return "prompt.puzzle_interact";
+        if (lower == "read note" || lower == "examinar nota" || lower == "les notat") return "prompt.examine_note";
+        if (lower == "interact with puzzle" || lower == "examinar puzle" || lower == "start puslespill") return "prompt.puzzle_interact";
         if (lower == "puzzle solved" || lower == "puzle resuelto" || lower == "gåte løst") return "prompt.puzzle_solved";
-        if (lower == "go to" || lower == "ir a" || lower == "gå til") return "prompt.goto";
-        if (lower == "exit dormitory" || lower == "salir del dormitorio" || lower == "forlat sovesalen") return "prompt.exit_dormitory";
-        if (lower == "go to dormitory" || lower == "ir al dormitorio" || lower == "gå til sovesalen") return "prompt.goto_dormitory";
-        if (lower == "go to hallway" || lower == "ir al pasillo" || lower == "gå til gangen" || lower == "hallway" || lower == "pasillo" || lower == "gang") return "prompt.goto_hallway";
+        if (lower == "go to" || lower == "ir a" || lower == "gå videre") return "prompt.goto";
+        if (lower == "exit dormitory" || lower == "salir del dormitorio" || lower == "forlat soverom") return "prompt.exit_dormitory";
+        if (lower == "go to dormitory" || lower == "ir al dormitorio" || lower == "gå til soverom") return "prompt.goto_dormitory";
+        if (lower == "go to hallway" || lower == "ir al pasillo" || lower == "gå ut til gangen" || lower == "hallway" || lower == "pasillo" || lower == "gang") return "prompt.goto_hallway";
         if (lower == "go to classroom" || lower == "ir a la clase" || lower == "ir al aula" || lower == "gå til klasserommet" || lower == "classroom" || lower == "clase" || lower == "aula" || lower == "klasserom") return "prompt.goto_classroom";
-        if (lower == "go to bedroom" || lower == "ir a la habitación" || lower == "ir a la habitacion" || lower == "gå til soverommet" || lower == "bedroom" || lower == "habitación" || lower == "habitacion" || lower == "soverom") return "prompt.goto_bedroom";
+        if (lower == "go to dormitory" || lower == "ir a la habitación" || lower == "ir a la habitacion" || lower == "gå til soverommet" || lower == "bedroom" || lower == "habitación" || lower == "habitacion" || lower == "soverom") return "prompt.goto_bedroom";
         if (lower == "pick up collar" || lower == "recoger cuello" || lower == "plukk opp krage") return "prompt.pickup_collar";
         if (lower == "pick up dress" || lower == "recoger vestido" || lower == "plukk opp kjole") return "prompt.pickup_dress";
         if (lower == "pick up sleeve" || lower == "recoger manga" || lower == "plukk opp erme") return "prompt.pickup_sleeve";
-        if (lower == "interact" || lower == "interactuar" || lower == "samhandle") return "prompt.interact";
+        if (lower == "interact" || lower == "interactuar" || lower == "bruk") return "prompt.interact";
 
         return null;
     }
 
-    /// <summary>
+    /// <summary>D
     /// Smoothly fades out the interaction knob and prompt text.
     /// </summary>
     private void HideInteractionUI()

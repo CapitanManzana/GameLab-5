@@ -42,10 +42,12 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
     public UnityEvent OnLetterAssembled;
 
     [Header("Runtime State")]
-    [SerializeField] private bool _isCompleted = false;
+    public bool Letter_isCompleted = false;
 
-    public bool IsCompleted => _isCompleted;
+    public bool IsCompleted => Letter_isCompleted;
     public string PuzzleId => _puzzleId;
+
+    [SerializeField] InteractableDoor door;
 
     private void Awake()
     {
@@ -82,7 +84,7 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
 
     private void Start()
     {
-        if (_isCompleted)
+        if (Letter_isCompleted)
         {
             ShowFullLetterInstant();
         }
@@ -158,7 +160,7 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
 
     private void HandlePieceSnapped()
     {
-        if (_isCompleted) return;
+        if (Letter_isCompleted) return;
 
         if (AreAllPiecesSnapped())
         {
@@ -178,11 +180,11 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
 
     private void CheckCompletionInstant()
     {
-        if (AreAllPiecesSnapped() && !_isCompleted)
+        if (AreAllPiecesSnapped() && !Letter_isCompleted)
         {
             CompletePuzzle(true);
         }
-        else if (_isCompleted)
+        else if (Letter_isCompleted)
         {
             ShowFullLetterInstant();
         }
@@ -190,8 +192,9 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
 
     public void CompletePuzzle(bool instant = false)
     {
-        if (_isCompleted) return;
-        _isCompleted = true;
+        if (Letter_isCompleted) return;
+        Letter_isCompleted = true;
+        door.UpdateInteract();
 
         if (_fullLetterDisplay != null)
         {
@@ -277,7 +280,7 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
             data.puzzles.Add(pData);
         }
 
-        pData.isSolved = _isCompleted || pData.isSolved;
+        pData.isSolved = Letter_isCompleted || pData.isSolved;
         pData.totalPieces = _pieces != null ? _pieces.Count : 4;
 
         int snappedCount = 0;
@@ -300,12 +303,12 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
         var pData = data.puzzles.Find(p => p.puzzleId == _puzzleId);
         if (pData != null && pData.isSolved)
         {
-            _isCompleted = true;
+            Letter_isCompleted = true;
             ShowFullLetterInstant();
         }
         else
         {
-            _isCompleted = false;
+            Letter_isCompleted = false;
             if (_fullLetterDisplay != null)
             {
                 _fullLetterDisplay.DOKill();

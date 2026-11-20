@@ -92,7 +92,7 @@ public class StitchesPuzzle : Puzzle
     // Runtime state
     private int _gatheredPieces = 0;
     private int _sewnSeams = 0;
-    private bool _isFinishingMending = false;
+    public bool Kofte_isFinishingMending = false;
     private UIDraggable[] _draggables;
 
     #region Public Properties
@@ -271,12 +271,12 @@ public class StitchesPuzzle : Puzzle
 
     private void CheckMendingCompletion()
     {
-        if (_isFinishingMending || IsSolved) return;
+        if (Kofte_isFinishingMending || IsSolved) return;
 
         // Require all seams to be sewn AND all draggable pieces (including the belt) to be placed
         if (_sewnSeams >= TotalSeamsCount && AreAllPiecesSnapped())
         {
-            _isFinishingMending = true;
+            Kofte_isFinishingMending = true;
             StartCoroutine(FinishMendingRoutine());
         }
     }
@@ -930,7 +930,7 @@ public class StitchesPuzzle : Puzzle
     public void ResetMinigameUI()
     {
         _sewnSeams = 0;
-        _isFinishingMending = false;
+        Kofte_isFinishingMending = false;
 
         if (_tabletopUI != null)
         {
