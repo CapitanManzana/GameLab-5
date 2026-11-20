@@ -8668,6 +8668,11 @@ MonoBehaviour:
     m_LocalVariables: []
   _passThroughOffset: 1.35
   _useFadeTransition: 1
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 0}
+  bookPuzzle: {fileID: 0}
+  LetterPuzzleIsCompleted: 0
   references:
     version: 2
     RefIds: []
@@ -10094,6 +10099,11 @@ MonoBehaviour:
     m_LocalVariables: []
   _passThroughOffset: 1.35
   _useFadeTransition: 1
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 0}
+  bookPuzzle: {fileID: 0}
+  LetterPuzzleIsCompleted: 0
   references:
     version: 2
     RefIds: []
@@ -18089,6 +18099,11 @@ MonoBehaviour:
     m_LocalVariables: []
   _passThroughOffset: 1.35
   _useFadeTransition: 1
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 0}
+  bookPuzzle: {fileID: 0}
+  LetterPuzzleIsCompleted: 0
   references:
     version: 2
     RefIds: []
@@ -30077,7 +30092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5039233733224289963, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.556
+      value: 0.561
       objectReference: {fileID: 0}
     - target: {fileID: 5039233733224289963, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -30287,6 +30302,34 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 2045492094208909694, guid: 43f8ce92537a10a4e93dfa44b4982771, type: 3}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_Size.x
+      value: 0.82319003
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_Size.y
+      value: 0.6888011
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_Size.z
+      value: 0.84446234
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_Center.x
+      value: -0.11159485
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_Center.y
+      value: 0.2994031
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_Center.z
+      value: -0.12223317
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947979413822384253, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
