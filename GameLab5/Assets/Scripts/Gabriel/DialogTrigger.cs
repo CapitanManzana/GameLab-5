@@ -141,6 +141,9 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         set => _hasPlayed = value;
     }
 
+    public void CutsceneDialogueTrigger() {
+        NextDialog();
+    }
     public void MarkAsRead()
     {
         _hasPlayed = true;
