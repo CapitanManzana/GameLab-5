@@ -47,7 +47,7 @@ public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
 #if UNITY_EDITOR
     private void OnValidate()
     {
-        if (string.IsNullOrEmpty(_uniqueId) && !Application.isPlaying)
+        if (string.IsNullOrEmpty(_uniqueId) && !Application.isPlaying && gameObject.scene.IsValid() && !UnityEditor.PrefabUtility.IsPartOfPrefabAsset(this) && !UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())
         {
             _uniqueId = System.Guid.NewGuid().ToString().Substring(0, 8) + "_" + gameObject.name;
             UnityEditor.EditorUtility.SetDirty(this);

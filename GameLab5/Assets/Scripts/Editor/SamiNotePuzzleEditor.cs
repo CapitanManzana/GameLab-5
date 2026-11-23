@@ -126,9 +126,11 @@ public class SamiNotePuzzleEditor : GameEditorBase
     [InitializeOnLoadMethod]
     private static void AutoCreatePrefabAndLocalizationOnFirstLoad()
     {
+        if (Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess()) return;
+
         EditorApplication.delayCall += () =>
         {
-            if (Application.isPlaying) return;
+            if (Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode || Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess() || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
             const string prefabPath = "Assets/Prefabs/Interactables/SamiNotePuzzleStation.prefab";
             if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) == null)
             {

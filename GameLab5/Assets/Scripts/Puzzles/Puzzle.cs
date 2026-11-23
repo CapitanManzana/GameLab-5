@@ -203,7 +203,7 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
 #if UNITY_EDITOR
     protected virtual void OnValidate()
     {
-        if (string.IsNullOrEmpty(_puzzleId) && !Application.isPlaying)
+        if (string.IsNullOrEmpty(_puzzleId) && !Application.isPlaying && gameObject.scene.IsValid() && !UnityEditor.PrefabUtility.IsPartOfPrefabAsset(this) && !UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())
         {
             _puzzleId = gameObject.name;
             UnityEditor.EditorUtility.SetDirty(this);

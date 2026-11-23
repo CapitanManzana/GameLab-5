@@ -156,9 +156,20 @@ public class StitchesPuzzle : Puzzle
     protected override void OnValidate()
     {
         base.OnValidate();
-        if (_spriteCompletedKofte == null)
+        if (_spriteCompletedKofte == null && !Application.isPlaying && !UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())
         {
-            _spriteCompletedKofte = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Kofte/Full_Dress.PNG");
+            UnityEditor.EditorApplication.delayCall += () =>
+            {
+                if (this == null || _spriteCompletedKofte != null || Application.isPlaying || UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isUpdating || UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())
+                {
+                    return;
+                }
+                _spriteCompletedKofte = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Kofte/Full_Dress.PNG");
+                if (_spriteCompletedKofte != null)
+                {
+                    UnityEditor.EditorUtility.SetDirty(this);
+                }
+            };
         }
     }
 #endif

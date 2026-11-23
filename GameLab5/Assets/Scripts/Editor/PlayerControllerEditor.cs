@@ -6,23 +6,17 @@ using UnityEditor;
 /// <summary>
 /// Custom inspector for PlayerController.
 /// </summary>
-[InitializeOnLoad]
 [CustomEditor(typeof(PlayerController))]
 public class PlayerControllerEditor : GameEditorBase
 {
-    static PlayerControllerEditor()
-    {
-        if (Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess()) return;
-        EditorApplication.delayCall += EnsureSceneSpawnObjectsOnLoad;
-    }
-
     [MenuItem("Tools/Setup Dormitory Spawn Points")]
     public static void EnsureSceneSpawnObjectsOnLoad()
     {
-        if (Application.isPlaying || Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess()) return;
+        if (Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode || Application.isBatchMode || AssetDatabase.IsAssetImportWorkerProcess() || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        if (UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage() != null) return;
 
         PlayerController player = Object.FindAnyObjectByType<PlayerController>();
-        if (player == null) return;
+        if (player == null || !player.gameObject.scene.IsValid() || PrefabUtility.IsPartOfPrefabAsset(player)) return;
 
         player.EnsureDefaultSceneSpawns();
         if (player.SpawnPoints == null || player.SpawnPoints.Count == 0) return;
@@ -133,11 +127,6 @@ public class PlayerControllerEditor : GameEditorBase
     {
         base.OnEnable();
         _controller = (PlayerController)target;
-
-        if (!Application.isPlaying)
-        {
-            EnsureSceneSpawnObjectsOnLoad();
-        }
 
         // Restore previously selected tab
         _selectedTab = Mathf.Clamp(EditorPrefs.GetInt(PREF_KEY_TAB, 0), 0, _tabNames.Length - 1);
@@ -476,6 +465,12 @@ public class PlayerControllerEditor : GameEditorBase
             newEntry.FindPropertyRelative("fallbackYawRotation").floatValue = _controller.transform.eulerAngles.y;
         }
         GUI.backgroundColor = Color.white;
+
+        if (!Application.isPlaying && GUILayout.Button("Setup Default Dormitory Spawn Points", GUILayout.Height(24)))
+        {
+            EnsureSceneSpawnObjectsOnLoad();
+            serializedObject.Update();
+        }
 
         EndCard();
     }
