@@ -6392,6 +6392,10 @@ PrefabInstance:
       propertyPath: _uniqueId
       value: 0e0f2cda_Childrensbook
       objectReference: {fileID: 0}
+    - target: {fileID: 8675156831420035559, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
+      value: 38981072756736
+      objectReference: {fileID: 0}
     - target: {fileID: 8690542851996255745, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: _objectId
       value: 4995ff92_Childrensbook
@@ -8370,6 +8374,10 @@ PrefabInstance:
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_Key
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897336744149117].locID
       value: temp
       objectReference: {fileID: 0}
@@ -10044,6 +10052,10 @@ PrefabInstance:
     - target: {fileID: 8675156831420035561, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: _uniqueId
       value: 5915e2ff_SewingKit
+      objectReference: {fileID: 0}
+    - target: {fileID: 8675156831420035561, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
+      value: 38981072756736
       objectReference: {fileID: 0}
     - target: {fileID: 8690542851996255747, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: _objectId
@@ -12854,8 +12866,16 @@ PrefabInstance:
       value: 592fe1ae_Runebomme
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
+      value: 38981072756736
+      objectReference: {fileID: 0}
+    - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: _onInteract.m_PersistentCalls.m_Calls.Array.size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
+      propertyPath: _localizedPrompt.m_TableReference.m_TableCollectionName
+      value: GUID:6d12f338780266a49bb0616c9b1eb6e0
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: _onInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -17128,6 +17148,10 @@ PrefabInstance:
       propertyPath: _uniqueId
       value: 8acf14b0_FamilyPhoto
       objectReference: {fileID: 0}
+    - target: {fileID: 8675156831420035560, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
+      value: 38981072756736
+      objectReference: {fileID: 0}
     - target: {fileID: 8690542851996255746, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: _objectId
       value: defc9077_FamilyPhoto
@@ -17693,6 +17717,10 @@ PrefabInstance:
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: managedReferences[5110897677926400378].nextLocID
       value: NONE
+      objectReference: {fileID: 0}
+    - target: {fileID: 8675156831420035562, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
+      propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
+      value: 38981072756736
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
