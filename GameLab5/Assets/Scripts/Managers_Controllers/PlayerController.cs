@@ -222,7 +222,8 @@ public class PlayerController : MonoBehaviour, ISaveable
         EnsureSceneTrackerSubscribed();
         Scene active = SceneManager.GetActiveScene();
         if (active.IsValid() && !string.IsNullOrEmpty(active.name) &&
-            !string.Equals(active.name, "BookLevelSelector", StringComparison.OrdinalIgnoreCase))
+            !string.Equals(active.name, "BookLevelSelector", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(active.name, "DormToClass", StringComparison.OrdinalIgnoreCase))
         {
             _lastActiveSceneName = active.name;
             _lastActiveSceneBuildIndex = active.buildIndex;
@@ -233,7 +234,8 @@ public class PlayerController : MonoBehaviour, ISaveable
     {
         if (!newScene.IsValid() || string.IsNullOrEmpty(newScene.name)) return;
 
-        if (string.Equals(newScene.name, "BookLevelSelector", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(newScene.name, "BookLevelSelector", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(newScene.name, "DormToClass", StringComparison.OrdinalIgnoreCase))
         {
             _cameThroughBookSelector = true;
             return;
@@ -245,7 +247,7 @@ public class PlayerController : MonoBehaviour, ISaveable
             if (newScene.name.IndexOf("Dormitory", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 _previousSceneName = "ClassroomV2";
-                _previousSceneBuildIndex = 4;
+                _previousSceneBuildIndex = 5;
             }
             else if (newScene.name.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0)
             {
@@ -354,7 +356,7 @@ public class PlayerController : MonoBehaviour, ISaveable
             _spawnPoints.Add(new SceneSpawnEntry
             {
                 fromSceneName = "ClassroomV2",
-                fromSceneBuildIndex = 4,
+                fromSceneBuildIndex = 5,
                 fallbackPosition = new Vector3(-6.5f, 1.24f, 0f),
                 fallbackYawRotation = 90f
             });
@@ -426,17 +428,11 @@ public class PlayerController : MonoBehaviour, ISaveable
 
         SceneSpawnEntry matched = null;
 
-        // 1. Exact build index or exact scene name match
+        // 1. Exact scene name or exact build index match
         for (int i = 0; i < _spawnPoints.Count; i++)
         {
             SceneSpawnEntry entry = _spawnPoints[i];
             if (entry == null) continue;
-
-            if (entry.fromSceneBuildIndex >= 0 && entry.fromSceneBuildIndex == _previousSceneBuildIndex)
-            {
-                matched = entry;
-                break;
-            }
 
             if (!string.IsNullOrWhiteSpace(entry.fromSceneName) && !string.IsNullOrEmpty(_previousSceneName))
             {
@@ -446,12 +442,19 @@ public class PlayerController : MonoBehaviour, ISaveable
                     break;
                 }
             }
+
+            if (entry.fromSceneBuildIndex >= 0 && entry.fromSceneBuildIndex == _previousSceneBuildIndex)
+            {
+                matched = entry;
+                break;
+            }
         }
 
-        // 1b. Treat MainMenu (1) and CutSceneIntroDemo (0) interchangeably as initial entry spawn
+        // 1b. Treat MainMenu (1), CutSceneIntroDemo, and GrandmaAptV3 (0) interchangeably as initial entry spawn
         if (matched == null && (_previousSceneBuildIndex == 0 || _previousSceneBuildIndex == 1 ||
             string.Equals(_previousSceneName, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(_previousSceneName, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase)))
+            string.Equals(_previousSceneName, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
+            _previousSceneName.IndexOf("GrandmaApt", StringComparison.OrdinalIgnoreCase) >= 0))
         {
             for (int i = 0; i < _spawnPoints.Count; i++)
             {
@@ -460,6 +463,7 @@ public class PlayerController : MonoBehaviour, ISaveable
                 if (entry.fromSceneBuildIndex == 0 || entry.fromSceneBuildIndex == 1 ||
                     (!string.IsNullOrEmpty(entry.fromSceneName) &&
                      (entry.fromSceneName.IndexOf("CutScene", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                      entry.fromSceneName.IndexOf("GrandmaApt", StringComparison.OrdinalIgnoreCase) >= 0 ||
                       entry.fromSceneName.IndexOf("MainMenu", StringComparison.OrdinalIgnoreCase) >= 0)))
                 {
                     matched = entry;
@@ -1055,6 +1059,20 @@ public class PlayerController : MonoBehaviour, ISaveable
             if (targetInteractable is MonoBehaviour targetMb && targetMb != null && occCollider.transform.IsChildOf(targetMb.transform))
             {
                 continue;
+            }
+
+            if (targetInteractable is InteractableDoor)
+            {
+                if (occCollider.GetComponentInParent<InteractableDoor>() != null)
+                {
+                    continue;
+                }
+
+                if (targetCollider != null && targetCollider.transform.parent != null &&
+                    occCollider.transform.IsChildOf(targetCollider.transform.parent))
+                {
+                    continue;
+                }
             }
 
             return true;

@@ -383,7 +383,35 @@ public class Fader : MonoBehaviour
         }
 
         if (_isFading) return;
+
+        bool wasActive = gameObject.activeInHierarchy;
         _isFading = true;
+        EnsureActiveForCoroutine();
+
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+
+        if (_fadeImage == null)
+        {
+            _fadeImage = GetComponent<Image>();
+        }
+
+        if (_fadeImage == null)
+        {
+            _isFading = false;
+            onFadeOutComplete?.Invoke();
+            onFadeInComplete?.Invoke();
+            return;
+        }
+
+        if (!wasActive)
+        {
+            _fadeImage.color = new Color(_fadeImage.color.r, _fadeImage.color.g, _fadeImage.color.b, 0f);
+        }
+
+        _fadeImage.enabled = true;
         _fadeImage.raycastTarget = true;
         KillActiveTweens();
 
@@ -413,6 +441,26 @@ public class Fader : MonoBehaviour
         }
 
         _isFading = true;
+        EnsureActiveForCoroutine();
+
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+
+        if (_fadeImage == null)
+        {
+            _fadeImage = GetComponent<Image>();
+        }
+
+        if (_fadeImage == null)
+        {
+            _isFading = false;
+            onFadeInComplete?.Invoke();
+            return;
+        }
+
+        _fadeImage.enabled = true;
         _fadeImage.raycastTarget = true;
         KillActiveTweens();
 

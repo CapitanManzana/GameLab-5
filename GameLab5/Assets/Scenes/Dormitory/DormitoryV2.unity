@@ -2084,7 +2084,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.0616527
+      value: 6.954
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2634,6 +2634,10 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1054666976760346499, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054666976760346499, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -2970,12 +2974,24 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2680085751344615594, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2680085751344615594, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2680286617807587656, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2680286617807587656, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681018883831148040, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2681018883831148040, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3059,7 +3075,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3071560876857530579, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _passThroughOffset
-      value: 0.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3071560876857530579, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_Key
@@ -3084,6 +3100,10 @@ PrefabInstance:
     - target: {fileID: 3138064272638262572, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3138944838193144193, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3138944838193144193, guid: f87cd8617f4a22246b8260095f9bc47e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -7253,7 +7273,7 @@ GameObject:
   - component: {fileID: 619832165}
   - component: {fileID: 619832167}
   - component: {fileID: 619832166}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: doorKnob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7440,6 +7460,100 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 629657097}
   m_CullTransparentMesh: 1
+--- !u!1 &644186632 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+  m_PrefabInstance: {fileID: 765861432}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &644186636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644186632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
+  _promptMessage: Go to
+  _localizedPrompt:
+    m_TableReference:
+      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
+    m_TableEntryReference:
+      m_KeyId: 38981299249156
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _linkedDoor: {fileID: 0}
+  _passThroughOffset: 1
+  _useFadeTransition: 1
+  _flipExitDirection: 0
+  _exitOrientation:
+    mode: 3
+    yawAngle: 90
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  _useSeparateSideOrientations: 0
+  _orientationToSideA:
+    mode: 0
+    yawAngle: 0
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 437967541}
+  bookPuzzle: {fileID: 1251986996}
+  LetterPuzzleIsCompleted: 0
+  _useBidirectionalPrompts: 0
+  _promptMessageSideA: Go to Classroom
+  _localizedPromptSideA:
+    m_TableReference:
+      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
+    m_TableEntryReference:
+      m_KeyId: 38981299249166
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _promptMessageSideB: Go to Hallway
+  _localizedPromptSideB:
+    m_TableReference:
+      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
+    m_TableEntryReference:
+      m_KeyId: 38981299249158
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
+--- !u!65 &644186637
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644186632}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1185133, y: 2.0849233, z: 0.13779913}
+  m_Center: {x: 0, y: -0.0024617314, z: 0}
 --- !u!1 &647772213
 GameObject:
   m_ObjectHideFlags: 0
@@ -8975,29 +9089,56 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6895940285264731557, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6895940285264731557, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8367741892285921932, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8367741892285921932, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8368789106868069230, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368789106868069230, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8835612301293538215, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8835612301293538215, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8835612301293538215, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 644186637}
+    - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 644186636}
   m_SourcePrefab: {fileID: 100100000, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
 --- !u!43 &773677202
 Mesh:
@@ -14768,7 +14909,7 @@ GameObject:
   - component: {fileID: 1445063044}
   - component: {fileID: 1445063046}
   - component: {fileID: 1445063045}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: doorWing (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18368,7 +18509,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981299249157
-      m_Key: prompt.exit_dormitory
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -19968,7 +20109,7 @@ MonoBehaviour:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 38981299249152
-      m_Key: prompt.pickup
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

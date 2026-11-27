@@ -33,13 +33,13 @@ public class MenuLoader : MonoBehaviour {
     [SerializeField] private string _dormitorySceneName = "DormitoryV2";
     [SerializeField] private int _dormitoryBuildIndex = 2;
 
-    [Tooltip("Name of the classroom gameplay scene (default: Temp Classroom).")]
-    [SerializeField] private string _classroomSceneName = "Temp Classroom";
-    [SerializeField] private int _classroomBuildIndex = 4;
+    [Tooltip("Name of the classroom gameplay scene (default: ClassroomV2).")]
+    [SerializeField] private string _classroomSceneName = "ClassroomV2";
+    [SerializeField] private int _classroomBuildIndex = 5;
 
-    [Tooltip("Name of the courtyard gameplay scene (default: Temp Classroom).")]
-    [SerializeField] private string _courtyardSceneName = "Temp Classroom";
-    [SerializeField] private int _courtyardBuildIndex = 4;
+    [Tooltip("Name of the courtyard gameplay scene (default: ClassroomV2).")]
+    [SerializeField] private string _courtyardSceneName = "ClassroomV2";
+    [SerializeField] private int _courtyardBuildIndex = 5;
 
     [Header("Cutscene Settings")]
     [Tooltip("Maximum fallback duration in seconds in case video completion fails to fire.")]
@@ -56,6 +56,18 @@ public class MenuLoader : MonoBehaviour {
     private const float SkipGracePeriod = 0.5f;
 
     private void Start() {
+        string currentSceneName = gameObject.scene.IsValid() ? gameObject.scene.name : string.Empty;
+        if (string.Equals(currentSceneName, "DormToClass", System.StringComparison.OrdinalIgnoreCase)) {
+            if (string.IsNullOrEmpty(_nextSceneName) ||
+                string.Equals(_nextSceneName, "MainMenu", System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(_nextSceneName, "Temp Classroom", System.StringComparison.OrdinalIgnoreCase)) {
+                _nextSceneName = "ClassroomV2";
+            }
+            if (_nextSceneBuildIndex <= 1 || _nextSceneBuildIndex == 4) {
+                _nextSceneBuildIndex = 5;
+            }
+        }
+
         _fallbackCoroutine = StartCoroutine(FallbackTimerRoutine(_fallbackDuration));
     }
 
@@ -212,9 +224,10 @@ public class MenuLoader : MonoBehaviour {
 
     public void TransitionToTargetScene(string sceneName, int fallbackIndex) {
         CursorHelper.UnlockCursor();
+        bool canLoadByName = !string.IsNullOrEmpty(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName);
         Fader fader = Fader.Instance != null ? Fader.Instance : FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
         if (fader != null && !fader.IsChangingScene) {
-            if (!string.IsNullOrEmpty(sceneName)) {
+            if (canLoadByName) {
                 fader.FadeAndChangeScene(sceneName);
             }
             else {
@@ -222,7 +235,7 @@ public class MenuLoader : MonoBehaviour {
             }
         }
         else {
-            if (!string.IsNullOrEmpty(sceneName)) {
+            if (canLoadByName) {
                 SceneManager.LoadScene(sceneName);
             }
             else {
@@ -233,9 +246,10 @@ public class MenuLoader : MonoBehaviour {
 
 
     private IEnumerator FadeToBlackAndLoadNextSceneRoutine() {
+        bool canLoadByName = !string.IsNullOrEmpty(_nextSceneName) && Application.CanStreamedLevelBeLoaded(_nextSceneName);
         Fader fader = Fader.Instance != null ? Fader.Instance : FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
         if (fader != null && !fader.IsChangingScene) {
-            if (!string.IsNullOrEmpty(_nextSceneName)) {
+            if (canLoadByName) {
                 fader.FadeAndChangeScene(_nextSceneName);
             }
             else {
@@ -258,7 +272,7 @@ public class MenuLoader : MonoBehaviour {
             _rawImage.color = Color.black;
         }
 
-        if (!string.IsNullOrEmpty(_nextSceneName)) {
+        if (canLoadByName) {
             SceneManager.LoadScene(_nextSceneName);
         }
         else {
@@ -267,9 +281,10 @@ public class MenuLoader : MonoBehaviour {
     }
 
     private void LoadNextGameplayScene() {
+        bool canLoadByName = !string.IsNullOrEmpty(_nextSceneName) && Application.CanStreamedLevelBeLoaded(_nextSceneName);
         Fader fader = Fader.Instance != null ? Fader.Instance : FindAnyObjectByType<Fader>(FindObjectsInactive.Include);
         if (fader != null && !fader.IsChangingScene) {
-            if (!string.IsNullOrEmpty(_nextSceneName)) {
+            if (canLoadByName) {
                 fader.FadeAndChangeScene(_nextSceneName);
             }
             else {
@@ -277,7 +292,7 @@ public class MenuLoader : MonoBehaviour {
             }
         }
         else {
-            if (!string.IsNullOrEmpty(_nextSceneName)) {
+            if (canLoadByName) {
                 SceneManager.LoadScene(_nextSceneName);
             }
             else {
