@@ -387,27 +387,83 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904
-    m_Localized: Whats this book Grandma? It looks really old.
+    m_Localized: What are these books grandma? Can we read one?
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387905
-    m_Localized: Oh that? That's my old diary. I wrote it when I went to school.
+    m_Localized: Oh no dear, those are my old diaries, i wrote when I was your age.
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387906
-    m_Localized: Oh really, can I hear about it?
+    m_Localized: Your diaries? Can we read them?
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387907
-    m_Localized: I don't know if we have time for that dear.
+    m_Localized: I don't know? Why don't you choose a normal book?
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387908
-    m_Localized: Please grandma! I really really want to!
+    m_Localized: Please grandma! I want to know how your school was!
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387909
     m_Localized: Fine then, come over here and sit down. I can tell you my story.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962187034624
+    m_Localized: "Wait, you weren\u2019t at home? I can\u2019t imagine being away from home for that long."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532096
+    m_Localized: It was a long distance away. It took a couple days of travel before we had cars, and I had to walk the entire way home as well.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532097
+    m_Localized: But I'm still Sami, right grandma?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532098
+    m_Localized: "It\u2019s good for you, you know? Not like you don\u2019t have energy to spare. Your little legs could probably run there and back in a day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532099
+    m_Localized: Do you think people still walk there, grandma?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532100
+    m_Localized: Oh no, that school has been shut down for a while now. Before you were even born.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532101
+    m_Localized: "But do you want to hear about how my school days went? It\u2019s a little different from how yours are now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532102
+    m_Localized: "Oh yeah! What was your teacher like? Our teacher is so fun and nice. He helps me with my math when I don\u2019t get it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580482
+    m_Localized: "Of course you are dear. I just didn\u2019t want your dad to go through what I did what I was your age."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532104
+    m_Localized: I never want to walk that far.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580481
+    m_Localized: "Well times were different back then. The Sami is a minority here, especially Southern-Sami. There\u2019s a reason you and your dad don\u2019t speak it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962266726401
+    m_Localized: "Now why don\u2019t you tell me a bit about how your school has been recently. Your dad told me the teacher praised you for a math test didn\u2019t he?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580480
+    m_Localized: "Wait, you didn\u2019t get to learn about Sami? It's like when we learn Norwegian. Isn\u2019t it?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580483
+    m_Localized: But now I think its time for bed, its getting late and you know how strict your dad is on bedtime.
     m_Metadata:
       m_Items: []
   references:

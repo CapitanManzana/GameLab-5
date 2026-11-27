@@ -387,27 +387,83 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904
-    m_Localized: 
+    m_Localized: "Hva er disse b\xF8kene bestemor? Kan vi lese en?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387905
-    m_Localized: 
+    m_Localized: "\xC5 nei kj\xE6re, det er de gamle dagb\xF8kene mine. Jeg skrev de da jeg var p\xE5 din alder."
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387906
-    m_Localized: 
+    m_Localized: "Dagb\xF8kene dine? Kan vi lese dem?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387907
-    m_Localized: 
+    m_Localized: Jeg vet ikke? Vil du ikke else en annen bok?
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387908
-    m_Localized: 
+    m_Localized: "V\xE6rs\xE5snill bestemor! Jeg vil vite hvordan skolen din var!"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387909
-    m_Localized: 
+    m_Localized: "Greit da, kom hit s\xE5 skal du f\xE5 h\xF8re alt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962187034624
+    m_Localized: "Vent, var ikke du hjemme? Jeg kan ikke f\xE5restille meg \xE5 vere borte s\xE5 lenge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532096
+    m_Localized: "Det var veldig langt unna. Det tok et par dager \xE5 reise f\xF8r vi hadde biler, og jeg m\xE5tte g\xE5 hele veien hjem ogs\xE5."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532097
+    m_Localized: Men jeg er fortsatt samisk, ikke sant bestemor?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532098
+    m_Localized: "Det er bra for deg. Det er ikke som om  du ikke har energi til overs. De sm\xE5 f\xF8ttene dine kunne sikkert springe dit og tilbake p\xE5 \xE8n dag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532099
+    m_Localized: "Tror du folk fortsatt g\xE5r dit, bestemor?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532100
+    m_Localized: "\xC5 nei, den skolen har vert stengt en stund n\xE5. F\xF8r du engang var f\xF8dt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532101
+    m_Localized: "Men har du lyst til \xE5 h\xF8re om skoledagene mine? De er tross alt litt annerledes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532102
+    m_Localized: "Ja! Hvordan var l\xE6reren din? L\xE6reren v\xE5r er s\xE5 artig og snill. Han hjelper meg med matte n\xE5r jeg sliter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580482
+    m_Localized: "Selvf\xF8lgelig kj\xE6re. Jeg \xF8nsker bare at du og din far ikke m\xE5 g\xE5 gjennom hva jeg m\xE5tte p\xE5 din alder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532104
+    m_Localized: "Jeg vil aldri g\xE5 s\xE5 langt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580481
+    m_Localized: "Tidene var annerledes da. Samisk er en minioritet her, spesielt S\xF8r-Samisk. Det er en grunn til at du og faren din ikke snakker det."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962266726401
+    m_Localized: "Men hva om du forteller meg om hvordan skolen din har vert. Faren din sa til meg at l\xE6reren ga deg ros for matte testen din gjorde han  ikke det?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580480
+    m_Localized: "Vent, l\xE6rte du ikke samisk? Det er som n\xE5r jeg l\xE6rer meg norsk er det ikke?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580483
+    m_Localized: "Men n\xE5 er det sengetid, det er sent \xE5 du vet hvordan din far er om sengetid."
     m_Metadata:
       m_Items: []
   references:

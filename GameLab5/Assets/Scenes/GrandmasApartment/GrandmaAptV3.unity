@@ -6425,7 +6425,7 @@ MonoBehaviour:
   _dialogID: cutscene.dialogue.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 7034522959451258880
+    rid: 7034523181283803650
   _promptMessage: Talk
   _localizedPrompt:
     m_TableReference:
@@ -6444,35 +6444,51 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7034522959451258880
+    - rid: 7034523181283803650
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
-        locID: family.picture1.1
-        speaker: Sahka
-        nextLocID: family.picture1.2
+        locID: cutscene.dialogue.1
+        speaker: Grandson
+        nextLocID: cutscene.dialogue.2
         next:
-          rid: 7034522959451258881
-    - rid: 7034522959451258881
+          rid: 7034523181283803651
+    - rid: 7034523181283803651
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
-        locID: family.picture1.2
-        speaker: Sahka
-        nextLocID: family.picture1.3
+        locID: cutscene.dialogue.2
+        speaker: Old Sahka
+        nextLocID: cutscene.dialogue.3
         next:
-          rid: 7034522959451258882
-    - rid: 7034522959451258882
+          rid: 7034523181283803652
+    - rid: 7034523181283803652
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
-        locID: family.picture1.3
-        speaker: Sahka
-        nextLocID: family.picture1.4
+        locID: cutscene.dialogue.3
+        speaker: Grandson
+        nextLocID: cutscene.dialogue.4
         next:
-          rid: 7034522959451258883
-    - rid: 7034522959451258883
+          rid: 7034523181283803653
+    - rid: 7034523181283803653
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
-        locID: family.picture1.4
-        speaker: Sahka
+        locID: cutscene.dialogue.4
+        speaker: Old Sahka
+        nextLocID: cutscene.dialogue.5
+        next:
+          rid: 7034523181283803654
+    - rid: 7034523181283803654
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: cutscene.dialogue.5
+        speaker: Grandson
+        nextLocID: cutscene.dialogue.6
+        next:
+          rid: 7034523181283803655
+    - rid: 7034523181283803655
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: cutscene.dialogue.6
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -9732,7 +9748,7 @@ MonoBehaviour:
   _classroomBuildIndex: 4
   _courtyardSceneName: Temp Classroom
   _courtyardBuildIndex: 4
-  _fallbackDuration: 16
+  _fallbackDuration: 31
   _allowSkip: 0
 --- !u!33 &620637473
 MeshFilter:

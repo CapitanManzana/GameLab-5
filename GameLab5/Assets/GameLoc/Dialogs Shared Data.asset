@@ -407,6 +407,62 @@ MonoBehaviour:
     m_Key: cutscene.dialogue.6
     m_Metadata:
       m_Items: []
+  - m_Id: 15252962187034624
+    m_Key: cutscene.dialogue.1.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532096
+    m_Key: cutscene.dialogue.2.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532097
+    m_Key: cutscene.dialogue.3.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532098
+    m_Key: cutscene.dialogue.4.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532099
+    m_Key: cutscene.dialogue.5.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532100
+    m_Key: cutscene.dialogue.6.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532101
+    m_Key: cutscene.dialogue.7.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532102
+    m_Key: cutscene.dialogue.8.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532104
+    m_Key: cutscene.dialogue.3.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962266726401
+    m_Key: cutcene.dialogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580480
+    m_Key: cutscene.dialogue.1.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580481
+    m_Key: cutscene.dialogue.2.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580482
+    m_Key: cutscene.dialogue.4.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580483
+    m_Key: cutscene.dialogue.5.3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
