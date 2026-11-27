@@ -56,14 +56,6 @@ public class MenuLoader : MonoBehaviour {
     private const float SkipGracePeriod = 0.5f;
 
     private void Start() {
-                
-#if UNITY_WEBGL && !UNITY_EDITOR
-        // On WebGL, mute direct audio initially to comply with browser autoplay policies.
-        // It will unmute as soon as the user clicks anywhere on the screen.
-        _videoPlayer.SetDirectAudioMute(0, true);
-#else
-#endif
-
         _fallbackCoroutine = StartCoroutine(FallbackTimerRoutine(_fallbackDuration));
     }
 
@@ -87,21 +79,9 @@ public class MenuLoader : MonoBehaviour {
 
         var mouse = Mouse.current;
         if (mouse != null && mouse.leftButton.wasPressedThisFrame) {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            if (_videoPlayer.GetDirectAudioMute(0))
-            {
-                // Unmute audio on first user click in WebGL without skipping immediately
-                _videoPlayer.SetDirectAudioMute(0, false);
-            }
-            else if (_allowSkip && _timeSinceStart > SkipGracePeriod)
-            {
-                skipRequested = true;
-            }
-#else
             if (_allowSkip && _timeSinceStart > SkipGracePeriod) {
                 skipRequested = true;
             }
-#endif
         }
 #else
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || 
@@ -112,21 +92,10 @@ public class MenuLoader : MonoBehaviour {
 
         if (Input.GetMouseButtonDown(0))
         {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            if (_videoPlayer.GetDirectAudioMute(0))
-            {
-                _videoPlayer.SetDirectAudioMute(0, false);
-            }
-            else if (_allowSkip && _timeSinceStart > SkipGracePeriod)
-            {
-                skipRequested = true;
-            }
-#else
             if (_allowSkip && _timeSinceStart > SkipGracePeriod)
             {
                 skipRequested = true;
             }
-#endif
         }
 #endif
 
