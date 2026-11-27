@@ -193,6 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
+  _uniqueId: d83c8506_Beltpouch
   _triggerMode: 1
   _dialogID: letter.dorm.1
   _speakerSprite: {fileID: 0}
@@ -279,6 +280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableHighlighter
   _outlineMask: {fileID: 2100000, guid: 8fdff517b407cc14db79ba32d0d6f49d, type: 2}
   _outline: {fileID: 2100000, guid: c94b6d3496989cb4b9fba6ee230da2fe, type: 2}
+  _spriteOutline: {fileID: 0}
 --- !u!114 &8690542851996255748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341,10 +343,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -5936855621224479933, guid: fde3538e277276a4a86ebb105b24278f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: df3949b88c80c2d4bbb7f8345631ce64, type: 2}
+    - target: {fileID: -5647500739053651747, guid: fde3538e277276a4a86ebb105b24278f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: df3949b88c80c2d4bbb7f8345631ce64, type: 2}
     - target: {fileID: 919132149155446097, guid: fde3538e277276a4a86ebb105b24278f, type: 3}
       propertyPath: m_Name
       value: SahkaBagBM
       objectReference: {fileID: 0}
+    - target: {fileID: 1002881035156830792, guid: fde3538e277276a4a86ebb105b24278f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: df3949b88c80c2d4bbb7f8345631ce64, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

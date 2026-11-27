@@ -1,0 +1,76 @@
+{
+    "id": "20261123-181659 Restyle DormitoryV2",
+    "label": "Restyle DormitoryV2",
+    "createdUtc": "2026-11-23T17:16:59.2952035Z",
+    "unityVersion": "6000.6.0f1",
+    "status": "applied",
+    "undoGroup": 959,
+    "backupTaken": true,
+    "entries": [
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Frames/mat_intDoor_metalFrame_white.mat",
+            "kind": "modified",
+            "sha256Before": "775E4A6102212291CD8CC97E2C9A69D9CDB645440827718CB3225EB652F13E7F",
+            "metaSha256Before": "9C2A2E7D502624E7A7D53CC711D5DA0FFA3490FA13C22875F79E8444AE2BB001",
+            "sha256After": "E20A18F3EAE09C3203293E348BB0534F4B56E2EF8C1054FC1FE6E19CA0F130E1",
+            "metaSha256After": "9C2A2E7D502624E7A7D53CC711D5DA0FFA3490FA13C22875F79E8444AE2BB001"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1.mat",
+            "kind": "modified",
+            "sha256Before": "80BA632130E851AE90B94D33F4D03238614B1A9CCEF8CF9277BB16BAED6E008F",
+            "metaSha256Before": "76B2C0A1AF0D4E16F84460D3FED14251A5B4280C7147180B86EE60DF7046C9CF",
+            "sha256After": "D019171CE796865DF6988B4B816C36FB160A2B28C7EC0EC78BE3C8B585E93193",
+            "metaSha256After": "76B2C0A1AF0D4E16F84460D3FED14251A5B4280C7147180B86EE60DF7046C9CF"
+        },
+        {
+            "path": "Assets/Plugins/RawWoodenFurnitureFree/Materials/BedsV1mat.mat",
+            "kind": "modified",
+            "sha256Before": "2D5E5B14851D49C1511DBD145333C7C2E477071713B1A0CAC9409223398BC64F",
+            "metaSha256Before": "17380B8681F3B12C7AFE6ED406C30782E1E827BF91BD2B6B805285147C9D9875",
+            "sha256After": "646A8765F4AEA2A011B8B2BF25063C0B50837EE1813CB47E4B468A052369558F",
+            "metaSha256After": "17380B8681F3B12C7AFE6ED406C30782E1E827BF91BD2B6B805285147C9D9875"
+        },
+        {
+            "path": "Assets/Plugins/RawWoodenFurnitureFree/Materials/Cabinets00matV1.mat",
+            "kind": "modified",
+            "sha256Before": "6E6703CE9AE311F9ECB43A6989DA74A49501B79DB8654C033D929C8C8A9DD903",
+            "metaSha256Before": "F5B7C00F38951771200286572F0E055C1A6D88A03574D8260A93789EFF18E970",
+            "sha256After": "7AC01F19D198B6C69B3568F5A1E576A3324FE5CB5FABF5165CC2CA549F4DA34C",
+            "metaSha256After": "F5B7C00F38951771200286572F0E055C1A6D88A03574D8260A93789EFF18E970"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/PureWhite.mat",
+            "kind": "modified",
+            "sha256Before": "80E8B6010E6AB42686E1ABDA6E6EF9029BBDC234848E1DB2B1C8B367273ADB7E",
+            "metaSha256Before": "EDA41211001FCB7F3545B58BA5DEAFB13A746A70D395D71B6CD2A22856696CD4",
+            "sha256After": "29667DEB01F10838EDF3F548029E11148E95A3929DF984BB3FA53B7CF6C14FDD",
+            "metaSha256After": "EDA41211001FCB7F3545B58BA5DEAFB13A746A70D395D71B6CD2A22856696CD4"
+        }
+    ],
+    "ledger": [],
+    "changes": [
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/RawWoodenFurnitureFree/Materials/BedsV1mat.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/RawWoodenFurnitureFree/Materials/Cabinets00matV1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/PureWhite.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Frames/mat_intDoor_metalFrame_white.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        }
+    ],
+    "nextChange": 5,
+    "error": ""
+}
