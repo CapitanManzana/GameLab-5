@@ -182,6 +182,26 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
     // Talking doesn't freeze the character by default, but cancels if the player walks away in Character mode
     public bool FreezePlayer => false;
 
+    public bool CanInteract()
+    {
+        if (_triggerMode == DialogTriggerMode.Object) return false;
+        if (_playOnce && _hasPlayed) return false;
+
+        string trimmedId = _dialogID != null ? _dialogID.Trim() : string.Empty;
+        if (!string.IsNullOrEmpty(trimmedId) && string.Equals(trimmedId, "temp", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        if (_dialogData != null && !string.IsNullOrEmpty(_dialogData.locID) &&
+            string.Equals(_dialogData.locID.Trim(), "temp", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return HasDialogueData || !string.IsNullOrEmpty(trimmedId);
+    }
+
     public void OnInteract(PlayerController player)
     {
         if (_triggerMode == DialogTriggerMode.Object) return;

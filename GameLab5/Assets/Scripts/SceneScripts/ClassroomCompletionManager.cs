@@ -19,7 +19,7 @@ public class ClassroomCompletionManager : MonoBehaviour
     [SerializeField] private string _targetSceneName = "EndScene";
 
     [Tooltip("Fallback build index if Target Scene Name is empty.")]
-    [SerializeField] private int _fallbackBuildIndex = -1;
+    [SerializeField] private int _fallbackBuildIndex = 6;
 
     [Tooltip("If true, waits for any active puzzle completion dialogue to finish before fading out.")]
     [SerializeField] private bool _waitForDialogueToFinish = true;
@@ -213,20 +213,21 @@ public class ClassroomCompletionManager : MonoBehaviour
 
         if (fader != null && !fader.IsChangingScene)
         {
-            if (!string.IsNullOrEmpty(_targetSceneName))
+            if (!string.IsNullOrEmpty(_targetSceneName) && Application.CanStreamedLevelBeLoaded(_targetSceneName))
             {
                 fader.FadeAndChangeScene(_targetSceneName);
                 return;
             }
 
-            if (_fallbackBuildIndex >= 0 && _fallbackBuildIndex < SceneManager.sceneCountInBuildSettings)
+            int targetIndex = _fallbackBuildIndex >= 0 ? _fallbackBuildIndex : 6;
+            if (targetIndex >= 0 && targetIndex < SceneManager.sceneCountInBuildSettings)
             {
-                fader.FadeAndChangeScene(_fallbackBuildIndex);
+                fader.FadeAndChangeScene(targetIndex);
                 return;
             }
         }
 
-        if (!string.IsNullOrEmpty(_targetSceneName))
+        if (!string.IsNullOrEmpty(_targetSceneName) && Application.CanStreamedLevelBeLoaded(_targetSceneName))
         {
             SaveManager.SaveOnSceneTransition(-1, _targetSceneName);
             if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
@@ -235,18 +236,22 @@ public class ClassroomCompletionManager : MonoBehaviour
             }
             SceneManager.LoadScene(_targetSceneName);
         }
-        else if (_fallbackBuildIndex >= 0 && _fallbackBuildIndex < SceneManager.sceneCountInBuildSettings)
-        {
-            SaveManager.SaveOnSceneTransition(_fallbackBuildIndex);
-            if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
-            {
-                SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
-            }
-            SceneManager.LoadScene(_fallbackBuildIndex);
-        }
         else
         {
-            Debug.LogWarning("[ClassroomCompletionManager] No valid target scene name or build index configured for End Scene transition.");
+            int targetIndex = _fallbackBuildIndex >= 0 ? _fallbackBuildIndex : 6;
+            if (targetIndex >= 0 && targetIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                SaveManager.SaveOnSceneTransition(targetIndex);
+                if (SaveManager.Instance != null && !SaveManager.Instance.HasPendingSlotLoad)
+                {
+                    SaveManager.Instance.CaptureCurrentSceneStateIntoSession();
+                }
+                SceneManager.LoadScene(targetIndex);
+            }
+            else
+            {
+                Debug.LogWarning("[ClassroomCompletionManager] No valid target scene name or build index configured for End Scene transition.");
+            }
         }
     }
 }

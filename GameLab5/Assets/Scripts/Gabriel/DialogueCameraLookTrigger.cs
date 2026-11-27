@@ -184,6 +184,25 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         }
     }
 
+    private bool HasValidDialogueToPlay()
+    {
+        if (_dialogTrigger == null) return false;
+
+        string trimmedId = _dialogTrigger.DialogID != null ? _dialogTrigger.DialogID.Trim() : string.Empty;
+        if (!string.IsNullOrEmpty(trimmedId) && string.Equals(trimmedId, "temp", System.StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        if (_dialogTrigger.DialogData != null && !string.IsNullOrEmpty(_dialogTrigger.DialogData.locID) &&
+            string.Equals(_dialogTrigger.DialogData.locID.Trim(), "temp", System.StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return _dialogTrigger.HasDialogueData || !string.IsNullOrEmpty(trimmedId);
+    }
+
     private bool IsPlayer(Collider other, out PlayerController player)
     {
         player = null;
@@ -244,6 +263,7 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         if (player == null) return;
 
         if (_playOnce && _hasPlayed) return;
+        if (_dialogTrigger != null && !HasValidDialogueToPlay()) return;
 
         _hasPlayed = true;
         _activePlayer = player;

@@ -965,12 +965,31 @@ public class PlayerController : MonoBehaviour, ISaveable
         int occluderMask = GetInteractionOccluderMask();
 
         // Stage 1: Direct precision raycast (bullseye check)
-        if (Physics.Raycast(ray, out RaycastHit hit, _interactionDistance, _interactionLayers, QueryTriggerInteraction.Collide))
+        RaycastHit[] directHits = Physics.RaycastAll(ray, _interactionDistance, _interactionLayers, QueryTriggerInteraction.Collide);
+        if (directHits != null && directHits.Length > 0)
         {
-            IInteractable candidate = ResolveInteractable(hit.collider);
-            if (candidate != null && !IsPointOccluded(ray.origin, hit.point, hit.collider, candidate, occluderMask))
+            if (directHits.Length > 1)
             {
-                detectedInteractable = candidate;
+                Array.Sort(directHits, (a, b) => a.distance.CompareTo(b.distance));
+            }
+
+            for (int i = 0; i < directHits.Length; i++)
+            {
+                RaycastHit hit = directHits[i];
+                if (hit.collider == null) continue;
+
+                IInteractable candidate = ResolveInteractable(hit.collider);
+                if (candidate == null) continue;
+
+                Vector3 targetPoint = (hit.distance > 0f && hit.point != Vector3.zero)
+                    ? hit.point
+                    : hit.collider.ClosestPoint(ray.origin);
+
+                if (!IsPointOccluded(ray.origin, targetPoint, hit.collider, candidate, occluderMask))
+                {
+                    detectedInteractable = candidate;
+                    break;
+                }
             }
         }
 
@@ -1070,6 +1089,19 @@ public class PlayerController : MonoBehaviour, ISaveable
 
                 if (targetCollider != null && targetCollider.transform.parent != null &&
                     occCollider.transform.IsChildOf(targetCollider.transform.parent))
+                {
+                    continue;
+                }
+            }
+
+            // Do not let supporting furniture/desk/podium colliders whose bounds intersect or enclose
+            // a puzzle, pickup, or note collider block interaction with the item sitting on top of them.
+            if (targetCollider != null &&
+                (targetInteractable is Puzzle || targetInteractable is PuzzlePickableObject || targetInteractable is Note))
+            {
+                Bounds expandedTargetBounds = targetCollider.bounds;
+                expandedTargetBounds.Expand(0.25f);
+                if (expandedTargetBounds.Intersects(occCollider.bounds))
                 {
                     continue;
                 }

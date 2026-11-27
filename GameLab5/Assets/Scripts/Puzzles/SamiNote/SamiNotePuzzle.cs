@@ -6,6 +6,7 @@ using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
 
 /* =========================================================================================================
  * SAMI NOTE PUZZLE (FILL-IN-THE-BLANKS WITH SAMI HOVER TRANSCRIPTION)
@@ -142,6 +143,7 @@ public class SamiNotePuzzle : Puzzle
     private void Awake()
     {
         AutoDiscoverReferences();
+        EnsureInteractableSetup();
 
         if (_camera != null)
         {
@@ -154,6 +156,69 @@ public class SamiNotePuzzle : Puzzle
         }
 
         SetWorldObjectsVisible(true);
+    }
+
+    /// <summary>
+    /// Ensures this puzzle station and its 3D tabletop props are on the Interactable layer,
+    /// have a generous interaction BoxCollider above the desk surface, and exclude
+    /// physical collision with the Player CharacterController.
+    /// </summary>
+    private void EnsureInteractableSetup()
+    {
+        int interactableLayer = LayerMask.NameToLayer("Interactable");
+        if (interactableLayer < 0) interactableLayer = 3;
+
+        gameObject.layer = interactableLayer;
+
+        if (_worldObjectsToHide != null)
+        {
+            for (int i = 0; i < _worldObjectsToHide.Length; i++)
+            {
+                if (_worldObjectsToHide[i] == null) continue;
+                _worldObjectsToHide[i].layer = interactableLayer;
+                Collider[] childColliders = _worldObjectsToHide[i].GetComponentsInChildren<Collider>(true);
+                for (int j = 0; j < childColliders.Length; j++)
+                {
+                    if (childColliders[j] != null)
+                    {
+                        childColliders[j].gameObject.layer = interactableLayer;
+                    }
+                }
+            }
+        }
+
+        if (TryGetComponent<BoxCollider>(out BoxCollider box))
+        {
+            Vector3 size = box.size;
+            Vector3 center = box.center;
+            bool changed = false;
+
+            if (size.x < 0.80f) { size.x = 0.80f; changed = true; }
+            if (size.y < 0.65f) { size.y = 0.65f; changed = true; }
+            if (size.z < 0.80f) { size.z = 0.80f; changed = true; }
+            if (center.y < 0.25f) { center.y = 0.25f; changed = true; }
+
+            if (changed)
+            {
+                box.size = size;
+                box.center = center;
+            }
+
+            int playerLayer = LayerMask.NameToLayer("Player");
+            int playerBit = playerLayer >= 0 ? (1 << playerLayer) : (1 << 6);
+            box.excludeLayers |= playerBit;
+        }
+
+        // Disable unconfigured LocalizeStringEvent components on ProgressText / StatusHintText
+        // so they do not overwrite formatted "{0} / {1}" progress strings on OnEnable().
+        if (_progressText != null && _progressText.TryGetComponent<LocalizeStringEvent>(out var progLse))
+        {
+            progLse.enabled = false;
+        }
+        if (_statusHintText != null && _statusHintText.TryGetComponent<LocalizeStringEvent>(out var hintLse))
+        {
+            hintLse.enabled = false;
+        }
     }
 
     private void Start()
@@ -420,6 +485,18 @@ public class SamiNotePuzzle : Puzzle
     private IEnumerator EnterPuzzleRoutine()
     {
         _isChangingCamera = true;
+
+        if (CurrentPlayer != null)
+        {
+            CurrentPlayer.StopMovement();
+            CurrentPlayer.IsExternalCameraRotationActive = false;
+        }
+
+        if (FreezePlayer && InputManager.Instance != null)
+        {
+            InputManager.Instance.DisablePlayerInput();
+            InputManager.Instance.DisableInteractInput();
+        }
 
         yield return null;
 
@@ -813,12 +890,11 @@ public class SamiNotePuzzle : Puzzle
         _isCompleting = false;
         _activeRoutine = null;
 
-        CompletePuzzle();
-
         PlayerController interactingPlayer = CurrentPlayer;
         ForceExitPuzzleNow();
 
         TriggerCompletionDialogue(interactingPlayer);
+        CompletePuzzle();
     }
 
     private void ForceExitPuzzleNow()

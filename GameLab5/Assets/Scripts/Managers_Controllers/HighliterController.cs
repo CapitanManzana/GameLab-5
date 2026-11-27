@@ -101,13 +101,24 @@ public class HighliterController : MonoBehaviour
         InteractableHighlighter targetHighlighter = null;
 
         // 1. First check if PlayerController has already resolved an interactable in sight
-        if (PlayerController.Instance != null && PlayerController.Instance.CurrentInteractable is MonoBehaviour mb)
+        if (PlayerController.Instance != null)
         {
-            targetHighlighter = mb.GetComponentInParent<InteractableHighlighter>();
-            if (targetHighlighter == null)
+            if (PlayerController.Instance.CurrentInteractable is MonoBehaviour mb)
             {
-                targetHighlighter = mb.GetComponentInChildren<InteractableHighlighter>();
+                targetHighlighter = mb.GetComponentInParent<InteractableHighlighter>();
+                if (targetHighlighter == null)
+                {
+                    targetHighlighter = mb.GetComponentInChildren<InteractableHighlighter>();
+                }
             }
+
+            if (targetHighlighter != null)
+            {
+                _current.Add(targetHighlighter);
+            }
+
+            UpdateHighlights();
+            return;
         }
 
         // 2. Direct precision raycast (bullseye check)
