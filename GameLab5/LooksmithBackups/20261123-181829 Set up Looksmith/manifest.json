@@ -1,0 +1,437 @@
+{
+    "id": "20261123-181829 Set up Looksmith",
+    "label": "Set up Looksmith",
+    "createdUtc": "2026-11-23T17:18:29.0264027Z",
+    "unityVersion": "6000.6.0f1",
+    "status": "applied",
+    "undoGroup": 1133,
+    "backupTaken": true,
+    "entries": [
+        {
+            "path": "Assets/Art/Models/Characters/Greta_Temp/Materials/Body/Body_Greta.mat",
+            "kind": "modified",
+            "sha256Before": "9DDFA27E6DBEDFB9F4D0824659D2930897D6A8EF763D50644BF93B82ADA57EB6",
+            "metaSha256Before": "EDBCC46F748F498375231B8D6334B352039E24210A186B25C4FE4EC2D047C9CC",
+            "sha256After": "6626E6EED12250BD0487E75CD8DA47220264A514E2212BDFA4EFADDA47F13A99",
+            "metaSha256After": "EDBCC46F748F498375231B8D6334B352039E24210A186B25C4FE4EC2D047C9CC"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Greta_Temp/Materials/Body/Eyes/Eyes 1.mat",
+            "kind": "modified",
+            "sha256Before": "7C0DEB284F3FE319CE99B2DECF5FF5C48740157C3C7B7F91274CBDC995843A22",
+            "metaSha256Before": "628449C4D2E68F3DFD1E6156F219EE935F9C3A76008CE719CB3506A59ACD09D7",
+            "sha256After": "BD53A7E149CD41251F391037CBE3BD76477D97E07BA4165A8916D04BE46B9761",
+            "metaSha256After": "628449C4D2E68F3DFD1E6156F219EE935F9C3A76008CE719CB3506A59ACD09D7"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Greta_Temp/Materials/Body/Eyes/Eyes 2.mat",
+            "kind": "modified",
+            "sha256Before": "8A6E92F4D63F1F7720A3E3C29029AB1FF702B85B1FFD4B4AB36F9F0A0A929BE5",
+            "metaSha256Before": "A2D083D26E8B3165101F7B445500F3D1B04ECFC90CF6C92F39FF6B33756DE78C",
+            "sha256After": "D23D47DA240696DFE9FAFAB84B731C1A4D113FEA72FE9B3523B4D6DBF4EA01AE",
+            "metaSha256After": "A2D083D26E8B3165101F7B445500F3D1B04ECFC90CF6C92F39FF6B33756DE78C"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Greta_Temp/Materials/Clothes/Clothes_Greta.mat",
+            "kind": "modified",
+            "sha256Before": "415E39343CF4F2F22235D29264348BFE612E414C885812304FC1AA190F024533",
+            "metaSha256Before": "79024F809E350AACD4D01D854CBB67C0F7E6E6FB5FC1120B198B1EFCDA89EDD4",
+            "sha256After": "7291122ED91AB5B00F094AD9418CB50073435516BC11061ABB89096CAD7E3FC4",
+            "metaSha256After": "79024F809E350AACD4D01D854CBB67C0F7E6E6FB5FC1120B198B1EFCDA89EDD4"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Greta_Temp/Materials/Hair/Hair_Greta.mat",
+            "kind": "modified",
+            "sha256Before": "02EB603E88D5A3941F51A097F894D520A9D2E7550E263FEFD89005F1D1381931",
+            "metaSha256Before": "7567BC21FCF3EBC89661B9006200988F3A904B1CA93BC783BE15CBC2C7C92283",
+            "sha256After": "D3B55422FBD0A1D18C5A2805E7D0E71025B9A4BF8FBAFDB7BE07C8E2C932E14B",
+            "metaSha256After": "7567BC21FCF3EBC89661B9006200988F3A904B1CA93BC783BE15CBC2C7C92283"
+        },
+        {
+            "path": "Assets/Art/Models/Classroom/Desk/Blue/StudentDeskBlue.mat",
+            "kind": "modified",
+            "sha256Before": "D28EBFAB49334FD04BE215F077DCD1B0224CC95421747DD70ADB1D7147EDF48C",
+            "metaSha256Before": "3A32BFB6FA98C27E20FC75C09935ABA79F5A34FD7767E62E0687497C42E3309F",
+            "sha256After": "A63071A90514C4CD51687242F45CC124DDB73EA254AFDF026E1331F7C102BAA9",
+            "metaSha256After": "3A32BFB6FA98C27E20FC75C09935ABA79F5A34FD7767E62E0687497C42E3309F"
+        },
+        {
+            "path": "Assets/Art/Models/Classroom/Desk/StudentDesk.mat",
+            "kind": "modified",
+            "sha256Before": "D980751F3C621CFF4873D61E6CF3BF472956D12760385F86D983C83956763752",
+            "metaSha256Before": "A0887521793F499B5445CE9FDDADEACEF432654F9A907F492F136DDAC2D91BEE",
+            "sha256After": "51C10FB17C5A84E1A607B37500233D5BCDE87B334FBFB2189DAC5ED299B5E4E4",
+            "metaSha256After": "A0887521793F499B5445CE9FDDADEACEF432654F9A907F492F136DDAC2D91BEE"
+        },
+        {
+            "path": "Assets/Art/Models/Classroom/Imported/ChalkboardTextures/ChalkBoard.mat",
+            "kind": "modified",
+            "sha256Before": "23956BF2129DCBD6C4F48408438FFF076C06C66E2E1CA4DFB9D4D409CB741928",
+            "metaSha256Before": "26D2BC603A2C9A1ABB46C9E44D962E0537773CCFE7EC38459F58C98E48B8870C",
+            "sha256After": "29AD0A7820BE0E2DBBDA54D8E0CC39F6449E6694D0FE624758808E79BD47C783",
+            "metaSha256After": "26D2BC603A2C9A1ABB46C9E44D962E0537773CCFE7EC38459F58C98E48B8870C"
+        },
+        {
+            "path": "Assets/Art/Posters/Materials/map.mat",
+            "kind": "modified",
+            "sha256Before": "86C5557F5003DBDBCF324B9007EFA6A0B799447695743EDD7DFD8174C8A00AAD",
+            "metaSha256Before": "C708CB156A2A8BBD4D3F64340501A962AFB1B090E018CA6311A303CCF3E4F3C6",
+            "sha256After": "ECB3D77E7C3A7842DA10C2ACE0493052264ECC79E9222173E095F779A3A93DA6",
+            "metaSha256After": "C708CB156A2A8BBD4D3F64340501A962AFB1B090E018CA6311A303CCF3E4F3C6"
+        },
+        {
+            "path": "Assets/Art/Posters/Materials/plants.mat",
+            "kind": "modified",
+            "sha256Before": "BCEF6D2E74722EDB85A7411BD8F78E810F6308E8F4191CD47C7F459BBB99ABA2",
+            "metaSha256Before": "7FEDC435216DC9F91F1563A1672B0C6F81A6A03A910E08F7A968B25FC383DADA",
+            "sha256After": "45B28963449D17B2C534048E08A0C5F124867BFEAFC819524128042CD13EFF69",
+            "metaSha256After": "7FEDC435216DC9F91F1563A1672B0C6F81A6A03A910E08F7A968B25FC383DADA"
+        },
+        {
+            "path": "Assets/Art/Posters/Materials/sami map.mat",
+            "kind": "modified",
+            "sha256Before": "AC921E122B4B74CC475F8BA61982D63CDD3E5F4C48C66C6CA25279B0C4C681B2",
+            "metaSha256Before": "3ABEA939F2EA377F78A97F5C92849A4A20BC23FDD6338E75607EEFF9B87B6212",
+            "sha256After": "4735F788393F8851CBED03B096FDB1D4D7E63684F570E053F05F6C5FD155407D",
+            "metaSha256After": "3ABEA939F2EA377F78A97F5C92849A4A20BC23FDD6338E75607EEFF9B87B6212"
+        },
+        {
+            "path": "Assets/Art/Posters/Materials/veggies 1.mat",
+            "kind": "modified",
+            "sha256Before": "DC806F2A6CECFE943FD0C40E14BB4DC838AEF66469063CE4DB166B23F8BAB55A",
+            "metaSha256Before": "5070E2D423411564602E92FAE325D81B4116FAFDA0C2D5B2A728F32DDB2CFE65",
+            "sha256After": "465473088AD949EA29726BE426551C7FD52340716837AA7CA6BDFBB06EF1057D",
+            "metaSha256After": "5070E2D423411564602E92FAE325D81B4116FAFDA0C2D5B2A728F32DDB2CFE65"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks/ClassroomV2 Look.asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "0CA7B69AE17B724A8DA67A89F02880973D7DFA9100D9E1FA1EB20B07AF2058A5",
+            "metaSha256After": "6F745EA7EAA745CC25D273693DC820870199CC83BA5B4FF6AAFE01D433D1D37E"
+        },
+        {
+            "path": "Assets/Materials/Classroom/Curtains/Curtains.mat",
+            "kind": "modified",
+            "sha256Before": "660A19CFEC074F09FF77EDE403B58A2130579FC64AB4A301298CC0A22680A97D",
+            "metaSha256Before": "7953A7BA6DF63B3CED675C077170DB5F349920275086FD0D410D3156292B2406",
+            "sha256After": "CEF8F9A039E5CD6A1F657B8209CF3D9E030C60F79C008CC6321EFD6F35DB4A61",
+            "metaSha256After": "7953A7BA6DF63B3CED675C077170DB5F349920275086FD0D410D3156292B2406"
+        },
+        {
+            "path": "Assets/Materials/Classroom/DoorHandle.mat",
+            "kind": "modified",
+            "sha256Before": "B33B1B45E999DC581B98E91AB49CE119CB926565D329AE8B41B6C45FB6EF78A5",
+            "metaSha256Before": "0AC9B00B69B84286A9916589140DFBD3DB48D37F222E24B77A877359185FF3C8",
+            "sha256After": "B87398876383A041634B66ABF0EE93043C742CA40FAAACCA26EFCCBD428111F6",
+            "metaSha256After": "0AC9B00B69B84286A9916589140DFBD3DB48D37F222E24B77A877359185FF3C8"
+        },
+        {
+            "path": "Assets/Materials/Classroom/DoorMaterial.mat",
+            "kind": "modified",
+            "sha256Before": "8B6D7CD90AC97E700F96CDBFF92AF723088A22BC2E226E8D4779DCD51D4732BA",
+            "metaSha256Before": "AFD5FCC125F4BA018541864FF5EFFB189B9FA52332017A12612B1A515A0431C7",
+            "sha256After": "922A919FE27654FF02FFC2CB1F8DC8911D1662FB4AE777C81A7E11807B564F42",
+            "metaSha256After": "AFD5FCC125F4BA018541864FF5EFFB189B9FA52332017A12612B1A515A0431C7"
+        },
+        {
+            "path": "Assets/Materials/Classroom/Podiun/PodiumMat.mat",
+            "kind": "modified",
+            "sha256Before": "AD48D3E5006C495A0F54166AAF57231B4AB3E808755196B2B5656970DB01C5A1",
+            "metaSha256Before": "28BC2EC71A23E3E48E7B7757203DFA7E207C225FECCC23393C3920966D153C04",
+            "sha256After": "224139FAD741571FA1899901FE93A66C8032514B60D3CC9CF58A47F8ABE867BA",
+            "metaSha256After": "28BC2EC71A23E3E48E7B7757203DFA7E207C225FECCC23393C3920966D153C04"
+        },
+        {
+            "path": "Assets/Materials/Classroom/StudentDesk.mat",
+            "kind": "modified",
+            "sha256Before": "29C9C3091565C6B3E700DC16FB6D8111206518177E80158482F971EB18A37DE6",
+            "metaSha256Before": "C4347B8D7520883C208E512966D700615A00AAA01579059ABAB133115E671AF8",
+            "sha256After": "00FCCD794C4B92CD8773976289443E7002716D1BD7896B6236DF05C1AEA78D59",
+            "metaSha256After": "C4347B8D7520883C208E512966D700615A00AAA01579059ABAB133115E671AF8"
+        },
+        {
+            "path": "Assets/Materials/Classroom/Windows.mat",
+            "kind": "modified",
+            "sha256Before": "0AE944532958688E5F0107B1DD87676345176CB0AD2F53421CF07CF647AE1668",
+            "metaSha256Before": "6E625D47A802D2B7403BA5F6CCB011ADF60239A1E3F01D31F3E8FDC07CBD0145",
+            "sha256After": "A05C79FE422CEC8CF47F590B164204129F87B5DE8E18AFDB77DE2BEAB9E572C2",
+            "metaSha256After": "6E625D47A802D2B7403BA5F6CCB011ADF60239A1E3F01D31F3E8FDC07CBD0145"
+        },
+        {
+            "path": "Assets/Materials/Placeholders/Paper.mat",
+            "kind": "modified",
+            "sha256Before": "F0922CA413258418C433A9B7B39F5E58D7D3CB0A870738DB8E3D39AC27B0BB7C",
+            "metaSha256Before": "DFD7B19D552A9F0B242F55DC2FCDCB6192C72D5D38AB4C8C1256226FFEE0D5E4",
+            "sha256After": "0A3C17AC89025D169CF19B71A5F1F289248424D0AB7B8F14ECAD099B2B7696CA",
+            "metaSha256After": "DFD7B19D552A9F0B242F55DC2FCDCB6192C72D5D38AB4C8C1256226FFEE0D5E4"
+        },
+        {
+            "path": "Assets/Materials/Placeholders/PaperNote.mat",
+            "kind": "modified",
+            "sha256Before": "CFFE8D1B30A6FEE896A3FFD345938CCC1AED084F3F4D6A700F21103FD9980B68",
+            "metaSha256Before": "DC2BF20207E7D6E3332DE7DF197A5B118B4B0BD96CD9CA42B82345B25176D8ED",
+            "sha256After": "32B2794D161836EE4F54261E840C7BAE84B1D3DD54391DAA8BB3286889749146",
+            "metaSha256After": "DC2BF20207E7D6E3332DE7DF197A5B118B4B0BD96CD9CA42B82345B25176D8ED"
+        },
+        {
+            "path": "Assets/Materials/Placeholders/TeleportationZone.mat",
+            "kind": "modified",
+            "sha256Before": "AF759835428D9F7AA16E6B155A61415BD554BD68CB29DB615BF9DC0D9F03DE58",
+            "metaSha256Before": "629BEEE82194C6577483825DB595B6CBEA890E4E437E2E33132625AEA0AC11DF",
+            "sha256After": "EE31BD7B7786FE920E44506404F4A2603E23DD4C859A0F6CA5942DCCA5D5AA46",
+            "metaSha256After": "629BEEE82194C6577483825DB595B6CBEA890E4E437E2E33132625AEA0AC11DF"
+        },
+        {
+            "path": "Assets/Materials/Walls/RoofMaterial.mat",
+            "kind": "modified",
+            "sha256Before": "A1FFF93408A7DE0F4DC64712E03F30561EB0DC2456D119D7277876B336CB2280",
+            "metaSha256Before": "4B43D17B4B3C1EDAEDDF6B4BCE028E4924FDBB5D98582CA497B30439FC4C5AC9",
+            "sha256After": "53FD5BEF5C2E2F603C3CAFDFE32BC4BC5CA48ED3BC51E2667275E3D30C0056CB",
+            "metaSha256After": "4B43D17B4B3C1EDAEDDF6B4BCE028E4924FDBB5D98582CA497B30439FC4C5AC9"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Frames/mat_intDoor_metalFrame_white.mat",
+            "kind": "modified",
+            "sha256Before": "775E4A6102212291CD8CC97E2C9A69D9CDB645440827718CB3225EB652F13E7F",
+            "metaSha256Before": "9C2A2E7D502624E7A7D53CC711D5DA0FFA3490FA13C22875F79E8444AE2BB001",
+            "sha256After": "E20A18F3EAE09C3203293E348BB0534F4B56E2EF8C1054FC1FE6E19CA0F130E1",
+            "metaSha256After": "9C2A2E7D502624E7A7D53CC711D5DA0FFA3490FA13C22875F79E8444AE2BB001"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1.mat",
+            "kind": "modified",
+            "sha256Before": "80BA632130E851AE90B94D33F4D03238614B1A9CCEF8CF9277BB16BAED6E008F",
+            "metaSha256Before": "76B2C0A1AF0D4E16F84460D3FED14251A5B4280C7147180B86EE60DF7046C9CF",
+            "sha256After": "D019171CE796865DF6988B4B816C36FB160A2B28C7EC0EC78BE3C8B585E93193",
+            "metaSha256After": "76B2C0A1AF0D4E16F84460D3FED14251A5B4280C7147180B86EE60DF7046C9CF"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/PureWhite.mat",
+            "kind": "modified",
+            "sha256Before": "80E8B6010E6AB42686E1ABDA6E6EF9029BBDC234848E1DB2B1C8B367273ADB7E",
+            "metaSha256Before": "EDA41211001FCB7F3545B58BA5DEAFB13A746A70D395D71B6CD2A22856696CD4",
+            "sha256After": "29667DEB01F10838EDF3F548029E11148E95A3929DF984BB3FA53B7CF6C14FDD",
+            "metaSha256After": "EDA41211001FCB7F3545B58BA5DEAFB13A746A70D395D71B6CD2A22856696CD4"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/Ropes_D.mat",
+            "kind": "modified",
+            "sha256Before": "FC6E355B24DD98723A122C64C107FF6B1384A4846C6E6CE70E385AC9E16F5F26",
+            "metaSha256Before": "D80467DE6EA5BD0B9DC815EEB9460D3C58AB642EFD3494489111B8DAF4D0C3E1",
+            "sha256After": "9C2A1B74DC8B56695293DA071E6CF963523440C73E912D86AA4245083DCE15F9",
+            "metaSha256After": "D80467DE6EA5BD0B9DC815EEB9460D3C58AB642EFD3494489111B8DAF4D0C3E1"
+        },
+        {
+            "path": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "kind": "modified",
+            "sha256Before": "DAF86DF63C516F8AA51CCAFB60E50B5FC0B6F3EB1694C21BA8A7749A891A2FA0",
+            "metaSha256Before": "5D8C077E7887E3E3BDE941CD5CB26FEF7FFDF8E6171EF23E8F7EF61C4A76102B",
+            "sha256After": "252BAF100C66DC12AEF8C9F70F10625BB646AD77BD2DA9F9AD3A3F8C2116C9BC",
+            "metaSha256After": "5D8C077E7887E3E3BDE941CD5CB26FEF7FFDF8E6171EF23E8F7EF61C4A76102B"
+        }
+    ],
+    "ledger": [
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-2014222569-0",
+            "name": "Looksmith Sun",
+            "instanceId": 0,
+            "entityId": "7696581463900",
+            "kind": "created",
+            "detail": ""
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-1455996955-0",
+            "name": "Looksmith",
+            "instanceId": 0,
+            "entityId": "3298534952817",
+            "kind": "created",
+            "detail": ""
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-7676501995460372648-1859645245",
+            "name": "RBHolder",
+            "instanceId": 0,
+            "entityId": "1099511673373",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-941750382-0",
+            "name": "RBHolder",
+            "instanceId": 0,
+            "entityId": "5497558171504",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-801653419-0",
+            "name": "StairLegs (9)",
+            "instanceId": 0,
+            "entityId": "5497558170071",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-910613157-0",
+            "name": "StairLegs (10)",
+            "instanceId": 0,
+            "entityId": "5497558170674",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-1068395114-0",
+            "name": "StairLegs (11)",
+            "instanceId": 0,
+            "entityId": "3298534918894",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Classroom/ClassroomV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-838256918-0",
+            "name": "LEgBehind",
+            "instanceId": 0,
+            "entityId": "5497558170102",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        }
+    ],
+    "changes": [
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.AddSunChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Classroom/ClassroomV2.unity\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.SetCameraPostProcessingChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Classroom/ClassroomV2.unity\",\"cameraGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-1670391925-0\",\"cameraName\":\"Main Camera\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.CreateLookProfileChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"profilePath\":\"Assets/Looksmith Generated/Looks/ClassroomV2 Look.asset\",\"lookName\":\"Cel Anime\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.AddLooksmithRootChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Classroom/ClassroomV2.unity\",\"profilePath\":\"Assets/Looksmith Generated/Looks/ClassroomV2 Look.asset\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Walls/RoofMaterial.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Classroom/StudentDesk.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Classroom/DoorMaterial.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Frames/mat_intDoor_metalFrame_white.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Greta_Temp/Materials/Body/Eyes/Eyes 2.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Greta_Temp/Materials/Body/Eyes/Eyes 1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Greta_Temp/Materials/Clothes/Clothes_Greta.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Greta_Temp/Materials/Body/Body_Greta.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Greta_Temp/Materials/Hair/Hair_Greta.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/PureWhite.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/Ropes_D.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Classroom/Curtains/Curtains.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Classroom/Desk/Blue/StudentDeskBlue.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Classroom/Desk/StudentDesk.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Classroom/Imported/ChalkboardTextures/ChalkBoard.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Placeholders/TeleportationZone.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Classroom/DoorHandle.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Classroom/Windows.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Classroom/Podiun/PodiumMat.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Placeholders/Paper.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Placeholders/PaperNote.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Posters/Materials/map.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Posters/Materials/plants.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Posters/Materials/sami map.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Posters/Materials/veggies 1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RemapRenderersChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Classroom/ClassroomV2.unity\",\"entries\":[{\"objectGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-7676501995460372648-1859645245\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-941750382-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-801653419-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-910613157-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-1068395114-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-600170d228b509c45837192830ecb4c3-838256918-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"}],\"groupName\":\"Package and built-in materials (restyled copies)\"}"
+        }
+    ],
+    "nextChange": 31,
+    "error": ""
+}

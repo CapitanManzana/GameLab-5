@@ -3,7 +3,22 @@ guid: 4b82ecdeed86f13489af69eb0b751711
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBRSurface1
+    second: {fileID: 2100000, guid: 39b22f1e083e79f4fb00dea60701a33b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBR_shader1
+    second: {fileID: 2100000, guid: 780d58aa2de4e044d817363476a65704, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: standardSurface1
+    second: {fileID: 2100000, guid: cf5b2dcdc743e6349b31dc23ba6b09f2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
