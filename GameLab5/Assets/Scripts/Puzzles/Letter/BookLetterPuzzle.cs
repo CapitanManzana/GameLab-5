@@ -194,7 +194,7 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
     {
         if (Letter_isCompleted) return;
         Letter_isCompleted = true;
-        door.UpdateInteract();
+        if (door != null) door.UpdateInteract();
 
         if (_fullLetterDisplay != null)
         {
@@ -304,6 +304,7 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
         if (pData != null && pData.isSolved)
         {
             Letter_isCompleted = true;
+            if (door != null) door.UpdateInteract();
             ShowFullLetterInstant();
         }
         else

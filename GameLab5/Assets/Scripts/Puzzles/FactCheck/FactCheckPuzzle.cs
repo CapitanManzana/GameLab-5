@@ -187,6 +187,7 @@ public class FactCheckPuzzle : Puzzle
 
     private void OnDestroy()
     {
+        if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
         UnsubscribeIntroDialogue();
         UnsubscribeCompletionDialogue();
         UnsubscribePhrases();
@@ -394,7 +395,8 @@ public class FactCheckPuzzle : Puzzle
                 InputManager.Instance.DisableInteractInput();
             }
 
-            UnsubscribeIntroDialogue();
+            if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
+        UnsubscribeIntroDialogue();
             _introDialogTrigger.OnDialogueFinished += HandleIntroDialogueFinished;
             _introDialogTrigger.StartDialogue(CurrentPlayer);
             if (DialogController.Instance == null || !DialogController.Instance.IsTalking)
@@ -410,12 +412,18 @@ public class FactCheckPuzzle : Puzzle
 
     private void HandleIntroDialogueFinished()
     {
+        if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
         UnsubscribeIntroDialogue();
         _isWaitingForIntroDialogue = false;
         _hasPlayedIntro = true;
 
         // If player somehow left interaction, abort
         if (CurrentPlayer == null && FreezePlayer)
+        {
+            RestorePlayerMovementAndInput();
+            return;
+        }
+        if (false)
         {
             return;
         }
@@ -489,6 +497,7 @@ public class FactCheckPuzzle : Puzzle
 
         _puzzleUI.SetActive(true);
         _isPuzzleUIActive = true;
+        CursorHelper.UnlockCursor();
 
         // Set initial document focus (Newspaper in front & large by default, or Letter if configured)
         FactCheckDocumentView initialFocus = _startWithNewspaperFocused ? _newspaperDocument : _letterDocument;
@@ -516,6 +525,7 @@ public class FactCheckPuzzle : Puzzle
 
     protected override void ExitPuzzle()
     {
+        if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
         UnsubscribeIntroDialogue();
         StopActiveRoutine();
 

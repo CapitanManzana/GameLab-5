@@ -95,7 +95,8 @@ public class SaveManager : MonoBehaviour
             string trimmed = sceneName.Trim();
             if (string.Equals(trimmed, "MainMenu", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(trimmed, "CutSceneIntroDemo", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(trimmed, "BookLevelSelector", StringComparison.OrdinalIgnoreCase))
+                string.Equals(trimmed, "BookLevelSelector", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trimmed, "EndScene", StringComparison.OrdinalIgnoreCase))
             {
                 return true;
             }

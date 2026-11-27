@@ -43,6 +43,12 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
     private bool _isSolved = false;
     protected int _interactionStartFrame = -1;
 
+    /// <summary>
+    /// Currently active freezing puzzle (if any), used to prevent cursor re-locking and orphaned exit states.
+    /// </summary>
+    public static Puzzle ActivePuzzle { get; private set; }
+    public static bool IsAnyPuzzleActive => ActivePuzzle != null && ActivePuzzle.CurrentPlayer != null;
+
     #region Public Properties
     /// <summary>
     /// Indicates whether the puzzle has already been solved.
@@ -95,6 +101,10 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
         if (_isSolved) return;
 
         CurrentPlayer = FreezePlayer ? player : null;
+        if (CurrentPlayer != null)
+        {
+            ActivePuzzle = this;
+        }
         _interactionStartFrame = Time.frameCount;
 
         // Switch input map to interact mode only if this puzzle freezes exploration
@@ -142,7 +152,19 @@ public abstract class Puzzle : MonoBehaviour, IInteractable, ISaveable
         }
 
         ExitPuzzle();
+        if (ActivePuzzle == this)
+        {
+            ActivePuzzle = null;
+        }
         CurrentPlayer = null;
+    }
+
+    protected virtual void OnDisable()
+    {
+        if (ActivePuzzle == this)
+        {
+            ActivePuzzle = null;
+        }
     }
     #endregion
 

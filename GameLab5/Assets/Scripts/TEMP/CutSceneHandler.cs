@@ -44,6 +44,12 @@ public class CutSceneHandler : MonoBehaviour
     [SerializeField] private int _courtyardBuildIndex = 4;
 
     [Header("Cutscene Settings")]
+    [Tooltip("File name inside StreamingAssets used when no native VideoClip is assigned (or on WebGL).")]
+    [SerializeField] private string _streamingAssetsFileName = "Cutscene.mp4";
+
+    [Tooltip("If true, starts preparing and playing the cutscene automatically in Start().")]
+    [SerializeField] private bool _playOnStart = true;
+
     [Tooltip("Maximum fallback duration in seconds in case video completion fails to fire.")]
     [SerializeField] private float _fallbackDuration = 20f;
 
@@ -55,6 +61,7 @@ public class CutSceneHandler : MonoBehaviour
     private GameObject _canvasGo;
     private RawImage _rawImage;
     private AspectRatioFitter _fitter;
+    private bool _hasStarted = false;
     private bool _isEnded = false;
     private Coroutine _fallbackCoroutine;
     private float _timeSinceStart = 0f;
@@ -93,11 +100,33 @@ public class CutSceneHandler : MonoBehaviour
         }
 
         // Configure video source per platform
+        ConfigureVideoSource();
+
+        // Subscribe to VideoPlayer events
+        _videoPlayer.prepareCompleted += HandleVideoPrepared;
+        _videoPlayer.loopPointReached += HandleVideoFinished;
+        _videoPlayer.errorReceived += HandleVideoError;
+    }
+
+    private string GetStreamingAssetsVideoPath()
+    {
+        if (string.IsNullOrEmpty(_streamingAssetsFileName))
+        {
+            return string.Empty;
+        }
+        return Path.Combine(Application.streamingAssetsPath, _streamingAssetsFileName);
+    }
+
+    private void ConfigureVideoSource()
+    {
 #if UNITY_WEBGL && !UNITY_EDITOR
         // WebGL requires URL-based video streaming from StreamingAssets
-        string videoPath = Path.Combine(Application.streamingAssetsPath, "Cutscene.mp4").Replace('\\', '/');
-        _videoPlayer.source = VideoSource.Url;
-        _videoPlayer.url = videoPath;
+        string videoPath = GetStreamingAssetsVideoPath().Replace('\\', '/');
+        if (!string.IsNullOrEmpty(videoPath))
+        {
+            _videoPlayer.source = VideoSource.Url;
+            _videoPlayer.url = videoPath;
+        }
 #else
         // Standalone PC and Editor: prefer assigned native VideoClip; fallback to StreamingAssets if null
         if (_videoPlayer.clip != null)
@@ -106,19 +135,42 @@ public class CutSceneHandler : MonoBehaviour
         }
         else
         {
-            string fullPath = Path.Combine(Application.streamingAssetsPath, "Cutscene.mp4");
-            if (File.Exists(fullPath))
+            string fullPath = GetStreamingAssetsVideoPath();
+            if (!string.IsNullOrEmpty(fullPath) && File.Exists(fullPath))
             {
                 _videoPlayer.source = VideoSource.Url;
                 _videoPlayer.url = fullPath;
             }
         }
 #endif
+    }
 
-        // Subscribe to VideoPlayer events
-        _videoPlayer.prepareCompleted += HandleVideoPrepared;
-        _videoPlayer.loopPointReached += HandleVideoFinished;
-        _videoPlayer.errorReceived += HandleVideoError;
+    /// <summary>
+    /// Returns true if a VideoClip is assigned or the configured StreamingAssets video file is available.
+    /// </summary>
+    public bool HasVideoSource()
+    {
+        if (_videoPlayer == null)
+        {
+            _videoPlayer = GetComponent<VideoPlayer>();
+        }
+
+        if (_videoPlayer == null)
+        {
+            return false;
+        }
+
+        if (_videoPlayer.clip != null)
+        {
+            return true;
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        return !string.IsNullOrEmpty(_streamingAssetsFileName);
+#else
+        string fullPath = GetStreamingAssetsVideoPath();
+        return !string.IsNullOrEmpty(fullPath) && File.Exists(fullPath);
+#endif
     }
 
     private void CreateFullscreenUI()
@@ -164,10 +216,34 @@ public class CutSceneHandler : MonoBehaviour
         _fitter = rawImageGo.GetComponent<AspectRatioFitter>();
         _fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         _fitter.aspectRatio = 16f / 9f;
+
+        _canvasGo.SetActive(_playOnStart);
     }
 
     private void Start()
     {
+        if (_playOnStart)
+        {
+            StartCutscene();
+        }
+    }
+
+    /// <summary>
+    /// Activates the cutscene UI overlay and starts preparing/playing the video cutscene.
+    /// </summary>
+    public void StartCutscene()
+    {
+        if (_hasStarted || _isEnded) return;
+        _hasStarted = true;
+        _timeSinceStart = 0f;
+
+        if (_canvasGo != null)
+        {
+            _canvasGo.SetActive(true);
+        }
+
+        ConfigureVideoSource();
+
         // Configure audio
         if (_videoPlayer.audioTrackCount > 0)
         {
@@ -189,7 +265,7 @@ public class CutSceneHandler : MonoBehaviour
 
     private void Update()
     {
-        if (_isEnded) return;
+        if (!_hasStarted || _isEnded) return;
 
         _timeSinceStart += Time.unscaledDeltaTime;
 
@@ -298,8 +374,8 @@ public class CutSceneHandler : MonoBehaviour
         // If VideoClip failed, try fallback to StreamingAssets URL before skipping
         if (vp.source == VideoSource.VideoClip)
         {
-            string fullPath = Path.Combine(Application.streamingAssetsPath, "Cutscene.mp4");
-            if (File.Exists(fullPath))
+            string fullPath = GetStreamingAssetsVideoPath();
+            if (!string.IsNullOrEmpty(fullPath) && File.Exists(fullPath))
             {
                 Debug.LogWarning("[CutSceneHandler] Retrying playback using StreamingAssets file URL fallback...");
                 vp.source = VideoSource.Url;

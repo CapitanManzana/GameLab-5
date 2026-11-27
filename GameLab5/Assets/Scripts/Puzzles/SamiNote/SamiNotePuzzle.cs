@@ -165,6 +165,7 @@ public class SamiNotePuzzle : Puzzle
 
     private void OnDestroy()
     {
+        if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
         UnsubscribeIntroDialogue();
         UnsubscribeCompletionDialogue();
         UnsubscribeBlankSlotsAndOptions();
@@ -372,7 +373,8 @@ public class SamiNotePuzzle : Puzzle
                 InputManager.Instance.DisableInteractInput();
             }
 
-            UnsubscribeIntroDialogue();
+            if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
+        UnsubscribeIntroDialogue();
             _introDialogTrigger.OnDialogueFinished += HandleIntroDialogueFinished;
             _introDialogTrigger.StartDialogue(CurrentPlayer);
             if (DialogController.Instance == null || !DialogController.Instance.IsTalking)
@@ -388,11 +390,17 @@ public class SamiNotePuzzle : Puzzle
 
     private void HandleIntroDialogueFinished()
     {
+        if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
         UnsubscribeIntroDialogue();
         _isWaitingForIntroDialogue = false;
         _hasPlayedIntro = true;
 
         if (CurrentPlayer == null && FreezePlayer)
+        {
+            RestorePlayerMovementAndInput();
+            return;
+        }
+        if (false)
         {
             return;
         }
@@ -464,6 +472,7 @@ public class SamiNotePuzzle : Puzzle
 
         _puzzleUI.SetActive(true);
         _isPuzzleUIActive = true;
+        CursorHelper.UnlockCursor();
 
         UpdateProgressDisplay();
         UpdateHintDisplay(isBannerOpen: false);
@@ -487,6 +496,7 @@ public class SamiNotePuzzle : Puzzle
 
     protected override void ExitPuzzle()
     {
+        if (_isWaitingForIntroDialogue && _introDialogTrigger != null) { _introDialogTrigger.StopDialogue(); }
         UnsubscribeIntroDialogue();
         StopActiveRoutine();
 

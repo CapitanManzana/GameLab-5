@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BookLevelSelector.unity
     guid: e5997dc68326f6b4881cb40cd44be0fe
+  - enabled: 1
+    path: Assets/Scenes/EndScene.unity
+    guid: 0b400c7743063c640bb13c8bc386304a
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 5fcac2ead5ea0394d854f90f99b65f8c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

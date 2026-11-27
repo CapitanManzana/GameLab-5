@@ -24,6 +24,11 @@ public interface IInteractable
     bool FreezePlayer => false;
 
     /// <summary>
+    /// Returns true if the player can currently interact with this object.
+    /// </summary>
+    bool CanInteract() => true;
+
+    /// <summary>
     /// Executed when the player triggers the interaction.
     /// </summary>
     void OnInteract(PlayerController player);

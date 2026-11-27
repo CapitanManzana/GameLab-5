@@ -629,9 +629,13 @@ public class PlayerController : MonoBehaviour, ISaveable
             IsSprinting = false;
             CurrentSpeed = 0f;
 
-            if (CurrentInteractable != null)
+            if (!_isInteracting && CurrentInteractable != null)
             {
                 CurrentInteractable = null;
+                HideInteractionUI();
+            }
+            else if (_isInteracting)
+            {
                 HideInteractionUI();
             }
             return;
@@ -653,7 +657,8 @@ public class PlayerController : MonoBehaviour, ISaveable
     /// </summary>
     private void HandleCursorLockState()
     {
-        if (_isInteracting) return;
+        if (_isInteracting || Puzzle.IsAnyPuzzleActive) return;
+        if (DialogController.Instance != null && DialogController.Instance.IsTalking) return;
         if (UIManager.Instance != null && (UIManager.Instance.IsBookOpen || UIManager.Instance.IsEscapeMenuOpen)) return;
         if (UIManager.Instance != null && UIManager.Instance.InformPopup != null && UIManager.Instance.InformPopup.IsOpen) return;
 
@@ -1068,7 +1073,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         // 1. Prefer any non-DialogTrigger interactable (Puzzle, PuzzlePickableObject, Note, PickUpable)
         for (int i = 0; i < interactables.Length; i++)
         {
-            if (interactables[i] != null && !(interactables[i] is DialogTrigger))
+            if (interactables[i] != null && !(interactables[i] is DialogTrigger) && interactables[i].CanInteract())
             {
                 return interactables[i];
             }
@@ -1077,7 +1082,9 @@ public class PlayerController : MonoBehaviour, ISaveable
         // 2. Otherwise, only return a DialogTrigger if it is in Character mode
         for (int i = 0; i < interactables.Length; i++)
         {
-            if (interactables[i] is DialogTrigger dialogTrigger && dialogTrigger.TriggerMode == DialogTriggerMode.Character)
+            if (interactables[i] is DialogTrigger dialogTrigger &&
+                dialogTrigger.TriggerMode == DialogTriggerMode.Character &&
+                interactables[i].CanInteract())
             {
                 return dialogTrigger;
             }
@@ -1175,7 +1182,14 @@ public class PlayerController : MonoBehaviour, ISaveable
             CursorHelper.LockCursor(fromUserGesture: true);
             IInteractable interactable = CurrentInteractable;
             CurrentInteractable = null;
-            interactable?.OnExitInteract();
+            if (interactable != null)
+            {
+                interactable.OnExitInteract();
+            }
+            else if (Puzzle.ActivePuzzle != null)
+            {
+                Puzzle.ActivePuzzle.OnExitInteract();
+            }
         }
     }
 
@@ -1192,7 +1206,14 @@ public class PlayerController : MonoBehaviour, ISaveable
             CursorHelper.LockCursor(fromUserGesture: true);
             IInteractable interactable = CurrentInteractable;
             CurrentInteractable = null;
-            interactable?.OnExitInteract();
+            if (interactable != null)
+            {
+                interactable.OnExitInteract();
+            }
+            else if (Puzzle.ActivePuzzle != null)
+            {
+                Puzzle.ActivePuzzle.OnExitInteract();
+            }
         }
     }
     #endregion

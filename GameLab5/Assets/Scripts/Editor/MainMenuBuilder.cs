@@ -575,16 +575,20 @@ public static class MainMenuBuilder
             "Assets/Scenes/Dormitory/DormitoryV2.unity",
             "Assets/Scenes/Gamescenes/PunishmentRoom.unity",
             "Assets/Scenes/Classroom/ClassroomV2.unity",
-            "Assets/Scenes/BookLevelSelector.unity"
+            "Assets/Scenes/BookLevelSelector.unity",
+            "Assets/Scenes/EndScene.unity"
         };
 
         var list = new System.Collections.Generic.List<EditorBuildSettingsScene>();
         foreach (string p in desiredOrder)
         {
-            list.Add(new EditorBuildSettingsScene(p, true));
+            if (p != "Assets/Scenes/EndScene.unity" || System.IO.File.Exists(p))
+            {
+                list.Add(new EditorBuildSettingsScene(p, true));
+            }
         }
 
         EditorBuildSettings.scenes = list.ToArray();
-        return "Build Settings updated (0: CutSceneIntroDemo, 1: MainMenu, 2: DormitoryV2, 3: PunishmentRoom, 4: ClassroomV2, 5: BookLevelSelector).";
+        return "Build Settings updated (0: CutSceneIntroDemo, 1: MainMenu, 2: DormitoryV2, 3: PunishmentRoom, 4: ClassroomV2, 5: BookLevelSelector, 6: EndScene if created).";
     }
 }

@@ -103,22 +103,32 @@ public class InteractableDoor : MonoBehaviour, IInteractable
         {
             gameObject.layer = interactableLayer;
         }
-        stitches = FindAnyObjectByType<StitchesPuzzle>();
-        bookPuzzle = FindAnyObjectByType<BookLetterPuzzle>();
+        if (stitches == null)
+        {
+            stitches = FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
+        }
+        if (bookPuzzle == null)
+        {
+            bookPuzzle = FindAnyObjectByType<BookLetterPuzzle>(FindObjectsInactive.Include);
+        }
     }
 
     public bool CanInteract()
     {
         if (dormitoryDoor)
         {
-            if (stitches.Kofte_isFinishingMending && LetterPuzzleIsCompleted)
-            {
-                canInteract = true;
-            }
-            else canInteract = false;
-        }
+            bool cameFromClassroom = !string.IsNullOrEmpty(PlayerController.PreviousSceneName) &&
+                PlayerController.PreviousSceneName.IndexOf("Classroom", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            bool classroomUnlocked = SaveManager.Instance != null && SaveManager.Instance.IsClassroomUnlocked;
+            bool stitchesDone = stitches != null && (stitches.IsSolved || stitches.Kofte_isFinishingMending);
+            bool letterDone = LetterPuzzleIsCompleted || (bookPuzzle != null && bookPuzzle.IsCompleted);
 
-        else canInteract = true;
+            canInteract = cameFromClassroom || classroomUnlocked || (stitchesDone && letterDone);
+        }
+        else
+        {
+            canInteract = true;
+        }
 
         return canInteract;
     }
