@@ -1,0 +1,39 @@
+{
+    "id": "20261123-181408 Tweaks_ Sky & Time, Look",
+    "label": "Tweaks: Sky & Time, Look",
+    "createdUtc": "2026-11-23T17:14:08.7383895Z",
+    "unityVersion": "6000.6.0f1",
+    "status": "applied",
+    "undoGroup": 815,
+    "backupTaken": true,
+    "entries": [
+        {
+            "path": "Assets/Looksmith Generated/Sky/Morning Sky (yours).asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "45D37654C2AF408D39021F14E818BCB796A3CC7586E78C9B1405D1FEBDC9B7B2",
+            "metaSha256After": "CD4A51ED2B7DB2F7E5874ABDB931A32356A9854EC09467C8B4CA778D4E85B6E3"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks/Cel Anime Look (yours).asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "37436E4A04A227AA609037AD164F48AE2952E048FBF5B6AD6603E3F1BFEB6A40",
+            "metaSha256After": "9E32C5AB4FCA8845451455BF9003602409610006EE5AFD1747631838C921E6E4"
+        },
+        {
+            "path": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "kind": "modified",
+            "sha256Before": "591E8E055CF7883846D74F2BBF500BF9C6E5DF98C9B43C0A1B94E1D1300E77BF",
+            "metaSha256Before": "198B41CA079F6BFE30CE33686011FC584BE99BE38EDB58ECA8DF648B52F9FEA1",
+            "sha256After": "40E42BED9D72E20F789A3955AA1634298404E84BE76C950852FB52518D51D1D2",
+            "metaSha256After": "198B41CA079F6BFE30CE33686011FC584BE99BE38EDB58ECA8DF648B52F9FEA1"
+        }
+    ],
+    "ledger": [],
+    "changes": [],
+    "nextChange": 0,
+    "error": ""
+}

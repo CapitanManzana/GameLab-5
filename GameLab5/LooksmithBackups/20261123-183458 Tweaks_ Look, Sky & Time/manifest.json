@@ -1,0 +1,47 @@
+{
+    "id": "20261123-183458 Tweaks_ Look, Sky & Time",
+    "label": "Tweaks: Look, Sky & Time",
+    "createdUtc": "2026-11-23T17:34:58.0530923Z",
+    "unityVersion": "6000.6.0f1",
+    "status": "applied",
+    "undoGroup": 2215,
+    "backupTaken": true,
+    "entries": [
+        {
+            "path": "Assets/Looksmith Generated/Sky/Morning Sky (yours).asset",
+            "kind": "modified",
+            "sha256Before": "45D37654C2AF408D39021F14E818BCB796A3CC7586E78C9B1405D1FEBDC9B7B2",
+            "metaSha256Before": "CD4A51ED2B7DB2F7E5874ABDB931A32356A9854EC09467C8B4CA778D4E85B6E3",
+            "sha256After": "A331D9E0A7DC3A2F33EB83EF20018DE317D580355D987E735CAE1E56D23F4BFA",
+            "metaSha256After": "CD4A51ED2B7DB2F7E5874ABDB931A32356A9854EC09467C8B4CA778D4E85B6E3"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks/Cel Anime (Realistic) Look (yours).asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "8682A27C03EA4B8AE4354249E9452E78ED75AF734024B0D4AD65254349EFD9BA",
+            "metaSha256After": "19C2975013FA1E6BB45456FD8B2D1421CAB6A8FAC053D30A70D0B4982888E123"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks/Cel Anime Look (yours) 1.asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "3BA417057766B101588F3AB508597C58E72937327F62E408D020D0B5993FC9B0",
+            "metaSha256After": "054510F5E2F4D89E52C0CA3A8CC1B3163741149753513017C23F27E0BC67DC53"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Sky/Morning Sky (yours) 1.asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "E6E0FE8A47811D29D52D271EF00189B57E707DC103BED97751BDD7DAC7499A09",
+            "metaSha256After": "0A2F68D5C87EF128AAF09923E15E1ED6BD5DF32D338BB9F783945BD6DB39B326"
+        }
+    ],
+    "ledger": [],
+    "changes": [],
+    "nextChange": 0,
+    "error": ""
+}

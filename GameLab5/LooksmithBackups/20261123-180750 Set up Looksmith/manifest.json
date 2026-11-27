@@ -1,0 +1,868 @@
+{
+    "id": "20261123-180750 Set up Looksmith",
+    "label": "Set up Looksmith",
+    "createdUtc": "2026-11-23T17:07:50.3228531Z",
+    "unityVersion": "6000.6.0f1",
+    "status": "applied",
+    "undoGroup": 108,
+    "backupTaken": true,
+    "entries": [
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Juhan_Materials/Body.mat",
+            "kind": "modified",
+            "sha256Before": "CC05B6B995C8D42C740B6868B16D95B803B70EEB070576248D4BF80428BAB719",
+            "metaSha256Before": "A3B92A97CBC762A8FA935DD069CA761CA9677A67FA5A9493E5869040CDCFCABB",
+            "sha256After": "60B85AFC3C2649006E3DB5C1FAC2B9C454F12AEB3F52F6344D6E40F3764F3FF7",
+            "metaSha256After": "A3B92A97CBC762A8FA935DD069CA761CA9677A67FA5A9493E5869040CDCFCABB"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Juhan_Materials/Juhan_Eyes.mat",
+            "kind": "modified",
+            "sha256Before": "57B8CEFE8CA3DEDC005F966A6D95650DE6A1121554749B57DBD17AA9E03F791B",
+            "metaSha256Before": "88FC73301507BF5DEB79F2693EF8D5F2B3AA83B8070EB7EC143DAE635E176002",
+            "sha256After": "157184588FFB467E9C6A3C331F4C8D2796C95517AFAE1B8C074A445DEF8CA5D6",
+            "metaSha256After": "88FC73301507BF5DEB79F2693EF8D5F2B3AA83B8070EB7EC143DAE635E176002"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Juhan_Materials/Juhan_Hair.mat",
+            "kind": "modified",
+            "sha256Before": "A66C26A3D4259BE591BC979AFCB808C0F07B9FCBDEB7202DA9B71F978A9F4B53",
+            "metaSha256Before": "D84FFCF7E22F92D6B35E4D4B5176B0D31E3B631E9B6ECA4E0BFF6D4E055B9F52",
+            "sha256After": "67DB433CDA9C28610A0026D6C1D2E1D7D83A1F9BD86615B7AA583C33948F267D",
+            "metaSha256After": "D84FFCF7E22F92D6B35E4D4B5176B0D31E3B631E9B6ECA4E0BFF6D4E055B9F52"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Materials",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "dir",
+            "metaSha256After": "752FE9BC79FB1C1E5DC9A48F7EBBCC9C5ECF7EB6D00ED9A83273D7F3347027EA"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Materials.meta",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "752FE9BC79FB1C1E5DC9A48F7EBBCC9C5ECF7EB6D00ED9A83273D7F3347027EA",
+            "metaSha256After": ""
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Materials/openPBRSurface1.mat",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "2AB1FA6B71899F8BCCCD98EAC486E756F72FF7CA729ABE7415ED92F29DA69DA7",
+            "metaSha256After": "BADAF59DFC16DE1CD9F4EDC5FA01DABECCF1EADDE3F313897D5EC30680E733EA"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Materials/openPBR_shader1.mat",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "3DAA4692685D398B962319509BDB23441E8521C7D1637362EF891E10314456C4",
+            "metaSha256After": "7307045BFD9C2A557F646286D4EE473EE811F93B349A8F5612327307A1AFC7DF"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Materials/standardSurface1.mat",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "39C54F5382579D09B1896D718C3BC96545395FBCE86F8BF2728B39494AA2F148",
+            "metaSha256After": "6B3A0C8569CA8E5E8AAFCFE6CF472E8EACFB2855F6FA310BEA276A3B8BEE7115"
+        },
+        {
+            "path": "Assets/Art/Models/Characters/Juhan Folder/Temp_Juhan.fbx",
+            "kind": "modified",
+            "sha256Before": "417E019AF1B20302F5C0854D08E903A656FFF653459E2FF5367769EF932D2B2D",
+            "metaSha256Before": "36E710EB65159DDA467276A5B3A78DBAAA9CD466F21251FA9E022C1947CC05CA",
+            "sha256After": "417E019AF1B20302F5C0854D08E903A656FFF653459E2FF5367769EF932D2B2D",
+            "metaSha256After": "3919B13C264D75C308B9E7363E04CAF03262FDFE2663FD98A5134A1EC222E160"
+        },
+        {
+            "path": "Assets/Art/Models/Dormitory/Materials",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "dir",
+            "metaSha256After": "5B17A64380ADCA21203BD412D286A2CE7E500955D7EFCB054CB74E16245997F0"
+        },
+        {
+            "path": "Assets/Art/Models/Dormitory/Materials.meta",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "5B17A64380ADCA21203BD412D286A2CE7E500955D7EFCB054CB74E16245997F0",
+            "metaSha256After": ""
+        },
+        {
+            "path": "Assets/Art/Models/Dormitory/Materials/openPBR_shader1 1.mat",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "1FB9A6B2E0E6961F119B00DE1717BB4690F811835E1FA1827C949D125F30AFDD",
+            "metaSha256After": "A0EEC6EE4A0E8EBC97306F7D3FB7EA47E8C34325F9525C1630481CBE4E6F9E6F"
+        },
+        {
+            "path": "Assets/Art/Models/Dormitory/Materials/openPBR_shader1.mat",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "AC7FD03FA3F0E5633356E01ECA8BF8D3C306275BBE950DEB375B3600AD526F10",
+            "metaSha256After": "C980E7A34C3BE01A4D8149C55902988F44D9975B4477853A485288092BE0E59D"
+        },
+        {
+            "path": "Assets/Art/Models/Dormitory/Pillow.fbx",
+            "kind": "modified",
+            "sha256Before": "B0A86CCD01ECFCEBBE86A2903EC5B1A36E043DA17603530C4C3767C884B8DBC5",
+            "metaSha256Before": "C29A53412F2A1DDE8D17AEF27CEED96BEB5E76C497B08376C273941BD0DA3FD1",
+            "sha256After": "B0A86CCD01ECFCEBBE86A2903EC5B1A36E043DA17603530C4C3767C884B8DBC5",
+            "metaSha256After": "9B5E12D8596C89F233FF4733FE014D6F1E4A832A1E06BF72557877A524888C23"
+        },
+        {
+            "path": "Assets/Art/Models/Dormitory/SahkaBagBM.fbx",
+            "kind": "modified",
+            "sha256Before": "B6B4E49F0FC0764F0B04A735DAFD5B75E76E5A0837902BC71979E4253D327987",
+            "metaSha256Before": "7D312DB89EF771A179FF4EC92C00D908FE20836CE8EFD2883B5A10C05CAB467C",
+            "sha256After": "B6B4E49F0FC0764F0B04A735DAFD5B75E76E5A0837902BC71979E4253D327987",
+            "metaSha256After": "D348576470CECF668BF307AF25D3D67D4D686914D0421D16EE26E106DCDF722F"
+        },
+        {
+            "path": "Assets/Art/Placeholders/Materials/BeltPouchPlaceholder.mat",
+            "kind": "modified",
+            "sha256Before": "828774D2FDD9F68DED0B625E1296CC6B9362FDF3228A0B0E53600766B91761E7",
+            "metaSha256Before": "82F58A7B4439E4F5F1C15D1B7E5481EFD9059E9DA749D864FF6538D5897DBD7E",
+            "sha256After": "867A25C00E329E43A4B04EF0B3F7AF49C1458C3D2365E9BC49C7D4577AD74EF0",
+            "metaSha256After": "82F58A7B4439E4F5F1C15D1B7E5481EFD9059E9DA749D864FF6538D5897DBD7E"
+        },
+        {
+            "path": "Assets/Art/Placeholders/Materials/ChildrensbookPlaceholder.mat",
+            "kind": "modified",
+            "sha256Before": "58CE80ABF8A05BCE8AD13B12194614D76185C0D0B550D67787FF2057DD8DB744",
+            "metaSha256Before": "B44117917D876493AFCFE55B321C3DBD2748B05FF5CC7A6A487E2A1488F01F79",
+            "sha256After": "5BBF8BCF75AB3438BB75DCDA0B854E73C6617336155455C4B3C3452725ADC750",
+            "metaSha256After": "B44117917D876493AFCFE55B321C3DBD2748B05FF5CC7A6A487E2A1488F01F79"
+        },
+        {
+            "path": "Assets/Art/Placeholders/Materials/FamilyPhotoPlaceHolder.mat",
+            "kind": "modified",
+            "sha256Before": "A0545CB2C0F7CBF2A41FC943FD01D6AEEA6711485BB7D14AB5F7F2F7D085F60C",
+            "metaSha256Before": "8F23839517ACDF6E4A21CE4569A10C0C0CD057C6DA8242869484CA88EF643F8E",
+            "sha256After": "BF1E7AE48402093E7380FC9F413A08CC7A2C9B11D987346632EE401E0582C8D7",
+            "metaSha256After": "8F23839517ACDF6E4A21CE4569A10C0C0CD057C6DA8242869484CA88EF643F8E"
+        },
+        {
+            "path": "Assets/Art/Placeholders/Materials/RunebommePlaceholder.mat",
+            "kind": "modified",
+            "sha256Before": "2D9DEA808F26F1A8A85B1DB77D38FBBA70813D2E1699A035C872AFA9CDD4AF08",
+            "metaSha256Before": "67D7606D0949BC296AA2D72E8058128B56E97C9345AD353C316FEE47B0FB7AC5",
+            "sha256After": "5AAAA318A5681F5D1791D6AAAEE07B64EE540CCD34432F46DD29FC6EB7BE3B87",
+            "metaSha256After": "67D7606D0949BC296AA2D72E8058128B56E97C9345AD353C316FEE47B0FB7AC5"
+        },
+        {
+            "path": "Assets/Art/Placeholders/Materials/SewingKitBottomPlaceholder.mat",
+            "kind": "modified",
+            "sha256Before": "A3696B1C4BB3128520B014CA8F4151C96AEDE969F13B76EAE7626C839E0C7851",
+            "metaSha256Before": "D9AEA88C134348C5BAD9537AC4FA9EAF2D20271C4D18E9C5A3608229212A9496",
+            "sha256After": "749C07262DBB88C1412C1EACC9524E89DE32FD71ADC4EA080B23008F830F2B6E",
+            "metaSha256After": "D9AEA88C134348C5BAD9537AC4FA9EAF2D20271C4D18E9C5A3608229212A9496"
+        },
+        {
+            "path": "Assets/Art/Placeholders/Materials/SewingKitTopPlaceHolder.mat",
+            "kind": "modified",
+            "sha256Before": "5D3BD07BF889F0927282D19C31F194BF719DC61BBB8E3C94D17884942E2328E6",
+            "metaSha256Before": "C03C4D749786B6EFF2C8742825750325C384209C20EEDE10E84427CA36F89915",
+            "sha256After": "5231DBB258A2972C93754F0C4BA464CF7BDA0132B51C78FC84F7E9C24B1C0B15",
+            "metaSha256After": "C03C4D749786B6EFF2C8742825750325C384209C20EEDE10E84427CA36F89915"
+        },
+        {
+            "path": "Assets/Looksmith Generated",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "dir",
+            "metaSha256After": "019E68748E069C9443CF2CB6AC8885B4482F41F7EDC8F4A6267EC2CA1C8045A8"
+        },
+        {
+            "path": "Assets/Looksmith Generated.meta",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "019E68748E069C9443CF2CB6AC8885B4482F41F7EDC8F4A6267EC2CA1C8045A8",
+            "metaSha256After": ""
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "dir",
+            "metaSha256After": "7DAF4F406CC164E18A692F013222D153890697A6BF330797760F82337F1C155C"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks.meta",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "7DAF4F406CC164E18A692F013222D153890697A6BF330797760F82337F1C155C",
+            "metaSha256After": ""
+        },
+        {
+            "path": "Assets/Looksmith Generated/Looks/DormitoryV2 Look.asset",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "9655F80368C5A028909B9748455C291FEDE3AA3EF7163B0E80B1A5AFD10DBB91",
+            "metaSha256After": "7730985DB60995721CC04F1A8E7B13E81395DBB09F1BA438B42E82C2E6947DB6"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Materials",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "dir",
+            "metaSha256After": "B238361DC2846651EC550CD8494BE12756495408FAE08525A34345BBDC13A1D0"
+        },
+        {
+            "path": "Assets/Looksmith Generated/Materials.meta",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "B238361DC2846651EC550CD8494BE12756495408FAE08525A34345BBDC13A1D0",
+            "metaSha256After": ""
+        },
+        {
+            "path": "Assets/Looksmith Generated/Materials/Lit (Looksmith).mat",
+            "kind": "created",
+            "sha256Before": "",
+            "metaSha256Before": "",
+            "sha256After": "CD39F41B33BB143725F175E3BD8F21EF05E22D6E6DDBF78FF9F67C77C7D70D36",
+            "metaSha256After": "7B451BDEF80549D220C73AED69F789845B5C8C4BF2A8117286C353C5B5EBACFD"
+        },
+        {
+            "path": "Assets/Materials/DormitoryV2/BedFrame.mat",
+            "kind": "modified",
+            "sha256Before": "D8B63ED92DC403ECFA87482631A1791897DE53C846D1B34AED9B88923F1A29FA",
+            "metaSha256Before": "E39AF8946880B959A76261B296F2EC66213DBF5DD7E3AA5919DC008A5563250B",
+            "sha256After": "32AF6F066800EE3264AEE26B02265F1EA9C206F72BC72F78C6888F7B30119AF3",
+            "metaSha256After": "E39AF8946880B959A76261B296F2EC66213DBF5DD7E3AA5919DC008A5563250B"
+        },
+        {
+            "path": "Assets/Materials/DormitoryV2/Bedding.mat",
+            "kind": "modified",
+            "sha256Before": "F2E454207E53C13F9C53A79C29D26BE82BC4414E8B2E03AE1B9F523B03ADF841",
+            "metaSha256Before": "B098A7FFA0730FFF459712C31DDE65BAE338142A58FB688B9FB37D4E9E2AB797",
+            "sha256After": "840A532CD48BEC2DBE25AEE728CB520C9B15AAA1EBDB4E3B2146D1EF40FF2AD1",
+            "metaSha256After": "B098A7FFA0730FFF459712C31DDE65BAE338142A58FB688B9FB37D4E9E2AB797"
+        },
+        {
+            "path": "Assets/Materials/DormitoryV2/Floor.mat",
+            "kind": "modified",
+            "sha256Before": "E6B11D25B69C026759483CEB306290AA2C101EA68079C28E25D7071FDA205BE2",
+            "metaSha256Before": "DD30FF7D29DCCE3E233EF49AE06832790D913B43D532CEC31224B0395DB06CCB",
+            "sha256After": "C39D1C667226E5987B18C4E8B9F055E5D983D78BBECAF6E3A2F993E39D3C0CF2",
+            "metaSha256After": "DD30FF7D29DCCE3E233EF49AE06832790D913B43D532CEC31224B0395DB06CCB"
+        },
+        {
+            "path": "Assets/Materials/DormitoryV2/Pillows.mat",
+            "kind": "modified",
+            "sha256Before": "FCAEE82FD57BE29733F885F6829ED25133414D472951DFEC697DDF2FCC2C37E1",
+            "metaSha256Before": "A61A4692E3799C900FA39E45D0A0F56D329539C5ACCFB1232CBC791566595BAC",
+            "sha256After": "3F99897BA242A27C4729B9BA6F11E5DE529B4C1ED26B949BBA1FBFC952760960",
+            "metaSha256After": "A61A4692E3799C900FA39E45D0A0F56D329539C5ACCFB1232CBC791566595BAC"
+        },
+        {
+            "path": "Assets/Materials/Interactables/DialogueTriggerVisualiser.mat",
+            "kind": "modified",
+            "sha256Before": "7DC5B8AB10401506BBCC534AAECF50027039AFE11EC96A97A8B682A368E66DCC",
+            "metaSha256Before": "1F100C41ECB3D0B126654135A10A5D3EED106616C6DC8CB2139C189AA7FC29D0",
+            "sha256After": "650C08CC9A43216A80CC8EC7C2AE77376BDBFA50BCE2F63683B52AD2C8D07CF9",
+            "metaSha256After": "1F100C41ECB3D0B126654135A10A5D3EED106616C6DC8CB2139C189AA7FC29D0"
+        },
+        {
+            "path": "Assets/Materials/Placeholders/Table.mat",
+            "kind": "modified",
+            "sha256Before": "E47A487E91B75764BEFBD2F93DA96203DA92C63896A30FDFFF10100CC22DDA28",
+            "metaSha256Before": "3D226F22FB34515D5D8289E71A23162AB18A4717786EADBE0A5086AF61347626",
+            "sha256After": "8C584CC3638E36DA8A5E37CCE62F8817CFA36269653EC16BB9BB26F7A865B35F",
+            "metaSha256After": "3D226F22FB34515D5D8289E71A23162AB18A4717786EADBE0A5086AF61347626"
+        },
+        {
+            "path": "Assets/Materials/Walls/BedroomWalls.mat",
+            "kind": "modified",
+            "sha256Before": "7035F246EB972FB07CCBC7AB94277E0428ABCE0CECA8FE674F556EAC992D1960",
+            "metaSha256Before": "96005E2FB4F885FD26788BB34F10471A8487C697D94B3FEFB8A4758C5DBF4E73",
+            "sha256After": "2B76E55FE6A6936A454DA2280ED8EAB9D58307805DCA4D010A38DF1A0601D8E4",
+            "metaSha256After": "96005E2FB4F885FD26788BB34F10471A8487C697D94B3FEFB8A4758C5DBF4E73"
+        },
+        {
+            "path": "Assets/Materials/Walls/LongBedroomWall.mat",
+            "kind": "modified",
+            "sha256Before": "9EF132E4E2CF47397D4CAF1B281672AE34CDB2A9D2ED2B720C514FEC5E22BE4E",
+            "metaSha256Before": "A2D23649533DA14B1712A85BBC9950F5BCF7F08E35C4A89CF9034B634573D94E",
+            "sha256After": "979B73EFE8BF20D6666E196CE3F61CBF1979E7D1D43E27A372111081C8FE44DD",
+            "metaSha256After": "A2D23649533DA14B1712A85BBC9950F5BCF7F08E35C4A89CF9034B634573D94E"
+        },
+        {
+            "path": "Assets/Materials/Walls/Moulding.mat",
+            "kind": "modified",
+            "sha256Before": "E2EF7DFA1632EC238191D1C56E34EF819FDF4467F3C46EF20292A62997BC9CD3",
+            "metaSha256Before": "A2DD98279BF98BE0AB76649A25BA56D866BA4C2AA5F490135935DD449FA882E8",
+            "sha256After": "1A86D0275E3310C49C21D909AF288DD731E96E36E3A47BB216BF81D79BC883BB",
+            "metaSha256After": "A2DD98279BF98BE0AB76649A25BA56D866BA4C2AA5F490135935DD449FA882E8"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Frames/mat_intDoor_metalFrame_white.mat",
+            "kind": "modified",
+            "sha256Before": "FE633DFDF22C00CFE851633A18E69846EE0EFADF75E38F0850C43624AD359253",
+            "metaSha256Before": "9C2A2E7D502624E7A7D53CC711D5DA0FFA3490FA13C22875F79E8444AE2BB001",
+            "sha256After": "E20A18F3EAE09C3203293E348BB0534F4B56E2EF8C1054FC1FE6E19CA0F130E1",
+            "metaSha256After": "9C2A2E7D502624E7A7D53CC711D5DA0FFA3490FA13C22875F79E8444AE2BB001"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Knobs/mat_doorKnob_brass.mat",
+            "kind": "modified",
+            "sha256Before": "74A581B9026062CB3482166B0147A64CA5B6B64556B774E30C212FBA5FFE7DD4",
+            "metaSha256Before": "DFC9CFF1155E523F84C512A4A6CC67ACB900F82387EC0E3499744A63813F3092",
+            "sha256After": "7497C0BF5028FC9F392EF6B260FE7D981E0203E65FAE94E75B021CD0315534BB",
+            "metaSha256After": "DFC9CFF1155E523F84C512A4A6CC67ACB900F82387EC0E3499744A63813F3092"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1.mat",
+            "kind": "modified",
+            "sha256Before": "785F52BD8B51071F7DF68DD8942CBD965B167B0E14A24DCD10E0214E3CCCE7DD",
+            "metaSha256Before": "76B2C0A1AF0D4E16F84460D3FED14251A5B4280C7147180B86EE60DF7046C9CF",
+            "sha256After": "D019171CE796865DF6988B4B816C36FB160A2B28C7EC0EC78BE3C8B585E93193",
+            "metaSha256After": "76B2C0A1AF0D4E16F84460D3FED14251A5B4280C7147180B86EE60DF7046C9CF"
+        },
+        {
+            "path": "Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1Locked.mat",
+            "kind": "modified",
+            "sha256Before": "DC8BDA2472ABF5C123E47EA6EA61459E024274B1D33EFAF2D53BD7E57F26050C",
+            "metaSha256Before": "7979FDBA24C483AD55B7111DA822F56CA4D2984599DCBAF5C3E33DD1D451FF25",
+            "sha256After": "132239E6028E1F7A0F669F9867424C84C2DA766DFD089CD92CE3FA80BF931978",
+            "metaSha256After": "7979FDBA24C483AD55B7111DA822F56CA4D2984599DCBAF5C3E33DD1D451FF25"
+        },
+        {
+            "path": "Assets/Plugins/RawWoodenFurnitureFree/Materials/BedsV1mat.mat",
+            "kind": "modified",
+            "sha256Before": "4921F4B7499867320C3AC8AC4B5C5FCDE7544E1A1216F116FB6594178C582295",
+            "metaSha256Before": "17380B8681F3B12C7AFE6ED406C30782E1E827BF91BD2B6B805285147C9D9875",
+            "sha256After": "009A09ED4A0E8902E80BB933B220F6510D877F2617B7C0D1A2B7A8CDCFEE6FB4",
+            "metaSha256After": "17380B8681F3B12C7AFE6ED406C30782E1E827BF91BD2B6B805285147C9D9875"
+        },
+        {
+            "path": "Assets/Plugins/RawWoodenFurnitureFree/Materials/Cabinets00matV1.mat",
+            "kind": "modified",
+            "sha256Before": "7C355E8CD6CA1ADE2081F3A399E03E6905B9D1C9BA46BC1040A665799410E373",
+            "metaSha256Before": "F5B7C00F38951771200286572F0E055C1A6D88A03574D8260A93789EFF18E970",
+            "sha256After": "7AC01F19D198B6C69B3568F5A1E576A3324FE5CB5FABF5165CC2CA549F4DA34C",
+            "metaSha256After": "F5B7C00F38951771200286572F0E055C1A6D88A03574D8260A93789EFF18E970"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/Black.mat",
+            "kind": "modified",
+            "sha256Before": "C56272C842EAE5D842ECD80191F7DF33D37F6B205C68D792E0C37AF44BE6E6DB",
+            "metaSha256Before": "D28982F1E0561F59F608F43DDA3797F849EED6EE9A014494F7BA5D9F32ACDE82",
+            "sha256After": "5CA2D1126764F966B25A7E8E3108CF0910BE87198BE997D567A290F75E231321",
+            "metaSha256After": "D28982F1E0561F59F608F43DDA3797F849EED6EE9A014494F7BA5D9F32ACDE82"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/PureWhite.mat",
+            "kind": "modified",
+            "sha256Before": "F6EF41AAC592D283D2F33880B8640D7B3525B8620E10F1ECAF2EED5A22BBBDBB",
+            "metaSha256Before": "EDA41211001FCB7F3545B58BA5DEAFB13A746A70D395D71B6CD2A22856696CD4",
+            "sha256After": "29667DEB01F10838EDF3F548029E11148E95A3929DF984BB3FA53B7CF6C14FDD",
+            "metaSha256After": "EDA41211001FCB7F3545B58BA5DEAFB13A746A70D395D71B6CD2A22856696CD4"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/Ropes_D.mat",
+            "kind": "modified",
+            "sha256Before": "27C05DF63D28F98DDC21165311FF12BF176BF7BAAF99C76CF8F680BD73012784",
+            "metaSha256Before": "D80467DE6EA5BD0B9DC815EEB9460D3C58AB642EFD3494489111B8DAF4D0C3E1",
+            "sha256After": "9C2A1B74DC8B56695293DA071E6CF963523440C73E912D86AA4245083DCE15F9",
+            "metaSha256After": "D80467DE6EA5BD0B9DC815EEB9460D3C58AB642EFD3494489111B8DAF4D0C3E1"
+        },
+        {
+            "path": "Assets/Plugins/WindowAndDoorsPack01/Materials/glass_92hob.mat",
+            "kind": "modified",
+            "sha256Before": "B6D4F1D88BD412AD26E9D883FEB62B1609647954FCC08CB32AE3C42279BC6DAC",
+            "metaSha256Before": "22FB6FE41C2DC2B025494A8BD490420BFDCDD52BCC023330174CD6753642D629",
+            "sha256After": "64AEAC30F92A52068CDBB1C92580123E4816D8B8801B2460B1D18C18FF071C81",
+            "metaSha256After": "22FB6FE41C2DC2B025494A8BD490420BFDCDD52BCC023330174CD6753642D629"
+        },
+        {
+            "path": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "kind": "modified",
+            "sha256Before": "AE22E05069514FFDD5A814EFD7C72C2FC5B1D5D488B44F8AFFFD958F9DD3B2A5",
+            "metaSha256Before": "198B41CA079F6BFE30CE33686011FC584BE99BE38EDB58ECA8DF648B52F9FEA1",
+            "sha256After": "591E8E055CF7883846D74F2BBF500BF9C6E5DF98C9B43C0A1B94E1D1300E77BF",
+            "metaSha256After": "198B41CA079F6BFE30CE33686011FC584BE99BE38EDB58ECA8DF648B52F9FEA1"
+        },
+        {
+            "path": "Assets/Silent_Trees/Materials/crown_y.mat",
+            "kind": "modified",
+            "sha256Before": "9698F25E9EB687C1E0D23FC2704C726BF6299BD59B7D01D0A56A9C35A1E69E5F",
+            "metaSha256Before": "D0B062A4D111D29AC12D93FD14819F2224AC501738C8593D22961B3A083CDCC6",
+            "sha256After": "3B66DF575CE9D7787CB56A5F6EA3A0C86D8C482BD0F4A4D518A5426C2E9369D4",
+            "metaSha256After": "D0B062A4D111D29AC12D93FD14819F2224AC501738C8593D22961B3A083CDCC6"
+        },
+        {
+            "path": "Assets/_Recovery/0 (2).unity",
+            "kind": "modified",
+            "sha256Before": "4229FB3623E005485B85F030A3DC244D2C808D8A5977794A02EE01E82503C487",
+            "metaSha256Before": "0AE468DCC0158EB8482A642081C28C6CB85851C2D98C9E2EA0FA664CE69B82CF",
+            "sha256After": "0C450557524F4C8376D370423E7F7BC375FAB480D0FDE9FD36C00D9176CC1FB5",
+            "metaSha256After": "0AE468DCC0158EB8482A642081C28C6CB85851C2D98C9E2EA0FA664CE69B82CF"
+        },
+        {
+            "path": "Assets/_Recovery/0 (4).unity",
+            "kind": "modified",
+            "sha256Before": "5A59405B5A93FFE78DE46F7808E0869CDE43E7F700070DB20AEC874ED395C041",
+            "metaSha256Before": "E936BFD2703C165A18C2C133E8D5CAA139ECF422FD418C25FF07433FC5E955E9",
+            "sha256After": "61F88F3081BF3D462EBDF091ACF0B1A46D7CF61C4AFB2C8E65C0208AB2B813C2",
+            "metaSha256After": "E936BFD2703C165A18C2C133E8D5CAA139ECF422FD418C25FF07433FC5E955E9"
+        }
+    ],
+    "ledger": [
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1741191883-0",
+            "name": "Looksmith",
+            "instanceId": 0,
+            "entityId": "3298534922497",
+            "kind": "created",
+            "detail": ""
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-2714115046084598942-0",
+            "name": "BeltMesh",
+            "instanceId": 0,
+            "entityId": "3298534915122",
+            "kind": "remap",
+            "detail": "openPBRSurface1 → openPBRSurface1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-6425954242059419161-0",
+            "name": "Body_Retopo",
+            "instanceId": 0,
+            "entityId": "3298534915972",
+            "kind": "remap",
+            "detail": "standardSurface1 → standardSurface1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4827471697852074124-0",
+            "name": "HandModel",
+            "instanceId": 0,
+            "entityId": "3298534915954",
+            "kind": "remap",
+            "detail": "standardSurface1 → standardSurface1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-6837786097099680824-0",
+            "name": "polySurface4",
+            "instanceId": 0,
+            "entityId": "3298534915979",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-2734584493210371971-0",
+            "name": "pSphere4",
+            "instanceId": 0,
+            "entityId": "3298534915123",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-6569699938995334014-0",
+            "name": "pSphere5",
+            "instanceId": 0,
+            "entityId": "3298534915975",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-8049774323553407187-0",
+            "name": "TufftDecor",
+            "instanceId": 0,
+            "entityId": "1099511660582",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-8805303959353191664-0",
+            "name": "pPlane1",
+            "instanceId": 0,
+            "entityId": "1099511660587",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-998626593608972177-0",
+            "name": "pPlane2",
+            "instanceId": 0,
+            "entityId": "3298534914565",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-3676533695868156645-0",
+            "name": "pPlane3",
+            "instanceId": 0,
+            "entityId": "3298534915938",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-2268305075737232861-0",
+            "name": "pPlane4",
+            "instanceId": 0,
+            "entityId": "3298534915118",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-729051069177374469-0",
+            "name": "pPlane5",
+            "instanceId": 0,
+            "entityId": "3298534914560",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4288572502418391687-0",
+            "name": "pPlane6",
+            "instanceId": 0,
+            "entityId": "3298534915948",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-46652197303634046-0",
+            "name": "TufftDecor1",
+            "instanceId": 0,
+            "entityId": "3298534914553",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4625607665801188937-0",
+            "name": "pPlane1",
+            "instanceId": 0,
+            "entityId": "3298534915951",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-427422217762033576-0",
+            "name": "pPlane2",
+            "instanceId": 0,
+            "entityId": "3298534914557",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4696341189793768660-0",
+            "name": "pPlane3",
+            "instanceId": 0,
+            "entityId": "3298534915953",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1346078455375014338-0",
+            "name": "pPlane4",
+            "instanceId": 0,
+            "entityId": "3298534914568",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-6821224599425295619-0",
+            "name": "pPlane5",
+            "instanceId": 0,
+            "entityId": "3298534915978",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-346567700457994556-0",
+            "name": "pPlane6",
+            "instanceId": 0,
+            "entityId": "3298534914555",
+            "kind": "remap",
+            "detail": "openPBR_shader1 → openPBR_shader1"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1873251489-0",
+            "name": "Ceiling",
+            "instanceId": 0,
+            "entityId": "3298534914505",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-889763152",
+            "name": "Cylinder",
+            "instanceId": 0,
+            "entityId": "1099511665392",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-1912749948",
+            "name": "Cylinder",
+            "instanceId": 0,
+            "entityId": "1099511665988",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-696040360",
+            "name": "Cylinder",
+            "instanceId": 0,
+            "entityId": "1099511665922",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-784979062",
+            "name": "Cylinder",
+            "instanceId": 0,
+            "entityId": "1099511665449",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-933945933",
+            "name": "Cylinder",
+            "instanceId": 0,
+            "entityId": "1099511665536",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-30675786-0",
+            "name": "Sink (2)",
+            "instanceId": 0,
+            "entityId": "3298534914084",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-7676501995460372648-320963626",
+            "name": "RBHolder",
+            "instanceId": 0,
+            "entityId": "1099511665385",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1250753731-0",
+            "name": "Juhan",
+            "instanceId": 0,
+            "entityId": "3298534914355",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        },
+        {
+            "scenePath": "Assets/Scenes/Dormitory/DormitoryV2.unity",
+            "globalObjectId": "GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-6864148773676449473-5725103025130297798",
+            "name": "w",
+            "instanceId": 0,
+            "entityId": "1099511664658",
+            "kind": "remap",
+            "detail": "Lit → Lit (Looksmith)"
+        }
+    ],
+    "changes": [
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.SetCameraPostProcessingChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Dormitory/DormitoryV2.unity\",\"cameraGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1773308490-0\",\"cameraName\":\"Main Camera\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.CreateLookProfileChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"profilePath\":\"Assets/Looksmith Generated/Looks/DormitoryV2 Look.asset\",\"lookName\":\"Cel Anime\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.AddLooksmithRootChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Dormitory/DormitoryV2.unity\",\"profilePath\":\"Assets/Looksmith Generated/Looks/DormitoryV2 Look.asset\"}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.ExtractAndRestyleChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"modelPath\":\"Assets/Art/Models/Dormitory/Pillow.fbx\",\"materialName\":\"openPBR_shader1\",\"extractedPath\":\"Assets/Art/Models/Dormitory/Materials/openPBR_shader1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Inside models (extracted first)\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false},\"embeddedReference\":\"{fileID: 1833810152192036645, guid: ac621f53dac2d204f938147a4704d7b9, type: 3}\",\"referencingFiles\":[],\"referencingScenes\":[\"Assets/Scenes/Dormitory/DormitoryV2.unity\"]}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.ExtractAndRestyleChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"modelPath\":\"Assets/Art/Models/Characters/Juhan Folder/Temp_Juhan.fbx\",\"materialName\":\"openPBRSurface1\",\"extractedPath\":\"Assets/Art/Models/Characters/Juhan Folder/Materials/openPBRSurface1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Inside models (extracted first)\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false},\"embeddedReference\":\"{fileID: -6714603742165741608, guid: 4b82ecdeed86f13489af69eb0b751711, type: 3}\",\"referencingFiles\":[\"Assets/_Recovery/0 (2).unity\",\"Assets/_Recovery/0 (4).unity\"],\"referencingScenes\":[\"Assets/Scenes/Dormitory/DormitoryV2.unity\"]}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.ExtractAndRestyleChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"modelPath\":\"Assets/Art/Models/Characters/Juhan Folder/Temp_Juhan.fbx\",\"materialName\":\"standardSurface1\",\"extractedPath\":\"Assets/Art/Models/Characters/Juhan Folder/Materials/standardSurface1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Inside models (extracted first)\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false},\"embeddedReference\":\"{fileID: -7791486788655378091, guid: 4b82ecdeed86f13489af69eb0b751711, type: 3}\",\"referencingFiles\":[\"Assets/_Recovery/0 (2).unity\",\"Assets/_Recovery/0 (4).unity\"],\"referencingScenes\":[\"Assets/Scenes/Dormitory/DormitoryV2.unity\"]}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.ExtractAndRestyleChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"modelPath\":\"Assets/Art/Models/Characters/Juhan Folder/Temp_Juhan.fbx\",\"materialName\":\"openPBR_shader1\",\"extractedPath\":\"Assets/Art/Models/Characters/Juhan Folder/Materials/openPBR_shader1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Inside models (extracted first)\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false},\"embeddedReference\":\"{fileID: 1833810152192036645, guid: 4b82ecdeed86f13489af69eb0b751711, type: 3}\",\"referencingFiles\":[\"Assets/_Recovery/0 (2).unity\",\"Assets/_Recovery/0 (4).unity\"],\"referencingScenes\":[\"Assets/Scenes/Dormitory/DormitoryV2.unity\"]}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.ExtractAndRestyleChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"modelPath\":\"Assets/Art/Models/Dormitory/SahkaBagBM.fbx\",\"materialName\":\"openPBR_shader1\",\"extractedPath\":\"Assets/Art/Models/Dormitory/Materials/openPBR_shader1 1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Inside models (extracted first)\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false},\"embeddedReference\":\"{fileID: 1833810152192036645, guid: fde3538e277276a4a86ebb105b24278f, type: 3}\",\"referencingFiles\":[],\"referencingScenes\":[\"Assets/Scenes/Dormitory/DormitoryV2.unity\"]}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Walls/LongBedroomWall.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Walls/Moulding.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/DormitoryV2/BedFrame.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/DormitoryV2/Bedding.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/DormitoryV2/Pillows.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/RawWoodenFurnitureFree/Materials/BedsV1mat.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/RawWoodenFurnitureFree/Materials/Cabinets00matV1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Placeholders/Table.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Walls/BedroomWalls.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/PureWhite.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/Ropes_D.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/Black.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/WindowAndDoorsPack01/Materials/glass_92hob.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Frames/mat_intDoor_metalFrame_white.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/Knobs/mat_doorKnob_brass.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/DormitoryV2/Floor.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Plugins/JJ_InteriorDoorPack_V1/Materials/mat_door1Locked.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Placeholders/Materials/ChildrensbookPlaceholder.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Placeholders/Materials/RunebommePlaceholder.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Placeholders/Materials/FamilyPhotoPlaceHolder.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Placeholders/Materials/BeltPouchPlaceholder.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Placeholders/Materials/SewingKitBottomPlaceholder.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Placeholders/Materials/SewingKitTopPlaceHolder.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Materials/Interactables/DialogueTriggerVisualiser.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Juhan Folder/Juhan_Materials/Body.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Juhan Folder/Juhan_Materials/Juhan_Eyes.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Art/Models/Characters/Juhan Folder/Juhan_Materials/Juhan_Hair.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RestyleMaterialChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"materialPath\":\"Assets/Silent_Trees/Materials/crown_y.mat\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"groupName\":\"Your materials\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.GenerateRestyledCopyChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"sourceGlobalId\":\"GlobalObjectId_V1-3-31321ba15b8f8eb4c954353edc038b1d-2100000-0\",\"sourceName\":\"Lit\",\"sourceShader\":\"Universal Render Pipeline/Lit\",\"copyPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\",\"groupName\":\"Package and built-in materials (restyled copies)\",\"spec\":{\"ruleName\":\"URP Lit family\",\"recipe\":0,\"targetShaderGuid\":\"4655b42f828af956d784eeb828da9a96\",\"targetShaderName\":\"Looksmith/Looksmith Lit\",\"vertexColorAmount\":0.0,\"pairs\":[],\"twoSided\":false}}"
+        },
+        {
+            "type": "PaleFernStudio.Looksmith.Editor.RemapRenderersChange, PaleFernStudio.Looksmith.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "json": "{\"enabled\":true,\"scenePath\":\"Assets/Scenes/Dormitory/DormitoryV2.unity\",\"entries\":[{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1873251489-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-889763152\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-1912749948\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-696040360\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-784979062\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-4766208301222187202-933945933\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-30675786-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-7676501995460372648-320963626\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-1250753731-0\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"},{\"objectGlobalId\":\"GlobalObjectId_V1-2-aae18e8c1195ce5449d904703342fd22-6864148773676449473-5725103025130297798\",\"slot\":0,\"fromName\":\"Lit\",\"toPath\":\"Assets/Looksmith Generated/Materials/Lit (Looksmith).mat\"}],\"groupName\":\"Package and built-in materials (restyled copies)\"}"
+        }
+    ],
+    "nextChange": 39,
+    "error": ""
+}
