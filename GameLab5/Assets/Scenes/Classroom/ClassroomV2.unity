@@ -1042,7 +1042,8 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6895940285264731557, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
@@ -9891,7 +9892,8 @@ PrefabInstance:
       value: 1.0392
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8835612301293538215, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
@@ -9933,6 +9935,28 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _linkedDoor: {fileID: 0}
+  _passThroughOffset: 1.35
+  _useFadeTransition: 1
+  _flipExitDirection: 0
+  _exitOrientation:
+    mode: 2
+    yawAngle: -90
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  _useSeparateSideOrientations: 0
+  _orientationToSideA:
+    mode: 1
+    yawAngle: 0
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 0}
+  bookPuzzle: {fileID: 0}
+  LetterPuzzleIsCompleted: 0
   _useBidirectionalPrompts: 1
   _promptMessageSideA: 
   _localizedPromptSideA:
@@ -9954,20 +9978,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _passThroughOffset: 1.35
-  _useFadeTransition: 1
-  _flipExitDirection: 0
-  _exitOrientation:
-    mode: 2
-    yawAngle: -90
-    lookAtTarget: {fileID: 0}
-    resetPitch: 1
-    pitchAngle: 0
-  dormitoryDoor: 0
-  canInteract: 0
-  stitches: {fileID: 0}
-  bookPuzzle: {fileID: 0}
-  LetterPuzzleIsCompleted: 0
   references:
     version: 2
     RefIds: []
@@ -11770,7 +11780,8 @@ PrefabInstance:
       value: 1.0392
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8835612301293538215, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
@@ -11812,6 +11823,28 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _linkedDoor: {fileID: 0}
+  _passThroughOffset: 1.35
+  _useFadeTransition: 1
+  _flipExitDirection: 0
+  _exitOrientation:
+    mode: 2
+    yawAngle: -90
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  _useSeparateSideOrientations: 0
+  _orientationToSideA:
+    mode: 1
+    yawAngle: 0
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 0}
+  bookPuzzle: {fileID: 0}
+  LetterPuzzleIsCompleted: 0
   _useBidirectionalPrompts: 1
   _promptMessageSideA: 
   _localizedPromptSideA:
@@ -11833,20 +11866,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _passThroughOffset: 1.35
-  _useFadeTransition: 1
-  _flipExitDirection: 0
-  _exitOrientation:
-    mode: 2
-    yawAngle: -90
-    lookAtTarget: {fileID: 0}
-    resetPitch: 1
-    pitchAngle: 0
-  dormitoryDoor: 0
-  canInteract: 0
-  stitches: {fileID: 0}
-  bookPuzzle: {fileID: 0}
-  LetterPuzzleIsCompleted: 0
   references:
     version: 2
     RefIds: []
@@ -16772,7 +16791,8 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6895940285264731557, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
@@ -20968,7 +20988,8 @@ PrefabInstance:
       value: 1.0392
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6895940285264731557, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
@@ -21010,6 +21031,28 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _linkedDoor: {fileID: 0}
+  _passThroughOffset: 1.35
+  _useFadeTransition: 1
+  _flipExitDirection: 0
+  _exitOrientation:
+    mode: 2
+    yawAngle: -90
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  _useSeparateSideOrientations: 0
+  _orientationToSideA:
+    mode: 1
+    yawAngle: 0
+    lookAtTarget: {fileID: 0}
+    resetPitch: 1
+    pitchAngle: 0
+  dormitoryDoor: 0
+  canInteract: 0
+  stitches: {fileID: 0}
+  bookPuzzle: {fileID: 0}
+  LetterPuzzleIsCompleted: 0
   _useBidirectionalPrompts: 1
   _promptMessageSideA: 
   _localizedPromptSideA:
@@ -21031,20 +21074,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _passThroughOffset: 1.35
-  _useFadeTransition: 1
-  _flipExitDirection: 0
-  _exitOrientation:
-    mode: 2
-    yawAngle: -90
-    lookAtTarget: {fileID: 0}
-    resetPitch: 1
-    pitchAngle: 0
-  dormitoryDoor: 0
-  canInteract: 0
-  stitches: {fileID: 0}
-  bookPuzzle: {fileID: 0}
-  LetterPuzzleIsCompleted: 0
   references:
     version: 2
     RefIds: []
@@ -36145,7 +36174,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 1000
-  field of view: 50
+  field of view: 58
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -38903,7 +38932,8 @@ PrefabInstance:
       value: -0.060000118
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6895940285264731557, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3164590498390390166, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
       insertIndex: 2
@@ -39209,6 +39239,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: textBox
+      value: 
+      objectReference: {fileID: 1566463102}
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: nameText
+      value: 
+      objectReference: {fileID: 1566463101}
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: textBoxParent
+      value: 
+      objectReference: {fileID: 1566463098}
+    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
+      propertyPath: characterSprite
+      value: 
+      objectReference: {fileID: 1566463100}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.134
@@ -39223,7 +39269,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9063078
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalRotation.x
@@ -39231,7 +39277,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.42261827
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalRotation.z
@@ -39243,7 +39289,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 50
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3357840122881265088, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -39285,22 +39331,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PLAYER
       objectReference: {fileID: 0}
-    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      propertyPath: textBox
-      value: 
-      objectReference: {fileID: 1566463102}
-    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 1566463101}
-    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      propertyPath: textBoxParent
-      value: 
-      objectReference: {fileID: 1566463098}
-    - target: {fileID: 2921517136171814632, guid: eeab95f2a7ba61243a1cf4f31b060301, type: 3}
-      propertyPath: characterSprite
-      value: 
-      objectReference: {fileID: 1566463100}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
