@@ -15,15 +15,11 @@ MonoBehaviour:
   m_LocaleId:
     m_Code: es-ES
   m_SharedData: {fileID: 11400000, guid: 01b364b9ea7359b46a97b7f02e8c79d1, type: 2}
-  - m_Id: 15257149314580502
-    m_Localized: "¿Me preguntaba si ella también echaba de menos a sus padres?"
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_TableData:
   - m_Id: 64436446339072
-    m_Localized: "\u00bfPor qu\u00e9 hay tanta papel por el suelo?"
+    m_Localized: "\xBFPor qu\xE9 hay tanta papel por el suelo?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436731551744
@@ -31,15 +27,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746048
-    m_Localized: "Parece una carta. Me pregunto que pondr\u00e1"
+    m_Localized: "Parece una carta. Me pregunto que pondr\xE1"
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746049
-    m_Localized: "Tendr\u00eda que encontrar el resto"
+    m_Localized: "Tendr\xEDa que encontrar el resto"
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940352
-    m_Localized: "Creo que tengo todas las piezas, las deber\u00eda pegar en alg\u00fan sitio... \u00bfD\u00f3nde?"
+    m_Localized: "Creo que tengo todas las piezas, las deber\xEDa pegar en alg\xFAn sitio... \xBFD\xF3nde?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940353
@@ -47,67 +43,67 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89714870624256
-    m_Localized: "Esta es una parte de mi vestido, pero est\u00e1 rota"
+    m_Localized: "Esta es una parte de mi vestido, pero est\xE1 rota"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979328
-    m_Localized: "Otra parte, deber\u00eda coserla en la cama"
+    m_Localized: "Otra parte, deber\xEDa coserla en la cama"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979329
-    m_Localized: "Otra m\u00e1s"
+    m_Localized: "Otra m\xE1s"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979330
-    m_Localized: "Hola Sahka, \u00bfquieres salir a escondidas esta noche?"
+    m_Localized: "Hola Sahka, no me hab\xEDa dado cuenta hasta ahora, pero se siente un poco solitario ser el \xFAnico sami de Lule aqu\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979331
-    m_Localized: "Hola Juhan, por supuesto."
+    m_Localized: "Vamos Juhan, aqu\xED tienes amigos."
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979332
-    m_Localized: "Perfecto, te veo a las 11 p. m. en la puerta exterior"
+    m_Localized: "Lo s\xE9. Es solo que destaco vestido como un sami de Lule, igual que mi mam\xE1."
     m_Metadata:
       m_Items: []
   - m_Id: 92348742541312
-    m_Localized: "Necesito m\u00e1s partes del vestido"
+    m_Localized: "Necesito m\xE1s partes del vestido"
     m_Metadata:
       m_Items: []
   - m_Id: 92348834816000
-    m_Localized: "Finalmente, lo cos\u00ed con \u00e9xito"
+    m_Localized: "Finalmente, lo cos\xED con \xE9xito"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679362383872
-    m_Localized: "En casa siempre arregl\u00e1bamos nuestras cosas"
+    m_Localized: "En casa siempre arregl\xE1bamos nuestras cosas"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407296
-    m_Localized: "Mi madre siempre cos\u00eda mi ropa"
+    m_Localized: "Mi madre siempre cos\xEDa mi ropa"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407297
-    m_Localized: "Me dio mi propio costurero cuando empec\u00e9 la escuela"
+    m_Localized: "Me dio mi propio costurero cuando empec\xE9 la escuela"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407298
-    m_Localized: "Siempre arreglaba la ropa de Juh\u00e1n"
+    m_Localized: "Siempre arreglaba la ropa de Juh\xE1n"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407299
-    m_Localized: "El verano antes de empezar la escuela. Ten\u00eda muchas ganas de hablar bien noruego.."
+    m_Localized: "El verano antes de empezar la escuela. Ten\xEDa muchas ganas de hablar bien noruego.."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407300
-    m_Localized: "A mi padre le preocupaba si el personal de aqu\u00ed siquiera hablaba sami.."
+    m_Localized: "A mi padre le preocupaba si el personal de aqu\xED siquiera hablaba sami.."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407301
-    m_Localized: "As\u00ed que me dieron muchos libros para ayudarme a aprender."
+    m_Localized: "As\xED que me dieron muchos libros para ayudarme a aprender."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407302
-    m_Localized: "Al principio fue muy dif\u00edcil, pero me los le\u00ed todos"
+    m_Localized: "Al principio fue muy dif\xEDcil, pero me los le\xED todos"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407303
@@ -115,19 +111,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407304
-    m_Localized: "Nunca antes hab\u00eda estado lejos de mi familia, as\u00ed que estaba muy asustada."
+    m_Localized: "Nunca antes hab\xEDa estado lejos de mi familia, as\xED que estaba muy asustada."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407305
-    m_Localized: "Mis padres tuvieron que ahorrar para que nos hicieran la foto. No sol\u00eda ser tan com\u00fan."
+    m_Localized: "Mis padres tuvieron que ahorrar para que nos hicieran la foto. No sol\xEDa ser tan com\xFAn."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407306
-    m_Localized: "Tener la foto aqu\u00ed me ayudaba a sentirme un poco m\u00e1s cerca de ellos."
+    m_Localized: "Tener la foto aqu\xED me ayudaba a sentirme un poco m\xE1s cerca de ellos."
     m_Metadata:
       m_Items: []
   - m_Id: 7312168235999232
-    m_Localized: "\u00a1Ah, aqu\u00ed es donde dej\u00e9 mi bolso!"
+    m_Localized: "\xA1Ah, aqu\xED es donde dej\xE9 mi bolso!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354304
@@ -135,15 +131,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354305
-    m_Localized: "A\u00fan tengo esto colgado en mi armario,"
+    m_Localized: "A\xFAn tengo esto colgado en mi armario,"
     m_Metadata:
       m_Items: []
   - m_Id: 7437103604342784
-    m_Localized: "No deb\u00eda hacerlo, pero lo usaba para todo, as\u00ed que est\u00e1 muy desgastado."
+    m_Localized: "No deb\xEDa hacerlo, pero lo usaba para todo, as\xED que est\xE1 muy desgastado."
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354306
-    m_Localized: "\u00a1Mi gievrie!"
+    m_Localized: "\xA1Mi gievrie!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354307
@@ -151,39 +147,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354308
-    m_Localized: "Su padre le ense\u00f1\u00f3 a hacerlos, y quer\u00eda que lo llevara conmigo."
+    m_Localized: "Su padre le ense\xF1\xF3 a hacerlos, y quer\xEDa que lo llevara conmigo."
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498496
-    m_Localized: "Mi familia era cristiana, como la mayor\u00eda de los dem\u00e1s samis, pero mi bisabuelo se esforzaba por preservar la cultura antigua."
+    m_Localized: "Mi familia era cristiana, como la mayor\xEDa de los dem\xE1s samis, pero mi bisabuelo se esforzaba por preservar la cultura antigua."
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498497
-    m_Localized: "Nunca aprend\u00ed a usarlo, pero lo guardaba en mi c\u00f3moda para sentirme m\u00e1s cerca de \u00e9l."
+    m_Localized: "Nunca aprend\xED a usarlo, pero lo guardaba en mi c\xF3moda para sentirme m\xE1s cerca de \xE9l."
     m_Metadata:
       m_Items: []
   - m_Id: 7318216187486208
-    m_Localized: "Las chicas con las que viv\u00eda eran muy amables, as\u00ed que me adapt\u00e9 r\u00e1pido."
+    m_Localized: "Las chicas con las que viv\xEDa eran muy amables, as\xED que me adapt\xE9 r\xE1pido."
     m_Metadata:
       m_Items: []
   - m_Id: 6188899541884928
-    m_Localized: "Dialogo de progresi\u00f3n"
+    m_Localized: "Dialogo de progresi\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498498
-    m_Localized: "Est\u00e1bamos un poco apretadas con seis chicas en una habitaci\u00f3n."
+    m_Localized: "Est\xE1bamos un poco apretadas con seis chicas en una habitaci\xF3n."
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692800
-    m_Localized: "No ten\u00edamos tantas cosas, as\u00ed que nos las arreglamos."
+    m_Localized: "No ten\xEDamos tantas cosas, as\xED que nos las arreglamos."
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692801
-    m_Localized: "Sol\u00edamos hacer fuertes con todas nuestras almohadas y mantas por la noche; son uno de mis recuerdos favoritos de aqu\u00ed."
+    m_Localized: "Sol\xEDamos hacer fuertes con todas nuestras almohadas y mantas por la noche; son uno de mis recuerdos favoritos de aqu\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692802
-    m_Localized: "Siempre pod\u00eda o\u00edr a mi mejor amigo Juhan hablar con su amigo al final del pasillo."
+    m_Localized: "Siempre pod\xEDa o\xEDr a mi mejor amigo Juhan hablar con su amigo al final del pasillo."
     m_Metadata:
       m_Items: []
   - m_Id: 7464117669371904
@@ -191,63 +187,63 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608000
-    m_Localized: "Sol\u00eda admirar mucho a la chica que dorm\u00eda aqu\u00ed."
+    m_Localized: "Sol\xEDa admirar mucho a la chica que dorm\xEDa aqu\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608001
-    m_Localized: "Siempre estaba tramando algo divertido, me parec\u00eda la chica m\u00e1s genial de aqu\u00ed."
+    m_Localized: "Siempre estaba tramando algo divertido, me parec\xEDa la chica m\xE1s genial de aqu\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608002
-    m_Localized: "Recuerdo una vez que espiamos a la se\u00f1orita Berg durante dos horas antes de que se diera cuenta."
+    m_Localized: "Recuerdo una vez que espiamos a la se\xF1orita Berg durante dos horas antes de que se diera cuenta."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608003
-    m_Localized: "Esta cama pertenec\u00eda a una chica llamada S\u00f6\u00f6fe."
+    m_Localized: "Esta cama pertenec\xEDa a una chica llamada S\xF6\xF6fe."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608004
-    m_Localized: "Era una de mis amigas m\u00e1s cercanas en la escuela."
+    m_Localized: "Era una de mis amigas m\xE1s cercanas en la escuela."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608005
-    m_Localized: "Sol\u00edamos quedarnos despiertas hablando todas las noches."
+    m_Localized: "Sol\xEDamos quedarnos despiertas hablando todas las noches."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190912
-    m_Localized: "Me gustaba especialmente escuchar cosas sobre su familia, me hac\u00eda sentir m\u00e1s cerca de mis padres."
+    m_Localized: "Me gustaba especialmente escuchar cosas sobre su familia, me hac\xEDa sentir m\xE1s cerca de mis padres."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190913
-    m_Localized: "La hermana gemela de Marja ten\u00eda esta cama."
+    m_Localized: "La hermana gemela de Marja ten\xEDa esta cama."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190914
-    m_Localized: "Tra\u00eda juegos para que jug\u00e1ramos."
+    m_Localized: "Tra\xEDa juegos para que jug\xE1ramos."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190915
-    m_Localized: "No la conoc\u00eda tan bien como a Marja, pero siempre era muy simp\u00e1tica."
+    m_Localized: "No la conoc\xEDa tan bien como a Marja, pero siempre era muy simp\xE1tica."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190916
-    m_Localized: "Sol\u00eda ser muy buena amiga de esta chica tambi\u00e9n."
+    m_Localized: "Sol\xEDa ser muy buena amiga de esta chica tambi\xE9n."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190917
-    m_Localized: "Nos sent\u00e1bamos juntas en todas las clases."
+    m_Localized: "Nos sent\xE1bamos juntas en todas las clases."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190918
-    m_Localized: "\u00a1Ella tambi\u00e9n era una sami de renos!"
+    m_Localized: "\xA1Ella tambi\xE9n era una sami de renos!"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190919
-    m_Localized: "\u00bfCreo que se llamaba Marja?"
+    m_Localized: "\xBFCreo que se llamaba Marja?"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190920
-    m_Localized: "Esta chica era muy callada, realmente no llegu\u00e9 a conocerla."
+    m_Localized: "Esta chica era muy callada, realmente no llegu\xE9 a conocerla."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190921
@@ -255,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190922
-    m_Localized: "Si mal no recuerdo, quer\u00eda ser escritora."
+    m_Localized: "Si mal no recuerdo, quer\xEDa ser escritora."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190923
@@ -263,279 +259,219 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190924
-    m_Localized: "Los padres de S\u00f6\u00f6fe no viv\u00edan muy lejos, as\u00ed que pod\u00eda ir a casa algunos fines de semana."
+    m_Localized: "Los padres de S\xF6\xF6fe no viv\xEDan muy lejos, as\xED que pod\xEDa ir a casa algunos fines de semana."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190925
-    m_Localized: "El resto de las chicas ten\u00edamos un poco de envidia de eso, pero siempre nos tra\u00eda algo."
+    m_Localized: "El resto de las chicas ten\xEDamos un poco de envidia de eso, pero siempre nos tra\xEDa algo."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190926
-    m_Localized: "Siempre ten\u00eda su mu\u00f1eca cerca cuando dorm\u00eda."
+    m_Localized: "Siempre ten\xEDa su mu\xF1eca cerca cuando dorm\xEDa."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190927
-    m_Localized: "Creo que esto pertenec\u00eda a una de las gemelas; ten\u00eda sentido ya que pastoreaban renos."
+    m_Localized: "Creo que esto pertenec\xEDa a una de las gemelas; ten\xEDa sentido ya que pastoreaban renos."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190928
-    m_Localized: "Sol\u00eda estar escondido en una c\u00f3moda, la se\u00f1orita Berg nunca les habr\u00eda dejado conservarlo."
+    m_Localized: "Sol\xEDa estar escondido en una c\xF3moda, la se\xF1orita Berg nunca les habr\xEDa dejado conservarlo."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190929
-    m_Localized: "A veces hac\u00edamos estos fuera."
+    m_Localized: "A veces hac\xEDamos estos fuera."
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190930
-    m_Localized: "Hicimos una colecci\u00f3n entre todas y, cuando nos graduamos, se la regalamos a los ni\u00f1os m\u00e1s peque\u00f1os para que jugaran."
+    m_Localized: "Hicimos una colecci\xF3n entre todas y, cuando nos graduamos, se la regalamos a los ni\xF1os m\xE1s peque\xF1os para que jugaran."
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904
-    m_Localized: "\u00bfQu\u00e9 son estos libros, abuela? \u00bfPodemos leer uno?"
+    m_Localized: "\xBFQu\xE9 son estos libros, abuela? \xBFPodemos leer uno?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387905
-    m_Localized: "Ay no, cari\u00f1o, esos son mis viejos diarios; los escrib\u00ed cuando ten\u00eda tu edad."
+    m_Localized: "Oh, no, cari\xF1o, esos son mis viejos diarios; los escrib\xED cuando ten\xEDa tu edad."
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387906
-    m_Localized: "\u00bfTus diarios? \u00bfPodemos leerlos?"
+    m_Localized: "\xBFTus diarios? \xBFPodemos leerlos?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387907
-    m_Localized: "\u00bfNo lo s\u00e9? \u00bfPor qu\u00e9 no eliges un libro normal?"
+    m_Localized: "No lo s\xE9... \xBFPor qu\xE9 no eliges un libro normal?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387908
-    m_Localized: "\u00a1Por favor, abuela! \u00a1Quiero saber c\u00f3mo era tu escuela!"
+    m_Localized: "\xA1Por favor, abuela! \xA1\xA1Quiero saber c\xF3mo era tu escuela!!"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387909
-    m_Localized: "Bueno, est\u00e1 bien, ven aqu\u00ed y si\u00e9ntate. Puedo contarte mi historia."
+    m_Localized: "Est\xE1 bien, ven aqu\xED y si\xE9ntate. Te contar\xE9 mi historia."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962187034624
-    m_Localized: "Espera, \u00bfno estabas en casa? No me imagino estar tan lejos de casa tanto tiempo."
+    m_Localized: "Espera, \xBFno estabas en casa? No me imagino estar lejos de casa tanto tiempo."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532096
-    m_Localized: "Estaba muy lejos. Antes de tener coches se tardaba un par de d\u00edas en viajar, y tambi\u00e9n ten\u00eda que volver caminando todo el camino."
+    m_Localized: "Estaba muy lejos. Antes de que tuvi\xE9ramos coches, el viaje tomaba un par de d\xEDas, y adem\xE1s ten\xEDa que volver caminando todo el camino a casa."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532104
-    m_Localized: "Yo nunca querr\u00eda caminar tan lejos."
+    m_Localized: Nunca quiero caminar tan lejos.
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532098
-    m_Localized: "Te vendr\u00eda bien, \u00bfsabes? Tampoco es que te falte energ\u00eda. Con tus piernecitas probablemente podr\u00edas ir y volver corriendo en un d\u00eda."
+    m_Localized: "Es bueno para ti, \xBFsabes? Tampoco es que te falte energ\xEDa. Tus piernitas probablemente podr\xEDan ir y volver corriendo en un d\xEDa."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532099
-    m_Localized: "\u00bfCrees que la gente sigue yendo caminando hasta all\u00ed, abuela?"
+    m_Localized: "\xBFCrees que la gente todav\xEDa camina hasta all\xE1, abuela?"
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532100
-    m_Localized: "Oh, no, esa escuela lleva cerrada bastante tiempo. Desde antes incluso de que t\u00fa nacieras."
+    m_Localized: Oh, no, esa escuela lleva cerrada un tiempo ya. Incluso desde antes de que nacieras.
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532101
-    m_Localized: "Pero \u00bfquieres que te cuente c\u00f3mo eran mis d\u00edas en la escuela? Eran un poco distintos de los tuyos ahora."
+    m_Localized: "Pero, \xBFquieres escuchar c\xF3mo eran mis d\xEDas de escuela? Son un poco diferentes a los tuyos ahora."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532102
-    m_Localized: "\u00a1Oh, s\u00ed! \u00bfC\u00f3mo era tu profesor? Nuestro profesor es muy divertido y amable. Me ayuda con las matem\u00e1ticas cuando no las entiendo."
+    m_Localized: "\xA1Oh, s\xED! \xBFC\xF3mo era tu profesor? Nuestro profesor es muy divertido y amable. Me ayuda con las matem\xE1ticas cuando no las entiendo."
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580480
-    m_Localized: "Espera, \u00bfno pudiste aprender sobre los s\u00e1mi? Es como cuando nosotros aprendemos noruego, \u00bfno?"
+    m_Localized: "Espera, \xBFno pudiste aprender sobre el sami? Es como cuando nosotros aprendemos noruego, \xBFno?"
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580481
-    m_Localized: "Bueno, los tiempos eran diferentes entonces. Los s\u00e1mi somos una minor\u00eda aqu\u00ed, especialmente los del sur. Hay una raz\u00f3n por la que t\u00fa y tu padre no lo habl\u00e1is."
+    m_Localized: "Bueno, los tiempos eran diferentes en aquel entonces. Los sami son una minor\xEDa aqu\xED, especialmente los sami del sur. Hay una raz\xF3n por la que t\xFA y tu pap\xE1 no lo hablan."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532097
-    m_Localized: "Pero sigo siendo s\u00e1mi, \u00bfverdad, abuela?"
+    m_Localized: "Pero sigo siendo sami, \xBFverdad, abuela?"
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580482
-    m_Localized: "Claro que s\u00ed, cari\u00f1o. Simplemente no quer\u00eda que tu padre pasara por lo que yo pas\u00e9 a tu edad."
+    m_Localized: "Por supuesto que s\xED, cari\xF1o. Simplemente no quer\xEDa que tu pap\xE1 pasara por lo que yo pas\xE9 cuando ten\xEDa tu edad."
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580483
-    m_Localized: "\u00bfY por qu\u00e9 no me cuentas un poco c\u00f3mo te ha ido \u00faltimamente en la escuela? Tu padre me dijo que el profesor te felicit\u00f3 por un examen de matem\u00e1ticas, \u00bfno es as\u00ed?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580501
-    m_Localized: "Pero ahora creo que ya es hora de dormir; se est\u00e1 haciendo tarde y ya sabes lo estricto que es tu padre con la hora de acostarse."
+    m_Localized: "Pero ahora creo que es hora de dormir, se est\xE1 haciendo tarde y ya sabes lo estricto que es tu pap\xE1 con la hora de acostarse."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650632
-    m_Localized: "Todav\u00eda me dan pena aquellos ni\u00f1os. No les pon\u00eda nada m\u00e1s f\u00e1cil aprender."
+    m_Localized: "Todav\xEDa me dan l\xE1stima esos ni\xF1os. No les hizo nada m\xE1s f\xE1cil aprender."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650633
-    m_Localized: "Los profesores no dejaban de rega\u00f1ar a los ni\u00f1os de atr\u00e1s por sacar malas notas."
+    m_Localized: "Los profesores no dejaban de molestar a los ni\xF1os de atr\xE1s por no hacerlo bien."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650634
-    m_Localized: "El s\u00e1mi y el noruego se parecen extra\u00f1amente por escrito. As\u00ed que leer noruego siempre se sent\u00eda un poco raro, como si lo entendieras sin entenderlo."
+    m_Localized: "El s\xE1mi y el noruego son extra\xF1amente parecidos por escrito. As\xED que leer noruego siempre se sent\xEDa algo raro, como si lo entendieras sin llegar a entenderlo."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650635
-    m_Localized: "En mi primer a\u00f1o en la escuela a veces miraba por la ventana, distra\u00edda, pensando en mi mam\u00e1 y mi pap\u00e1."
+    m_Localized: "En mi primer a\xF1o en la escuela, a veces me sentaba a mirar por la ventana y me quedaba pensando en mi mam\xE1 y mi pap\xE1."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650636
-    m_Localized: "Aprend\u00ed bastante r\u00e1pido que ten\u00eda que prestar atenci\u00f3n a la clase."
+    m_Localized: "Aprend\xED bastante r\xE1pido que deb\xEDa concentrarme en la clase."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650637
-    m_Localized: "Ay, tus bisabuelos te habr\u00edan ense\u00f1ado tantas cosas divertidas. \u00bfAlguna vez te cont\u00f3 tu padre cu\u00e1ntos renos ten\u00edan?"
+    m_Localized: "Oh, tus bisabuelos te habr\xEDan ense\xF1ado cosas muy divertidas. \xBFTu pap\xE1 te cont\xF3 alguna vez cu\xE1ntos renos ten\xEDan?"
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233536
-    m_Localized: "Fue muy divertido cuando era ni\u00f1a salir a viajar con la manada durante todo el a\u00f1o."
+    m_Localized: "Era muy divertido cuando estaba creciendo, salir y viajar con la manada durante todo el a\xF1o."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233537
-    m_Localized: "No fue hasta m\u00e1s tarde en mi vida cuando descubr\u00ed las normas sobre los castigos. Aun as\u00ed, el profesor siempre ten\u00eda una regla a mano."
+    m_Localized: "No fue hasta m\xE1s adelante en mi vida cuando me enter\xE9 de las normas sobre medidas disciplinarias. Aun as\xED, el profesor siempre ten\xEDa una regla a mano."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233538
-    m_Localized: "Que nos obligaran a dejar los cuencos vac\u00edos se sent\u00eda casi tan mal como pasar hambre."
+    m_Localized: "Que nos obligaran a vaciar los platos, sinceramente, se sent\xEDa casi tan mal como pasar hambre."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233539
-    m_Localized: "Era bonito poder salir y simplemente correr por el campo. Era de las pocas cosas que se sent\u00edan como en casa."
+    m_Localized: "Era agradable poder salir y simplemente correr por el campo. Era una de las pocas cosas que se sent\xEDan como en casa."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233540
-    m_Localized: "Siempre se o\u00eda alg\u00fan ruido tras estas puertas por la ma\u00f1ana, aunque durante sus clases hab\u00eda un silencio sepulcral."
+    m_Localized: "Siempre sal\xEDa alg\xFAn tipo de ruido de estas puertas por la ma\xF1ana, aunque durante las clases hab\xEDa un silencio sepulcral."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233541
-    m_Localized: "Siempre me preocupaba un poco c\u00f3mo le ir\u00eda a Juh\u00e1n en sus clases. A veces le ayudaba a practicar despu\u00e9s de clase."
+    m_Localized: "Siempre me preocupaba un poco c\xF3mo le iba a Juh\xE1n en sus clases. A veces le ayudaba a practicar despu\xE9s de la escuela."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233542
-    m_Localized: "Sol\u00eda practicar noruego con Marja y su gemela. Todas nos sent\u00e1bamos delante y a veces tambi\u00e9n ayud\u00e1bamos a las otras chicas de nuestra habitaci\u00f3n."
+    m_Localized: "Sol\xEDa practicar noruego con Marja y su hermana gemela. Todas nos sent\xE1bamos delante. A veces tambi\xE9n ayud\xE1bamos a las otras chicas de nuestra habitaci\xF3n."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233543
-    m_Localized: "Cierto, aqu\u00ed es donde sol\u00eda sentarse la hermana gemela de Marja. Levantaba la mano muy a menudo para responder preguntas."
+    m_Localized: "Cierto, aqu\xED es donde se sentaba la gemela de Marja. Sol\xEDa levantar la mano muy a menudo para responder preguntas."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233544
-    m_Localized: "Se comportaba de forma tan distinta en clase; era extra\u00f1o ver a esa chica tan extrovertida callada casi todo el tiempo."
+    m_Localized: Se comportaba de forma muy distinta en clase; costaba creer que aquella chica tan extrovertida estuviera completamente callada gran parte del tiempo.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233545
-    m_Localized: "Esta chica tambi\u00e9n estaba en nuestra habitaci\u00f3n, aunque no recuerdo mucho sobre ella. Supongo que no lo llev\u00f3 muy bien."
+    m_Localized: "Esta chica tambi\xE9n estaba en nuestra habitaci\xF3n, no recuerdo mucho sobre ella. Supongo que no se lo tom\xF3 muy bien."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233546
-    m_Localized: "S\u00f6\u00f6fe siempre estaba de tan buen humor. Por muy desanimadas que nos dejaran las clases, ella siempre nos ayudaba a mantener el \u00e1nimo alto."
+    m_Localized: "S\xF6\xF6fe siempre estaba de muy buen humor, sin importar lo abatidos que sali\xE9ramos de clase. Incluso cuando no le iba bien, siempre nos ayudaba a mantener el \xE1nimo."
     m_Metadata:
       m_Items: []
   - m_Id: 10185832686067712
-    m_Localized: "Espera... aqu\u00ed est\u00e1 el peri\u00f3dico de hoy, y justo al lado hay una carta de la profesora sobre la misma noticia."
+    m_Localized: "Espera... aqu\xED est\xE1 el peri\xF3dico de hoy, y justo al lado hay una carta de la profesora sobre la misma noticia."
     m_Metadata:
       m_Items: []
   - m_Id: 10185832782536704
-    m_Localized: "\u00a1Ha modificado toda la historia para mentir! Tengo que seleccionar cada mentira de su carta y desmentirla con la noticia real del peri\u00f3dico."
+    m_Localized: "\xA1Ha modificado toda la historia para mentir! Tengo que seleccionar cada mentira de su carta y desmentirla con la noticia real del peri\xF3dico."
     m_Metadata:
       m_Items: []
   - m_Id: 10185832782536705
-    m_Localized: "Ya est\u00e1n todas. Cada mentira de la carta de la profesora ha quedado desmentida frente a la noticia del peri\u00f3dico."
+    m_Localized: "Ya est\xE1n todas. Cada mentira de la carta de la profesora ha quedado desmentida frente a la noticia del peri\xF3dico."
     m_Metadata:
       m_Items: []
   - m_Id: 10185832782536706
-    m_Localized: "Ahora cualquiera que lea ambos documentos ver\u00e1 la verdad sobre lo que ocurre en la escuela."
+    m_Localized: "Ahora cualquiera que lea ambos documentos ver\xE1 la verdad sobre lo que ocurre en la escuela."
     m_Metadata:
       m_Items: []
   - m_Id: 10236535626440704
-    m_Localized: "Esta nota tiene escrita nuestra oraci\u00f3n de la tarde, pero le faltan varias palabras."
+    m_Localized: "Esta nota tiene escrita nuestra oraci\xF3n de la tarde, pero le faltan varias palabras."
     m_Metadata:
       m_Items: []
   - m_Id: 10236535743881216
-    m_Localized: "Las palabras que me vienen a la mente est\u00e1n en s\u00e1mi... Si me concentro en cada una, puedo recordar su significado y completar la nota."
+    m_Localized: "Las palabras que me vienen a la mente est\xE1n en s\xE1mi... Si me concentro en cada una, puedo recordar su significado y completar la nota."
     m_Metadata:
       m_Items: []
   - m_Id: 10236535743881217
-    m_Localized: "Todav\u00eda recuerdo cada palabra en s\u00e1mi, aunque nos obliguen a recitarla en noruego todos los d\u00edas."
+    m_Localized: "Todav\xEDa recuerdo cada palabra en s\xE1mi, aunque nos obliguen a recitarla en noruego todos los d\xEDas."
     m_Metadata:
       m_Items: []
   - m_Id: 10236535743881218
-    m_Localized: "Pueden quitarnos los libros, pero no pueden borrar nuestro idioma de nuestro coraz\u00f3n."
+    m_Localized: "Pueden quitarnos los libros, pero no pueden borrar nuestro idioma de nuestro coraz\xF3n."
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580484
-    m_Localized: "Casi est\u00e1, solo me quedan dos piezas del cintur\u00f3n por encontrar."
+    m_Localized: Missing
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580485
-    m_Localized: "Ya solo queda una pieza. Busca con atenci\u00f3n por la habitaci\u00f3n."
+  - m_Id: 16742819506855936
+    m_Localized: 
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580486
-    m_Localized: "\u00a1Creo que ya tengo todas las piezas! Es hora de coserlo todo en mi cama."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580487
-    m_Localized: "Ya est\u00e1 todo pegado de nuevo: puedo leer la carta entera en mi diario."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580488
-    m_Localized: "Mi cintur\u00f3n y mi vestido siguen rotos; deber\u00eda buscar las piezas por la habitaci\u00f3n."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580489
-    m_Localized: "Ya encontr\u00e9 algunas piezas del cintur\u00f3n, solo me faltan las dem\u00e1s para coserlo todo en la cama."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580490
-    m_Localized: "\u00a1Ahora que mi Gapta est\u00e1 arreglado, ya puedo volver a llevar esta bolsa en el cintur\u00f3n!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580491
-    m_Localized: "Ya termin\u00e9 de reconstruir la carta, ahora debo terminar de coser mi Gapta en la cama antes de irme."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580492
-    m_Localized: "Mi Gapta ya est\u00e1 arreglado, ahora solo me falta terminar de pegar la carta en mi diario antes de irme."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580493
-    m_Localized: "\u00a1Recuerda, a las 11 en la puerta exterior! Termina de arreglar tus cosas primero para que nadie sospeche."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580494
-    m_Localized: "Tu Gapta ha quedado genial y ya est\u00e1s lista. \u00a1Nos vemos en la puerta exterior!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580495
-    m_Localized: "Sol\u00eda sentarme aqu\u00ed mismo, en mitad de la clase. Deber\u00eda revisar la carta del peri\u00f3dico de la profesora y completar la nota de la oraci\u00f3n s\u00e1mi."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580496
-    m_Localized: "Bien, ya desment\u00ed las mentiras frente al peri\u00f3dico. Ahora solo me falta completar las palabras en s\u00e1mi de la nota de la oraci\u00f3n."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580497
-    m_Localized: "Record\u00e9 todas las palabras en s\u00e1mi de la oraci\u00f3n. Ahora tengo que desmentir la carta de la profesora junto al peri\u00f3dico."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580498
-    m_Localized: "Ambas verdades est\u00e1n claras ahora: nuestra lengua sigue viva en nosotros y las mentiras de esa carta han quedado expuestas. Es hora de seguir adelante."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580499
-    m_Localized: "Ya lo hemos descubierto todo en el aula. Es hora de dejar atr\u00e1s esta escuela."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580500
-    m_Localized: "Siempre nos ayud\u00e1bamos en silencio en estos pupitres cuando el profesor se daba la vuelta hacia la pizarra."
+  - m_Id: 16742819439747072
+    m_Localized: 
     m_Metadata:
       m_Items: []
   references:

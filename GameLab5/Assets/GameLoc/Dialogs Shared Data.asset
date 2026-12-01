@@ -359,10 +359,6 @@ MonoBehaviour:
     m_Key: cutscene.dialogue.5.3
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580501
-    m_Key: cutscene.dialogue.6.3
-    m_Metadata:
-      m_Items: []
   - m_Id: 11659606266650632
     m_Key: student.desk.3.1
     m_Metadata:
@@ -467,72 +463,12 @@ MonoBehaviour:
     m_Key: kofte.dorm.4
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580485
-    m_Key: kofte.dorm.5
+  - m_Id: 16742819439747072
+    m_Key: cutcene.dialogue
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580486
-    m_Key: kofte.dorm.6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580487
-    m_Key: letter.puzzle.complete
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580488
-    m_Key: pouch.dorm.none
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580489
-    m_Key: pouch.dorm.partial
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580490
-    m_Key: pouch.dorm.complete
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580491
-    m_Key: bedroom.door.need_gapta
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580492
-    m_Key: bedroom.door.need_letter
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580493
-    m_Key: juhan.conversation.followup
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580494
-    m_Key: juhan.conversation.ready
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580495
-    m_Key: classroom.middledesk.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580496
-    m_Key: classroom.middledesk.1_fact
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580497
-    m_Key: classroom.middledesk.1_note
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580498
-    m_Key: classroom.middledesk.2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580499
-    m_Key: classroom.door.all_done
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580500
-    m_Key: student.desk.friend
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580502
-    m_Key: girls.doll.2
+  - m_Id: 16742819506855936
+    m_Key: punishment.room
     m_Metadata:
       m_Items: []
   m_Metadata:

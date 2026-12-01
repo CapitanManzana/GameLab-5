@@ -10647,7 +10647,7 @@ MonoBehaviour:
   _dialogID: window.classroom
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795744
+    rid: 3871462939421310998
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -10666,12 +10666,36 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795744
+    - rid: 3871462939421310998
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
-        locID: temp
-        speaker: Unknown
-        nextLocID: NONE
+        locID: window.classroom.1
+        speaker: Old Sahka
+        nextLocID: window.classroom.2
+        next:
+          rid: 3871462939421310999
+    - rid: 3871462939421310999
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: window.classroom.2
+        speaker: Old Sahka
+        nextLocID: window.classroom.3
+        next:
+          rid: 3871462939421311000
+    - rid: 3871462939421311000
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: window.classroom.3
+        speaker: Old Sahka
+        nextLocID: window.classroom.4
+        next:
+          rid: 3871462939421311001
+    - rid: 3871462939421311001
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: window.classroom.4
+        speaker: Old Sahka
+        nextLocID: 
         next:
           rid: -2
 --- !u!114 &558184081
@@ -13617,7 +13641,7 @@ MonoBehaviour:
   _dialogID: student.desk.4.2
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795733
+    rid: 3871462939421311012
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -13636,11 +13660,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795733
+    - rid: 3871462939421311012
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: desk.4.2
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -14034,7 +14058,7 @@ MonoBehaviour:
   _dialogID: student.desk.2.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795738
+    rid: 3871462939421311002
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -14053,11 +14077,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795738
+    - rid: 3871462939421311002
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: desk.2.3
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -16935,7 +16959,7 @@ MonoBehaviour:
   _dialogID: window.classroom
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795743
+    rid: 3871462939421310986
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -16954,12 +16978,36 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795743
+    - rid: 3871462939421310986
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
-        locID: temp
-        speaker: Unknown
-        nextLocID: NONE
+        locID: window.classroom.1
+        speaker: Old Sahka
+        nextLocID: window.classroom.2
+        next:
+          rid: 3871462939421310987
+    - rid: 3871462939421310987
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: window.classroom.2
+        speaker: Old Sahka
+        nextLocID: window.classroom.3
+        next:
+          rid: 3871462939421310988
+    - rid: 3871462939421310988
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: window.classroom.3
+        speaker: Old Sahka
+        nextLocID: window.classroom.4
+        next:
+          rid: 3871462939421310989
+    - rid: 3871462939421310989
+      type: {class: DialogData, ns: , asm: Assembly-CSharp}
+      data:
+        locID: window.classroom.4
+        speaker: Old Sahka
+        nextLocID: 
         next:
           rid: -2
 --- !u!114 &817395601
@@ -17269,7 +17317,7 @@ MonoBehaviour:
   _dialogID: Student.desk.0.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795715
+    rid: 3871462939421310994
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -17288,11 +17336,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795715
+    - rid: 3871462939421310994
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: desk.0.3
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -24777,7 +24825,7 @@ MonoBehaviour:
   _dialogID: window.classroom
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795729
+    rid: 3871462939421311013
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -24796,35 +24844,35 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795729
+    - rid: 3871462939421311013
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: window.classroom.2
         next:
-          rid: 5110897815849795730
-    - rid: 5110897815849795730
+          rid: 3871462939421311014
+    - rid: 3871462939421311014
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.2
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: window.classroom.3
         next:
-          rid: 5110897815849795731
-    - rid: 5110897815849795731
+          rid: 3871462939421311015
+    - rid: 3871462939421311015
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.3
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: window.classroom.4
         next:
-          rid: 5110897815849795732
-    - rid: 5110897815849795732
+          rid: 3871462939421311016
+    - rid: 3871462939421311016
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.4
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -28842,15 +28890,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogID
-      value: morerooms.door
+      value: punishment.room
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _dialogData
-      value: 5110897815849795706
+      value: 3871462939421310984
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: _triggerOnEnter
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[3871462939421310984]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: 'managedReferences[3871462939421310985]'
+      value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[5110897588189528170]'
@@ -28871,6 +28927,14 @@ PrefabInstance:
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: 'managedReferences[7034523026218549248]'
       value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310984].next
+      value: 3871462939421310985
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310985].next
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].next
@@ -28897,6 +28961,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310984].locID
+      value: morerooms.door.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310985].locID
+      value: morerooms.door2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].locID
       value: temp
       objectReference: {fileID: 0}
@@ -28917,6 +28989,14 @@ PrefabInstance:
       value: temp
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310984].speaker
+      value: Old Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310985].speaker
+      value: Old Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].speaker
       value: Unknown
       objectReference: {fileID: 0}
@@ -28935,6 +29015,14 @@ PrefabInstance:
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[7034523026218549248].speaker
       value: Unknown
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310984].nextLocID
+      value: morerooms.door2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
+      propertyPath: managedReferences[3871462939421310985].nextLocID
+      value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 5821948172651478291, guid: e0ac54258bb4906428f1e9b81a0b7900, type: 3}
       propertyPath: managedReferences[5110897588189528170].nextLocID
@@ -31151,7 +31239,7 @@ MonoBehaviour:
   _dialogID: student.desk.6.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795734
+    rid: 3871462939421310995
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -31170,11 +31258,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795734
+    - rid: 3871462939421310995
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: desk.6.3
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -31476,7 +31564,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: _dialogData
-      value: 5110897815849795713
+      value: 3871462939421310982
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[3871462939421310982]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[3871462939421310983]'
+      value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: 'managedReferences[5110897588189528171]'
@@ -31519,6 +31615,14 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310982].next
+      value: 3871462939421310983
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310983].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528171].next
       value: 5110897588189528172
       objectReference: {fileID: 0}
@@ -31557,6 +31661,14 @@ PrefabInstance:
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[7034523026218549254].next
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310982].locID
+      value: factcheck.puzzle.complete.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310983].locID
+      value: factcheck.puzzle.complete.2
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528171].locID
@@ -31599,6 +31711,14 @@ PrefabInstance:
       value: factcheck.puzzle.complete.2
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310982].speaker
+      value: YoungSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310983].speaker
+      value: YoungSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528171].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -31637,6 +31757,14 @@ PrefabInstance:
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[7034523026218549254].speaker
       value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310982].nextLocID
+      value: factcheck.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310983].nextLocID
+      value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 1969172006126560514, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528171].nextLocID
@@ -31696,7 +31824,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: _dialogData
-      value: 5110897815849795709
+      value: 3871462939421310980
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[3871462939421310980]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: 'managedReferences[3871462939421310981]'
+      value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: 'managedReferences[5110897588189528173]'
@@ -31739,6 +31875,14 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310980].next
+      value: 3871462939421310981
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310981].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528173].next
       value: 5110897588189528174
       objectReference: {fileID: 0}
@@ -31777,6 +31921,14 @@ PrefabInstance:
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[7034523026218549256].next
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310980].locID
+      value: factcheck.puzzle.intro.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310981].locID
+      value: factcheck.puzzle.intro.2
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528173].locID
@@ -31819,6 +31971,14 @@ PrefabInstance:
       value: factcheck.puzzle.intro.2
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310980].speaker
+      value: YoungSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310981].speaker
+      value: YoungSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528173].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -31857,6 +32017,14 @@ PrefabInstance:
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[7034523026218549256].speaker
       value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310980].nextLocID
+      value: factcheck.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
+      propertyPath: managedReferences[3871462939421310981].nextLocID
+      value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 2334992354218613196, guid: e4350f87b86d7f84794f1177d8b0b0d6, type: 3}
       propertyPath: managedReferences[5110897588189528173].nextLocID
@@ -33876,7 +34044,7 @@ MonoBehaviour:
   _dialogID: blackboard.item
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795719
+    rid: 3871462939421311011
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -33895,11 +34063,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795719
+    - rid: 3871462939421311011
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: blackboard.item.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2
@@ -35266,7 +35434,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: _dialogData
-      value: 5110897815849795711
+      value: 3871462939421310976
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[3871462939421310976]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[3871462939421310977]'
+      value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: 'managedReferences[5110897655968956524]'
@@ -35301,6 +35477,14 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310976].next
+      value: 3871462939421310977
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310977].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956524].next
       value: 5110897655968956525
       objectReference: {fileID: 0}
@@ -35331,6 +35515,14 @@ PrefabInstance:
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[7034523026218549250].next
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310976].locID
+      value: saminote.puzzle.intro.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310977].locID
+      value: saminote.puzzle.intro.2
       objectReference: {fileID: 0}
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956524].locID
@@ -35365,6 +35557,14 @@ PrefabInstance:
       value: saminote.puzzle.intro.2
       objectReference: {fileID: 0}
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310976].speaker
+      value: Old Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310977].speaker
+      value: Old Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956524].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -35395,6 +35595,14 @@ PrefabInstance:
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[7034523026218549250].speaker
       value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310976].nextLocID
+      value: saminote.puzzle.intro.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310977].nextLocID
+      value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 7468486227432821855, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956524].nextLocID
@@ -35458,7 +35666,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: _dialogData
-      value: 5110897815849795707
+      value: 3871462939421310978
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[3871462939421310978]'
+      value: Assembly-CSharp DialogData
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: 'managedReferences[3871462939421310979]'
+      value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: 'managedReferences[5110897655968956530]'
@@ -35493,6 +35709,14 @@ PrefabInstance:
       value: Assembly-CSharp DialogData
       objectReference: {fileID: 0}
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310978].next
+      value: 3871462939421310979
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310979].next
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956530].next
       value: 5110897655968956531
       objectReference: {fileID: 0}
@@ -35523,6 +35747,14 @@ PrefabInstance:
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[7034523026218549252].next
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310978].locID
+      value: saminote.puzzle.complete.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310979].locID
+      value: saminote.puzzle.complete.2
       objectReference: {fileID: 0}
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956530].locID
@@ -35557,6 +35789,14 @@ PrefabInstance:
       value: saminote.puzzle.complete.2
       objectReference: {fileID: 0}
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310978].speaker
+      value: Old Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310979].speaker
+      value: Old Sahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956530].speaker
       value: Sahka
       objectReference: {fileID: 0}
@@ -35587,6 +35827,14 @@ PrefabInstance:
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[7034523026218549252].speaker
       value: OldSahka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310978].nextLocID
+      value: saminote.puzzle.complete.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
+      propertyPath: managedReferences[3871462939421310979].nextLocID
+      value: NONE
       objectReference: {fileID: 0}
     - target: {fileID: 8575760371838322901, guid: 8ac92f3f21844714582fc42b73025d2c, type: 3}
       propertyPath: managedReferences[5110897655968956530].nextLocID
@@ -37513,7 +37761,7 @@ MonoBehaviour:
   _dialogID: teacher.podium
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795724
+    rid: 3871462939421311010
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -37532,11 +37780,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795724
+    - rid: 3871462939421311010
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: teacher.podium.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2
@@ -38461,7 +38709,7 @@ MonoBehaviour:
   _dialogID: morerooms.door
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795725
+    rid: 3871462939421310992
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -38480,19 +38728,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795725
+    - rid: 3871462939421310992
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: morerooms.door.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: morerooms.door2
         next:
-          rid: 5110897815849795726
-    - rid: 5110897815849795726
+          rid: 3871462939421310993
+    - rid: 3871462939421310993
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: morerooms.door2
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2
@@ -40442,7 +40690,7 @@ MonoBehaviour:
   _dialogID: student.desk.10.3
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795741
+    rid: 3871462939421311007
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -40461,20 +40709,12 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795741
+    - rid: 3871462939421311007
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: student.desk.3.1
-        speaker: OldSahka
-        nextLocID: student.desk.3.2
-        next:
-          rid: 5110897815849795742
-    - rid: 5110897815849795742
-      type: {class: DialogData, ns: , asm: Assembly-CSharp}
-      data:
-        locID: student.desk.3.2
-        speaker: OldSahka
-        nextLocID: 
+        speaker: Old Sahka
+        nextLocID: NONE
         next:
           rid: -2
 --- !u!114 &1906820536
@@ -41341,7 +41581,7 @@ MonoBehaviour:
   _dialogID: morerooms.door
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795736
+    rid: 3871462939421310990
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -41360,19 +41600,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795736
+    - rid: 3871462939421310990
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: morerooms.door.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: morerooms.door2
         next:
-          rid: 5110897815849795737
-    - rid: 5110897815849795737
+          rid: 3871462939421310991
+    - rid: 3871462939421310991
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: morerooms.door2
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2
@@ -43534,7 +43774,7 @@ MonoBehaviour:
   _dialogID: window.classroom
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795720
+    rid: 3871462939421311003
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -43553,35 +43793,35 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795720
+    - rid: 3871462939421311003
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: window.classroom.2
         next:
-          rid: 5110897815849795721
-    - rid: 5110897815849795721
+          rid: 3871462939421311004
+    - rid: 3871462939421311004
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.2
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: window.classroom.3
         next:
-          rid: 5110897815849795722
-    - rid: 5110897815849795722
+          rid: 3871462939421311005
+    - rid: 3871462939421311005
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.3
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: window.classroom.4
         next:
-          rid: 5110897815849795723
-    - rid: 5110897815849795723
+          rid: 3871462939421311006
+    - rid: 3871462939421311006
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: window.classroom.4
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -49437,7 +49677,7 @@ MonoBehaviour:
   _dialogID: student.desk.8.0
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795735
+    rid: 3871462939421311009
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -49456,11 +49696,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795735
+    - rid: 3871462939421311009
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: desk.8.0
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: 
         next:
           rid: -2
@@ -50001,7 +50241,7 @@ MonoBehaviour:
   _dialogID: morerooms.door
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795739
+    rid: 3871462939421310996
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -50020,19 +50260,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795739
+    - rid: 3871462939421310996
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: morerooms.door.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: morerooms.door2
         next:
-          rid: 5110897815849795740
-    - rid: 5110897815849795740
+          rid: 3871462939421310997
+    - rid: 3871462939421310997
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: morerooms.door2
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2
@@ -50058,7 +50298,7 @@ MonoBehaviour:
   _dialogID: foodhall.door
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795717
+    rid: 3871462939421311017
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -50077,11 +50317,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795717
+    - rid: 3871462939421311017
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: foodhall.door.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2
@@ -50107,7 +50347,7 @@ MonoBehaviour:
   _dialogID: outdoor.door
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 5110897815849795716
+    rid: 3871462939421311008
   _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
@@ -50126,11 +50366,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5110897815849795716
+    - rid: 3871462939421311008
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: outdoor.door.1
-        speaker: OldSahka
+        speaker: Old Sahka
         nextLocID: NONE
         next:
           rid: -2

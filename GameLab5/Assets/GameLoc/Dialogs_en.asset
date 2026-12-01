@@ -15,10 +15,6 @@ MonoBehaviour:
   m_LocaleId:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 01b364b9ea7359b46a97b7f02e8c79d1, type: 2}
-  - m_Id: 15257149314580502
-    m_Localized: "I wondered if she also missed her parents?"
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_TableData:
@@ -31,15 +27,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746048
-    m_Localized: It looks like a letter. I wonder what it says
+    m_Localized: It looks like a letter. I wonder what it says.
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746049
-    m_Localized: I should find the rest
+    m_Localized: I should find the rest.
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940352
-    m_Localized: "I think I have all the pieces now, maybe I can glue it back together somewhere?"
+    m_Localized: I think I have all the pieces now, maybe I can glue it back together somewhere?
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940353
@@ -47,43 +43,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89714870624256
-    m_Localized: "This is a part of my dress, but is broken"
+    m_Localized: This is a part of my dress, but it's broken.
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979328
-    m_Localized: "Another part, I should sew it on the bed"
+    m_Localized: Another part, I should sew it on the bed.
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979329
-    m_Localized: Another one
+    m_Localized: Another one.
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979330
-    m_Localized: "Hello Sahka, do you want to sneak out tonight?"
+    m_Localized: "Hi Sahka, It hasn\u2019t really struck me before now but, it feels kind of isolating being the only Lule sami here"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979331
-    m_Localized: "Hey Juhan, of course."
+    m_Localized: Come on Juhan, you've got friends here.
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979332
-    m_Localized: "Perfect, I will see you at 11 pm at the outside door"
+    m_Localized: I know. It's just i stand out dressed as a lulesame like my mom.
     m_Metadata:
       m_Items: []
   - m_Id: 92348742541312
-    m_Localized: I need more pieces of the dress
+    m_Localized: I need more pieces of the dress.
     m_Metadata:
       m_Items: []
   - m_Id: 92348834816000
-    m_Localized: "Finally, I sewed it successfully"
+    m_Localized: Finally, I sewed it successfully.
     m_Metadata:
       m_Items: []
   - m_Id: 5093679362383872
-    m_Localized: Back home we would always fix our stuff
+    m_Localized: Back home we would always fix our stuff.
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407296
-    m_Localized: My mom always sewed my clothes
+    m_Localized: My mom always sewed my clothes.
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407297
@@ -91,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407298
-    m_Localized: "I'd always fix Juh\u00e1ns clothes"
+    m_Localized: "I'd always fix Juh\xE1ns clothes"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407299
@@ -103,7 +99,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407301
-    m_Localized: so they gave me many books to help me learn.
+    m_Localized: So they gave me many books to help me learn.
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407302
@@ -115,11 +111,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407304
-    m_Localized: "I had never been away from my family before, so I was really scared."
+    m_Localized: I had never been away from my family before, so I was really scared.
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407305
-    m_Localized: "My parents had to save up to get our picture taken. It didn't use to be so common."
+    m_Localized: My parents had to save up to get our picture taken. It didn't use to be so common.
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407306
@@ -127,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7312168235999232
-    m_Localized: "Oh this is where I left my bag!"
+    m_Localized: Oh this is where I left my bag!
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354304
@@ -135,15 +131,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354305
-    m_Localized: "I still have this hanging in my closet,"
+    m_Localized: I still have this hanging in my closet,
     m_Metadata:
       m_Items: []
   - m_Id: 7437103604342784
-    m_Localized: "I wasn't supposed to, but I used to use it for everything so it's very worn"
+    m_Localized: I wasn't supposed to, but I used to use it for everything so it's very worn
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354306
-    m_Localized: "My gievrie!"
+    m_Localized: My gievrie!
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354307
@@ -151,19 +147,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354308
-    m_Localized: "His dad taught him how to make them, and he wanted me to have it with me"
+    m_Localized: His dad taught him how to make them, and he wanted me to have it with me
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498496
-    m_Localized: "My family was christian, as most other Samis, but my great grandpa worked to preserve old culture"
+    m_Localized: My family was christian, as most other Samis, but my great grandpa worked to preserve old culture
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498497
-    m_Localized: "I never learned how to use it, but I kept it in my dresser to feel closer to him"
+    m_Localized: I never learned how to use it, but I kept it in my dresser to feel closer to him
     m_Metadata:
       m_Items: []
   - m_Id: 7318216187486208
-    m_Localized: "The girls I lived with were very nice, so I settled in quickly"
+    m_Localized: The girls I lived with were very nice, so I settled in quickly
     m_Metadata:
       m_Items: []
   - m_Id: 6188899541884928
@@ -175,11 +171,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692800
-    m_Localized: "We didn't have that many things so it worked out"
+    m_Localized: We didn't have that many things so it worked out
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692801
-    m_Localized: "We used to make forts with all our pillows and blankets at night, they're one of my favorite memories from here"
+    m_Localized: We used to make forts with all our pillows and blankets at night, they're one of my favorite memories from here
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692802
@@ -195,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608001
-    m_Localized: "She was always up to something fun, I thought she was the coolest girl here"
+    m_Localized: She was always up to something fun, I thought she was the coolest girl here
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608002
@@ -203,7 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608003
-    m_Localized: "This bed belonged to a girl named S\u00f6\u00f6fe"
+    m_Localized: "This bed belonged to a girl named S\xF6\xF6fe"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608004
@@ -215,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190912
-    m_Localized: "I especially liked hearing about her family, it made me feel closer to my parents"
+    m_Localized: I especially liked hearing about her family, it made me feel closer to my parents
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190913
@@ -227,7 +223,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190915
-    m_Localized: "I didn't know her as well as Marja, but she was always very nice"
+    m_Localized: I didn't know her as well as Marja, but she was always very nice
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190916
@@ -239,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190918
-    m_Localized: "She was also a reindeer Sami!"
+    m_Localized: She was also a reindeer Sami!
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190919
@@ -247,11 +243,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190920
-    m_Localized: "This girl was very quiet, I didn't really get to know her"
+    m_Localized: This girl was very quiet, I didn't really get to know her
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190921
-    m_Localized: "I don't even remember her name anymore"
+    m_Localized: I don't even remember her name anymore
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190922
@@ -263,11 +259,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190924
-    m_Localized: "S\u00f6\u00f6fes parents didn't live too far away, so she got to go home some weekends"
+    m_Localized: "S\xF6\xF6fes parents didn't live too far away, so she got to go home some weekends"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190925
-    m_Localized: "The rest of the girls were kind of jealous of that, but she always brought us something back"
+    m_Localized: The rest of the girls were kind of jealous of that, but she always brought us something back
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190926
@@ -275,11 +271,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190927
-    m_Localized: "I think this belonged to one of the twins, it made sense since they herded reindeers"
+    m_Localized: I think this belonged to one of the twins, it made sense since they herded reindeers
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190928
-    m_Localized: "It was usually hidden away in a dresser, Ms. Berg would never let them keep it"
+    m_Localized: It was usually hidden away in a dresser, Ms. Berg would never let them keep it
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190929
@@ -287,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190930
-    m_Localized: "We made a collection from all of us, when we graduated we gifted it for the younger kids to play with"
+    m_Localized: We made a collection from all of us, when we graduated we gifted it for the younger kids to play with
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904
@@ -295,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387905
-    m_Localized: "Oh no dear, those are my old diaries, i wrote when I was your age."
+    m_Localized: Oh no dear, those are my old diaries, i wrote when I was your age.
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387906
@@ -303,15 +299,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387907
-    m_Localized: "I don't know? Why don't you choose a normal book?"
+    m_Localized: I don't know? Why don't you choose a normal book?
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387908
-    m_Localized: "Please grandma! I want to know how your school was!"
+    m_Localized: Please grandma! I want to know how your school was!!
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387909
-    m_Localized: "Fine then, come over here and sit down. I can tell you my story."
+    m_Localized: Fine then, come over here and sit down. I can tell you my story.
     m_Metadata:
       m_Items: []
   - m_Id: 15252962187034624
@@ -319,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532096
-    m_Localized: "It was a long distance away. It took a couple days of travel before we had cars, and I had to walk the entire way home as well."
+    m_Localized: It was a long distance away. It took a couple days of travel before we had cars, and I had to walk the entire way home as well.
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532104
@@ -331,11 +327,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532099
-    m_Localized: "Do you think people still walk there, grandma?"
+    m_Localized: Do you think people still walk there, grandma?
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532100
-    m_Localized: "Oh no, that school has been shut down for a while now. Before you were even born."
+    m_Localized: Oh no, that school has been shut down for a while now. Before you were even born.
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532101
@@ -355,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532097
-    m_Localized: "But I'm still Sami, right grandma?"
+    m_Localized: But I'm still Sami, right grandma?
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580482
@@ -363,15 +359,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580483
-    m_Localized: "Now why don\u2019t you tell me a bit about how your school has been recently. Your dad told me the teacher praised you for a math test didn\u2019t he?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580501
-    m_Localized: "But now I think its time for bed, its getting late and you know how strict your dad is on bedtime."
+    m_Localized: But now I think its time for bed, its getting late and you know how strict your dad is on bedtime.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650632
-    m_Localized: I still feel bad for those kids. It didnt make it any easier for them to learn.
+    m_Localized: I still feel bad for those kids that were placed in the back. It didnt make it any easier for them to learn.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650633
@@ -379,11 +371,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650634
-    m_Localized: "Sami and Norwegian are wierdly close when written. So reading norwegian always felt slightly off, where you understand it while not understanding it."
+    m_Localized: Even for all the time there, learning norwegian took so long. So many people looking up at me as if I knew everything, that added a lot of pressure.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650635
-    m_Localized: "In my first year at the school I sometimes used to sit and look out the window, spacing out thinking about my mom and dad."
+    m_Localized: In my first year at the school I sometimes used to sit and look out the window, spacing out thinking about my mom and dad.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606266650636
@@ -395,11 +387,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233536
-    m_Localized: "It was a lot of fun when I was growing up, to go out and travel with the pack through the year."
+    m_Localized: It was a lot of fun when I was growing up, to go out and travel with the pack through the year.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233537
-    m_Localized: "It wasn't before later in my life that I found out about the rules regarding disiplinary actions. Yet the teacher kept a ruler at hand."
+    m_Localized: It wasn't before later in my life that I found out about the rules regarding disiplinary actions. Yet the teacher kept a ruler at hand.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233538
@@ -411,43 +403,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233540
-    m_Localized: "There was always some sort of noise comming from these doors during morning, although the it was dead quiet during their classes."
+    m_Localized: 'There was always some sort of noise comming from these doors during morning, although the it was dead quiet during their classes. '
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233541
-    m_Localized: "I was always a little worried for how Juh\u00e1n was doing during his classes. I sometimes helped him practice after school."
+    m_Localized: "I was always a little worried for how Juh\xE1n was doing during his classes. I sometimes helped him practice after school."
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233542
-    m_Localized: I used to practice Norwegian with Marja and her Twin. All of us used to sit at the front. Sometimes we helped the other girls in our room aswell.
+    m_Localized: I used to practice Norwegian with Marja and her twin. All of us used to sit at the front. Sometimes we helped the other girls in our room aswell.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233543
-    m_Localized: "Right, this is where Marja's twin used to sit. She used to raise her hand so often to answer questions."
+    m_Localized: Right, this is where Marja's twin used to sit. She used to raise her hand so often to answer questions.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233544
-    m_Localized: "She behaved so differently during class, getting to know this outgoing girl be dead quite a lot of the time."
+    m_Localized: 'She behaved so differently during class, getting to know this outgoing girl be dead quiet a lot of the time. '
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233545
-    m_Localized: "This girl used to be in our room too, i dont remember too much about her. I suppose she didnt take it to well."
+    m_Localized: This girl used to be in our room too, i dont remember too much about her. I suppose she didnt take it to well.
     m_Metadata:
       m_Items: []
   - m_Id: 11659606279233546
-    m_Localized: "S\u00f6\u00f6fe was always in such high spirits. No matter how downtrodden we'd get from classes. Even if she didnt do well, she always helped us stay in high spirits."
+    m_Localized: "S\xF6\xF6fe was always in such high spirits. No matter how downtrodden we'd get from classes. Even if she didnt do well, she always helped us stay in high spirits."
     m_Metadata:
       m_Items: []
   - m_Id: 10185832686067712
-    m_Localized: "Wait... here is today's newspaper, and right next to it is a letter from the teacher about the same news."
+    m_Localized: Wait... here is today's newspaper, and right next to it is a letter from the teacher about the same news.
     m_Metadata:
       m_Items: []
   - m_Id: 10185832782536704
-    m_Localized: "She twisted the whole story to lie! I need to select each lie in her letter and match it with the real facts in the newspaper."
+    m_Localized: She twisted the whole story to lie! I need to select each lie in her letter and match it with the real facts in the newspaper.
     m_Metadata:
       m_Items: []
   - m_Id: 10185832782536705
-    m_Localized: "That's all of them. Every single lie in the teacher's letter is exposed against the newspaper article."
+    m_Localized: That's all of them. Every single lie in the teacher's letter is exposed against the newspaper article.
     m_Metadata:
       m_Items: []
   - m_Id: 10185832782536706
@@ -455,87 +447,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10236535626440704
-    m_Localized: "This note has our evening prayer written on it, but several words are missing."
+    m_Localized: This note has our evening prayer written on it, but several words are missing.
     m_Metadata:
       m_Items: []
   - m_Id: 10236535743881216
-    m_Localized: "The words that come to my mind are in S\u00e1mi... If I focus on each word, I can remember what it means and complete the note."
+    m_Localized: "The words that come to my mind are in S\xE1mi... If I focus on each word, I can remember what it means and complete the note."
     m_Metadata:
       m_Items: []
   - m_Id: 10236535743881217
-    m_Localized: "I still remember every word in S\u00e1mi, even though they force us to recite it in Norwegian every day."
+    m_Localized: "I still remember every word in S\xE1mi, even though they force us to recite it in Norwegian every day."
     m_Metadata:
       m_Items: []
   - m_Id: 10236535743881218
-    m_Localized: "They can take our books, but they can't erase our language from our hearts."
+    m_Localized: They can take our books, but they can't erase our language from our hearts.
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580484
-    m_Localized: "Almost there\u2014just two more pieces of my belt to find."
+    m_Localized: How did it end up all the way over here?
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580485
-    m_Localized: Only one piece left now. Look closely around the room.
+  - m_Id: 16742819506855936
+    m_Localized: I always thought it was scary to walk here alone. There were so many rumors about it.
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580486
-    m_Localized: "That should be all the pieces! Time to mend everything on my bed."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580487
-    m_Localized: "Everything is glued back together now\u2014I can read the whole letter in my diary."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580488
-    m_Localized: "My belt and dress are still torn\u2014I should look around the room for the missing pieces."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580489
-    m_Localized: "I've found some of the belt pieces already, I just need the rest to sew it all together on my bed."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580490
-    m_Localized: "Now that my Gapta is mended, I can wear this pouch on my belt again!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580491
-    m_Localized: "I finished putting the letter back together, now I should finish sewing my Gapta on the bed before leaving."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580492
-    m_Localized: "My Gapta is all mended, now I just need to finish gluing the letter in my diary before leaving."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580493
-    m_Localized: "Remember, 11 pm by the outside door! Finish mending your things first so nobody notices."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580494
-    m_Localized: "Your Gapta looks great and you're all set. See you by the outside door!"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580495
-    m_Localized: "I used to sit right here in the middle of the class. I should check the teacher's newspaper letter and finish the S\u00e1mi prayer note."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580496
-    m_Localized: "Good\u2014I've already exposed the lies against the newspaper. Now I just need to finish restoring the missing S\u00e1mi words on the prayer note."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580497
-    m_Localized: "I remembered every S\u00e1mi word in the prayer. Now I need to confront the teacher's letter next to the newspaper."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580498
-    m_Localized: "Both truths are clear now: our language still lives in us, and the lies in that letter are exposed. It's time to move on."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580499
-    m_Localized: "We've uncovered everything in the classroom. Let's get ready to leave this school behind."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580500
-    m_Localized: We always helped each other quietly at these desks whenever the teacher turned her back to the board.
+  - m_Id: 16742819439747072
+    m_Localized: "Now why don\u2019t you tell me a bit about how your school has been recently. Your dad told me the teacher praise"
     m_Metadata:
       m_Items: []
   references:
