@@ -1657,19 +1657,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
-  _uniqueId: 43106d27_Neck_Part_0 (4)
+  _uniqueId: 43106d27_Neck_Part_0 (5)
   _triggerMode: 1
-  _dialogID: temp
+  _dialogID: kofte.dorm.6
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400379
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -1701,7 +1701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeba46f072f46144da66ade08a7815e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DressPiecePickup
-  _uniqueId: 2b074e48_Neck_Part_0 (4)
+  _uniqueId: 2b074e48_Neck_Part_0 (5)
   _promptMessage: Pick Up
   _localizedPrompt:
     m_TableReference:
@@ -1928,17 +1928,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
   _uniqueId: 43106d27_Neck_Part_0 (4)
   _triggerMode: 1
-  _dialogID: kofte.dorm.4
+  _dialogID: kofte.dorm.5
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400396
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -4960,13 +4960,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400395
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -5261,13 +5261,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400385
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -5502,13 +5502,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400388
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -5544,8 +5544,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -6520,7 +6520,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035559, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
-      value: 38981072756736
+      value: 38981299249165
       objectReference: {fileID: 0}
     - target: {fileID: 8690542851996255745, guid: d97e9e4e886bada45bb1edba142a1c27, type: 3}
       propertyPath: _objectId
@@ -6761,13 +6761,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400398
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -6811,8 +6811,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -7136,17 +7136,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
   _uniqueId: 0fccf5e3_Neck_Part_0 (2)
   _triggerMode: 1
-  _dialogID: kofte dorm 3
+  _dialogID: kofte.dorm.3
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400392
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -7460,100 +7460,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 629657097}
   m_CullTransparentMesh: 1
---- !u!1 &644186632 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
-  m_PrefabInstance: {fileID: 765861432}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &644186636
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 644186632}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51b0132d2dcb27c468aec7dfed515f37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableDoor
-  _promptMessage: Go to
-  _localizedPrompt:
-    m_TableReference:
-      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
-    m_TableEntryReference:
-      m_KeyId: 38981299249156
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _linkedDoor: {fileID: 0}
-  _passThroughOffset: 1
-  _useFadeTransition: 1
-  _flipExitDirection: 0
-  _exitOrientation:
-    mode: 3
-    yawAngle: 90
-    lookAtTarget: {fileID: 0}
-    resetPitch: 1
-    pitchAngle: 0
-  _useSeparateSideOrientations: 0
-  _orientationToSideA:
-    mode: 0
-    yawAngle: 0
-    lookAtTarget: {fileID: 0}
-    resetPitch: 1
-    pitchAngle: 0
-  dormitoryDoor: 0
-  canInteract: 0
-  stitches: {fileID: 437967541}
-  bookPuzzle: {fileID: 1251986996}
-  LetterPuzzleIsCompleted: 0
-  _useBidirectionalPrompts: 0
-  _promptMessageSideA: Go to Classroom
-  _localizedPromptSideA:
-    m_TableReference:
-      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
-    m_TableEntryReference:
-      m_KeyId: 38981299249166
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _promptMessageSideB: Go to Hallway
-  _localizedPromptSideB:
-    m_TableReference:
-      m_TableCollectionName: GUID:6d12f338780266a49bb0616c9b1eb6e0
-    m_TableEntryReference:
-      m_KeyId: 38981299249158
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  references:
-    version: 2
-    RefIds: []
---- !u!65 &644186637
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 644186632}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.1185133, y: 2.0849233, z: 0.13779913}
-  m_Center: {x: 0, y: -0.0024617314, z: 0}
 --- !u!1 &647772213
 GameObject:
   m_ObjectHideFlags: 0
@@ -9132,13 +9038,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 8835612301293538215, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 644186637}
-    - targetCorrespondingSourceObject: {fileID: 8369173927489864750, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 644186636}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c6e5de75e9069646b31b4855a6418b4, type: 3}
 --- !u!43 &773677202
 Mesh:
@@ -10310,7 +10210,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035561, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
-      value: 38981072756736
+      value: 38981299249165
       objectReference: {fileID: 0}
     - target: {fileID: 8690542851996255747, guid: 24ef94a7524a4474c8093eb1f9f76f43, type: 3}
       propertyPath: _objectId
@@ -11888,13 +11788,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400393
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -12012,13 +11912,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400387
-  _promptMessage: Pick Up
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -13193,7 +13093,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
-      value: 38981072756736
+      value: 38981299249165
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035558, guid: 359ad52686956184f97bd3699a4f9f15, type: 3}
       propertyPath: _onInteract.m_PersistentCalls.m_Calls.Array.size
@@ -13800,17 +13700,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
   _uniqueId: 501b954d_Neck_Part_0
   _triggerMode: 1
-  _dialogID: kofte dorm 1
+  _dialogID: kofte.dorm.1
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400380
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -15597,17 +15497,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
   _uniqueId: 8fb4174e_Neck_Part_0 (3)
   _triggerMode: 1
-  _dialogID: 
+  _dialogID: kofte.dorm.4
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: -2
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -17476,7 +17376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035560, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
-      value: 38981072756736
+      value: 38981299249165
       objectReference: {fileID: 0}
     - target: {fileID: 8690542851996255746, guid: 42bb3ebf757f57147b2d186c4a795270, type: 3}
       propertyPath: _objectId
@@ -17834,7 +17734,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: _dialogID
-      value: temp
+      value: kofte.bag
       objectReference: {fileID: 0}
     - target: {fileID: 7701755670352013081, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: _uniqueId
@@ -18046,7 +17946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8675156831420035562, guid: 215ae8d752fbf8f408659e2403c12705, type: 3}
       propertyPath: _localizedPrompt.m_TableEntryReference.m_KeyId
-      value: 38981072756736
+      value: 38981299249165
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18349,7 +18249,6 @@ GameObject:
   - component: {fileID: 1767422469}
   - component: {fileID: 1767422472}
   - component: {fileID: 1767422473}
-  - component: {fileID: 1767422474}
   m_Layer: 3
   m_Name: Dormroom door
   m_TagString: Untagged
@@ -18492,34 +18391,6 @@ MonoBehaviour:
   _outlineMask: {fileID: 2100000, guid: 72882c4744fcadc45bab14c1328fb9c0, type: 2}
   _outline: {fileID: 2100000, guid: 96c29c5b37c94ce4b9fa69d50267ce4f, type: 2}
   _spriteOutline: {fileID: 2100000, guid: c498182e7b5a4d2c9e18f710a6382b51, type: 2}
---- !u!114 &1767422474
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1767422467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
-  m_StringReference:
-    m_TableReference:
-      m_TableCollectionName: UI
-    m_TableEntryReference:
-      m_KeyId: 38981299249157
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  m_FormatArguments: []
-  m_UpdateString:
-    m_PersistentCalls:
-      m_Calls: []
-  references:
-    version: 2
-    RefIds: []
 --- !u!1001 &1773248391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18716,7 +18587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301848d65d9c33b49995c71c11d68333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
-  _uniqueId: 87364a3f_Juhan
+  _uniqueId: 87364a3f_Juhan_Posed
   _triggerMode: 0
   _dialogID: juhan.conversation.1
   _speakerSprite: {fileID: 0}
@@ -18783,7 +18654,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.17
+  m_Radius: 0.45
   m_Height: 1.6
   m_Direction: 2
   m_Center: {x: 0, y: 0, z: 0.67}
@@ -20060,17 +19931,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogTrigger
   _uniqueId: 74263077_Neck_Part_0 (1)
   _triggerMode: 1
-  _dialogID: kofte dorm 2
+  _dialogID: kofte.dorm.2
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400381
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -24450,13 +24321,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400394
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -24494,13 +24365,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897677926400397
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -24536,8 +24407,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

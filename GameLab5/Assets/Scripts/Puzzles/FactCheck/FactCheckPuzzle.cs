@@ -122,6 +122,7 @@ public class FactCheckPuzzle : Puzzle
     private bool _isPuzzleUIActive = false;
     private bool _isCompleting = false;
     private bool _hasPlayedIntro = false;
+    private bool _hasShuffledNewspaperPhrases = false;
     private int _correctedCount = 0;
 
     private LocalizeStringEvent _hintLocalizeEvent;
@@ -487,10 +488,6 @@ public class FactCheckPuzzle : Puzzle
             RestorePlayerMovementAndInput();
             return;
         }
-        if (false)
-        {
-            return;
-        }
 
         StopActiveRoutine();
         _activeRoutine = StartCoroutine(EnterPuzzleRoutine());
@@ -569,11 +566,15 @@ public class FactCheckPuzzle : Puzzle
         if (_puzzleUI == null) return;
 
         CollectAndSubscribePhrases();
+        ShuffleNewspaperPhrasesIfNeeded();
         SubscribeDocuments();
 
         _puzzleUI.SetActive(true);
         _isPuzzleUIActive = true;
         CursorHelper.UnlockCursor();
+
+        Canvas.ForceUpdateCanvases();
+        RebuildDocumentLayouts();
 
         // Set initial document focus (Newspaper in front & large by default, or Letter if configured)
         FactCheckDocumentView initialFocus = _startWithNewspaperFocused ? _newspaperDocument : _letterDocument;
@@ -886,6 +887,87 @@ public class FactCheckPuzzle : Puzzle
         }
     }
 
+    private void ShuffleNewspaperPhrasesIfNeeded()
+    {
+        if (IsSolved || _hasShuffledNewspaperPhrases || _newspaperPhrases == null || _newspaperPhrases.Count <= 1)
+        {
+            return;
+        }
+
+        _hasShuffledNewspaperPhrases = true;
+
+        int n = _newspaperPhrases.Count;
+        var list = new List<FactCheckPhraseButton>(_newspaperPhrases);
+        var originalOrder = new List<FactCheckPhraseButton>(list);
+
+        bool validShuffle = false;
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            for (int i = n - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (list[i], list[j]) = (list[j], list[i]);
+            }
+
+            bool identicalToStart = true;
+            bool alignsWithLetter = false;
+            for (int i = 0; i < n; i++)
+            {
+                if (list[i] != originalOrder[i]) identicalToStart = false;
+                if (_letterPhrases != null && i < _letterPhrases.Count &&
+                    !string.IsNullOrEmpty(list[i].PairId) &&
+                    string.Equals(list[i].PairId, _letterPhrases[i].PairId, StringComparison.OrdinalIgnoreCase))
+                {
+                    alignsWithLetter = true;
+                }
+            }
+
+            if (!identicalToStart && !alignsWithLetter)
+            {
+                validShuffle = true;
+                break;
+            }
+        }
+
+        if (!validShuffle && n > 1)
+        {
+            // Deterministic fallback rotation guarantees order is always mixed
+            FactCheckPhraseButton first = originalOrder[0];
+            list.Clear();
+            for (int i = 1; i < n; i++) list.Add(originalOrder[i]);
+            list.Add(first);
+        }
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] != null)
+            {
+                list[i].transform.SetSiblingIndex(i);
+            }
+        }
+
+        _newspaperPhrases.Clear();
+        _newspaperPhrases.AddRange(list);
+    }
+
+    private void RebuildDocumentLayouts()
+    {
+        if (_letterPhrases != null && _letterPhrases.Count > 0 && _letterPhrases[0] != null)
+        {
+            if (_letterPhrases[0].transform.parent is RectTransform letterParent)
+            {
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(letterParent);
+            }
+        }
+        if (_newspaperPhrases != null && _newspaperPhrases.Count > 0 && _newspaperPhrases[0] != null)
+        {
+            if (_newspaperPhrases[0].transform.parent is RectTransform newsParent)
+            {
+                UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(newsParent);
+            }
+        }
+    }
+
     private void ClearSelections()
     {
         if (_selectedLetterPhrase != null)
@@ -1145,6 +1227,7 @@ public class FactCheckPuzzle : Puzzle
         if (!IsSolved)
         {
             _correctedCount = 0;
+            _hasShuffledNewspaperPhrases = false;
             foreach (var p in _letterPhrases) if (p != null) p.ResetPhrase();
             foreach (var p in _newspaperPhrases) if (p != null) p.ResetPhrase();
         }

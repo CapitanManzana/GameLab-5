@@ -41,8 +41,8 @@ public struct ExitOrientationConfig
 
     public static ExitOrientationConfig Default => new ExitOrientationConfig
     {
-        mode = ExitOrientationMode.Right,
-        yawAngle = 90f,
+        mode = ExitOrientationMode.Left,
+        yawAngle = -90f,
         lookAtTarget = null,
         resetPitch = true,
         pitchAngle = 0f
@@ -122,10 +122,27 @@ public class InteractableDoor : MonoBehaviour, IInteractable
     [Tooltip("Localized string reference when standing on side B.")]
     [SerializeField] private LocalizedString _localizedPromptSideB;
 
+    private bool IsLockedBedroomDoor()
+    {
+        if (!dormitoryDoor) return false;
+
+        bool cameFromClassroom = !string.IsNullOrEmpty(PlayerController.PreviousSceneName) &&
+            PlayerController.PreviousSceneName.IndexOf("Classroom", System.StringComparison.OrdinalIgnoreCase) >= 0;
+        bool classroomUnlocked = SaveManager.Instance != null && SaveManager.Instance.IsClassroomUnlocked;
+        bool stitchesDone = stitches != null && (stitches.IsSolved || stitches.Kofte_isFinishingMending);
+        bool letterDone = LetterPuzzleIsCompleted || (bookPuzzle != null && bookPuzzle.IsCompleted);
+
+        return !(cameFromClassroom || classroomUnlocked || (stitchesDone && letterDone));
+    }
+
     public string PromptMessage
     {
         get
         {
+            if (IsLockedBedroomDoor())
+            {
+                return "Interact";
+            }
             if (_useBidirectionalPrompts)
             {
                 return IsPlayerOnSideA() ? _promptMessageSideA : _promptMessageSideB;
@@ -138,6 +155,10 @@ public class InteractableDoor : MonoBehaviour, IInteractable
     {
         get
         {
+            if (IsLockedBedroomDoor())
+            {
+                return new LocalizedString("UI", "prompt.interact");
+            }
             if (_useBidirectionalPrompts)
             {
                 LocalizedString activePrompt = IsPlayerOnSideA() ? _localizedPromptSideA : _localizedPromptSideB;
@@ -195,6 +216,21 @@ public class InteractableDoor : MonoBehaviour, IInteractable
             _passThroughOffset = MinSafePassThroughOffset;
         }
 
+        string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : string.Empty;
+        if (!dormitoryDoor && sceneName.IndexOf("Classroom", System.StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            if (_exitOrientation.mode == ExitOrientationMode.Right && Mathf.Approximately(_exitOrientation.yawAngle, 90f) && _exitOrientation.lookAtTarget == null)
+            {
+                _exitOrientation.mode = ExitOrientationMode.Left;
+                _exitOrientation.yawAngle = -90f;
+            }
+        }
+        else if (dormitoryDoor && _exitOrientation.mode == ExitOrientationMode.Left && Mathf.Approximately(_exitOrientation.yawAngle, -90f) && _exitOrientation.lookAtTarget == null)
+        {
+            _exitOrientation.mode = ExitOrientationMode.Right;
+            _exitOrientation.yawAngle = 90f;
+        }
+
         InteractableDoor linked = ResolveLinkedDoor();
         if (linked == null && TryGetComponent<BoxCollider>(out var box) && box.size.z < 0.5f)
         {
@@ -216,13 +252,9 @@ public class InteractableDoor : MonoBehaviour, IInteractable
     {
         if (dormitoryDoor)
         {
-            bool cameFromClassroom = !string.IsNullOrEmpty(PlayerController.PreviousSceneName) &&
-                PlayerController.PreviousSceneName.IndexOf("Classroom", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            bool classroomUnlocked = SaveManager.Instance != null && SaveManager.Instance.IsClassroomUnlocked;
-            bool stitchesDone = stitches != null && (stitches.IsSolved || stitches.Kofte_isFinishingMending);
-            bool letterDone = LetterPuzzleIsCompleted || (bookPuzzle != null && bookPuzzle.IsCompleted);
-
-            canInteract = cameFromClassroom || classroomUnlocked || (stitchesDone && letterDone);
+            canInteract = !IsLockedBedroomDoor();
+            // Keep locked bedroom door interactable so pressing E triggers Sahka's progression dialogue
+            return true;
         }
         else
         {
@@ -234,9 +266,16 @@ public class InteractableDoor : MonoBehaviour, IInteractable
 
     public void OnInteract(PlayerController player)
     {
+        if (player == null) player = PlayerController.Instance;
+
+        if (IsLockedBedroomDoor())
+        {
+            PlayLockedDoorDialogue(player);
+            return;
+        }
+
         canInteract = CanInteract();
         if (!canInteract) return;
-        if (player == null) player = PlayerController.Instance;
         if (player == null) return;
 
         if (SaveManager.Instance != null && !string.IsNullOrEmpty(_promptMessage) &&
@@ -257,6 +296,41 @@ public class InteractableDoor : MonoBehaviour, IInteractable
         {
             TeleportPlayerAcrossDoor(player);
         }
+    }
+
+    private void PlayLockedDoorDialogue(PlayerController player)
+    {
+        bool stitchesDone = stitches != null && (stitches.IsSolved || stitches.Kofte_isFinishingMending);
+        bool letterDone = LetterPuzzleIsCompleted || (bookPuzzle != null && bookPuzzle.IsCompleted);
+
+        string dialogId = "bedroom.door1";
+        if (letterDone && !stitchesDone)
+        {
+            dialogId = "bedroom.door.need_gapta";
+        }
+        else if (stitchesDone && !letterDone)
+        {
+            dialogId = "bedroom.door.need_letter";
+        }
+
+        DialogLoader loader = DialogLoader.GetLoader();
+        if (loader != null && !loader.TryGetDialogData(dialogId, out _))
+        {
+            dialogId = "bedroom.door1";
+        }
+
+        DialogTrigger doorDialogTrigger = GetComponent<DialogTrigger>();
+        if (doorDialogTrigger == null)
+        {
+            doorDialogTrigger = gameObject.AddComponent<DialogTrigger>();
+            doorDialogTrigger.TriggerMode = DialogTriggerMode.Object;
+        }
+        else
+        {
+            doorDialogTrigger.TriggerMode = DialogTriggerMode.Object;
+        }
+
+        doorDialogTrigger.StartDialogueById(dialogId, player);
     }
 
     private static Fader ResolveFader()
@@ -359,6 +433,15 @@ public class InteractableDoor : MonoBehaviour, IInteractable
         if (cc != null) cc.enabled = false;
 
         player.transform.position = targetPos;
+        if (player.TryGetComponent(out Rigidbody rootRb))
+        {
+            rootRb.position = targetPos;
+            if (!rootRb.isKinematic)
+            {
+                rootRb.linearVelocity = Vector3.zero;
+                rootRb.angularVelocity = Vector3.zero;
+            }
+        }
 
         foreach (Rigidbody childRb in player.GetComponentsInChildren<Rigidbody>())
         {
@@ -373,6 +456,8 @@ public class InteractableDoor : MonoBehaviour, IInteractable
         }
 
         ApplyExitOrientation(player, targetNormal, activeConfig);
+
+        Physics.SyncTransforms();
 
         if (cc != null) cc.enabled = true;
 

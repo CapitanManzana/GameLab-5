@@ -58,6 +58,11 @@ public class MenuLoader : MonoBehaviour {
     private void Start() {
         string currentSceneName = gameObject.scene.IsValid() ? gameObject.scene.name : string.Empty;
         if (string.Equals(currentSceneName, "DormToClass", System.StringComparison.OrdinalIgnoreCase)) {
+            if (SaveManager.Instance != null) {
+                SaveManager.Instance.MarkDormToClassCutscenePlayed();
+                SaveManager.Instance.UnlockClassroom();
+            }
+
             if (string.IsNullOrEmpty(_nextSceneName) ||
                 string.Equals(_nextSceneName, "MainMenu", System.StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(_nextSceneName, "Temp Classroom", System.StringComparison.OrdinalIgnoreCase)) {

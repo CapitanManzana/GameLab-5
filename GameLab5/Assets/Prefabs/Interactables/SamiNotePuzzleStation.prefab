@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8135647486923881188}
   - component: {fileID: 4536626046200068274}
   - component: {fileID: 1666954511351454929}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line8_WantTo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -175,7 +175,7 @@ GameObject:
   - component: {fileID: 8266125346439846513}
   - component: {fileID: 4660792975880705260}
   - component: {fileID: 5229830584053557636}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PrefixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -340,7 +340,7 @@ GameObject:
   - component: {fileID: 2199029483977097551}
   - component: {fileID: 5722600453252469779}
   - component: {fileID: 6739976178871737560}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line5_ThankAnd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -430,7 +430,7 @@ GameObject:
   - component: {fileID: 4060855357330062745}
   - component: {fileID: 6476976888455146804}
   - component: {fileID: 4467818210478544913}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SamiOption_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549,7 +549,7 @@ GameObject:
   - component: {fileID: 4412663611982346224}
   - component: {fileID: 7359606925228575047}
   - component: {fileID: 3086879946525146665}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -687,7 +687,7 @@ GameObject:
   - component: {fileID: 2555236297337764274}
   - component: {fileID: 3051300611895815332}
   - component: {fileID: 7039345955332878260}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PrefixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -852,7 +852,7 @@ GameObject:
   - component: {fileID: 2431960567897128953}
   - component: {fileID: 4393189561712558402}
   - component: {fileID: 8741345139511917552}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NotePaperPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -929,7 +929,7 @@ GameObject:
   - component: {fileID: 7319603078125458523}
   - component: {fileID: 3832180019941575097}
   - component: {fileID: 7315081904379170843}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line7_CertainThatYou
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1017,7 +1017,7 @@ GameObject:
   - component: {fileID: 7764970096340353783}
   - component: {fileID: 1543612695211918120}
   - component: {fileID: 2190521706215493795}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1154,7 +1154,7 @@ GameObject:
   - component: {fileID: 5567914501206872026}
   - component: {fileID: 5464011131882268931}
   - component: {fileID: 2313528535163033207}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SuffixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1290,7 +1290,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6507547608656723394}
   - component: {fileID: 15085137101549123}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: StanzaSpacer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1349,7 +1349,7 @@ GameObject:
   - component: {fileID: 8906219559475376749}
   - component: {fileID: 3946373084059216459}
   - component: {fileID: 8130255875994605001}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Backdrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1424,7 +1424,7 @@ GameObject:
   - component: {fileID: 947229877761630341}
   - component: {fileID: 880481347348737953}
   - component: {fileID: 8138489278741640242}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1561,7 +1561,7 @@ GameObject:
   - component: {fileID: 8817705657419178207}
   - component: {fileID: 7638654209399352472}
   - component: {fileID: 3844984957803140574}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: WordText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1699,7 +1699,7 @@ GameObject:
   - component: {fileID: 7829748120170482720}
   - component: {fileID: 660443168713638661}
   - component: {fileID: 4274849469848412663}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ProgressText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1864,7 +1864,7 @@ GameObject:
   - component: {fileID: 4790186638807670286}
   - component: {fileID: 5861870526445106839}
   - component: {fileID: 2536732833230436116}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line2_FoldMy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1954,7 +1954,7 @@ GameObject:
   - component: {fileID: 8837762339733087745}
   - component: {fileID: 6448352035846422367}
   - component: {fileID: 5293474530628708747}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: BlankSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2147,7 +2147,7 @@ GameObject:
   - component: {fileID: 1490636812478826003}
   - component: {fileID: 2092167288644413366}
   - component: {fileID: 1756678982870592635}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2283,7 +2283,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2674717839887272832}
   - component: {fileID: 1807623839026233022}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line6_Fixed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2343,7 +2343,7 @@ GameObject:
   - component: {fileID: 1582700590358436961}
   - component: {fileID: 3442661841708411591}
   - component: {fileID: 6811716534418826557}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SuffixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2480,7 +2480,7 @@ GameObject:
   - component: {fileID: 3567787410059613915}
   - component: {fileID: 9081900538933695736}
   - component: {fileID: 4586884878272555615}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HUDHeader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2556,7 +2556,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5091081982788318537}
   - component: {fileID: 6495208084794074663}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PoemLinesContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2628,7 +2628,7 @@ GameObject:
   - component: {fileID: 2720007088423939035}
   - component: {fileID: 3369558910267316563}
   - component: {fileID: 3935472614851980550}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: WordText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2766,7 +2766,7 @@ GameObject:
   - component: {fileID: 506636129270727416}
   - component: {fileID: 4257567574854555664}
   - component: {fileID: 7072302140786613165}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LineText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2931,7 +2931,7 @@ GameObject:
   - component: {fileID: 7842216123303241714}
   - component: {fileID: 3934415597453882766}
   - component: {fileID: 3593432888004651730}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SuffixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3070,7 +3070,7 @@ GameObject:
   - component: {fileID: 3185261039322590786}
   - component: {fileID: 1128128151928665515}
   - component: {fileID: 3637180216842383569}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: BlankSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3233,7 +3233,7 @@ GameObject:
   - component: {fileID: 5089534602952589540}
   - component: {fileID: 3056139248886996708}
   - component: {fileID: 2388478748045208420}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: BlankSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3393,7 +3393,7 @@ GameObject:
   m_Component:
   - component: {fileID: 488499658652133993}
   - component: {fileID: 8818477092249126987}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line3_Fixed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3454,7 +3454,7 @@ GameObject:
   - component: {fileID: 200811247490261707}
   - component: {fileID: 3697968516045509249}
   - component: {fileID: 296789689757453268}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PrefixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3816,13 +3816,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897588189528175
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -3863,7 +3863,7 @@ GameObject:
   - component: {fileID: 3220025843241932358}
   - component: {fileID: 5082507189623191506}
   - component: {fileID: 506001041641466500}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: BlankSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4026,7 +4026,7 @@ GameObject:
   - component: {fileID: 6855035045912028520}
   - component: {fileID: 549041781926086245}
   - component: {fileID: 3038859582982097272}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: BlankSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4187,7 +4187,7 @@ GameObject:
   - component: {fileID: 1371748152721237605}
   - component: {fileID: 4544615614674578506}
   - component: {fileID: 7017552465029498062}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4326,7 +4326,7 @@ GameObject:
   - component: {fileID: 1722168621584773935}
   - component: {fileID: 8971981323438310265}
   - component: {fileID: 5170255130708940665}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: BlankSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4489,7 +4489,7 @@ GameObject:
   - component: {fileID: 4615971131345273690}
   - component: {fileID: 8844873617373080178}
   - component: {fileID: 7440955513687448572}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SamiOption_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4609,7 +4609,7 @@ GameObject:
   - component: {fileID: 8400828271817656040}
   - component: {fileID: 1795830660841719490}
   - component: {fileID: 8184013439084317504}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PrefixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4776,7 +4776,7 @@ GameObject:
   - component: {fileID: 4567744263589822560}
   - component: {fileID: 3825724232592097548}
   - component: {fileID: 2601858973921257104}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FloatingOptionsBanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4893,7 +4893,7 @@ GameObject:
   - component: {fileID: 6485732150399899096}
   - component: {fileID: 6040573037095096946}
   - component: {fileID: 1591821005958110090}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: StatusHintText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5059,7 +5059,7 @@ GameObject:
   - component: {fileID: 3373892879531323706}
   - component: {fileID: 7638294507984548543}
   - component: {fileID: 837267262712009867}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LineText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5342,7 +5342,7 @@ GameObject:
   - component: {fileID: 429321235833791468}
   - component: {fileID: 4512532608700217942}
   - component: {fileID: 7287039918072226745}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SlotText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5479,7 +5479,7 @@ GameObject:
   - component: {fileID: 8431637313985877073}
   - component: {fileID: 8955513207787627125}
   - component: {fileID: 532593479652709971}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line4_MindAnd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5567,7 +5567,7 @@ GameObject:
   - component: {fileID: 4751383988059688559}
   - component: {fileID: 7748417364947957288}
   - component: {fileID: 2483647580313724871}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: WordText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5705,7 +5705,7 @@ GameObject:
   - component: {fileID: 9096165576789454157}
   - component: {fileID: 2704622819487718645}
   - component: {fileID: 8667895939128809135}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PrefixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5983,7 +5983,7 @@ GameObject:
   - component: {fileID: 6618525073609139648}
   - component: {fileID: 295799485218351570}
   - component: {fileID: 2281833876210697922}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PrefixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6150,7 +6150,7 @@ GameObject:
   - component: {fileID: 3484332998832412396}
   - component: {fileID: 8407700774950305162}
   - component: {fileID: 8232422460219714689}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SamiOption_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6270,7 +6270,7 @@ GameObject:
   - component: {fileID: 5417687709692605439}
   - component: {fileID: 7704836122930924808}
   - component: {fileID: 1119384124942759467}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SuffixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6435,7 +6435,7 @@ GameObject:
   - component: {fileID: 3332203142854820516}
   - component: {fileID: 1363006947831137127}
   - component: {fileID: 3122971512142571943}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line1_EyesTowards
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6561,13 +6561,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897588189528177
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -6607,7 +6607,7 @@ GameObject:
   - component: {fileID: 1811607104283499857}
   - component: {fileID: 1722077510374818724}
   - component: {fileID: 1184944888441904275}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: SuffixText
   m_TagString: Untagged
   m_Icon: {fileID: 0}

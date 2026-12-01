@@ -98,4 +98,7 @@ public class GameSaveData
 
     [Tooltip("Whether the Classroom level has been unlocked in this playthrough.")]
     public bool classroomUnlocked;
+
+    [Tooltip("Whether the DormToClass exit cutscene has already been played in this playthrough.")]
+    public bool dormToClassCutscenePlayed;
 }

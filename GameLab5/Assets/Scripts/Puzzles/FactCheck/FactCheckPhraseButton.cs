@@ -65,8 +65,9 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
 
     private LocalizeStringEvent _localizeStringEvent;
     private RectTransform _rectTransform;
-    private Vector2 _initialAnchoredPos;
-    private bool _initialPosCached = false;
+    private RectTransform _textRectTransform;
+    private Vector2 _initialTextAnchoredPos;
+    private bool _initialTextPosCached = false;
 
     private bool _isSelected = false;
     private bool _isCorrected = false;
@@ -94,10 +95,11 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
 
     private void OnEnable()
     {
-        if (_rectTransform != null && !_initialPosCached)
+        AutoFindReferences();
+        if (_textRectTransform != null && !_initialTextPosCached)
         {
-            _initialAnchoredPos = _rectTransform.anchoredPosition;
-            _initialPosCached = true;
+            _initialTextAnchoredPos = _textRectTransform.anchoredPosition;
+            _initialTextPosCached = true;
         }
         RefreshLocalizedText();
         ApplyVisualStateImmediate();
@@ -105,7 +107,17 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
 
     private void OnDisable()
     {
+        _isHovered = false;
+        _isPlayingError = false;
         KillTweens();
+        if (_rectTransform != null)
+        {
+            _rectTransform.localScale = Vector3.one;
+        }
+        if (_textRectTransform != null && _initialTextPosCached)
+        {
+            _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
+        }
     }
 
     public void AutoFindReferences()
@@ -123,6 +135,16 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
         if (_textComponent == null)
         {
             _textComponent = GetComponentInChildren<TMP_Text>(true);
+        }
+
+        if (_textComponent != null && _textRectTransform == null)
+        {
+            _textRectTransform = _textComponent.rectTransform;
+            if (_textRectTransform != null && !_initialTextPosCached)
+            {
+                _initialTextAnchoredPos = _textRectTransform.anchoredPosition;
+                _initialTextPosCached = true;
+            }
         }
 
         if (_correctedMarkObject == null)
@@ -313,9 +335,10 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
 
         if (_highlightImage != null)
         {
+            Color restColor = _isHovered ? _hoverHighlightColor : _normalHighlightColor;
             _highlightImage.color = _errorHighlightColor;
             _highlightImage
-                .DOColor(_normalHighlightColor, 0.45f)
+                .DOColor(restColor, 0.45f)
                 .SetEase(Ease.OutQuad)
                 .SetUpdate(true)
                 .OnComplete(() => _isPlayingError = false);
@@ -327,22 +350,39 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
 
         if (_rectTransform != null)
         {
-            if (!_initialPosCached)
+            _rectTransform.localScale = Vector3.one;
+        }
+
+        // Shake the child TMP RectTransform (never the LayoutGroup-controlled button root) so layout never breaks
+        if (_textRectTransform != null && _textRectTransform != _rectTransform)
+        {
+            if (!_initialTextPosCached)
             {
-                _initialAnchoredPos = _rectTransform.anchoredPosition;
-                _initialPosCached = true;
+                _initialTextAnchoredPos = _textRectTransform.anchoredPosition;
+                _initialTextPosCached = true;
             }
 
-            _rectTransform.localScale = Vector3.one;
-            _rectTransform
+            _textRectTransform.DOKill();
+            _textRectTransform
                 .DOShakeAnchorPos(0.35f, new Vector2(10f, 0f), 20, 90f, false, true)
                 .SetUpdate(true)
                 .OnComplete(() =>
                 {
-                    if (_rectTransform != null)
+                    if (_textRectTransform != null && _initialTextPosCached)
                     {
-                        _rectTransform.anchoredPosition = _initialAnchoredPos;
+                        _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
                     }
+                    _isPlayingError = false;
+                });
+        }
+        else if (_rectTransform != null)
+        {
+            _rectTransform
+                .DOPunchScale(new Vector3(-0.04f, -0.04f, 0f), 0.35f, 10, 0.6f)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    if (_rectTransform != null) _rectTransform.localScale = Vector3.one;
                     _isPlayingError = false;
                 });
         }
@@ -364,10 +404,10 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
         if (_rectTransform != null)
         {
             _rectTransform.localScale = Vector3.one;
-            if (_initialPosCached)
-            {
-                _rectTransform.anchoredPosition = _initialAnchoredPos;
-            }
+        }
+        if (_textRectTransform != null && _initialTextPosCached)
+        {
+            _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
         }
 
         if (_correctedMarkObject != null)
@@ -433,6 +473,14 @@ public class FactCheckPhraseButton : MonoBehaviour, IPointerClickHandler, IPoint
     {
         if (_highlightImage != null) _highlightImage.DOKill();
         if (_rectTransform != null) _rectTransform.DOKill();
+        if (_textRectTransform != null)
+        {
+            _textRectTransform.DOKill();
+            if (_initialTextPosCached)
+            {
+                _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
+            }
+        }
     }
     #endregion
 }

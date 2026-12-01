@@ -121,6 +121,11 @@ public class InteractableHighlighter : MonoBehaviour
         if (_fallbackSpriteOutlineMaterial == null)
         {
             Shader shader = Shader.Find("Custom/SpriteOutline");
+            if (shader == null)
+            {
+                Debug.LogWarning("[InteractableHighlighter] Shader 'Custom/SpriteOutline' was not found. Falling back to default sprite shader.", this);
+                shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            }
             if (shader != null)
             {
                 _fallbackSpriteOutlineMaterial = new Material(shader)

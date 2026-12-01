@@ -541,9 +541,13 @@ public class DialogController : MonoBehaviour
                 }
                 else if (!asyncOp.IsDone)
                 {
+                    string expectedDialogueAtRequest = currentDialogue;
                     asyncOp.Completed += handle =>
                     {
-                        if (isTalking && handle.IsValid() && !string.IsNullOrEmpty(handle.Result))
+                        if (isTalking &&
+                            string.Equals(currentDialogue, expectedDialogueAtRequest, System.StringComparison.Ordinal) &&
+                            handle.IsValid() &&
+                            !string.IsNullOrEmpty(handle.Result))
                         {
                             OnLocalizedTextUpdated(handle.Result);
                         }

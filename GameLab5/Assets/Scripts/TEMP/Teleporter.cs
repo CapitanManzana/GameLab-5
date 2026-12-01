@@ -47,13 +47,31 @@ public class Teleporter : MonoBehaviour, IInteractable
     {
         PlayerController.NotifyOutgoingScene();
 
+        int targetIndex = _index;
+
+        // Play the DormToClass exit cutscene only once per playthrough; subsequent transitions go straight to Classroom.
+        if (IsDormToClassTarget(targetIndex))
+        {
+            if (SaveManager.Instance != null)
+            {
+                if (SaveManager.Instance.HasDormToClassCutscenePlayed)
+                {
+                    targetIndex = ResolveClassroomBuildIndex(targetIndex);
+                }
+                else
+                {
+                    SaveManager.Instance.MarkDormToClassCutscenePlayed();
+                }
+            }
+        }
+
         // Interacting with the door leading to DormToClass (index 4) or Classroom (index 5) unlocks the Classroom level
-        if ((_index == 4 || _index == 5) && SaveManager.Instance != null)
+        if ((targetIndex == 4 || targetIndex == 5) && SaveManager.Instance != null)
         {
             SaveManager.Instance.UnlockClassroom();
         }
 
-        SaveManager.SaveOnSceneTransition(_index, _promtMessage);
+        SaveManager.SaveOnSceneTransition(targetIndex, _promtMessage);
 
         Fader fader = (UIManager.Instance != null && UIManager.Instance.Fader != null)
             ? UIManager.Instance.Fader
@@ -61,11 +79,43 @@ public class Teleporter : MonoBehaviour, IInteractable
 
         if (fader != null)
         {
-            fader.FadeAndChangeScene(_index);
+            fader.FadeAndChangeScene(targetIndex);
         }
         else
         {
-            SceneManager.LoadScene(_index);
+            SceneManager.LoadScene(targetIndex);
         }
+    }
+
+    private static bool IsDormToClassTarget(int buildIndex)
+    {
+        if (buildIndex < 0 || buildIndex >= SceneManager.sceneCountInBuildSettings)
+        {
+            return buildIndex == 4;
+        }
+
+        string scenePath = SceneUtility.GetScenePathByBuildIndex(buildIndex);
+        if (!string.IsNullOrEmpty(scenePath) &&
+            scenePath.IndexOf("DormToClass", System.StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            return true;
+        }
+
+        return buildIndex == 4 && string.IsNullOrEmpty(scenePath);
+    }
+
+    private static int ResolveClassroomBuildIndex(int fallbackIndex)
+    {
+        for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+        {
+            string scenePath = SceneUtility.GetScenePathByBuildIndex(i);
+            if (!string.IsNullOrEmpty(scenePath) &&
+                scenePath.IndexOf("ClassroomV2", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return i;
+            }
+        }
+
+        return SceneManager.sceneCountInBuildSettings > 5 ? 5 : fallbackIndex;
     }
 }

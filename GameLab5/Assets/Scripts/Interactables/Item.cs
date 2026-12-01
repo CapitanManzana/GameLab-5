@@ -81,6 +81,12 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
             TryGetComponent(out _dialogTrigger);
         }
 
+        // Upgrade legacy placeholder or pouch trigger to progression-aware pouch dialogue
+        if (_dialogTrigger != null)
+        {
+            ApplyPouchProgressionDialogueIfNeeded(_dialogTrigger);
+        }
+
         // If the DialogTrigger has not been started yet by UnityEvents, start it now
         if (_dialogTrigger != null && !_dialogTrigger.IsCurrentDialogue && _dialogTrigger.HasDialogueData)
         {
@@ -92,8 +98,75 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
         // but wait until the dialogue finishes before deactivating the GameObject.
         if (_dialogTrigger != null && _dialogTrigger.IsCurrentDialogue && _dialogTrigger.gameObject == gameObject)
         {
+            HideVisualsAndColliders();
             _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
             _dialogTrigger.OnDialogueFinished += HandleDialogueFinished;
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
+    }
+
+    private void ApplyPouchProgressionDialogueIfNeeded(DialogTrigger trigger)
+    {
+        if (trigger == null) return;
+
+        string id = trigger.DialogID != null ? trigger.DialogID.Trim() : string.Empty;
+        bool isPouchObject = name.IndexOf("pouch", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             string.Equals(id, "kofte.bag", System.StringComparison.OrdinalIgnoreCase) ||
+                             string.Equals(id, "pouch.dorm", System.StringComparison.OrdinalIgnoreCase);
+
+        if (!isPouchObject) return;
+
+        DialogLoader loader = DialogLoader.GetLoader();
+        if (loader == null) return;
+
+        if (loader.TryGetDialogData("kofte.bag", out DialogData bagData) && bagData != null)
+        {
+            var stitches = FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
+            string tailId = "pouch.dorm.none";
+            if (stitches != null)
+            {
+                if (stitches.IsSolved || stitches.Kofte_isFinishingMending)
+                {
+                    tailId = "pouch.dorm.complete";
+                }
+                else if (stitches.GatheredPieces > 0)
+                {
+                    tailId = "pouch.dorm.partial";
+                }
+            }
+
+            if (loader.TryGetDialogData(tailId, out DialogData tailData) && tailData != null)
+            {
+                DialogData tail = bagData;
+                int guard = 0;
+                while (tail.next != null && guard++ < 64)
+                {
+                    tail = tail.next;
+                }
+                tail.next = tailData;
+                tail.nextLocID = tailData.locID;
+            }
+
+            trigger.DialogID = "kofte.bag";
+            trigger.SetDialogData(bagData);
+        }
+    }
+
+    private void HideVisualsAndColliders()
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>(true);
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null) colliders[i].enabled = false;
+        }
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null) renderers[i].enabled = false;
         }
     }
 
@@ -102,6 +175,11 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
         if (_dialogTrigger != null)
         {
             _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
+        }
+
+        if (gameObject != null && gameObject.activeSelf)
+        {
+            gameObject.SetActive(false);
         }
     }
 
@@ -148,13 +226,31 @@ public class Item : MonoBehaviour, IInteractable, ISaveable
         if (isCollected)
         {
             _isPickedUp = true;
+            HideVisualsAndColliders();
+            if (gameObject != null && gameObject.activeSelf)
+            {
+                gameObject.SetActive(false);
+            }
         }
         else
         {
             _isPickedUp = false;
-            if (gameObject != null && !gameObject.activeSelf)
+            if (gameObject != null)
             {
-                gameObject.SetActive(true);
+                if (!gameObject.activeSelf)
+                {
+                    gameObject.SetActive(true);
+                }
+
+                foreach (Collider col in GetComponentsInChildren<Collider>(true))
+                {
+                    if (col != null) col.enabled = true;
+                }
+
+                foreach (Renderer rend in GetComponentsInChildren<Renderer>(true))
+                {
+                    if (rend != null) rend.enabled = true;
+                }
             }
         }
     }

@@ -29,6 +29,8 @@ public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
     [SerializeField] private DialogTrigger _dialogTrigger;
 
     private bool _isPickedUp = false;
+    private string _initialDialogId;
+    private DialogData _initialDialogData;
     public bool IsPickedUp => _isPickedUp;
 
     public string UniqueId
@@ -66,6 +68,12 @@ public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
         if (_dialogTrigger == null)
         {
             TryGetComponent(out _dialogTrigger);
+        }
+
+        if (_dialogTrigger != null)
+        {
+            _initialDialogId = _dialogTrigger.DialogID;
+            _initialDialogData = _dialogTrigger.DialogData;
         }
     }
 
@@ -130,16 +138,18 @@ public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
     /// </summary>
     private void AssignSequentialPickupDialogue(DialogTrigger trigger)
     {
-        if (trigger == null || string.IsNullOrWhiteSpace(trigger.DialogID)) return;
+        if (trigger == null) return;
 
-        string id = trigger.DialogID.Trim();
-        int lastDot = id.LastIndexOf('.');
-        if (lastDot <= 0 || lastDot >= id.Length - 1) return;
+        string sourceId = !string.IsNullOrWhiteSpace(_initialDialogId) ? _initialDialogId.Trim() : (trigger.DialogID ?? string.Empty).Trim();
+        if (string.IsNullOrEmpty(sourceId)) return;
 
-        string suffix = id.Substring(lastDot + 1);
+        int lastDot = sourceId.LastIndexOf('.');
+        if (lastDot <= 0 || lastDot >= sourceId.Length - 1) return;
+
+        string suffix = sourceId.Substring(lastDot + 1);
         if (!int.TryParse(suffix, out _)) return;
 
-        string prefix = id.Substring(0, lastDot + 1); // e.g., "letter.dorm."
+        string prefix = sourceId.Substring(0, lastDot + 1); // e.g., "letter.dorm."
 
         LetterPickable[] allPickups = FindObjectsByType<LetterPickable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         int collectedInGroup = 0;
@@ -153,11 +163,16 @@ public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
                 if (p == null) continue;
 
                 DialogTrigger dt = p._dialogTrigger != null ? p._dialogTrigger : p.GetComponent<DialogTrigger>();
-                if (dt != null && !string.IsNullOrWhiteSpace(dt.DialogID) &&
-                    dt.DialogID.Trim().StartsWith(prefix, System.StringComparison.OrdinalIgnoreCase))
+                string pieceId = !string.IsNullOrWhiteSpace(p._initialDialogId)
+                    ? p._initialDialogId.Trim()
+                    : (dt != null && !string.IsNullOrWhiteSpace(dt.DialogID) ? dt.DialogID.Trim() : string.Empty);
+
+                if (!string.IsNullOrEmpty(pieceId) &&
+                    pieceId.StartsWith(prefix, System.StringComparison.OrdinalIgnoreCase))
                 {
                     totalInGroup++;
-                    if (p._isPickedUp)
+                    bool isCollected = p._isPickedUp || (SaveManager.Instance != null && SaveManager.Instance.IsObjectCollected(p.UniqueId));
+                    if (isCollected)
                     {
                         collectedInGroup++;
                     }
@@ -169,10 +184,30 @@ public class LetterPickable : MonoBehaviour, IInteractable, ISaveable
         if (totalInGroup > 0) collectedInGroup = Mathf.Clamp(collectedInGroup, 1, totalInGroup);
 
         string orderedId = prefix + collectedInGroup;
+        trigger.DialogID = orderedId;
+
         DialogLoader loader = DialogLoader.GetLoader();
-        if (loader != null && loader.TryGetDialogData(orderedId, out DialogData orderedData))
+        if (loader != null && loader.TryGetDialogData(orderedId, out DialogData orderedData) && orderedData != null)
         {
             trigger.SetDialogData(orderedData);
+            return;
+        }
+
+        // Fallback when no DialogLoader is in scene: copy the serialized DialogData chain from the matching group piece
+        if (allPickups != null)
+        {
+            for (int i = 0; i < allPickups.Length; i++)
+            {
+                LetterPickable p = allPickups[i];
+                if (p == null) continue;
+
+                string pieceId = !string.IsNullOrWhiteSpace(p._initialDialogId) ? p._initialDialogId.Trim() : string.Empty;
+                if (string.Equals(pieceId, orderedId, System.StringComparison.OrdinalIgnoreCase) && p._initialDialogData != null)
+                {
+                    trigger.SetDialogData(p._initialDialogData);
+                    return;
+                }
+            }
         }
     }
 

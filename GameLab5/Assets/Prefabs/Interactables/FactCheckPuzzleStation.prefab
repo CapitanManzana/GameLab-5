@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8959794466784761968}
   - component: {fileID: 1912254260778911711}
   - component: {fileID: 2148184778094206397}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 7490714375036067644}
   - component: {fileID: 3234321707284950544}
   - component: {fileID: 2437849881371596468}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterPhrase_4_TrueSchedule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -317,7 +317,7 @@ GameObject:
   - component: {fileID: 1579967162587595748}
   - component: {fileID: 6688917418212871856}
   - component: {fileID: 2940803074818375118}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterPhrase_2_LieHeating
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -454,7 +454,7 @@ GameObject:
   - component: {fileID: 8310270162679243641}
   - component: {fileID: 6699313053448826656}
   - component: {fileID: 1614070160205852700}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -618,7 +618,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9157629080888943769}
   - component: {fileID: 4869542227482263088}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterPhrases
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -687,7 +687,7 @@ GameObject:
   - component: {fileID: 67458549181583698}
   - component: {fileID: 6248788284852682473}
   - component: {fileID: 1630220125987714449}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -972,7 +972,7 @@ GameObject:
   - component: {fileID: 6546177442110349978}
   - component: {fileID: 1189218230734383918}
   - component: {fileID: 296416094606646197}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewsPhrase_3_Illness
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1147,13 +1147,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897586985762899
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -1193,7 +1193,7 @@ GameObject:
   - component: {fileID: 6105574161119394509}
   - component: {fileID: 4735815642688862972}
   - component: {fileID: 6798960099026607716}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterSalutation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1360,7 +1360,7 @@ GameObject:
   - component: {fileID: 6350340106354702987}
   - component: {fileID: 4967212275684363513}
   - component: {fileID: 1142335217355056321}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewsPhrase_5_Footer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1498,7 +1498,7 @@ GameObject:
   - component: {fileID: 2656219342407996605}
   - component: {fileID: 7428297793683260405}
   - component: {fileID: 5483718338545878020}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewsPhrase_2_Heating
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1635,7 +1635,7 @@ GameObject:
   - component: {fileID: 4841574604010083636}
   - component: {fileID: 6261179297241827427}
   - component: {fileID: 685902661990518695}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewspaperDate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1802,7 +1802,7 @@ GameObject:
   - component: {fileID: 5549142099059655712}
   - component: {fileID: 8778817245880705977}
   - component: {fileID: 4146641828549999376}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewsPhrase_1_Context
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1940,7 +1940,7 @@ GameObject:
   - component: {fileID: 8779579902075490035}
   - component: {fileID: 3588281691031896317}
   - component: {fileID: 8665355077080741541}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewsPhrase_4_Language
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2077,7 +2077,7 @@ GameObject:
   - component: {fileID: 2138792737662686435}
   - component: {fileID: 3226729801439446061}
   - component: {fileID: 8724969285986661467}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2244,7 +2244,7 @@ GameObject:
   - component: {fileID: 7360117314139245231}
   - component: {fileID: 2712934870062940490}
   - component: {fileID: 4153335466098562224}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterDocument
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2472,7 +2472,7 @@ GameObject:
   - component: {fileID: 6413131607918486536}
   - component: {fileID: 7664706818490550684}
   - component: {fileID: 3338358736147002803}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HeaderDivider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2548,7 +2548,7 @@ GameObject:
   - component: {fileID: 9192532970898065745}
   - component: {fileID: 7433641802874476336}
   - component: {fileID: 5417234359380431175}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2715,7 +2715,7 @@ GameObject:
   - component: {fileID: 4965268165073099474}
   - component: {fileID: 5242941789334601365}
   - component: {fileID: 8562448400536486710}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterPhrase_5_LieLanguage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2852,7 +2852,7 @@ GameObject:
   - component: {fileID: 7893538622490507372}
   - component: {fileID: 6160014747169220069}
   - component: {fileID: 3949983870062472136}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ProgressText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3018,7 +3018,7 @@ GameObject:
   - component: {fileID: 5048587677528760508}
   - component: {fileID: 3784577916699986700}
   - component: {fileID: 728018376399134948}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3184,7 +3184,7 @@ GameObject:
   - component: {fileID: 5829477346551802245}
   - component: {fileID: 7383524744132761419}
   - component: {fileID: 9215546151128930333}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewspaperTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3351,7 +3351,7 @@ GameObject:
   - component: {fileID: 2037994729015973662}
   - component: {fileID: 7240020057855115503}
   - component: {fileID: 8967914576523338556}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: NewspaperDocument
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3543,7 +3543,7 @@ GameObject:
   - component: {fileID: 4417159402135291505}
   - component: {fileID: 2139011575422885007}
   - component: {fileID: 4154996830448886864}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterSignoff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3708,7 +3708,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6975703773633724791}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: DocumentsContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3748,7 +3748,7 @@ GameObject:
   - component: {fileID: 119372975142466996}
   - component: {fileID: 8665890904771616911}
   - component: {fileID: 8075709595082194165}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3914,7 +3914,7 @@ GameObject:
   - component: {fileID: 4616798579980421272}
   - component: {fileID: 1361711231517293830}
   - component: {fileID: 5778918836071681158}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4080,7 +4080,7 @@ GameObject:
   - component: {fileID: 3966284062262360660}
   - component: {fileID: 3095570233250560128}
   - component: {fileID: 962107002557755037}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4246,7 +4246,7 @@ GameObject:
   - component: {fileID: 1318865411576447685}
   - component: {fileID: 86692826302272219}
   - component: {fileID: 8217163964474640888}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: StatusHintText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4413,7 +4413,7 @@ GameObject:
   - component: {fileID: 6198779480145855392}
   - component: {fileID: 3520494864504445072}
   - component: {fileID: 3302407631959329319}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterPhrase_1_Intro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4551,7 +4551,7 @@ GameObject:
   - component: {fileID: 5487915030738146711}
   - component: {fileID: 5949164150735981698}
   - component: {fileID: 6941552911790729256}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterPhrase_3_LieHealth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4719,7 +4719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 626802354584487267}
   - component: {fileID: 2240173928680950306}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: ArticlePhrases
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4787,7 +4787,7 @@ GameObject:
   - component: {fileID: 5054687166544204909}
   - component: {fileID: 1668427104945202433}
   - component: {fileID: 6012522123938912187}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HUDHeader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5127,7 +5127,7 @@ GameObject:
   - component: {fileID: 7319113096599374072}
   - component: {fileID: 709953882138385891}
   - component: {fileID: 2851534550823834450}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: PhraseText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5292,7 +5292,7 @@ GameObject:
   - component: {fileID: 4246395265273408953}
   - component: {fileID: 6983242084274998170}
   - component: {fileID: 1058322916937590556}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Backdrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5368,7 +5368,7 @@ GameObject:
   - component: {fileID: 3770255275837402938}
   - component: {fileID: 102411896822187937}
   - component: {fileID: 8878324376980879832}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: LetterTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5572,13 +5572,13 @@ MonoBehaviour:
   _speakerSprite: {fileID: 0}
   _dialogData:
     rid: 5110897586985762901
-  _promptMessage: Talk
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
-      m_KeyId: 38981072756736
-      m_Key: prompt.talk
+      m_KeyId: 38981299249165
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

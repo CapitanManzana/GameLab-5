@@ -55,6 +55,10 @@ public class EscapeMenuController : MonoBehaviour
     [SerializeField] private Button _restartButton;
     [SerializeField] private TMP_Text _restartButtonText;
 
+    [Tooltip("Button to reset the player to a safe room entry point and briefly highlight/overview the room.")]
+    [SerializeField] private Button _helpResetButton;
+    [SerializeField] private TMP_Text _helpResetButtonText;
+
     [Header("Status & Feedback Displays")]
     [SerializeField] private TMP_Text _menuTitleText;
     [SerializeField] private TMP_Text _activeSlotInfoText;
@@ -237,6 +241,16 @@ public class EscapeMenuController : MonoBehaviour
             {
                 _restartButtonText = _restartButton.GetComponentInChildren<TMP_Text>();
             }
+
+            if (_helpResetButton == null)
+            {
+                Transform t = actionsRoot.Find("Btn_HelpReset");
+                if (t != null) _helpResetButton = t.GetComponent<Button>();
+            }
+            if (_helpResetButtonText == null && _helpResetButton != null)
+            {
+                _helpResetButtonText = _helpResetButton.GetComponentInChildren<TMP_Text>();
+            }
         }
 
         // 3. Language selector references
@@ -367,6 +381,12 @@ public class EscapeMenuController : MonoBehaviour
         {
             _restartButton.onClick = new Button.ButtonClickedEvent();
             _restartButton.onClick.AddListener(OnRestartClicked);
+        }
+
+        if (_helpResetButton != null)
+        {
+            _helpResetButton.onClick = new Button.ButtonClickedEvent();
+            _helpResetButton.onClick.AddListener(OnHelpResetClicked);
         }
 
         if (_prevLanguageButton != null)
@@ -873,6 +893,23 @@ public class EscapeMenuController : MonoBehaviour
         else
         {
             SceneManager.LoadScene(current.buildIndex);
+        }
+    }
+
+    public void OnHelpResetClicked()
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.CloseEscapeMenu();
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
+
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.TriggerHelpOverviewAndReset();
         }
     }
 

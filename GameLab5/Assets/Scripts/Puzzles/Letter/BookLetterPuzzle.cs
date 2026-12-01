@@ -223,9 +223,20 @@ public class BookLetterPuzzle : MonoBehaviour, ISaveable
             HidePiecesAndSlots();
         }
 
-        if (!instant && _completeSound != null)
+        if (!instant)
         {
-            AudioSource.PlayClipAtPoint(_completeSound, Camera.main != null ? Camera.main.transform.position : Vector3.zero);
+            if (_completeSound != null)
+            {
+                AudioSource.PlayClipAtPoint(_completeSound, Camera.main != null ? Camera.main.transform.position : Vector3.zero);
+            }
+
+            DialogTrigger completionTrigger = GetComponent<DialogTrigger>();
+            if (completionTrigger == null)
+            {
+                completionTrigger = gameObject.AddComponent<DialogTrigger>();
+                completionTrigger.TriggerMode = DialogTriggerMode.Object;
+            }
+            completionTrigger.StartDialogueById("letter.puzzle.complete", PlayerController.Instance);
         }
 
         OnLetterAssembled?.Invoke();

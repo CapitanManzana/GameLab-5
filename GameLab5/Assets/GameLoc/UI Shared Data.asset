@@ -415,6 +415,10 @@ MonoBehaviour:
     m_Key: ui.menu.locked
     m_Metadata:
       m_Items: []
+  - m_Id: 7698933757157407
+    m_Key: menu.help_reset
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

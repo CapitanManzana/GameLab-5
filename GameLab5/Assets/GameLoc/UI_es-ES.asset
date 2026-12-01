@@ -420,6 +420,10 @@ MonoBehaviour:
     m_Localized: BLOQUEADO
     m_Metadata:
       m_Items: []
+  - m_Id: 7698933757157407
+    m_Localized: "AYUDA / REINICIAR POSICI\xD3N"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

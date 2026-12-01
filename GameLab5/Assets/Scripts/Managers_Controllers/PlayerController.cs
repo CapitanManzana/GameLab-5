@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
+using Unity.Cinemachine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -138,6 +139,13 @@ public class PlayerController : MonoBehaviour, ISaveable
     [Tooltip("Modular list of spawn locations depending on which scene the player came from (e.g. 'Temp Classroom' -> Door, 'CutSceneIntroDemo' -> Bedroom).")]
     [SerializeField] private List<SceneSpawnEntry> _spawnPoints = new List<SceneSpawnEntry>();
 
+    [Header("Help & Overview Camera")]
+    [Tooltip("Extra Field-Of-View degrees applied briefly when triggering Help / Overview.")]
+    [SerializeField] private float _helpZoomOutDeltaFov = 12f;
+
+    [Tooltip("Duration in seconds of the zoomed-out overview & remaining-item highlight pulse.")]
+    [SerializeField] private float _helpOverviewDuration = 4.0f;
+
     // Static scene transition tracking
     private static string _lastActiveSceneName = string.Empty;
     private static int _lastActiveSceneBuildIndex = -1;
@@ -145,6 +153,19 @@ public class PlayerController : MonoBehaviour, ISaveable
     private static int _previousSceneBuildIndex = -1;
     private static bool _sceneTrackerSubscribed = false;
     private static bool _cameThroughBookSelector = false;
+
+    // Trackpad-safe lossless exponential smoothing & lock transition guard
+    private Vector2 _pendingLookDelta = Vector2.zero;
+    private bool _wasCursorLockedLastFrame = false;
+
+    // Overview zoom & reset tracking
+    private CinemachineCamera _playerVirtualCamera;
+    private float _baseFieldOfView = 58f;
+    private bool _helpStateInitialized = false;
+    private Vector3 _initialSpawnPosition;
+    private float _initialSpawnYaw;
+    private bool _initialSpawnRecorded = false;
+    private Coroutine _helpOverviewCoroutine;
 
     public static string PreviousSceneName => _previousSceneName;
     public static int PreviousSceneBuildIndex => _previousSceneBuildIndex;
@@ -289,6 +310,29 @@ public class PlayerController : MonoBehaviour, ISaveable
         if (TryGetComponent<CapsuleCollider>(out CapsuleCollider redundantCapsule))
         {
             redundantCapsule.enabled = false;
+        }
+
+        // Ensure child RBHolder Rigidbodies remain kinematic triggers/detectors and deduplicate any accidental extra RBHolder children
+        Rigidbody[] childRbs = GetComponentsInChildren<Rigidbody>(true);
+        bool keptRbHolder = false;
+        for (int i = 0; i < childRbs.Length; i++)
+        {
+            Rigidbody childRb = childRbs[i];
+            if (childRb == null || childRb.transform == transform) continue;
+
+            if (childRb.name.IndexOf("RBHolder", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                if (keptRbHolder)
+                {
+                    Destroy(childRb.gameObject);
+                    continue;
+                }
+                keptRbHolder = true;
+            }
+
+            childRb.isKinematic = true;
+            childRb.useGravity = false;
+            childRb.constraints = RigidbodyConstraints.FreezeAll;
         }
 
         if (_characterController != null)
@@ -490,6 +534,23 @@ public class PlayerController : MonoBehaviour, ISaveable
             }
         }
 
+        // 2b. Transition cutscene -> destination room fallback (e.g. 'DormToClass' arrives into Classroom from Dormitory)
+        if (matched == null && !string.IsNullOrEmpty(_previousSceneName) &&
+            _previousSceneName.IndexOf("DormToClass", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            for (int i = 0; i < _spawnPoints.Count; i++)
+            {
+                SceneSpawnEntry entry = _spawnPoints[i];
+                if (entry == null || string.IsNullOrWhiteSpace(entry.fromSceneName)) continue;
+
+                if (entry.fromSceneName.IndexOf("Dorm", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    matched = entry;
+                    break;
+                }
+            }
+        }
+
         if (matched == null)
         {
             return false;
@@ -497,6 +558,10 @@ public class PlayerController : MonoBehaviour, ISaveable
 
         Vector3 targetPos = matched.spawnTransform != null ? matched.spawnTransform.position : matched.fallbackPosition;
         float targetYaw = matched.spawnTransform != null ? matched.spawnTransform.eulerAngles.y : matched.fallbackYawRotation;
+
+        _initialSpawnPosition = targetPos;
+        _initialSpawnYaw = targetYaw;
+        _initialSpawnRecorded = true;
 
         TeleportTo(targetPos, targetYaw, 0f);
         Debug.Log($"[PlayerController] Contextual spawn applied -> '{(matched.spawnTransform != null ? matched.spawnTransform.name : targetPos.ToString())}' (came from scene '{_previousSceneName}' [index {_previousSceneBuildIndex}]).");
@@ -519,13 +584,26 @@ public class PlayerController : MonoBehaviour, ISaveable
         }
 
         transform.position = position;
-        transform.rotation = Quaternion.Euler(0f, yawRotation, 0f);
+        Quaternion targetRot = Quaternion.Euler(0f, yawRotation, 0f);
+        transform.rotation = targetRot;
+        if (TryGetComponent(out Rigidbody rb))
+        {
+            rb.position = position;
+            rb.rotation = targetRot;
+            if (!rb.isKinematic)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+        }
         _cameraPitch = pitchRotation;
 
         if (_cameraHolder != null)
         {
             _cameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
         }
+
+        Physics.SyncTransforms();
 
         if (_characterController != null)
         {
@@ -619,6 +697,8 @@ public class PlayerController : MonoBehaviour, ISaveable
 
     private void Update()
     {
+        InitializeHelpAndCameraState();
+
         if (InputManager.Instance == null) return;
 
         // If the book, escape menu, modal UI, a dialogue, or a screen fade transition is active, freeze player movement and camera look completely
@@ -627,6 +707,8 @@ public class PlayerController : MonoBehaviour, ISaveable
             (Fader.Instance != null && (Fader.Instance.IsFading || Fader.Instance.IsChangingScene)))
         {
             _smoothedLookInput = Vector2.zero;
+            _pendingLookDelta = Vector2.zero;
+            _wasCursorLockedLastFrame = false;
             _horizontalVelocity = Vector3.zero;
             _verticalVelocity = 0f;
             IsMoving = false;
@@ -644,6 +726,13 @@ public class PlayerController : MonoBehaviour, ISaveable
             }
             return;
         }
+
+#if ENABLE_INPUT_SYSTEM
+        if (!_isInteracting && !Puzzle.IsAnyPuzzleActive && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
+        {
+            TriggerHelpOverviewAndReset();
+        }
+#endif
 
         UpdateGroundedState();
         HandleCursorLockState();
@@ -735,6 +824,7 @@ public class PlayerController : MonoBehaviour, ISaveable
         _horizontalVelocity = Vector3.zero;
         _verticalVelocity = 0f;
         _smoothedLookInput = Vector2.zero;
+        _pendingLookDelta = Vector2.zero;
         IsMoving = false;
         IsSprinting = false;
         CurrentSpeed = 0f;
@@ -766,14 +856,27 @@ public class PlayerController : MonoBehaviour, ISaveable
     /// </summary>
     public void SetLookAngles(float yawRotation, float pitchRotation)
     {
-        transform.rotation = Quaternion.Euler(0f, yawRotation, 0f);
+        Quaternion targetRot = Quaternion.Euler(0f, yawRotation, 0f);
+        transform.rotation = targetRot;
+        if (TryGetComponent(out Rigidbody rb))
+        {
+            rb.rotation = targetRot;
+            if (!rb.isKinematic)
+            {
+                rb.angularVelocity = Vector3.zero;
+            }
+        }
+
         _cameraPitch = Mathf.Clamp(pitchRotation, _minLookAngle, _maxLookAngle);
         _smoothedLookInput = Vector2.zero;
+        _pendingLookDelta = Vector2.zero;
 
         if (_cameraHolder != null)
         {
             _cameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
         }
+
+        Physics.SyncTransforms();
     }
 
     /// <summary>
@@ -814,18 +917,42 @@ public class PlayerController : MonoBehaviour, ISaveable
         if (IsExternalCameraRotationActive || _isInteracting || Cursor.lockState != CursorLockMode.Locked || (UIManager.Instance != null && UIManager.Instance.IsBookOpen))
         {
             _smoothedLookInput = Vector2.zero;
+            _pendingLookDelta = Vector2.zero;
+            _wasCursorLockedLastFrame = false;
             return;
         }
 
-        Vector2 rawLook = InputManager.Instance.LookInput * _mouseSensitivity;
+        // Ignore the single frame right after acquiring Pointer Lock to prevent browser/trackpad warp spikes
+        if (!_wasCursorLockedLastFrame)
+        {
+            _wasCursorLockedLastFrame = true;
+            _smoothedLookInput = Vector2.zero;
+            _pendingLookDelta = Vector2.zero;
+            return;
+        }
+
+        // Clamp abnormally large single-frame HID/trackpad delta spikes while keeping rapid mouse flicks responsive
+        Vector2 clampedRawDelta = Vector2.ClampMagnitude(InputManager.Instance.LookInput, 120f);
+        Vector2 targetAngleDelta = clampedRawDelta * _mouseSensitivity;
 
         if (_enableCameraSmoothing)
         {
-            _smoothedLookInput = Vector2.Lerp(_smoothedLookInput, rawLook, _cameraSmoothingSpeed * Time.deltaTime);
+            // Lossless framerate-independent exponential smoothing preserves 100% of total rotation while eliminating trackpad cadence jitter
+            float dt = Mathf.Clamp(Time.unscaledDeltaTime, 0.0001f, 0.05f);
+            float smoothFactor = 1f - Mathf.Exp(-Mathf.Max(_cameraSmoothingSpeed, 28f) * dt);
+            _pendingLookDelta += targetAngleDelta;
+            Vector2 stepDelta = _pendingLookDelta * smoothFactor;
+            _pendingLookDelta -= stepDelta;
+            if (_pendingLookDelta.sqrMagnitude < 1e-6f)
+            {
+                _pendingLookDelta = Vector2.zero;
+            }
+            _smoothedLookInput = stepDelta;
         }
         else
         {
-            _smoothedLookInput = rawLook;
+            _pendingLookDelta = Vector2.zero;
+            _smoothedLookInput = targetAngleDelta;
         }
 
         // Horizontal rotation turns the character body
@@ -843,7 +970,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     /// </summary>
     private void HandleMovement()
     {
-        if (_isInteracting)
+        if (_isInteracting || IsExternalCameraRotationActive)
         {
             _horizontalVelocity = Vector3.zero;
             IsMoving = false;
@@ -983,7 +1110,7 @@ public class PlayerController : MonoBehaviour, ISaveable
 
                 Vector3 targetPoint = (hit.distance > 0f && hit.point != Vector3.zero)
                     ? hit.point
-                    : hit.collider.ClosestPoint(ray.origin);
+                    : GetSafeClosestPoint(hit.collider, ray.origin);
 
                 if (!IsPointOccluded(ray.origin, targetPoint, hit.collider, candidate, occluderMask))
                 {
@@ -1012,7 +1139,7 @@ public class PlayerController : MonoBehaviour, ISaveable
                     // Ensure solid environmental geometry (walls, furniture, other objects) does not occlude the interactable
                     Vector3 targetPoint = (candidateHit.distance > 0f && candidateHit.point != Vector3.zero)
                         ? candidateHit.point
-                        : candidateHit.collider.ClosestPoint(ray.origin);
+                        : GetSafeClosestPoint(candidateHit.collider, ray.origin);
 
                     if (IsPointOccluded(ray.origin, targetPoint, candidateHit.collider, candidate, occluderMask))
                     {
@@ -1020,7 +1147,8 @@ public class PlayerController : MonoBehaviour, ISaveable
                     }
 
                     // Score candidate: favor objects aligned with screen center, with slight distance weighting
-                    Vector3 dirFromOrigin = (candidateHit.collider.bounds.center - ray.origin).normalized;
+                    Vector3 toCenter = candidateHit.collider.bounds.center - ray.origin;
+                    Vector3 dirFromOrigin = toCenter.sqrMagnitude > 0.0001f ? toCenter.normalized : ray.direction;
                     float angleFromCrosshair = Vector3.Angle(ray.direction, dirFromOrigin);
                     float score = angleFromCrosshair + (candidateHit.distance * 1.5f);
 
@@ -1031,6 +1159,12 @@ public class PlayerController : MonoBehaviour, ISaveable
                     }
                 }
             }
+        }
+
+        // Stage 3: Close-range proximity fallback (fixes standing too close/flush against low beds, desks, or floor items)
+        if (detectedInteractable == null)
+        {
+            detectedInteractable = FindCloseRangeInteractable(ray, occluderMask);
         }
 
         // Only trigger animations when the focused object changes
@@ -1049,6 +1183,68 @@ public class PlayerController : MonoBehaviour, ISaveable
         }
     }
 
+    private IInteractable FindCloseRangeInteractable(Ray ray, int occluderMask)
+    {
+        float bestScore = float.MaxValue;
+        IInteractable best = null;
+
+        // Only check colliders right around the camera origin (point-blank / inside-collider fallback)
+        Collider[] eyeNearby = Physics.OverlapSphere(ray.origin, 0.35f, _interactionLayers, QueryTriggerInteraction.Collide);
+        EvaluateCloseRangeCandidates(eyeNearby, ray, occluderMask, 0.45f, ref bestScore, ref best);
+        return best;
+    }
+
+    private void EvaluateCloseRangeCandidates(Collider[] colliders, Ray ray, int occluderMask, float maxRange, ref float bestScore, ref IInteractable best)
+    {
+        if (colliders == null) return;
+
+        Ray backstepRay = new Ray(ray.origin - ray.direction * 0.25f, ray.direction);
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            Collider col = colliders[i];
+            if (col == null || col.transform.IsChildOf(transform)) continue;
+
+            IInteractable candidate = ResolveInteractable(col);
+            if (candidate == null) continue;
+
+            // The player's look ray must actually point into the collider (never trigger when looking up at the ceiling or away)
+            if (!col.Raycast(backstepRay, out RaycastHit hit, _interactionDistance + 0.25f))
+            {
+                continue;
+            }
+
+            Vector3 closestPoint = GetSafeClosestPoint(col, ray.origin);
+            Vector3 toPoint = closestPoint - ray.origin;
+            float distance = toPoint.magnitude;
+            if (distance > maxRange) continue;
+
+            float angle = toPoint.sqrMagnitude > 0.0001f ? Vector3.Angle(ray.direction, toPoint / distance) : 0f;
+            if (angle > 35f) continue;
+
+            if (IsPointOccluded(ray.origin, closestPoint, col, candidate, occluderMask)) continue;
+
+            // Prioritize puzzle/pickup objects slightly ahead of generic background dialogue triggers
+            float typePenalty = (candidate is DialogTrigger) ? 0.35f : 0f;
+            float score = distance * 2.5f + angle * 0.025f + typePenalty;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                best = candidate;
+            }
+        }
+    }
+
+    private static Vector3 GetSafeClosestPoint(Collider col, Vector3 point)
+    {
+        if (col == null) return point;
+        if (col is BoxCollider || col is SphereCollider || col is CapsuleCollider || (col is MeshCollider mc && mc.convex))
+        {
+            return col.ClosestPoint(point);
+        }
+        return col.bounds.ClosestPoint(point);
+    }
+
     private int GetInteractionOccluderMask()
     {
         int ignoreRaycastLayer = LayerMask.NameToLayer("Ignore Raycast");
@@ -1060,7 +1256,7 @@ public class PlayerController : MonoBehaviour, ISaveable
     {
         Vector3 direction = targetPoint - origin;
         float distance = direction.magnitude;
-        if (distance <= 0.02f) return false;
+        if (distance <= 0.06f) return false;
 
         RaycastHit[] occluderHits = Physics.RaycastAll(origin, direction / distance, distance - 0.01f, occluderMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < occluderHits.Length; i++)
@@ -1401,11 +1597,189 @@ public class PlayerController : MonoBehaviour, ISaveable
         }
     }
 
+    private void InitializeHelpAndCameraState()
+    {
+        if (_helpStateInitialized) return;
+        _helpStateInitialized = true;
+
+        _playerVirtualCamera = GetComponentInChildren<CinemachineCamera>(true);
+        if (_playerVirtualCamera != null)
+        {
+            _baseFieldOfView = _playerVirtualCamera.Lens.FieldOfView;
+        }
+
+        if (!_initialSpawnRecorded)
+        {
+            _initialSpawnPosition = transform.position;
+            _initialSpawnYaw = transform.eulerAngles.y;
+            _initialSpawnRecorded = true;
+        }
+    }
+
+    /// <summary>
+    /// Safely resets the player back to the current room's entry point.
+    /// </summary>
+    public void ResetPlayerPosition()
+    {
+        InitializeHelpAndCameraState();
+
+        if (!ApplyContextualSpawn() && _initialSpawnRecorded)
+        {
+            TeleportTo(_initialSpawnPosition, _initialSpawnYaw, 0f);
+        }
+        else
+        {
+            StopMovement();
+        }
+    }
+
+    /// <summary>
+    /// Resets the player position to a safe entry point, briefly zooms out camera FOV for a wider view,
+    /// and highlights remaining uncollected pieces and unsolved puzzle stations.
+    /// </summary>
+    public void TriggerHelpOverviewAndReset()
+    {
+        if (_isInteracting || Puzzle.IsAnyPuzzleActive) return;
+
+        ResetPlayerPosition();
+
+        if (_helpOverviewCoroutine != null)
+        {
+            StopCoroutine(_helpOverviewCoroutine);
+            _helpOverviewCoroutine = null;
+        }
+
+        _helpOverviewCoroutine = StartCoroutine(HelpOverviewRoutine());
+    }
+
+    private System.Collections.IEnumerator HelpOverviewRoutine()
+    {
+        List<InteractableHighlighter> pulsedHighlighters = CollectRemainingPieceHighlighters();
+        for (int i = 0; i < pulsedHighlighters.Count; i++)
+        {
+            if (pulsedHighlighters[i] != null)
+            {
+                pulsedHighlighters[i].SetHighlight(true);
+            }
+        }
+
+        float targetFov = _playerVirtualCamera != null
+            ? Mathf.Clamp(_baseFieldOfView + Mathf.Max(4f, _helpZoomOutDeltaFov), 45f, 82f)
+            : _baseFieldOfView;
+
+        if (_playerVirtualCamera != null)
+        {
+            yield return EaseCameraFov(_playerVirtualCamera.Lens.FieldOfView, targetFov, 0.4f);
+        }
+
+        float holdDuration = Mathf.Max(1.5f, _helpOverviewDuration - 1.25f);
+        float elapsedHold = 0f;
+        while (elapsedHold < holdDuration)
+        {
+            elapsedHold += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        if (_playerVirtualCamera != null)
+        {
+            yield return EaseCameraFov(_playerVirtualCamera.Lens.FieldOfView, _baseFieldOfView, 0.85f);
+        }
+
+        ClearRemainingPieceHighlighters(pulsedHighlighters);
+        _helpOverviewCoroutine = null;
+    }
+
+    private System.Collections.IEnumerator EaseCameraFov(float fromFov, float toFov, float duration)
+    {
+        if (_playerVirtualCamera == null || duration <= 0f) yield break;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            if (_playerVirtualCamera == null) yield break;
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float eased = t * t * (3f - 2f * t);
+
+            var lens = _playerVirtualCamera.Lens;
+            lens.FieldOfView = Mathf.Lerp(fromFov, toFov, eased);
+            _playerVirtualCamera.Lens = lens;
+            yield return null;
+        }
+
+        if (_playerVirtualCamera != null)
+        {
+            var lens = _playerVirtualCamera.Lens;
+            lens.FieldOfView = toFov;
+            _playerVirtualCamera.Lens = lens;
+        }
+    }
+
+    private static List<InteractableHighlighter> CollectRemainingPieceHighlighters()
+    {
+        List<InteractableHighlighter> results = new List<InteractableHighlighter>();
+        InteractableHighlighter[] allHighlighters = FindObjectsByType<InteractableHighlighter>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+        for (int i = 0; i < allHighlighters.Length; i++)
+        {
+            InteractableHighlighter highlighter = allHighlighters[i];
+            if (highlighter == null) continue;
+
+            IInteractable interactable = highlighter.GetComponent<IInteractable>() ?? highlighter.GetComponentInParent<IInteractable>();
+            if (interactable == null || !interactable.CanInteract()) continue;
+
+            bool shouldHighlight = (interactable is Puzzle puzzle && !puzzle.IsSolved) ||
+                                   interactable is PuzzlePickableObject ||
+                                   interactable is Item ||
+                                   interactable is Note;
+
+            if (shouldHighlight)
+            {
+                results.Add(highlighter);
+            }
+        }
+
+        return results;
+    }
+
+    private void ClearRemainingPieceHighlighters(List<InteractableHighlighter> pulsedHighlighters)
+    {
+        if (pulsedHighlighters == null) return;
+
+        InteractableHighlighter focusedHighlighter = null;
+        if (CurrentInteractable is MonoBehaviour focusedMb && focusedMb != null)
+        {
+            focusedHighlighter = focusedMb.GetComponentInChildren<InteractableHighlighter>(true) ?? focusedMb.GetComponentInParent<InteractableHighlighter>();
+        }
+
+        for (int i = 0; i < pulsedHighlighters.Count; i++)
+        {
+            InteractableHighlighter highlighter = pulsedHighlighters[i];
+            if (highlighter != null && highlighter != focusedHighlighter)
+            {
+                highlighter.SetHighlight(false);
+            }
+        }
+    }
+
     private void OnDestroy()
     {
         if (Instance == this)
         {
             Instance = null;
+        }
+
+        if (_helpOverviewCoroutine != null)
+        {
+            StopCoroutine(_helpOverviewCoroutine);
+            _helpOverviewCoroutine = null;
+        }
+
+        if (_playerVirtualCamera != null)
+        {
+            var lens = _playerVirtualCamera.Lens;
+            lens.FieldOfView = _baseFieldOfView;
+            _playerVirtualCamera.Lens = lens;
         }
 
         UnsubscribeFromInputEvents();

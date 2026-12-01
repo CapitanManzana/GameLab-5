@@ -6425,14 +6425,14 @@ MonoBehaviour:
   _dialogID: cutscene.dialogue.1
   _speakerSprite: {fileID: 0}
   _dialogData:
-    rid: 7034523181283803650
-  _promptMessage: Talk
+    rid: 7034523181283900000
+  _promptMessage: Interact
   _localizedPrompt:
     m_TableReference:
       m_TableCollectionName: UI
     m_TableEntryReference:
       m_KeyId: 0
-      m_Key: prompt.talk
+      m_Key: prompt.interact
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -6444,52 +6444,52 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7034523181283803650
+    - rid: 7034523181283900000
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: cutscene.dialogue.1
         speaker: Grandson
         nextLocID: cutscene.dialogue.2
         next:
-          rid: 7034523181283803651
-    - rid: 7034523181283803651
+          rid: 7034523181283900001
+    - rid: 7034523181283900001
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: cutscene.dialogue.2
         speaker: Old Sahka
         nextLocID: cutscene.dialogue.3
         next:
-          rid: 7034523181283803652
-    - rid: 7034523181283803652
+          rid: 7034523181283900002
+    - rid: 7034523181283900002
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: cutscene.dialogue.3
         speaker: Grandson
         nextLocID: cutscene.dialogue.4
         next:
-          rid: 7034523181283803653
-    - rid: 7034523181283803653
+          rid: 7034523181283900003
+    - rid: 7034523181283900003
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: cutscene.dialogue.4
         speaker: Old Sahka
         nextLocID: cutscene.dialogue.5
         next:
-          rid: 7034523181283803654
-    - rid: 7034523181283803654
+          rid: 7034523181283900004
+    - rid: 7034523181283900004
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: cutscene.dialogue.5
         speaker: Grandson
         nextLocID: cutscene.dialogue.6
         next:
-          rid: 7034523181283803655
-    - rid: 7034523181283803655
+          rid: 7034523181283900005
+    - rid: 7034523181283900005
       type: {class: DialogData, ns: , asm: Assembly-CSharp}
       data:
         locID: cutscene.dialogue.6
         speaker: Old Sahka
-        nextLocID: 
+        nextLocID: NONE
         next:
           rid: -2
 --- !u!4 &441884179
@@ -9647,6 +9647,7 @@ GameObject:
   - component: {fileID: 619677181}
   - component: {fileID: 619677183}
   - component: {fileID: 619677184}
+  - component: {fileID: 619677190}
   m_Layer: 0
   m_Name: CutsceneElements
   m_TagString: Untagged
@@ -9748,7 +9749,7 @@ MonoBehaviour:
   _classroomBuildIndex: 4
   _courtyardSceneName: Temp Classroom
   _courtyardBuildIndex: 4
-  _fallbackDuration: 31
+  _fallbackDuration: 38.5
   _allowSkip: 0
 --- !u!33 &620637473
 MeshFilter:
@@ -36699,7 +36700,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2118275652
 Transform:
   m_ObjectHideFlags: 0
@@ -37262,3 +37263,17 @@ SceneRoots:
   - {fileID: 441884179}
   - {fileID: 2071481783}
   - {fileID: 321770805}
+--- !u!114 &619677190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619677180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac9af3060fee824ab785a50c741568c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogLoader
+  dialogCSV: {fileID: 4900000, guid: c0b82719820e0114e9642b5127203236, type: 3}
+  stringTableCollection: {fileID: 11400000, guid: c4aea61930cd4b6488df614fca0d87ce, type: 2}

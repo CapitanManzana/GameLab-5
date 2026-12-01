@@ -94,8 +94,12 @@ public class DressPiecePickup : PuzzlePickableObject
                 int step = Mathf.Clamp(_targetPuzzle.GatheredPieces, 1, _targetPuzzle.TotalPiecesNeeded);
                 string orderedId = $"kofte.dorm.{step}";
                 DialogLoader loader = DialogLoader.GetLoader();
-                if (loader != null && loader.TryGetDialogData(orderedId, out DialogData orderedData))
+                if (loader != null &&
+                    (loader.TryGetDialogData(orderedId, out DialogData orderedData) ||
+                     loader.TryGetDialogData("kofte.dorm.3", out orderedData)) &&
+                    orderedData != null)
                 {
+                    _pickupDialogTrigger.DialogID = orderedId;
                     _pickupDialogTrigger.SetDialogData(orderedData);
                 }
             }
@@ -103,6 +107,32 @@ public class DressPiecePickup : PuzzlePickableObject
         else
         {
             Debug.LogError($"[DressPiecePickup] Cannot find StitchesPuzzle in scene to register '{_pieceName}'!", this);
+        }
+    }
+
+    protected override void TriggerPickupThought(PlayerController player)
+    {
+        if (_pickupDialogTrigger == null)
+        {
+            TryGetComponent(out _pickupDialogTrigger);
+        }
+
+        if (_pickupDialogTrigger != null)
+        {
+            if (!_pickupDialogTrigger.HasDialogueData && _targetPuzzle != null)
+            {
+                int step = Mathf.Clamp(_targetPuzzle.GatheredPieces, 1, _targetPuzzle.TotalPiecesNeeded);
+                DialogLoader loader = DialogLoader.GetLoader();
+                if (loader != null && loader.TryGetDialogData($"kofte.dorm.{step}", out DialogData fallbackData) && fallbackData != null)
+                {
+                    _pickupDialogTrigger.SetDialogData(fallbackData);
+                }
+            }
+
+            if (_pickupDialogTrigger.HasDialogueData)
+            {
+                _pickupDialogTrigger.StartDialogue(player);
+            }
         }
     }
 

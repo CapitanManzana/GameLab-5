@@ -15,19 +15,23 @@ MonoBehaviour:
   m_LocaleId:
     m_Code: nb
   m_SharedData: {fileID: 11400000, guid: 01b364b9ea7359b46a97b7f02e8c79d1, type: 2}
+  - m_Id: 15257149314580502
+    m_Localized: "Jeg lurte på om hun også savnet foreldrene sine?"
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_TableData:
   - m_Id: 64436446339072
-    m_Localized: "Hvorfor er det s\xE5 mye papir her?"
+    m_Localized: "Hvorfor er det s\u00e5 mye papir her?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436731551744
-    m_Localized: "Ser ut som noen har skrevet p\xE5 det.."
+    m_Localized: "Ser ut som noen har skrevet p\u00e5 det.."
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746048
-    m_Localized: "Det ser ut som et brev. Jeg lurer p\xE5 hva det st\xE5r"
+    m_Localized: "Det ser ut som et brev. Jeg lurer p\u00e5 hva det st\u00e5r"
     m_Metadata:
       m_Items: []
   - m_Id: 64436735746049
@@ -35,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940352
-    m_Localized: "Jeg tror jeg har alle bitene n\xE5, kanskje jeg kan lime det sammen igjen et sted?"
+    m_Localized: "Jeg tror jeg har alle bitene n\u00e5, kanskje jeg kan lime det sammen igjen et sted?"
     m_Metadata:
       m_Items: []
   - m_Id: 64436739940353
@@ -43,11 +47,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89714870624256
-    m_Localized: "Dette er en del av kjolen min, men den er \xF8delagt"
+    m_Localized: "Dette er en del av kjolen min, men den er \u00f8delagt"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979328
-    m_Localized: "En annen del, jeg burde sy den p\xE5 senga"
+    m_Localized: "En annen del, jeg burde sy den p\u00e5 senga"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979329
@@ -55,15 +59,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979330
-    m_Localized: Hei Sahka, vil du snike deg ut i kveld?
+    m_Localized: "Hei Sahka, vil du snike deg ut i kveld?"
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979331
-    m_Localized: "Hei Juhan, selvf\xF8lgelig."
+    m_Localized: "Hei Juhan, selvf\u00f8lgelig."
     m_Metadata:
       m_Items: []
   - m_Id: 89715050979332
-    m_Localized: "Perfekt, vi ses klokken 23 ved ytterd\xF8ren"
+    m_Localized: "Perfekt, vi ses klokken 23 ved ytterd\u00f8ren"
     m_Metadata:
       m_Items: []
   - m_Id: 92348742541312
@@ -75,71 +79,71 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5093679362383872
-    m_Localized: "Hjemme fikset vi alltid tinga v\xE5re"
+    m_Localized: "Hjemme fikset vi alltid tinga v\u00e5re"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407296
-    m_Localized: "Mamma sydde alltid kl\xE6a mine n\xE5r de ble \xF8delagt"
+    m_Localized: "Mamma sydde alltid kl\u00e6a mine n\u00e5r de ble \u00f8delagt"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407297
-    m_Localized: "Hun ga meg mitt eget syskrin n\xE5r jeg startet p\xE5 skolen"
+    m_Localized: "Hun ga meg mitt eget syskrin n\u00e5r jeg startet p\u00e5 skolen"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407298
-    m_Localized: "Jeg fiksa alltid Juh\xE1ns kl\xE6r"
+    m_Localized: "Jeg fiksa alltid Juh\u00e1ns kl\u00e6r"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407299
-    m_Localized: "Sommeren f\xF8r jeg starta p\xE5 skolen hadde jeg veldig lyst til \xE5 bli god i norsk.."
+    m_Localized: "Sommeren f\u00f8r jeg starta p\u00e5 skolen hadde jeg veldig lyst til \u00e5 bli god i norsk.."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407300
-    m_Localized: "Pappa var redd for at de som jobbet her ikke engang kom til \xE5 snakke samisk.."
+    m_Localized: "Pappa var redd for at de som jobbet her ikke engang kom til \u00e5 snakke samisk.."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407301
-    m_Localized: "S\xE5 de ga meg mange b\xF8ker til \xE5 hjelpe meg \xE5 l\xE6re"
+    m_Localized: "S\u00e5 de ga meg mange b\u00f8ker til \u00e5 hjelpe meg \u00e5 l\u00e6re"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407302
-    m_Localized: Det var veldig vanskelig i starten, men jeg leste alle
+    m_Localized: "Det var veldig vanskelig i starten, men jeg leste alle"
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407303
-    m_Localized: "Vi tok familiebilder en uke f\xF8r jeg dro."
+    m_Localized: "Vi tok familiebilder en uke f\u00f8r jeg dro."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407304
-    m_Localized: "Jeg hadde aldri v\xE6rt borte fra familien min f\xF8r, s\xE5 jeg var veldig redd."
+    m_Localized: "Jeg hadde aldri v\u00e6rt borte fra familien min f\u00f8r, s\u00e5 jeg var veldig redd."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407305
-    m_Localized: "Foreldra mine m\xE5tte spare for \xE5 ta bildene v\xE5re. Det var ikke s\xE5 vanlig f\xF8r."
+    m_Localized: "Foreldra mine m\u00e5tte spare for \u00e5 ta bildene v\u00e5re. Det var ikke s\u00e5 vanlig f\u00f8r."
     m_Metadata:
       m_Items: []
   - m_Id: 5093679492407306
-    m_Localized: "\xC5 ha bildet av dem her hjalp meg \xE5 f\xF8le meg n\xE6rmere dem."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6188899541884928
-    m_Localized: Progressjonsdialog
+    m_Localized: "\u00c5 ha bildet av dem her hjalp meg \u00e5 f\u00f8le meg n\u00e6rmere dem."
     m_Metadata:
       m_Items: []
   - m_Id: 7312168235999232
-    m_Localized: "\xC5 det er her jeg la veska mi!"
+    m_Localized: "\u00c5 det er her jeg la veska mi!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354304
-    m_Localized: "Mamma ga den til meg n\xE5r de lagde meg Gapkaen min"
+    m_Localized: "Mamma ga den til meg n\u00e5r de lagde meg Gapkaen min"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354305
     m_Localized: Denne veska henger fortsatt i skapet mitt et sted
     m_Metadata:
       m_Items: []
+  - m_Id: 7437103604342784
+    m_Localized: "Jeg fikk egentlig ikke lov, men jeg pleide \u00e5 bruke den til alt mulig, s\u00e5 den er ganske slitt n\u00e5"
+    m_Metadata:
+      m_Items: []
   - m_Id: 7312168416354306
-    m_Localized: Gievrie-en min!
+    m_Localized: "Gievrie-en min!"
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354307
@@ -147,75 +151,75 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7312168416354308
-    m_Localized: "Pappaen hans l\xE6rte han \xE5 lage dem, og han ville at jeg skulle ha en liten en med meg."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7318216187486208
-    m_Localized: "Jentene p\xE5 rommet mitt var veldig snille, s\xE5 jeg ble fort vant til \xE5 bo her"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7437103604342784
-    m_Localized: "Jeg fikk egentlig ikke lov, men jeg pleide \xE5 bruke den til alt mulig, s\xE5 den er ganske slitt n\xE5"
+    m_Localized: "Pappaen hans l\u00e6rte han \u00e5 lage dem, og han ville at jeg skulle ha en liten en med meg."
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498496
-    m_Localized: "Familien min var kristen, som de fleste andre Samer, men oldefaren min jobbet for \xE5 bevare gammel kultur"
+    m_Localized: "Familien min var kristen, som de fleste andre Samer, men oldefaren min jobbet for \u00e5 bevare gammel kultur"
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498497
-    m_Localized: "Jeg l\xE6rte aldri \xE5 bruke den, men jeg hadde den i kommoden for \xE5 f\xF8le meg n\xE6rmere bestefar"
+    m_Localized: "Jeg l\u00e6rte aldri \u00e5 bruke den, men jeg hadde den i kommoden for \u00e5 f\u00f8le meg n\u00e6rmere bestefar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318216187486208
+    m_Localized: "Jentene p\u00e5 rommet mitt var veldig snille, s\u00e5 jeg ble fort vant til \u00e5 bo her"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6188899541884928
+    m_Localized: Progressjonsdialog
     m_Metadata:
       m_Items: []
   - m_Id: 7437103931498498
-    m_Localized: "Det var ganske trangt med seks jenter p\xE5 ett rom"
+    m_Localized: "Det var ganske trangt med seks jenter p\u00e5 ett rom"
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692800
-    m_Localized: "men vi hadde ikke s\xE5 mange ting, s\xE5 vi fikk plass"
+    m_Localized: "men vi hadde ikke s\u00e5 mange ting, s\u00e5 vi fikk plass"
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692801
-    m_Localized: "Vi pleide \xE5 lage fort med putene og dynene v\xE5re p\xE5 kveldene. Det er et av favorittminnene mine herifra"
+    m_Localized: "Vi pleide \u00e5 lage fort med putene og dynene v\u00e5re p\u00e5 kveldene. Det er et av favorittminnene mine herifra"
     m_Metadata:
       m_Items: []
   - m_Id: 7437103935692802
-    m_Localized: "Jeg kunne alltid h\xF8re bestevennen min Juhan snakke med vennene sine p\xE5 andre siden av gangen"
+    m_Localized: "Jeg kunne alltid h\u00f8re bestevennen min Juhan snakke med vennene sine p\u00e5 andre siden av gangen"
     m_Metadata:
       m_Items: []
   - m_Id: 7464117669371904
-    m_Localized: "Jeg vil fikse Gapta-en min f\xF8r vi g\xE5r videre"
+    m_Localized: "Jeg vil fikse Gapta-en min f\u00f8r vi g\u00e5r videre"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608000
-    m_Localized: "Jeg pleide \xE5 se opp til hun som sov her"
+    m_Localized: "Jeg pleide \u00e5 se opp til hun som sov her"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608001
-    m_Localized: "Hun fant alltid p\xE5 noe morsomt, jeg synes hun var den kuleste p\xE5 rommet"
+    m_Localized: "Hun fant alltid p\u00e5 noe morsomt, jeg synes hun var den kuleste p\u00e5 rommet"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608002
-    m_Localized: "Jeg husker en gang, s\xE5 spionerte vi p\xE5 fr\xF8ken Berg i to timer f\xF8r hun s\xE5 oss"
+    m_Localized: "Jeg husker en gang, s\u00e5 spionerte vi p\u00e5 fr\u00f8ken Berg i to timer f\u00f8r hun s\u00e5 oss"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608003
-    m_Localized: "Denne senga tilh\xF8rte en jente som het S\xF6\xF6fe"
+    m_Localized: "Denne senga tilh\u00f8rte en jente som het S\u00f6\u00f6fe"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608004
-    m_Localized: "Hun var en av de n\xE6rmere venninnene mine p\xE5 skolen"
+    m_Localized: "Hun var en av de n\u00e6rmere venninnene mine p\u00e5 skolen"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118084608005
-    m_Localized: "Vi pleide \xE5 holde alle v\xE5kne med hvor mye vi snakka"
+    m_Localized: "Vi pleide \u00e5 holde alle v\u00e5kne med hvor mye vi snakka"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190912
-    m_Localized: "Jeg likte spesielt \xE5 h\xF8re om familien hennes, det gjorde at jeg f\xF8lte meg litt n\xE6rmere mamma og pappa"
+    m_Localized: "Jeg likte spesielt \u00e5 h\u00f8re om familien hennes, det gjorde at jeg f\u00f8lte meg litt n\u00e6rmere mamma og pappa"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190913
-    m_Localized: "Tvillings\xF8steren til Marja sov jer"
+    m_Localized: "Tvillings\u00f8steren til Marja sov jer"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190914
@@ -223,11 +227,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190915
-    m_Localized: Jeg kjente henne ikke like godt som Marja, men hun var alltid veldig snill
+    m_Localized: "Jeg kjente henne ikke like godt som Marja, men hun var alltid veldig snill"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190916
-    m_Localized: "Jeg pleide \xE5 v\xE6re god venn med denne jenta ogs\xE5"
+    m_Localized: "Jeg pleide \u00e5 v\u00e6re god venn med denne jenta ogs\u00e5"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190917
@@ -235,7 +239,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190918
-    m_Localized: "Og hun var ogs\xE5 reinsame som meg!"
+    m_Localized: "Og hun var ogs\u00e5 reinsame som meg!"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190919
@@ -259,23 +263,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190924
-    m_Localized: "S\xF6\xF6fe sine foreldre bodde ikke s\xE5 langt unna, s\xE5 hun fikk lov \xE5 dra hjem noen helger"
+    m_Localized: "S\u00f6\u00f6fe sine foreldre bodde ikke s\u00e5 langt unna, s\u00e5 hun fikk lov \u00e5 dra hjem noen helger"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190925
-    m_Localized: "Resten av jentene var alltid litt sjalue p\xE5 det, men hun tok alltid med noe godt til oss"
+    m_Localized: "Resten av jentene var alltid litt sjalue p\u00e5 det, men hun tok alltid med noe godt til oss"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190926
-    m_Localized: "Hun hadde alltid dukken sin n\xE6rme n\xE5r hun sov"
+    m_Localized: "Hun hadde alltid dukken sin n\u00e6rme n\u00e5r hun sov"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190927
-    m_Localized: "Jeg tror denne h\xF8rte til en av tvillingene, det ga mening siden de dreiv med rein"
+    m_Localized: "Jeg tror denne h\u00f8rte til en av tvillingene, det ga mening siden de dreiv med rein"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190928
-    m_Localized: "Den l\xE5 oftest gjemt bort i kommoden, fr\xF8ken Berg ville aldri latt dem beholde den "
+    m_Localized: "Den l\u00e5 oftest gjemt bort i kommoden, fr\u00f8ken Berg ville aldri latt dem beholde den"
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190929
@@ -283,119 +287,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7464118097190930
-    m_Localized: "Vi hadde en samling vi alle lagde, n\xE5r vi ble uteksaminert ga vi de til de minste barna i gave, s\xE5 de hadde noe \xE5 leke med"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10185832686067712
-    m_Localized: "Vent litt... her er dagens avis, og rett ved siden av ligger et brev fra l\xE6reren om den samme nyheten."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10185832782536704
-    m_Localized: "Hun har vridd p\xE5 hele historien for \xE5 lyve! Jeg m\xE5 velge hver l\xF8gn i brevet hennes og koble den til faktaene i avisen."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10185832782536705
-    m_Localized: "Det var alle sammen. Hver eneste l\xF8gn i l\xE6rerens brev er avsl\xF8rt mot avisartikkelen."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10185832782536706
-    m_Localized: "N\xE5 vil alle som leser begge deler se sannheten om hva som skjer p\xE5 skolen."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10236535626440704
-    m_Localized: "Denne lappen har kveldsb\xF8nnen v\xE5r skrevet p\xE5 seg, men flere ord mangler."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10236535743881216
-    m_Localized: "Ordene som dukker opp i tankene mine er p\xE5 samisk... Hvis jeg fokuserer p\xE5 hvert ord, kan jeg huske hva det betyr og fullf\xF8re lappen."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10236535743881217
-    m_Localized: "Jeg husker fortsatt hvert eneste ord p\xE5 samisk, selv om de tvinger oss til \xE5 fremsi den p\xE5 norsk hver dag."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10236535743881218
-    m_Localized: "De kan ta b\xF8kene v\xE5re, men de kan ikke viske ut spr\xE5ket v\xE5rt fra hjertene v\xE5re."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650632
-    m_Localized: "Jeg syns fortsatt synn p\xE5 ungene som ble plassert bakerst. De ble ikke noe enkelere for de \xE5 l\xE6re."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650633
-    m_Localized: "L\xE6rerne pirket p\xE5 de som satt bakerst fordi de ikke var flinke nok."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650634
-    m_Localized: "Det f\xF8ltes s\xE5 fremmed \xE5 lese alt n\xE5r jeg kom der. Selv om vi var ment til \xE5 v\xE6re naboer."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650635
-    m_Localized: "I det f\xF8rste \xE5ret brukte jeg \xE5 se ut vinduet i timen, jeg sonet ut \xE5 tenkte p\xE5 min mamma og pappa."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650636
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606266650637
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233536
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233537
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233538
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233539
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233540
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233541
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233542
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233543
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233544
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233545
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11659606279233546
-    m_Localized: 
+    m_Localized: "Vi hadde en samling vi alle lagde, n\u00e5r vi ble uteksaminert ga vi de til de minste barna i gave, s\u00e5 de hadde noe \u00e5 leke med"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387904
-    m_Localized: "Hva er disse b\xF8kene bestemor? Kan vi lese en?"
+    m_Localized: "Hva er disse b\u00f8kene bestemor? Kan vi lese en?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387905
-    m_Localized: "\xC5 nei kj\xE6re, det er de gamle dagb\xF8kene mine. Jeg skrev de da jeg var p\xE5 din alder."
+    m_Localized: "\u00c5 nei kj\u00e6re, det er de gamle dagb\u00f8kene mine. Jeg skrev de da jeg var p\u00e5 din alder."
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387906
-    m_Localized: "Dagb\xF8kene dine? Kan vi lese dem?"
+    m_Localized: "Dagb\u00f8kene dine? Kan vi lese dem?"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387907
@@ -403,67 +307,235 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387908
-    m_Localized: "V\xE6rs\xE5snill bestemor! Jeg vil vite hvordan skolen din var!"
+    m_Localized: "V\u00e6rs\u00e5snill bestemor! Jeg vil vite hvordan skolen din var!"
     m_Metadata:
       m_Items: []
   - m_Id: 11676049019387909
-    m_Localized: "Greit da, kom hit s\xE5 skal du f\xE5 h\xF8re alt."
+    m_Localized: "Greit da, kom hit s\u00e5 skal du f\u00e5 h\u00f8re alt."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962187034624
-    m_Localized: "Vent, var ikke du hjemme? Jeg kan ikke f\xE5restille meg \xE5 vere borte s\xE5 lenge."
+    m_Localized: "Vent, var ikke du hjemme? Jeg kan ikke f\u00e5restille meg \u00e5 vere borte s\u00e5 lenge."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532096
-    m_Localized: "Det var veldig langt unna. Det tok et par dager \xE5 reise f\xF8r vi hadde biler, og jeg m\xE5tte g\xE5 hele veien hjem ogs\xE5."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15252962262532097
-    m_Localized: Men jeg er fortsatt samisk, ikke sant bestemor?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15252962262532098
-    m_Localized: "Det er bra for deg. Det er ikke som om  du ikke har energi til overs. De sm\xE5 f\xF8ttene dine kunne sikkert springe dit og tilbake p\xE5 \xE8n dag."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15252962262532099
-    m_Localized: "Tror du folk fortsatt g\xE5r dit, bestemor?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15252962262532100
-    m_Localized: "\xC5 nei, den skolen har vert stengt en stund n\xE5. F\xF8r du engang var f\xF8dt."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15252962262532101
-    m_Localized: "Men har du lyst til \xE5 h\xF8re om skoledagene mine? De er tross alt litt annerledes."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15252962262532102
-    m_Localized: "Ja! Hvordan var l\xE6reren din? L\xE6reren v\xE5r er s\xE5 artig og snill. Han hjelper meg med matte n\xE5r jeg sliter."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15257149314580482
-    m_Localized: "Selvf\xF8lgelig kj\xE6re. Jeg \xF8nsker bare at du og din far ikke m\xE5 g\xE5 gjennom hva jeg m\xE5tte p\xE5 din alder."
+    m_Localized: "Det var veldig langt unna. Det tok et par dager \u00e5 reise f\u00f8r vi hadde biler, og jeg m\u00e5tte g\u00e5 hele veien hjem ogs\u00e5."
     m_Metadata:
       m_Items: []
   - m_Id: 15252962262532104
-    m_Localized: "Jeg vil aldri g\xE5 s\xE5 langt."
+    m_Localized: "Jeg vil aldri g\u00e5 s\u00e5 langt."
     m_Metadata:
       m_Items: []
-  - m_Id: 15257149314580481
-    m_Localized: "Tidene var annerledes da. Samisk er en minioritet her, spesielt S\xF8r-Samisk. Det er en grunn til at du og faren din ikke snakker det."
+  - m_Id: 15252962262532098
+    m_Localized: "Det er bra for deg. Det er ikke som om  du ikke har energi til overs. De sm\u00e5 f\u00f8ttene dine kunne sikkert springe dit og tilbake p\u00e5 \u00e8n dag."
     m_Metadata:
       m_Items: []
-  - m_Id: 15252962266726401
-    m_Localized: "Men hva om du forteller meg om hvordan skolen din har vert. Faren din sa til meg at l\xE6reren ga deg ros for matte testen din gjorde han  ikke det?"
+  - m_Id: 15252962262532099
+    m_Localized: "Tror du folk fortsatt g\u00e5r dit, bestemor?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532100
+    m_Localized: "\u00c5 nei, den skolen har vert stengt en stund n\u00e5. F\u00f8r du engang var f\u00f8dt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532101
+    m_Localized: "Men har du lyst til \u00e5 h\u00f8re om skoledagene mine? De er tross alt litt annerledes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532102
+    m_Localized: "Ja! Hvordan var l\u00e6reren din? L\u00e6reren v\u00e5r er s\u00e5 artig og snill. Han hjelper meg med matte n\u00e5r jeg sliter."
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580480
-    m_Localized: "Vent, l\xE6rte du ikke samisk? Det er som n\xE5r jeg l\xE6rer meg norsk er det ikke?"
+    m_Localized: "Vent, l\u00e6rte du ikke samisk? Det er som n\u00e5r jeg l\u00e6rer meg norsk er det ikke?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580481
+    m_Localized: "Tidene var annerledes da. Samisk er en minioritet her, spesielt S\u00f8r-Samisk. Det er en grunn til at du og faren din ikke snakker det."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15252962262532097
+    m_Localized: "Men jeg er fortsatt samisk, ikke sant bestemor?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580482
+    m_Localized: "Selvf\u00f8lgelig kj\u00e6re. Jeg \u00f8nsker bare at du og din far ikke m\u00e5 g\u00e5 gjennom hva jeg m\u00e5tte p\u00e5 din alder."
     m_Metadata:
       m_Items: []
   - m_Id: 15257149314580483
-    m_Localized: "Men n\xE5 er det sengetid, det er sent \xE5 du vet hvordan din far er om sengetid."
+    m_Localized: "Men hva om du forteller meg om hvordan skolen din har vert. Faren din sa til meg at l\u00e6reren ga deg ros for matte testen din gjorde han  ikke det?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580501
+    m_Localized: "Men n\u00e5 er det sengetid, det er sent \u00e5 du vet hvordan din far er om sengetid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650632
+    m_Localized: "Jeg syns fortsatt synn p\u00e5 ungene som ble plassert bakerst. De ble ikke noe enkelere for de \u00e5 l\u00e6re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650633
+    m_Localized: "L\u00e6rerne pirket p\u00e5 de som satt bakerst fordi de ikke var flinke nok."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650634
+    m_Localized: "Det f\u00f8ltes s\u00e5 fremmed \u00e5 lese alt n\u00e5r jeg kom der. Selv om vi var ment til \u00e5 v\u00e6re naboer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650635
+    m_Localized: "I det f\u00f8rste \u00e5ret brukte jeg \u00e5 se ut vinduet i timen, jeg sonet ut \u00e5 tenkte p\u00e5 min mamma og pappa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650636
+    m_Localized: "Jeg l\u00e6rte ganske fort at jeg burde f\u00f8lge med p\u00e5 undervisningen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606266650637
+    m_Localized: "\u00c5h, oldeforeldrene dine ville vist deg s\u00e5 mye g\u00f8y. Fortalte faren din deg noen gang hvor mange reinsdyr de hadde?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233536
+    m_Localized: "Det var s\u00e5 fint da jeg vokste opp \u00e5 f\u00e5 dra ut og flytte med flokken gjennom \u00e5ret."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233537
+    m_Localized: "Det var f\u00f8rst senere i livet jeg fikk vite om reglene rundt disiplin. Likevel hadde l\u00e6reren alltid en linjal klar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233538
+    m_Localized: "\u00c5 bli tvunget til \u00e5 spise opp alt i sk\u00e5lene f\u00f8ltes \u00e6rlig talt nesten like ille som \u00e5 sulte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233539
+    m_Localized: "Det var fint \u00e5 kunne g\u00e5 ut og bare l\u00f8pe over enga. Det var noe av det f\u00e5 som f\u00f8ltes som hjemme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233540
+    m_Localized: "Det var alltid en slags lyd fra disse d\u00f8rene om morgenen, selv om det var helt stille i timene deres."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233541
+    m_Localized: "Jeg var alltid litt bekymret for hvordan Juh\u00e1n klarte seg i timene sine. Av og til hjalp jeg ham \u00e5 \u00f8ve etter skolen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233542
+    m_Localized: "Jeg pleide \u00e5 \u00f8ve p\u00e5 norsk med Marja og tvillingen hennes. Vi satt alle foran, og av og til hjalp vi de andre jentene p\u00e5 rommet v\u00e5rt ogs\u00e5."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233543
+    m_Localized: "Ja, det var her tvillings\u00f8steren til Marja pleide \u00e5 sitte. Hun rakte opp h\u00e5nden s\u00e5 ofte for \u00e5 svare p\u00e5 sp\u00f8rsm\u00e5l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233544
+    m_Localized: "Hun oppf\u00f8rte seg s\u00e5 annerledes i timen; det var rart \u00e5 se den vanligvis utadvendte jenta v\u00e6re helt stille s\u00e5 ofte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233545
+    m_Localized: "Denne jenta bodde ogs\u00e5 p\u00e5 rommet v\u00e5rt, men jeg husker ikke s\u00e5 mye om henne. Jeg tror ikke hun tok det s\u00e5 bra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11659606279233546
+    m_Localized: "S\u00f6\u00f6fe var alltid i s\u00e5 godt hum\u00f8r. Uansett hvor nedtrykte vi ble av timene, hjalp hun oss alltid \u00e5 holde motet oppe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832686067712
+    m_Localized: "Vent litt... her er dagens avis, og rett ved siden av ligger et brev fra l\u00e6reren om den samme nyheten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536704
+    m_Localized: "Hun har vridd p\u00e5 hele historien for \u00e5 lyve! Jeg m\u00e5 velge hver l\u00f8gn i brevet hennes og koble den til faktaene i avisen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536705
+    m_Localized: "Det var alle sammen. Hver eneste l\u00f8gn i l\u00e6rerens brev er avsl\u00f8rt mot avisartikkelen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10185832782536706
+    m_Localized: "N\u00e5 vil alle som leser begge deler se sannheten om hva som skjer p\u00e5 skolen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535626440704
+    m_Localized: "Denne lappen har kveldsb\u00f8nnen v\u00e5r skrevet p\u00e5 seg, men flere ord mangler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881216
+    m_Localized: "Ordene som dukker opp i tankene mine er p\u00e5 samisk... Hvis jeg fokuserer p\u00e5 hvert ord, kan jeg huske hva det betyr og fullf\u00f8re lappen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881217
+    m_Localized: "Jeg husker fortsatt hvert eneste ord p\u00e5 samisk, selv om de tvinger oss til \u00e5 fremsi den p\u00e5 norsk hver dag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10236535743881218
+    m_Localized: "De kan ta b\u00f8kene v\u00e5re, men de kan ikke viske ut spr\u00e5ket v\u00e5rt fra hjertene v\u00e5re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580484
+    m_Localized: "Nesten i m\u00e5l \u2013 bare to deler igjen av beltet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580485
+    m_Localized: "Bare \u00e9n del igjen n\u00e5. Se n\u00f8ye rundt i rommet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580486
+    m_Localized: "Det burde v\u00e6re alle delene! P\u00e5 tide \u00e5 sy alt sammen p\u00e5 senga mi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580487
+    m_Localized: "Alt er limt sammen igjen n\u00e5 \u2013 jeg kan lese hele brevet i dagboka mi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580488
+    m_Localized: "Beltet og koften min er fortsatt \u00f8delagt \u2013 jeg b\u00f8r lete etter delene i rommet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580489
+    m_Localized: "Jeg har allerede funnet noen av beltedelene, men jeg m\u00e5 finne resten og sy alt sammen p\u00e5 senga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580490
+    m_Localized: "N\u00e5 som koften min er reparert, kan jeg bruke denne veska p\u00e5 beltet igjen!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580491
+    m_Localized: "Jeg er ferdig med \u00e5 lime sammen brevet, n\u00e5 m\u00e5 jeg bare bli ferdig med \u00e5 sy koften p\u00e5 senga f\u00f8r vi drar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580492
+    m_Localized: "Koften min er reparert, n\u00e5 m\u00e5 jeg bare lime sammen brevet i dagboka f\u00f8r vi drar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580493
+    m_Localized: "Husk, klokken 23 ved ytterd\u00f8ren! Gj\u00f8r ferdig tingene dine f\u00f8rst s\u00e5 ingen merker noe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580494
+    m_Localized: "Koften din ser kjempebra ut, og du er helt klar. Vi ses ved ytterd\u00f8ren!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580495
+    m_Localized: "Jeg pleide \u00e5 sitte akkurat her midt i klasserommet. Jeg b\u00f8r sjekke brevet fra l\u00e6reren ved avisen og fullf\u00f8re den samiske b\u00f8nnelappen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580496
+    m_Localized: "Bra \u2013 jeg har allerede avsl\u00f8rt l\u00f8gnene mot avisen. N\u00e5 mangler jeg bare \u00e5 fullf\u00f8re de samiske ordene p\u00e5 b\u00f8nnelappen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580497
+    m_Localized: "Jeg husket hvert eneste samiske ord i b\u00f8nnen. N\u00e5 m\u00e5 jeg avsl\u00f8re l\u00e6rerens brev ved siden av avisen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580498
+    m_Localized: "Begge sannhetene er klare n\u00e5: spr\u00e5ket v\u00e5rt lever fortsatt i oss, og l\u00f8gnene i brevet er avsl\u00f8rt. P\u00e5 tide \u00e5 g\u00e5 videre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580499
+    m_Localized: "Vi har avdekket alt i klasserommet. N\u00e5 er det p\u00e5 tide \u00e5 legge denne skolen bak oss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15257149314580500
+    m_Localized: "Vi hjalp alltid hverandre stille ved disse pultene n\u00e5r l\u00e6reren snudde ryggen til tavla."
     m_Metadata:
       m_Items: []
   references:

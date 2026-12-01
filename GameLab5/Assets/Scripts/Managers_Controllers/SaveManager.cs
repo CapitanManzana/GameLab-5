@@ -78,14 +78,22 @@ public class SaveManager : MonoBehaviour
     private readonly Dictionary<string, CustomObjectSaveData> _sessionCustomObjects = new Dictionary<string, CustomObjectSaveData>();
     private readonly HashSet<string> _readDialogTriggerIds = new HashSet<string>();
     private bool _sessionClassroomUnlocked = false;
+    private bool _sessionDormToClassCutscenePlayed = false;
+    private bool _hasLoadedFromDiskInSession = false;
 
     private GameSaveData _pendingLoadData = null;
 
     public bool IsClassroomUnlocked => _sessionClassroomUnlocked;
+    public bool HasDormToClassCutscenePlayed => _sessionDormToClassCutscenePlayed;
 
     public void UnlockClassroom()
     {
         _sessionClassroomUnlocked = true;
+    }
+
+    public void MarkDormToClassCutscenePlayed()
+    {
+        _sessionDormToClassCutscenePlayed = true;
     }
 
     public static bool IsNonGameplayScene(string sceneName, int buildIndex = -1)
@@ -98,7 +106,8 @@ public class SaveManager : MonoBehaviour
                 string.Equals(trimmed, "GrandmaAptV3", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(trimmed, "BookLevelSelector", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(trimmed, "DormToClass", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(trimmed, "EndScene", StringComparison.OrdinalIgnoreCase))
+                string.Equals(trimmed, "EndScene", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(trimmed, "EndingScene", StringComparison.OrdinalIgnoreCase))
             {
                 return true;
             }
@@ -281,11 +290,13 @@ public class SaveManager : MonoBehaviour
             puzzles = _sessionPuzzles.Values.Select(ClonePuzzleData).ToList(),
             customObjects = _sessionCustomObjects.Values.Select(CloneCustomObjectData).ToList(),
             readDialogTriggerIds = new List<string>(_readDialogTriggerIds),
-            classroomUnlocked = _sessionClassroomUnlocked
+            classroomUnlocked = _sessionClassroomUnlocked,
+            dormToClassCutscenePlayed = _sessionDormToClassCutscenePlayed
         };
 
-        // Merge any saved progress from disk so that solved puzzles or collected items are never lost
-        if (HasSaveData(_currentActiveSlot))
+        // Merge saved progress from disk only when an explicit save slot was loaded into this session,
+        // so starting a fresh playthrough never pulls stale PlayerPrefs state from older playtests.
+        if (_hasLoadedFromDiskInSession && HasSaveData(_currentActiveSlot))
         {
             GameSaveData diskData = GetSaveDataForSlot(_currentActiveSlot);
             if (diskData != null)
@@ -341,6 +352,12 @@ public class SaveManager : MonoBehaviour
                     data.classroomUnlocked = true;
                     _sessionClassroomUnlocked = true;
                 }
+
+                if (diskData.dormToClassCutscenePlayed)
+                {
+                    data.dormToClassCutscenePlayed = true;
+                    _sessionDormToClassCutscenePlayed = true;
+                }
             }
         }
 
@@ -354,10 +371,13 @@ public class SaveManager : MonoBehaviour
         _sessionCustomObjects.Clear();
         _readDialogTriggerIds.Clear();
         _sessionClassroomUnlocked = false;
+        _sessionDormToClassCutscenePlayed = false;
 
         if (data == null) return;
 
         _sessionClassroomUnlocked = data.classroomUnlocked ||
+            (!string.IsNullOrEmpty(data.sceneName) && data.sceneName.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0);
+        _sessionDormToClassCutscenePlayed = data.dormToClassCutscenePlayed ||
             (!string.IsNullOrEmpty(data.sceneName) && data.sceneName.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0);
 
         if (data.collectedObjectIds != null)
@@ -483,6 +503,8 @@ public class SaveManager : MonoBehaviour
         _sessionCustomObjects.Clear();
         _readDialogTriggerIds.Clear();
         _sessionClassroomUnlocked = false;
+        _sessionDormToClassCutscenePlayed = false;
+        _hasLoadedFromDiskInSession = false;
         _pendingLoadData = null;
 
         if (_applyDataCoroutine != null)
@@ -522,6 +544,7 @@ public class SaveManager : MonoBehaviour
 
         // Replace runtime session strictly with the loaded save slot data
         SyncSessionFromSaveData(data);
+        _hasLoadedFromDiskInSession = true;
 
         Debug.Log($"[SaveManager] Loading saved game (Slot {slot}, scene '{data.sceneName}' index {data.sceneBuildIndex})...");
         _pendingLoadData = data;
@@ -571,9 +594,9 @@ public class SaveManager : MonoBehaviour
                 }
 
                 // Explicit WebGL-safe name fallbacks matching EditorBuildSettings order
-                if (trimmed.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0 && SceneManager.sceneCountInBuildSettings > 4)
+                if (trimmed.IndexOf("Classroom", StringComparison.OrdinalIgnoreCase) >= 0 && SceneManager.sceneCountInBuildSettings > 5)
                 {
-                    return 4;
+                    return 5;
                 }
                 if (trimmed.IndexOf("Punishment", StringComparison.OrdinalIgnoreCase) >= 0 && SceneManager.sceneCountInBuildSettings > 3)
                 {
@@ -760,20 +783,21 @@ public class SaveManager : MonoBehaviour
             _pendingLoadData = null;
             _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(loadData, loadSlot, restorePlayerTransform: true));
         }
-        else if (_collectedObjectIds.Count > 0 || _sessionPuzzles.Count > 0 || _sessionCustomObjects.Count > 0 || _readDialogTriggerIds.Count > 0)
+        else if (_collectedObjectIds.Count > 0 || _sessionPuzzles.Count > 0 || _sessionCustomObjects.Count > 0 || _readDialogTriggerIds.Count > 0 || _sessionClassroomUnlocked || _sessionDormToClassCutscenePlayed)
         {
             // Normal scene transition during an active session (e.g. walking through a door/teleporter between Classroom and Dormitory).
             // Restore collected items, Book UI pieces, and puzzle progress for this scene without overriding the player's door spawn position.
             GameSaveData sessionData = BuildSessionSaveData();
             _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(sessionData, _currentActiveSlot, restorePlayerTransform: false));
         }
-        else if (HasSaveData(_currentActiveSlot))
+        else if (_autoLoadOnStart && HasSaveData(_currentActiveSlot))
         {
-            // If runtime session was empty upon entering scene, restore progress from active save slot
+            // Only auto-restore from active save slot when explicitly configured to auto-load on start
             GameSaveData savedData = GetSaveDataForSlot(_currentActiveSlot);
             if (savedData != null)
             {
                 SyncSessionFromSaveData(savedData);
+                _hasLoadedFromDiskInSession = true;
                 _applyDataCoroutine = StartCoroutine(ApplySaveDataRoutine(savedData, _currentActiveSlot, restorePlayerTransform: false));
             }
         }

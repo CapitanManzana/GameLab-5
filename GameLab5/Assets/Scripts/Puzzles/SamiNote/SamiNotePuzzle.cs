@@ -119,6 +119,8 @@ public class SamiNotePuzzle : Puzzle
     private bool _isCompleting = false;
     private bool _hasPlayedIntro = false;
     private int _solvedBlanksCount = 0;
+    private readonly Dictionary<SamiNoteBlankSlot, List<SamiNoteOptionData>> _shuffledSlotOptions =
+        new Dictionary<SamiNoteBlankSlot, List<SamiNoteOptionData>>();
 
     #region Public Properties
     public bool IsPuzzleUIActive => _isPuzzleUIActive;
@@ -465,10 +467,6 @@ public class SamiNotePuzzle : Puzzle
             RestorePlayerMovementAndInput();
             return;
         }
-        if (false)
-        {
-            return;
-        }
 
         StopActiveRoutine();
         _activeRoutine = StartCoroutine(EnterPuzzleRoutine());
@@ -550,6 +548,12 @@ public class SamiNotePuzzle : Puzzle
         _puzzleUI.SetActive(true);
         _isPuzzleUIActive = true;
         CursorHelper.UnlockCursor();
+
+        Canvas.ForceUpdateCanvases();
+        if (_notePaperRect != null)
+        {
+            UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(_notePaperRect);
+        }
 
         UpdateProgressDisplay();
         UpdateHintDisplay(isBannerOpen: false);
@@ -697,11 +701,34 @@ public class SamiNotePuzzle : Puzzle
         UpdateHintDisplay(isBannerOpen: true);
     }
 
+    private IReadOnlyList<SamiNoteOptionData> GetOrCreateShuffledOptions(SamiNoteBlankSlot slot)
+    {
+        if (slot == null || slot.Options == null) return null;
+
+        if (_shuffledSlotOptions.TryGetValue(slot, out var cached) && cached != null && cached.Count == slot.Options.Count)
+        {
+            return cached;
+        }
+
+        var shuffled = new List<SamiNoteOptionData>(slot.Options);
+        if (shuffled.Count > 1)
+        {
+            for (int i = shuffled.Count - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
+            }
+        }
+
+        _shuffledSlotOptions[slot] = shuffled;
+        return shuffled;
+    }
+
     private void OpenOptionsBannerForSlot(SamiNoteBlankSlot slot)
     {
         if (_optionsBannerRect == null || slot == null) return;
 
-        IReadOnlyList<SamiNoteOptionData> slotOptions = slot.Options;
+        IReadOnlyList<SamiNoteOptionData> slotOptions = GetOrCreateShuffledOptions(slot);
         for (int i = 0; i < _optionButtons.Count; i++)
         {
             SamiNoteOptionButton btn = _optionButtons[i];
@@ -720,6 +747,13 @@ public class SamiNotePuzzle : Puzzle
 
         _optionsBannerRect.gameObject.SetActive(true);
         _optionsBannerRect.SetAsLastSibling();
+
+        Canvas.ForceUpdateCanvases();
+        if (_notePaperRect != null)
+        {
+            UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(_notePaperRect);
+        }
+        UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(_optionsBannerRect);
 
         PositionBannerAboveSlot(slot);
 
@@ -1095,6 +1129,7 @@ public class SamiNotePuzzle : Puzzle
         if (!IsSolved)
         {
             _solvedBlanksCount = 0;
+            _shuffledSlotOptions.Clear();
             if (_blankSlots != null)
             {
                 foreach (var slot in _blankSlots) if (slot != null) slot.ResetSlot();

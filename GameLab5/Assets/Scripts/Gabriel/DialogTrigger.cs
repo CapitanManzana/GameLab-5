@@ -81,11 +81,11 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
     [SerializeReference] private DialogData _dialogData;
 
     [Header("Interaction Settings")]
-    [Tooltip("Prompt message displayed on the HUD when aiming at this character.")]
-    [SerializeField] private string _promptMessage = "Talk";
+    [Tooltip("Prompt message displayed on the HUD when aiming at this interactable.")]
+    [SerializeField] private string _promptMessage = "Interact";
 
     [Tooltip("Optional localized string reference for the prompt.")]
-    [SerializeField] private LocalizedString _localizedPrompt = new LocalizedString("UI", "prompt.talk");
+    [SerializeField] private LocalizedString _localizedPrompt = new LocalizedString("UI", "prompt.interact");
 
     [Tooltip("Maximum conversation distance. If the player walks further away, the dialogue automatically ends.")]
     [SerializeField] private float _conversationDistance = 7f;
@@ -99,9 +99,12 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
     public event Action OnDialogueFinished;
 
     private bool _hasPlayed = false;
+    private bool _hasCompletedConversation = false;
+    private bool _isCutsceneControlled = false;
     private bool _isCurrentDialogue = false;
     private bool _isSubscribedToInput = false;
     private int _dialogueStartFrame = -1;
+    private int _lastAdvanceFrame = -1;
     private DialogData _currentNode;
     private Transform _playerTransform;
     private DialogController _controller;
@@ -141,8 +144,20 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         set => _hasPlayed = value;
     }
 
-    public void CutsceneDialogueTrigger() {
-        NextDialog();
+    public void CutsceneDialogueTrigger()
+    {
+        _isCutsceneControlled = true;
+
+        if (!_isCurrentDialogue)
+        {
+            if (!_hasPlayed)
+            {
+                StartDialogue();
+            }
+            return;
+        }
+
+        AdvanceDialogueNode(completeTypingAndAdvance: true);
     }
     public void MarkAsRead()
     {
@@ -251,6 +266,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
             (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp" && SaveManager.Instance.IsDialogTriggerRead(_dialogID))))
         {
             _hasPlayed = true;
+            _hasCompletedConversation = true;
         }
 
         if (Application.isPlaying)
@@ -313,6 +329,14 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         {
             _dialogData = new DialogData(_dialogID.Trim(), "Sahka", null);
         }
+
+        EnsureDynamicProgressionDialogData();
+    }
+
+    public void ReloadDialogData()
+    {
+        _dialogData = null;
+        EnsureDialogDataLoaded();
     }
 
     [ContextMenu("Update Dialog ID to 'letter.dorm.2'")]
@@ -327,8 +351,23 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
     {
         if (this._isNoteIdSet || this._noteManager == null) return;
 
+        if (GetComponent<LetterPickable>() != null ||
+            (!string.IsNullOrEmpty(_dialogID) &&
+             _dialogID != "temp" &&
+             _dialogID.StartsWith("letter.dorm.", StringComparison.OrdinalIgnoreCase)))
+        {
+            this._isNoteIdSet = true;
+            return;
+        }
+
         this._isNoteIdSet = true;
         string id = this._noteManager.GetNextNoteId();
+        if (string.IsNullOrEmpty(id)) return;
+
+        if (this._dialogData == null)
+        {
+            this._dialogData = new DialogData();
+        }
 
         this._dialogData.locID = id;
         this._dialogID = id;
@@ -353,17 +392,46 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
     {
         if (!_isCurrentDialogue) return;
 
-        // Fallback if Player Action Map is temporarily disabled (e.g. while inspecting a 3D Note)
-        if (InputManager.Instance != null && InputManager.Instance.Actions != null && !InputManager.Instance.Actions.Player.enabled)
+        if (!_isSubscribedToInput)
         {
+            SubscribeToInput();
+        }
+
+        if (!_isCutsceneControlled)
+        {
+            bool playerInputUnavailable = !_isSubscribedToInput || InputManager.Instance == null || InputManager.Instance.Actions == null || !InputManager.Instance.Actions.Player.enabled;
+
 #if ENABLE_INPUT_SYSTEM
-            if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame)
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            if (keyboard != null)
+            {
+                if (playerInputUnavailable && keyboard.eKey.wasPressedThisFrame)
+                {
+                    NextDialog();
+                    return;
+                }
+
+                if (Time.timeScale > 0f && Puzzle.ActivePuzzle == null &&
+                    (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
+                {
+                    NextDialog();
+                    return;
+                }
+            }
+
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && Time.timeScale > 0f && Puzzle.ActivePuzzle == null && Cursor.lockState == CursorLockMode.Locked)
             {
                 NextDialog();
                 return;
             }
 #else
-            if (Input.GetKeyDown(KeyCode.E))
+            if (playerInputUnavailable && Input.GetKeyDown(KeyCode.E))
+            {
+                NextDialog();
+                return;
+            }
+            if (Time.timeScale > 0f && Puzzle.ActivePuzzle == null && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
             {
                 NextDialog();
                 return;
@@ -371,8 +439,8 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
 #endif
         }
 
-        // Distance cancellation: if the player walks further away than conversation distance, close dialogue
-        if (_isCurrentDialogue && _playerTransform != null)
+        // Distance cancellation: if the player walks further away than conversation distance, close dialogue (disabled during scripted cutscenes)
+        if (_isCurrentDialogue && !_isCutsceneControlled && _playerTransform != null)
         {
             if (Vector3.Distance(_playerTransform.position, transform.position) > _conversationDistance)
             {
@@ -430,11 +498,17 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         if (_playOnce && _hasPlayed) return;
 
         EnsureDialogDataLoaded();
+        EnsureDynamicProgressionDialogData();
 
         if (_dialogData == null || string.IsNullOrEmpty(_dialogData.locID))
         {
             Debug.LogWarning($"[DialogTrigger] No DialogData assigned on '{name}' (DialogID: '{_dialogID}').", this);
             return;
+        }
+
+        if (!string.IsNullOrEmpty(_dialogID) && _dialogID.Trim().StartsWith("cutscene.", StringComparison.OrdinalIgnoreCase))
+        {
+            _isCutsceneControlled = true;
         }
 
         if (_playerTransform == null && PlayerController.Instance != null)
@@ -473,6 +547,95 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         }
 
         DisplayCurrentNode();
+    }
+
+    public void StartDialogueById(string dialogId, PlayerController player = null)
+    {
+        if (string.IsNullOrWhiteSpace(dialogId)) return;
+
+        _dialogID = dialogId.Trim();
+        _dialogData = null;
+        EnsureDialogDataLoaded();
+
+        if (player != null)
+        {
+            _playerTransform = player.transform;
+        }
+
+        bool prevPlayOnce = _playOnce;
+        _playOnce = false;
+        StartDialogue();
+        _playOnce = prevPlayOnce;
+    }
+
+    private void EnsureDynamicProgressionDialogData()
+    {
+        if (string.IsNullOrWhiteSpace(_dialogID)) return;
+
+        string id = _dialogID.Trim();
+        DialogLoader loader = DialogLoader.GetLoader();
+
+        // Juhan follow-up continuation after initial conversation finished
+        if (string.Equals(id, "juhan.conversation.1", StringComparison.OrdinalIgnoreCase) && _hasCompletedConversation)
+        {
+            bool dormReady = IsDormitoryProgressionReady();
+            string followUpId = dormReady ? "juhan.conversation.ready" : "juhan.conversation.followup";
+            if (loader != null && loader.TryGetDialogData(followUpId, out DialogData followData) && followData != null)
+            {
+                _dialogData = followData;
+                return;
+            }
+        }
+
+        // Classroom middle desk progression based on solved puzzles
+        if (string.Equals(id, "classroom.middledesk", StringComparison.OrdinalIgnoreCase))
+        {
+            string deskId = ResolveClassroomMiddleDeskDialogId();
+            if (loader != null && loader.TryGetDialogData(deskId, out DialogData deskData) && deskData != null)
+            {
+                _dialogData = deskData;
+                return;
+            }
+        }
+
+        // Classroom doors progression reflection
+        if (string.Equals(id, "morerooms.door", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(id, "foodhall.door", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(id, "outdoor.door", StringComparison.OrdinalIgnoreCase))
+        {
+            var factCheck = FindAnyObjectByType<FactCheckPuzzle>(FindObjectsInactive.Include);
+            var samiNote = FindAnyObjectByType<SamiNotePuzzle>(FindObjectsInactive.Include);
+            if (factCheck != null && samiNote != null && factCheck.IsSolved && samiNote.IsSolved)
+            {
+                if (loader != null && loader.TryGetDialogData("classroom.door.all_done", out DialogData doneData) && doneData != null)
+                {
+                    _dialogData = doneData;
+                    return;
+                }
+            }
+        }
+    }
+
+    private static bool IsDormitoryProgressionReady()
+    {
+        var stitches = FindAnyObjectByType<StitchesPuzzle>(FindObjectsInactive.Include);
+        var bookLetter = FindAnyObjectByType<BookLetterPuzzle>(FindObjectsInactive.Include);
+        bool stitchesDone = stitches != null && (stitches.IsSolved || stitches.Kofte_isFinishingMending);
+        bool letterDone = bookLetter != null && bookLetter.IsCompleted;
+        return stitchesDone && letterDone;
+    }
+
+    private static string ResolveClassroomMiddleDeskDialogId()
+    {
+        var factCheck = FindAnyObjectByType<FactCheckPuzzle>(FindObjectsInactive.Include);
+        var samiNote = FindAnyObjectByType<SamiNotePuzzle>(FindObjectsInactive.Include);
+        bool factSolved = factCheck != null && factCheck.IsSolved;
+        bool noteSolved = samiNote != null && samiNote.IsSolved;
+
+        if (factSolved && noteSolved) return "classroom.middledesk.2";
+        if (factSolved) return "classroom.middledesk.1_fact";
+        if (noteSolved) return "classroom.middledesk.1_note";
+        return "classroom.middledesk.0";
     }
 
     private void DisplayCurrentNode()
@@ -522,20 +685,31 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
 
     private void NextDialog()
     {
+        if (_isCutsceneControlled) return;
+        AdvanceDialogueNode(completeTypingAndAdvance: false);
+    }
+
+    private void AdvanceDialogueNode(bool completeTypingAndAdvance)
+    {
         if (!_isCurrentDialogue) return;
-        // Prevent the same 'E' press that initiated the interaction from skipping the first line on the same frame
-        if (Time.frameCount == _dialogueStartFrame) return;
+
+        // Prevent the same 'E' press or timeline cue frame from advancing twice
+        if (Time.frameCount == _dialogueStartFrame || Time.frameCount == _lastAdvanceFrame) return;
+        _lastAdvanceFrame = Time.frameCount;
 
         DialogController dialogue = GetDialogueSystem();
 
-        // First 'E' press while typing reveals the full current line immediately
+        // First 'E' press while typing reveals the full current line immediately (cutscene cues complete & advance directly)
         if (dialogue != null && dialogue.IsTyping)
         {
             dialogue.CompleteTyping();
-            return;
+            if (!completeTypingAndAdvance)
+            {
+                return;
+            }
         }
 
-        // Second 'E' press advances to the next node or closes the dialogue
+        // Second 'E' press (or cutscene cue) advances to the next node or closes the dialogue
         if (_currentNode != null && _currentNode.next != null)
         {
             _currentNode = _currentNode.next;
@@ -543,6 +717,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
         }
         else
         {
+            _hasCompletedConversation = true;
             StopDialogue();
         }
     }
@@ -619,6 +794,7 @@ public class DialogTrigger : MonoBehaviour, IInteractable, ISaveable
             (!string.IsNullOrEmpty(_dialogID) && _dialogID != "temp" && data.readDialogTriggerIds.Contains(_dialogID)))
         {
             _hasPlayed = true;
+            _hasCompletedConversation = true;
         }
     }
     #endregion

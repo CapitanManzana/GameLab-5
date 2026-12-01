@@ -64,8 +64,9 @@ public class SamiNoteOptionButton : MonoBehaviour, IPointerEnterHandler, IPointe
     [SerializeField] private float _tweenDuration = 0.18f;
 
     private RectTransform _rectTransform;
-    private Vector2 _initialAnchoredPos;
-    private bool _posCached = false;
+    private RectTransform _textRectTransform;
+    private Vector2 _initialTextAnchoredPos;
+    private bool _textPosCached = false;
 
     private SamiNoteOptionData _currentData;
     private bool _isHovered = false;
@@ -80,6 +81,15 @@ public class SamiNoteOptionButton : MonoBehaviour, IPointerEnterHandler, IPointe
     {
         _rectTransform = GetComponent<RectTransform>();
         if (_wordText == null) _wordText = GetComponentInChildren<TMP_Text>(true);
+        if (_wordText != null)
+        {
+            _textRectTransform = _wordText.rectTransform;
+            if (_textRectTransform != null && !_textPosCached)
+            {
+                _initialTextAnchoredPos = _textRectTransform.anchoredPosition;
+                _textPosCached = true;
+            }
+        }
         if (_backgroundImage == null) TryGetComponent(out _backgroundImage);
     }
 
@@ -88,6 +98,14 @@ public class SamiNoteOptionButton : MonoBehaviour, IPointerEnterHandler, IPointe
         KillTweens();
         _isHovered = false;
         _isPlayingError = false;
+        if (_rectTransform != null)
+        {
+            _rectTransform.localScale = Vector3.one;
+        }
+        if (_textRectTransform != null && _textPosCached)
+        {
+            _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
+        }
     }
 
     /// <summary>
@@ -97,6 +115,15 @@ public class SamiNoteOptionButton : MonoBehaviour, IPointerEnterHandler, IPointe
     {
         if (_rectTransform == null) _rectTransform = GetComponent<RectTransform>();
         if (_wordText == null) _wordText = GetComponentInChildren<TMP_Text>(true);
+        if (_wordText != null && _textRectTransform == null)
+        {
+            _textRectTransform = _wordText.rectTransform;
+            if (_textRectTransform != null && !_textPosCached)
+            {
+                _initialTextAnchoredPos = _textRectTransform.anchoredPosition;
+                _textPosCached = true;
+            }
+        }
         if (_backgroundImage == null) TryGetComponent(out _backgroundImage);
 
         _currentData = data;
@@ -235,18 +262,39 @@ public class SamiNoteOptionButton : MonoBehaviour, IPointerEnterHandler, IPointe
 
         if (_rectTransform != null)
         {
-            _initialAnchoredPos = _rectTransform.anchoredPosition;
-            _posCached = true;
             _rectTransform.localScale = Vector3.one;
-            _rectTransform
+        }
+
+        if (_textRectTransform != null && _textRectTransform != _rectTransform)
+        {
+            if (!_textPosCached)
+            {
+                _initialTextAnchoredPos = _textRectTransform.anchoredPosition;
+                _textPosCached = true;
+            }
+
+            _textRectTransform
                 .DOShakeAnchorPos(0.32f, new Vector2(12f, 0f), 22, 90f, false, true)
                 .SetUpdate(true)
                 .OnComplete(() =>
                 {
-                    if (_rectTransform != null && _posCached)
+                    if (_textRectTransform != null && _textPosCached)
                     {
-                        _rectTransform.anchoredPosition = _initialAnchoredPos;
+                        _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
                     }
+                    _isPlayingError = false;
+                    if (_isHovered) TranscribeToLocalizedLanguage();
+                    else RevertToSamiLanguage();
+                });
+        }
+        else if (_rectTransform != null)
+        {
+            _rectTransform
+                .DOPunchScale(new Vector3(-0.06f, -0.06f, 0f), 0.32f, 10, 0.6f)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    if (_rectTransform != null) _rectTransform.localScale = Vector3.one;
                     _isPlayingError = false;
                     if (_isHovered) TranscribeToLocalizedLanguage();
                     else RevertToSamiLanguage();
@@ -264,6 +312,17 @@ public class SamiNoteOptionButton : MonoBehaviour, IPointerEnterHandler, IPointe
     {
         if (_rectTransform != null) _rectTransform.DOKill();
         if (_backgroundImage != null) _backgroundImage.DOKill();
-        if (_wordText != null) _wordText.DOKill();
+        if (_wordText != null)
+        {
+            _wordText.DOKill();
+            if (_textRectTransform != null)
+            {
+                _textRectTransform.DOKill();
+                if (_textPosCached)
+                {
+                    _textRectTransform.anchoredPosition = _initialTextAnchoredPos;
+                }
+            }
+        }
     }
 }

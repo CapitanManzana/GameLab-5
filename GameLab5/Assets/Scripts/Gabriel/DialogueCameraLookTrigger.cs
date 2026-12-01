@@ -263,10 +263,23 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         if (player == null) return;
 
         if (_playOnce && _hasPlayed) return;
-        if (_dialogTrigger != null && !HasValidDialogueToPlay()) return;
+
+        if (_dialogTrigger != null)
+        {
+            string currentId = _dialogTrigger.DialogID != null ? _dialogTrigger.DialogID.Trim() : string.Empty;
+            string sceneName = gameObject.scene.IsValid() ? gameObject.scene.name : string.Empty;
+            if ((string.IsNullOrEmpty(currentId) || string.Equals(currentId, "temp", System.StringComparison.OrdinalIgnoreCase)) &&
+                sceneName.IndexOf("Classroom", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _dialogTrigger.DialogID = "morerooms.door";
+            }
+
+            _dialogTrigger.ReloadDialogData();
+        }
 
         _hasPlayed = true;
         _activePlayer = player;
+        player.StopMovement();
 
         // Capture initial orientation before rotating so we can optionally restore it after the dialogue ends
         _initialYaw = player.transform.eulerAngles.y;
@@ -278,8 +291,9 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
             SaveManager.Instance.RegisterDialogTriggerRead(UniqueId);
         }
 
-        // Start dialogue via DialogTrigger if assigned
-        if (_dialogTrigger != null)
+        // Start dialogue via DialogTrigger if assigned and has valid non-placeholder content;
+        // otherwise still rotate the camera towards the look target.
+        if (_dialogTrigger != null && HasValidDialogueToPlay())
         {
             _dialogTrigger.OnDialogueFinished -= HandleDialogueFinished;
             _dialogTrigger.OnDialogueFinished += HandleDialogueFinished;
@@ -287,10 +301,7 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
             if (!_dialogTrigger.IsCurrentDialogue)
             {
                 // Ensure _dialogTrigger can play even if it had a transient hasPlayed flag from a shared ID
-                if (!_playOnce || !_dialogTrigger.HasPlayed)
-                {
-                    _dialogTrigger.HasPlayed = false;
-                }
+                _dialogTrigger.HasPlayed = false;
                 _dialogTrigger.StartDialogue(player);
             }
 
@@ -298,7 +309,6 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         }
         else
         {
-            Debug.LogWarning($"[DialogueCameraLookTrigger] No DialogTrigger assigned on '{name}'. Rotating camera only.", this);
             _isDialogueActive = false;
         }
 
@@ -325,14 +335,36 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         return transform.position;
     }
 
+    private static bool StepLookAngles(PlayerController player, float targetYaw, float targetPitch, float step)
+    {
+        float currentYaw = player.transform.eulerAngles.y;
+        float currentPitch = player.CameraPitch;
+
+        float yawDiff = Mathf.Abs(Mathf.DeltaAngle(currentYaw, targetYaw));
+        float pitchDiff = Mathf.Abs(targetPitch - currentPitch);
+
+        if (yawDiff <= 0.1f && pitchDiff <= 0.1f)
+        {
+            player.SetLookAngles(targetYaw, targetPitch);
+            return true;
+        }
+
+        float nextYaw = Mathf.MoveTowardsAngle(currentYaw, targetYaw, step);
+        float nextPitch = Mathf.MoveTowards(currentPitch, targetPitch, step);
+        player.SetLookAngles(nextYaw, nextPitch);
+        return false;
+    }
+
     private IEnumerator RotateTowardsTargetRoutine(PlayerController player)
     {
         if (player == null) yield break;
 
         player.IsExternalCameraRotationActive = true;
-        float speed = Mathf.Max(1f, _rotationSpeed);
+        float speed = Mathf.Max(15f, _rotationSpeed);
+        float elapsed = 0f;
+        const float maxDuration = 3.0f;
 
-        while (player != null)
+        while (player != null && elapsed < maxDuration)
         {
             Vector3 targetWorldPos = GetTargetWorldPosition();
             if (!player.TryCalculateLookAnglesToPoint(targetWorldPos, out float targetYaw, out float targetPitch))
@@ -340,31 +372,19 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
                 break;
             }
 
-            float currentYaw = player.transform.eulerAngles.y;
-            float currentPitch = player.CameraPitch;
+            float step = speed * Time.deltaTime;
+            elapsed += Time.deltaTime;
 
-            Quaternion currentRot = Quaternion.Euler(currentPitch, currentYaw, 0f);
-            Quaternion targetRot = Quaternion.Euler(targetPitch, targetYaw, 0f);
-            float remainingAngle = Quaternion.Angle(currentRot, targetRot);
-
-            if (remainingAngle <= 0.1f)
+            if (StepLookAngles(player, targetYaw, targetPitch, step))
             {
-                player.SetLookAngles(targetYaw, targetPitch);
                 break;
             }
 
-            float step = speed * Time.deltaTime;
-            float t = Mathf.Clamp01(step / remainingAngle);
-
-            float nextYaw = Mathf.LerpAngle(currentYaw, targetYaw, t);
-            float nextPitch = Mathf.Lerp(currentPitch, targetPitch, t);
-
-            player.SetLookAngles(nextYaw, nextPitch);
             yield return null;
         }
 
-        // If dialogue already ended (or no dialogue was active) and we don't need to wait to restore, release camera control
-        if (!_isDialogueActive && !_restoreCameraOnDialogueEnd && player != null)
+        // Release external camera control if no dialogue is currently active waiting to finish/restore
+        if (!_isDialogueActive && player != null)
         {
             player.IsExternalCameraRotationActive = false;
         }
@@ -409,30 +429,20 @@ public class DialogueCameraLookTrigger : MonoBehaviour, ISaveable
         if (player == null) yield break;
 
         player.IsExternalCameraRotationActive = true;
-        float speed = Mathf.Max(1f, _rotationSpeed);
+        float speed = Mathf.Max(15f, _rotationSpeed);
+        float elapsed = 0f;
+        const float maxDuration = 3.0f;
 
-        while (player != null)
+        while (player != null && elapsed < maxDuration)
         {
-            float currentYaw = player.transform.eulerAngles.y;
-            float currentPitch = player.CameraPitch;
+            float step = speed * Time.deltaTime;
+            elapsed += Time.deltaTime;
 
-            Quaternion currentRot = Quaternion.Euler(currentPitch, currentYaw, 0f);
-            Quaternion targetRot = Quaternion.Euler(targetPitch, targetYaw, 0f);
-            float remainingAngle = Quaternion.Angle(currentRot, targetRot);
-
-            if (remainingAngle <= 0.1f)
+            if (StepLookAngles(player, targetYaw, targetPitch, step))
             {
-                player.SetLookAngles(targetYaw, targetPitch);
                 break;
             }
 
-            float step = speed * Time.deltaTime;
-            float t = Mathf.Clamp01(step / remainingAngle);
-
-            float nextYaw = Mathf.LerpAngle(currentYaw, targetYaw, t);
-            float nextPitch = Mathf.Lerp(currentPitch, targetPitch, t);
-
-            player.SetLookAngles(nextYaw, nextPitch);
             yield return null;
         }
 

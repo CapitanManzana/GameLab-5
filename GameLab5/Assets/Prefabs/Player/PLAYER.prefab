@@ -187,11 +187,13 @@ MonoBehaviour:
   _bobHorizontalAmplitude: 0.02
   _bobVerticalAmplitude: 0.035
   _interactionDistance: 1.6
-  _interactionRadius: 0.1
+  _interactionRadius: 0.15
   _knob: {fileID: 0}
   _promptText: {fileID: 0}
   _promptLocalizeEvent: {fileID: 0}
   _uiFadeDuration: 0.3
+  _helpZoomOutDeltaFov: 12
+  _helpOverviewDuration: 4
   _interactionLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -335,7 +337,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 50
+    FieldOfView: 58
     OrthographicSize: 5
     NearClipPlane: 0.01
     FarClipPlane: 1000
